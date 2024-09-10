@@ -606,8 +606,6 @@ function autoplayingVideos(){
     if(autoplayVideos.length){
         autoplayVideos.forEach(video=>video.play());
     }
-
-
 }
 //
 // Event listeners for online and offline events
@@ -618,9 +616,9 @@ window.addEventListener('offline', updateOnlineStatusToOffline);
 //
 // // Check if the activeMenuItem exists
 //
-// document.addEventListener('DOMContentLoaded', () => {
-//     Counter.initialize();
-//     new CommentSection();
-//     autoplayingVideos()
-// });
+ document.addEventListener('DOMContentLoaded', () => {
+     Counter.initialize();
+     new CommentSection();
+     autoplayingVideos()
+ });
 

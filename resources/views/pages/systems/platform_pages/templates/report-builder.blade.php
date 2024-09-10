@@ -189,11 +189,7 @@
                         'thumb': '/uploads/images/software/platform/tree-report-thumb.jpg',
                         'alt': 'نمایش درختواره'
                     },
-                    {
-                        'photo': '/uploads/images/software/platform/unsimilar-report.jpg',
-                        'thumb': '/uploads/images/software/platform/unsimilar-report-thumb.jpg',
-                        'alt': 'نمایش درخت ناهمگون'
-                    },
+
                     {
                         'photo': '/uploads/images/software/platform/print-report.jpg',
                         'thumb': '/uploads/images/software/platform/print-report-thumb.jpg',
@@ -214,11 +210,7 @@
                         'thumb': '/uploads/images/software/platform/dashboad-report-thumb.jpg',
                         'alt': 'نمایش داشبورد'
                     },
-                    {
-                        'photo': '/uploads/images/software/platform/form-report.jpg',
-                        'thumb': '/uploads/images/software/platform/form-report-thumb.jpg',
-                        'alt': 'نمایش فرم'
-                    },
+
                     {
                         'photo': '/uploads/images/software/platform/gant-report.jpg',
                         'thumb': '/uploads/images/software/platform/gant-report-thumb.jpg',
@@ -254,7 +246,7 @@
                     <div
                         class="max-w-6xl mx-auto duration-1000 delay-300 opacity-0 select-none ease animate-fade-in-view"
                         style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
-                        <ul x-ref="gallery" id="gallery" class="grid grid-cols-2 gap-5 lg:grid-cols-5">
+                        <ul x-ref="gallery" id="gallery" class="grid grid-cols-2 gap-6 lg:grid-cols-4">
                             <template x-for="(image, index) in imageGallery">
                                 <li>
                                     <x-box class="!p-0">
