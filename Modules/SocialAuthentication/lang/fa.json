@@ -1,0 +1,14 @@
+{
+    "social authentication": "احراز هویت شبکه‌های اجتماعی",
+    "to use this plugin, add below code to your login or registration form.": "برای استفاده از این ماژول، کد زیر را در فرم ورد یا ثبت نام وارد اضافه کنید.",
+    "user authentication by :type": "احراز هویت با :type",
+    "google": "گوگل",
+    "whatsapp": "واتساپ",
+    "linkedin": "لینکدین",
+    "twitter": "توییتر",
+    "instagram": "اینستاگرام",
+    "facebook": "فیسبوک",
+    "github": "گیت‌هاب",
+    "gitlab": "گیت‌لب",
+    "by :title": "بوسیله :title"
+}

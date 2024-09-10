@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+    <url>
+        <loc>http://172.16.176.129/contact-us</loc>
+        <lastmod>2024-05-26T01:49:16+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/contact-us-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>http://172.16.176.129/about-barsa</loc>
+        <lastmod>2024-05-26T02:29:33+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/logo.png</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>http://172.16.176.129/demo-request</loc>
+        <lastmod>2024-05-26T03:02:59+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/demo-banner.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>http://172.16.176.129/catalogues</loc>
+        <lastmod>2024-05-31T03:40:41+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/catalog-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>http://172.16.176.129/certificates</loc>
+        <lastmod>2024-05-31T03:40:41+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/certificate-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>http://172.16.176.129/cooperation</loc>
+        <lastmod>2024-06-24T12:22:27+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/employment-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>http://172.16.176.129/register-event</loc>
+        <lastmod>2024-08-14T12:26:27+03:30</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    <image:image>
+    <image:loc>http://172.16.176.129/uploads/images/pages/register-event-image.jpg</image:loc>
+</image:image>
+        </url>
+</urlset>

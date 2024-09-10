@@ -1,0 +1,5 @@
+<?php
+
+return [
+    'name' => 'SocialAuthentication',
+];

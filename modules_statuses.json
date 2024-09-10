@@ -1,0 +1,23 @@
+{
+    "Main": true,
+    "Widget": true,
+    "Command": true,
+    "MakeDeleteResource": true,
+    "Menu": true,
+    "RestrictIp": true,
+    "SocialAuthentication": true,
+    "Captcha": true,
+    "Newsletter": true,
+    "Form": true,
+    "Announcement": true,
+    "Blog": true,
+    "Page": true,
+    "Comment": true,
+    "Customer": true,
+    "Catalog": true,
+    "Certificate": true,
+    "Employment": true,
+    "Academy": true,
+    "System": true,
+    "Theme": true
+}

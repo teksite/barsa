@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/academy_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/post_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/customer_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/user_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/page_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/solutions_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+    <sitemap>
+        <loc>http://172.16.176.129/sitemaps/platform_sitemap.xml</loc>
+            <lastmod>2024-08-31T15:00:40+03:30</lastmod>
+    </sitemap>
+</sitemapindex>

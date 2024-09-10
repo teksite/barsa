@@ -1,0 +1,4 @@
+INSERT INTO `forms` (`id`, `title`, `body`, `emails`, `phones`, `telegram_id`, `urls`, `created_at`, `updated_at`) VALUES
+                                                                                                                       (1, 'تماس با ما', NULL, '[\"info@barsasoft.com\",\"sina.zangiband@gmail.com\"]', NULL, NULL, NULL, '2024-06-18 07:02:23', '2024-06-18 07:02:23'),
+                                                                                                                       (2, 'درخواست دمو', NULL, '[\"sales@barsasoft.com\",\"sina.zangiband@gmail.com\"]', NULL, NULL, NULL, '2024-06-18 07:06:36', '2024-06-18 07:06:36'),
+                                                                                                                       (3, 'شرکت در سمینار', NULL, '[\"sina.zangiband@gmail.com\"]', NULL, NULL, NULL, '2024-08-14 06:11:49', '2024-08-14 06:11:49');

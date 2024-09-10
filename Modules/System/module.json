@@ -1,0 +1,11 @@
+{
+    "name": "System",
+    "alias": "system",
+    "description": "",
+    "keywords": [],
+    "priority": -1,
+    "providers": [
+        "Modules\\System\\Providers\\SystemServiceProvider"
+    ],
+    "files": []
+}

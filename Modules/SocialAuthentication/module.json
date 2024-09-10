@@ -1,0 +1,11 @@
+{
+    "name": "SocialAuthentication",
+    "alias": "socialauthentication",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SocialAuthentication\\Providers\\SocialAuthenticationServiceProvider"
+    ],
+    "files": []
+}

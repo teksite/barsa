@@ -1,0 +1,20 @@
+{
+    "posts": "نوشته‌ها",
+    "post": "نوشته",
+    "my posts": "نوشته‌های من",
+    "my post": "نوشته من",
+    "articles": "مقاله‌ها",
+    "article": "مقاله",
+    "my article": "مقاله من",
+    "my articles": "مقاله‌های من",
+    "last posts": "آخرین نوشته‌ها",
+    "related posts": "نوشته‌های مرتبط",
+    "archive posts for :title": "آرشیو مقالات برای :title",
+    "categories": "دسته‌بندی‌ها",
+    "category": "دسته‌بندی",
+    "blog": "بلاگ",
+    "related :title": "مرتبط",
+    "contents list": "لیست محتوا",
+
+    "the main categories cannot be be deleted'": "دسته‌بندی‌های اصلی غیر قابل حذف هستند"
+}

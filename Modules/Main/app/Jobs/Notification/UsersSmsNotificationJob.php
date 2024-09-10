@@ -1,0 +1,55 @@
+<?php
+
+namespace Modules\Main\Jobs\Notification;
+
+use Illuminate\Bus\Batchable;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
+use Modules\Main\Notifications\Channels\SmsChannel;
+use Modules\Main\Notifications\SmsNotification;
+
+class UsersSmsNotificationJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels ,Batchable;
+
+    public int $maxExceptions = 5;
+
+    public int $tries = 5;
+
+    public function __construct(public int|string $to)
+    {
+        $this->onQueue('notification');
+    }
+
+    public function backoff(): array
+    {
+        $backoff = [60];
+        $tries = $this->tries;
+        for ($i = 1; $i <= $tries; $i++) {
+            $backoff[] = $i * 60;
+        }
+        return $backoff;
+    }
+
+    public function middleware(): array
+    {
+        return [new SkipIfBatchCancelled];
+    }
+    public function handle(): void
+    {
+        sleep(60);
+        if (is_string($this->to) || is_int(is_string($this->to)))  Notification::route(SmsChannel::class, $this->to)->notify(new SmsNotification());
+    }
+
+
+    public function failed(\Throwable $exception)
+    {
+        Log::driver('info')->info($exception->getMessage());
+    }
+}

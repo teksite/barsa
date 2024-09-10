@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/restrictip",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\RestrictIp\\": "app/",
+            "Modules\\RestrictIp\\Database\\Factories\\": "database/factories/",
+            "Modules\\RestrictIp\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\RestrictIp\\Tests\\": "tests/"
+        }
+    }
+}

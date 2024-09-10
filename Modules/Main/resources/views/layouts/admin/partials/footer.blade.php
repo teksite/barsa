@@ -1,0 +1,7 @@
+<footer class="flex items-center justify-center flex-shrink-0 p-4 border-t max-h-14 dark:bg-slate-800">
+        <a  href="https://teksite.net" target="_blank" rel="noopener noreferrer"
+            class="text-blue-900 flex items-center text-sm">
+            <span class="underline dark:text-gray-400">TEKsite</span>
+        </a>
+</footer>
+

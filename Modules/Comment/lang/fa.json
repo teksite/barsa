@@ -1,0 +1,24 @@
+{
+    "comments": "دیدگاه‌ها",
+    "comment": "دیدگاه",
+    "comment line": "خط دیدگاهی",
+    "reply to :title": "پاسخ به :title",
+    "comments setting": "تنظیم دیدگاه‌ها",
+    "comments settings": "تنظیمات دیدگاه‌ها",
+
+    "reply": "پاسخ",
+    "your reply has been saved successfully": "پاسخ شما با موفقیت ذخیره شد",
+    "show replies": "نمایش پاسخ‌ها",
+    "your pending comments": "دیدگاه‌های در حال بررسی شما",
+    "submit your comment": "دیدگاه خود را ثبت کنید",
+    "write your comment here": "در اینجا دیدگاه خود را بنویسید",
+    "reply to above comment": "پاسخ دیدگاه بالا را بدهید",
+    "written comments": "دیدگاه‌های نوشته شده",
+    "see the rest comments": "مشاهده سایر دیدگاه‌ها",
+    "notification to": "اعلان به",
+    "confirmation": "تاییدیه",
+
+    "your comment has been submitted successfully": "دیدگاه شما با موفقیت ثبت شد",
+    "a new comment is submitted": "یک دیدگاه جدید ثبت شده‌است",
+    "a new comment is submitted in :page of :site, please check and confirm it if it is has your rules. the message details are as below": "یک دیدگاه جدید در برگه :page  سایت :site ثبت شده‌است، لطفا در صورتیکه مطابق قوانین شما است آن را تایید نمایید. جزئیات دیدگاه مطایق زیر است"
+}

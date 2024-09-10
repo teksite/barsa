@@ -1,0 +1,139 @@
+<x-client-layout :seo="$seo">
+    <x-slot name="editAddressPage">{{route('admin.posts.index')}}</x-slot>
+    <main>
+        <h1 class="text-center mt-24">{{__('blog')}}</h1>
+        @if(!request()->has('categories'))
+        <section class="inner-container mb-24 flex items-center">
+            <div>
+                <h2>
+                    {{__('last news')}}
+                </h2>
+                <div class="grid gap-6 lg:grid-cols-2">
+                    <div>
+                        <figure class="text-center relative flex justify-between flex-col gap-3 !mb-0">
+                            <img src="{{$lastNews->take(1)->first()->featured_image}}" alt="آخرین خبر برسا نوین رای"
+                                 fetchpriority="high" decoding="sync"
+                                 width="1200" height="400" class="w-full h-auto rounded-lg" loading="eager">
+                            <i class="tkicon circle-texture fill-gray-300  absolute -z-10 -start-6 -top-8" view-box="0 0 67 67" size="67"></i>
+
+                            <figcaption class="!mb-0">
+                                <a href="{{$lastNews->take(1)->first()->path()}}"
+                                   class="font-bold text-center text-primary-900 dark:text-primary-300 hover:text-secondary-500 dark:hover:text-secondary-300">
+                                    {{$lastNews->take(1)->first()->title}}
+                                </a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <div>
+                        <ul class="flex flex-col gap-6 justify-between divide-y">
+                            @foreach($lastNews as $lastNew)
+                                @if($loop->index == 0)
+                                    @continue
+                                @endif
+                                <li>
+                                    <article class="flex items-center gap-3 p-3">
+                                        <img src="{{$lastNew->featured_image}}" alt="{{$lastNew->title}}"
+                                             width="150" height="100" class="rounded-lg" loading="lazy"
+                                             fetchpriority="high" decoding="sync">
+                                        <div class="w-full">
+                                            <header>
+                                                <h3 class="text-sm !mb-0">
+                                                    {{$lastNew->title}}
+                                                </h3>
+                                            </header>
+                                            <footer class="text-end">
+                                                <a href="{{$lastNew->path()}}"
+                                                   class="regular my-6 font-bold text-sm">
+                                                    {{__('read')}}
+                                                </a>
+                                            </footer>
+                                        </div>
+                                    </article>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        @endif
+        <section class="mb-24">
+            <div class="bg-zinc-900">
+                <div class="bg-no-repeat bg-cover bg-fixed bg-theme-4 pb-24 pt-24">
+                    <div class="inner-container p-3">
+                        <h2 class="text-white text-4xl text-center">
+                            {{__('categories')}}
+                        </h2>
+                        <hr class="border-secondary-700 mt-6 mb-12">
+
+                        <nav>
+                            <ul class="gap-12 grid md:grid-cols-2 lg:grid-cols-3">
+                                <li class="">
+                                    <a href="{{request()->fullUrlWithoutQuery('categories')}}"
+                                       class="rounded-lg p-3 bg-primary-950 w-full h-full flex items-center justify-center text-gray-50 ring-2 ring-blue-600 ring-offset-2 ring-offset-slate-500">
+                                        {{__('all')}}
+                                    </a>
+                                </li>
+                                @foreach($categories as $category)
+                                    @if($category->posts()->count())
+
+                                    <li class="">
+                                        <a href="?categories={{$category->title}}#posts"
+                                           class="rounded-lg p-3 bg-primary-950 w-full h-full flex items-center justify-center text-gray-50 ring-2 ring-blue-600 ring-offset-2 ring-offset-slate-500">
+                                            {{$category->title}}
+                                        </a>
+                                    </li>
+                                    @endif
+
+                                @endforeach
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="inner-container mb-24">
+            <h2 class="text-center mb-24" id="posts">
+                {{request()->categories ? request()->categories :__('posts')}}
+            </h2>
+            <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-4" id="all-posts">
+                @foreach($posts as $post)
+                    <li>
+                        <x-box class="!p-0 h-full overflow-hidden relative">
+                            <article class="flex flex-col justify-between h-full">
+                                <header>
+                                    <img src="{{$post->featured_image}}" alt="{{$post->title}}" width="600"
+                                         height="300"
+                                         class="w-full h-auto mb-6" loading="lazy" fetchpriority="low"
+                                         decoding="async">
+                                    <h3 class="text-base text-center px-3 !mb-0">
+                                        {{$post->title}}
+                                    </h3>
+                                </header>
+                                <hr class="my-6">
+                                <footer class="text-end px-3 py-1">
+                                    <div class="flex items-center justify-between gap-3">
+                                                <span
+                                                    class="text-gray-700 text-xs relative z-10">
+                                                    {{$post->categories->first()->title}}
+                                                </span>
+                                        <a href="{{$post->path()}}"
+                                           title="{{__('visit :title',['title'=>$post->title])}}"
+                                           class="regular font-bold text-xs p-1">
+                                            {{__('read')}}
+                                        </a>
+                                    </div>
+                                </footer>
+                            </article>
+                            <span
+                                class="bottom-0 start-0 w-3/4 h-16 rounded-full absolute bg-gray-200 translate-x-1/3 translate-y-1/2 -z-1 p-1"></span>
+                        </x-box>
+                    </li>
+                @endforeach
+            </ul>
+            <div class="my-6" dir="ltr">
+                {!! $posts->appends($_GET)->links() !!}
+            </div>
+        </section>
+    </main>
+</x-client-layout>
