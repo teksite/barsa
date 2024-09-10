@@ -99,8 +99,8 @@
 
                     </p>
                     <div class="p">
-                        <a title=" تفاوت سیستم ساز با bpms" href="#">
-                            فرق سیستم ساز با low code
+                        <a title=" تفاوت سیستم ساز با bpms" href="/blog/what-is-lowcode">
+                           low code چیست؟
                         </a>
                     </div>
                 </div>
@@ -128,7 +128,7 @@
                         فرایند ساز برسا که جزئی از سیستم ساز برساست، یک BPMS کاملاً بومی است و فارسی سازی شده هیچ نرم افزار دیگری نیست. بنابراین قابلیت توسعه و شخصی سازی آن به راحتی و در کمترین زمان ممکن وجود دارد.
                     </p>
                     <div class="p">
-                        <a title=" تفاوت سیستم ساز با bpms" href="#">
+                        <a title=" تفاوت سیستم ساز با bpms" href="/blog/system-builder-vs-bpms">
                             تفاوت سیستم ساز با BPMS
                         </a>
                     </div>
@@ -176,22 +176,23 @@
                     <li>
                         <section class="x-box">
                             <h3>
-                                گزارش ساز
+                                فرم ساز
                             </h3>
                             <ul class="list-disc list-inside">
                                 <li>
-                                    دریافت گزارشات تحلیلی و مقایسه عملکرد توسط نمودارها
+                                    شامل انواع فیلدهای نگهداری اطلاعات مانند فیلدهای متنی، عددی، تاریخ و زمان، چند
+                                    مقداری، درست/نادرست و …
                                 </li>
                                 <li>
-                                    گزارشات گرافیکی و چاپی بر اساس معیارهای تعریف شده سازمان
+                                    فیلدهای محاسباتی و اطلاعات ترکیبی
                                 </li>
                                 <li>
-                                    طراحی داشبوردها با مدل هوش تجاری (BI)
+                                    اعتبارسنجی دیتا
                                 </li>
                             </ul>
                             <hr class="my-1">
                             <div class="flex justify-center p">
-                                <a href="/barsa-system-builder/report-maker" class="text-center">مشاهده</a>
+                                <a href="/barsa-system-builder/form-maker" class="text-center">مشاهده</a>
                             </div>
                         </section>
                     </li>
@@ -222,23 +223,22 @@
                     <li>
                         <section class="x-box">
                             <h3>
-                                فرم ساز
+                                گزارش ساز
                             </h3>
                             <ul class="list-disc list-inside">
                                 <li>
-                                    شامل انواع فیلدهای نگهداری اطلاعات مانند فیلدهای متنی، عددی، تاریخ و زمان، چند
-                                    مقداری، درست/نادرست و …
+                                    دریافت گزارشات تحلیلی و مقایسه عملکرد توسط نمودارها
                                 </li>
                                 <li>
-                                    فیلدهای محاسباتی و اطلاعات ترکیبی
+                                    گزارشات گرافیکی و چاپی بر اساس معیارهای تعریف شده سازمان
                                 </li>
                                 <li>
-                                    اعتبارسنجی دیتا
+                                    طراحی داشبوردها با مدل هوش تجاری (BI)
                                 </li>
                             </ul>
                             <hr class="my-1">
                             <div class="flex justify-center p">
-                                <a href="/barsa-system-builder/form-maker" class="text-center">مشاهده</a>
+                                <a href="/barsa-system-builder/report-maker" class="text-center">مشاهده</a>
                             </div>
                         </section>
                     </li>

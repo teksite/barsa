@@ -99,9 +99,12 @@
                                <i class="tkicon marker-location stroke-secondary-600 p-1" size="18"></i>
                                <span class="text-base font-bold">{{__('address')}}:</span>
                            </div>
+                            <address>
                                 <a href="https://goo.gl/maps/NBZUyzbHLsb9h5Zd9" target="_blank" rel="noopener" title="{{__('address')}} {{config('app.name')}}" class="hover:text-secondary-700 text-sm leading-8">
                                     تهران – خیابان شیراز جنوبی – کوچه آقاعلیخانی شرقی پلاک 5 واحد 2 &zwnj;
                                 </a>
+                            </address>
+
                         </div>
                     </li>
                     <li>

@@ -23,6 +23,7 @@ class UpdatePageRequest extends FormRequest
 
             'template'=>'nullable|string',
             'slug' => ['required', 'string', Rule::unique('pages','slug')->ignore($this->page->id)],
+            'extra'=>'nullable|array',
 
             'meta'=>'nullable|array',
             'schema'=>'nullable|array',

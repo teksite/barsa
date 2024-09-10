@@ -10,13 +10,14 @@ use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishedAtScope;
 use Modules\Main\Models\Scopes\PublishStatusScope;
+use Modules\Main\Traits\Meta\MetaData;
 use Modules\Main\Traits\Seo\Seoable;
 use Modules\Main\Traits\Tag\Taggable;
 
 
 class Page extends Model
 {
-    use Seoable ,Taggable,SoftDeletes;
+    use Seoable ,Taggable,SoftDeletes ,MetaData;
 
     protected $fillable = ['title', 'slug', 'body', 'excerpt', 'featured_image', 'template', 'banner','status'];
 

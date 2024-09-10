@@ -31,6 +31,9 @@
         @apply font-bold text-sm mb-3 text-gray-700 dark:text-slate-300
     }
 
+    .blog-post h2 ,.blog-post h3{
+        @apply mt-6 mb-3
+    }
     .p, p {
         @apply text-gray-900 dark:text-gray-200 text-justify
     }
@@ -56,6 +59,9 @@
         @apply fill-none
     }
 
+    i.tkicon {
+        @apply fill-none
+    }
     .bg {
         @apply bg-white dark:bg-slate-800
     }
@@ -64,9 +70,6 @@
         @apply w-11/12 md:w-3/4 max-w-7xl mx-auto
     }
 
-    i.tkicon {
-        @apply fill-none
-    }
 
     i.tkicon svg {
         @apply mx-auto
@@ -94,6 +97,16 @@
     .box_style {
         @apply p-6 rounded-2xl shadow-xl bg-gray-50 dark:bg-slate-800
     }
+    .box_q{
+        @apply p-6 rounded-lg border border-slate-200 my-12
+    }
+    .box_q > *{
+        @apply leading-none
+    }
+    ol:not(.breadcrumb){
+        @apply list-decimal
+    }
+
 
 
 }
@@ -102,7 +115,9 @@ p, li, div {
     font-family: 'Vazirmatn', 'vazir', 'iranSans', sans-serif;
     line-height: 2rem;
 }
-
+address{
+   font-style:normal;
+}
 
 /***********************************************/
 /*                                             */

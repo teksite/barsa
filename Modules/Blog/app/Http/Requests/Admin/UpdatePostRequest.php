@@ -26,6 +26,7 @@ class UpdatePostRequest extends FormRequest
             'schema'=>'nullable|array',
             'sitemap'=>'nullable|array',
             'template'=>'nullable|string',
+            'pinned'=>'boolean',
             'status' => ['required',Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
             'slug' => ['required', 'string', Rule::unique('posts','slug')->ignore($this->post->id)],
         ];

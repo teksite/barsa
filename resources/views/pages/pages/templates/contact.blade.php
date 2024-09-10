@@ -17,6 +17,7 @@
                                            size="34"></i>
                                         <div class="flex flex-col gap-1">
                                             <span class="text-xl font-bold">آدرس</span>
+                                            <address>
                                             <a href="https://goo.gl/maps/NBZUyzbHLsb9h5Zd9" target="_blank"
                                                rel="noopener" title="آدرس برسا"
                                                class="hover:text-secondary-700 text-base leading-8">
@@ -24,6 +25,7 @@
                                                 <br>
                                                 پلاک 5 واحد 2 – کد‌پستي: 1436955142
                                             </a>
+                                            </address>
                                         </div>
                                     </div>
                                 </li>

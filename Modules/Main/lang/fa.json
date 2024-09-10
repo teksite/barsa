@@ -41,7 +41,7 @@
     "all roles": "همه نقش‌ها",
     "all settings": "همه تنظیمات",
     "all tags": "همه برچسب‌ها",
-    "remove filters": "حدف فیلتر‌ها",
+    "remove filters": "حذف فیلتر‌ها",
     "remove filters of :title": "حذف فیلتر‌های :title",
     "exports": "صادرات",
     "export": "برون ریزی",
@@ -591,5 +591,6 @@
     "Showing": "نمایش",
     "to": "به",
     "all below fields are necessary and they are not read from this page": "تمام فیلدهای زیر اجباری هستند و از این صفحه خوانده نمی‌شوند",
-    "application suite": "مجموعه برنامه"
+    "application suite": "مجموعه برنامه",
+    "share in :title": "در :title به اشتراک بگذارید"
 }

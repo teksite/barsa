@@ -248,6 +248,33 @@
                     </td>
                 </tr>
                 <tr>
+                    <td class="border-b border-slate-200 p-3">امکان صدور (Export) سیستم و فرآیند
+                    </td>
+                    <td class="bg-slate-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
+                            stroke-width="4"
+                            class="tkicon cross fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
+                    </td>
+                    <td class="bg-orange-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
+                            stroke-width="4"
+                            class="tkicon tick fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td class="border-b border-slate-200 p-3">نسخه اجرای تحت وب (نسخه Cross
+                        Browser)
+                    </td>
+                    <td class="bg-slate-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
+                            stroke-width="4"
+                            class="tkicon cross fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
+                    </td>
+                    <td class="bg-orange-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
+                            stroke-width="4"
+                            class="tkicon tick fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
+                    </td>
+
+                </tr>
+                <tr>
                     <td class="border-b border-slate-200 p-3">تعداد کاربران استفاده‌کننده همزمان
                     </td>
                     <td class="bg-slate-500 border-b border-slate-200 p-3 text-gray-50 text-center">5</td>
@@ -258,31 +285,7 @@
                     <td class="bg-slate-500 border-b border-slate-200 p-3 text-gray-50 text-center">سه ماه</td>
                     <td class="bg-orange-500 border-b border-slate-200 p-3 text-gray-50 text-center">نامحدود</td>
                 </tr>
-                <tr>
-                    <td class="border-b border-slate-200 p-3">امکان صدور (Export) سیستم و فرآیند
-                    </td>
-                    <td class="bg-slate-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
-                            stroke-width="4"
-                            class="tkicon tick fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
-                    </td>
-                    <td class="bg-orange-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
-                            stroke-width="4"
-                            class="tkicon cross fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="border-b border-slate-200 p-3">نسخه اجرای تحت وب (نسخه Cross
-                        Browser)
-                    </td>
-                    <td class="bg-slate-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
-                            stroke-width="4"
-                            class="tkicon tick fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
-                    </td>
-                    <td class="bg-orange-500 border-b border-slate-200 p-3 text-gray-50 text-center"><i
-                            stroke-width="4"
-                            class="tkicon cross fill-none stroke-current p-1 inline-flex items-center justify-center rounded-full"></i>
-                    </td>
-                </tr>
+
                 </tbody>
             </table>
             <search class="grid md:grid-cols-2 gap-6 items-center py-24">

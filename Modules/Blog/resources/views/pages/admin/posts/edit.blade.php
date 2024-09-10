@@ -34,6 +34,7 @@
     @section('aside')
         @include('main::layouts.admin.sections.image' ,['open'=>'true' , 'column'=>'featured_image','title'=>'featured image','instance'=>$post])
         @include('main::layouts.admin.sections.template' ,['open'=>'true' , 'path'=>'resources/views/pages/blog/templates','instance'=>$post])
+        @include('blog::layouts.admin.sections.pinned' ,['open'=>'true','instance'=>$post])
 
         @include('blog::layouts.admin.sections.categories' ,['open'=>'true' ,'title'=>'categories','instance'=>$post])
         @include('main::layouts.admin.sections.tag' ,['open'=>'true' , 'title'=>'tags','instance'=>$post])

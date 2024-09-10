@@ -125,7 +125,6 @@
         <section class="py-24 bg-zinc-900 bg-no-repeat bg-cover bg-theme-1">
                 <h2 class="text-white text-center">
                     نرم افزارهای برسا چه ویژگی‌هایی دارند؟
-
                 </h2>
             <div class="inner-container grid lg:grid-cols-2 xl:grid-cols-4 xl:grid-rows-2 gap-6 items-stretch mt-12" >
                 <div>
@@ -170,12 +169,10 @@
                         </h3>
                         <p class="text-sm text-white leading-7">
                             در برسا نداریم، نداریم! اینجا همه چیز قابل توسعه و شخصی سازی است…
-
-
                         </p>
                     </div>
                 </div>
-                <div class="h-full lg:col-span-2 xl:row-span-2 xl:col-start-4 xl:row-start-1 ">
+                <div class="h-full xl:col-start-4 xl:row-start-1 ">
                     <div class="border border-gray-200 rounded-lg h-full overflow-hidden">
                        <div class="p-3">
                            <h3 class="!text-gray-200">
@@ -185,32 +182,95 @@
                                علم هر روز در حال پیشرفت است. برسا از این پیشرفت عقب نمی‌ماند! تمام راهکارها و نرم افزارهای برسا بر اساس دانش روز تولید شده‌اند و توسعه می‌یابند…
                            </p>
                        </div>
-                        @if(isset($data['homepage_solutions']['item']) && count($data['homepage_solutions']['item']))
-                            <div class="grid gap-6 md:grid-cols-2 p-3">
-                                @foreach($data['homepage_solutions']['item'] as $solution)
-                                    <div class="">
-                                        <a href="{{$solution['link']}}" class="shadow-md shadow-zinc-700 rounded-lg bg-gradient-to-br from-blue-950 to-blue-700 hover:from-blue-700 hover:to-blue-950 block duration-150 transition-all ease-linear p-3">
-                                                <img src="{{$solution['image']}}" alt="{{$solution['title']}}" width="150"
-                                                     height="150" loading="lazy" fetchpriority="low" decoding="async"
-                                                     class="mx-auto">
-                                        </a>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
-                         <a href="/demo-request" title="{{__('request demo')}}" class="mt-6 mx-auto w-full text-white text-center block py-2 bg-gray-700 hover:bg-gray-800 ">
-                             {{__('request demo')}}
-                         </a>
+                    </div>
+                </div>
+                <div class="h-full xl:col-start-4 xl:row-start-2 ">
+                    <div class="border border-gray-200 rounded-lg h-full overflow-hidden">
+                        <div class="p-3">
+
+                            <p class="text-sm text-white leading-7">
+                                آماده‌اید تا با امکانات منحصر به فرد نرم ‌افزارهای برسا آشنا شوید؟ برای کشف قابلیت‌های راهکارهای هوشمند ما، روی دکمه دموی نرم‌افزارها کلیک کنید و کارایی و هوشمندی نرم‌ افزارهای برسا را از نزدیک لمس کنید.                            </p>
+                        </div>
+                        <a href="/demo-request" title="{{__('request demo')}}" class="mt-6 mx-auto w-full text-white text-center block py-2 bg-gray-700 hover:bg-gray-800 ">
+                            {{__('request demo')}}
+                        </a>
 
                     </div>
                 </div>
             </div>
 
         </section>
+        {{--Solutions--}}
+        <div class="min-h-screen-1/2 bg-white flex items-center py-12">
+            <section class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
+                <div>
+                    <h3 class="lg:text-6xl">
+                        اتوماسیون اداری
+                    </h3>
+                    <p>
+                        نرم افزار اتوماسیون ساده را کنار بگذارید. برسا، تجربه‌ای نوین و هوشمند از اتوماسیون اداری
+                    </p>
+                        <a class="text-primary-700 hover:text-primary-900 font-bold text-sm" title="مشاهده راهکار  اتوماسیون اداری" href="/solutions/office-automation-system">مشاهده راهکار  اتوماسیون اداری</a>
+                </div>
+                <div>
+                    <img src="/uploads/images/pages/automation-intro.png" width="900" height="600" alt="اتوماسیون اداری برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
+                </div>
+            </section>
+        </div>
+        <div class="min-h-screen-1/2 bg-slate-200 flex items-center py-12">
+            <section class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
+                <div class="order-2 lg:order-2">
+                    <h3 class="lg:text-6xl">
+                        منابع انسانی
+                    </h3>
+                    <p>
+                        همگام با استانداردهای بین‌المللی منابع انسانی، از استخدام تا ارتقاء، مدیریت آسان با برسا
+                    </p>
+                        <a class="text-primary-700 hover:text-primary-900 font-bold text-sm"  title="مشاهده راهکار  منابع انسانی" href="/solutions/human-resource-system">مشاهده راهکار  منابع انسانی</a>
+                </div>
+                <div class="order-2 lg:order-1">
+                    <img src="/uploads/images/pages/hr-intro.png" width="900" height="600" alt="مدیریت منابع انسانی برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
+                </div>
+            </section>
+        </div>
+        <div class="min-h-screen-1/2 bg-white flex items-center py-12">
+            <div class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
+              <div>
+                  <h3 class="lg:text-6xl">
+                      دولت هوشمند
+                  </h3>
+                  <p>
+                      برسا، راه حل شما برای پیوستن بی دردسر به دنیای دولت هوشمند، کلید ارتقاء کارایی و شفافیت
+                  </p>
+                      <a class="text-primary-700 hover:text-primary-900 font-bold text-sm" title="مشاهده راهکار دولت هوشمند" href="/solutions/e-government">مشاهده راهکار دولت هوشمند</a>
+              </div>
+                <div>
+                    <img src="/uploads/images/pages/egov-intro.png" width="900" height="600" alt="دولت هوشمند و دولت الکترونیک برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
+                </div>
+            </div>
+        </div>
+        <div class="min-h-screen-1/2 bg-slate-200 flex items-center py-12">
+            <div class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
+               <div class="order-2 lg:order-2">
+                   <h3 class="lg:text-6xl">
+                       مدیریت هلدینگ
+                   </h3>
+                   <p>
+                       مدیریت یکپارچه و هوشمندانه هلدینگ، کنترل مؤثر و تحلیل جامع تمامی شرکت‌های زیرمجموعه
+                   </p>
+                       <a class="text-primary-700 hover:text-primary-900 font-bold text-sm"  title="مشاهده راهکار مدیریت هلدینگ"  href="/solutions/corporate-governance">مشاهده راهکار مدیریت هلدینگ</a>
+               </div>
+                <div class="order-2 lg:order-1">
+                    <img src="/uploads/images/pages/holdings-intro.png" width="900" height="600" alt="مدریریت هلدینگ برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
+
+                </div>
+
+            </div>
+        </div>
 
         {{--customers and about--}}
         <div class="pt-24 pb-12 bg-gray-50 shadow-inner">
-            <div class="inner-container grid gap-12 md:grid-cols-2">
+            <div class="inner-container grid gap-12 lg:grid-cols-2">
                 <div>
                     <h2 class="">
                         کمی درباره برسا نوین رای
@@ -221,13 +281,11 @@
                     <p>
                         امروز، برسا نه‌ تنها پلتفرم بی رقیب سیستم ساز و نرم‌افزارهای پیشرفته و سفارشی‌سازی‌شده به سازمان‌ها ارائه می‌دهد، بلکه با ارائه خدمات پس از فروش و پشتیبانی قدرتمند، همراه همیشگی مشتریان خود است. اگر به دنبال تحول در کسب‌وکار خود هستید، برسا همان جایی است که برای هر نیاز شما راهکاری هوشمندانه دارد.
                     </p>
-
-
                 </div>
                 <div>
                     <img src="/uploads/images/pages/logo-animation.svg" alt="درباره برسا نوین رای" width="682"
                          height="512" loading="lazy" fetchpriority="low" decoding="async" type="image/svg+xml"
-                         class="w-1/2 sm:w-1/3 lg:w-2/3 h-auto mx-auto md:me-0 md:ms-auto">
+                         class="w-1/2 sm:w-1/3 lg:w-2/3 h-auto mx-auto lg:me-0 lg:ms-auto">
                 </div>
 
             </div>

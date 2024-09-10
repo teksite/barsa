@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('excerpt')->nullable();
             $table->string('featured_image')->nullable();
             $table->string('status')->default('published');
+            $table->boolean('pinned')->default(false);
             $table->string('template')->nullable();
             $table->timestamp('publish_at')->nullable();
             $table->timestamps();

@@ -37,7 +37,18 @@ class PagesServices
     public function changePage(array $inputs, Page $page)
     {
         return app(ServiceWrapper::class)(function () use ($inputs, $page) {
+
             $page->update($inputs);
+            foreach ($inputs['extra'] as $key=>$value){
+
+                $metaData= $page->meta()->firstWhere('key',$key);
+                if (!!$metaData){
+                    $metaData->update(['value'=>$value]);
+                }elseif ($value){
+                    $page->meta()->create(['key'=>$key,'value'=>$value]);
+                }
+            }
+
             $page->saveTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs);
             return $page;

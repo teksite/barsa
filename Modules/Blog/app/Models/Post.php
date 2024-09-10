@@ -18,12 +18,13 @@ class Post extends Model
 {
     use Taggable, SoftDeletes , Seoable ,Commentable ;
 
-    protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'status', 'publish_at','template'];
+    protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'status', 'publish_at','template' ,'pinned'];
 
     protected $casts = [
         'slug' => SlugCast::class.':posts.show',
         'featured_image' => ImageCast::class,
         'status' => PublishStatusEnum::class,
+        'pinned' => 'boolean',
     ];
 
     protected static function boot()

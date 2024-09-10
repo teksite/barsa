@@ -26,6 +26,7 @@ class NewPostRequest extends FormRequest
             'schema'=>'nullable|array',
             'sitemap'=>'nullable|array',
             'tags'=>'nullable|array',
+            'pinned'=>'boolean',
 
 
             'template'=>'nullable|string',

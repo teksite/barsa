@@ -59,61 +59,66 @@
                 </div>
             </header>
 
-            <div class="grid gap-12 md:grid-cols-3 xl:grid-cols-4">
+            <div class="grid gap-12 md:grid-cols-3 xl:grid-cols-4 mb-12">
                 <div class="order-2 lg:order-1 md:col-span-3 lg:col-span-1 xl:grid-cols-1">
-                    <div class="border border-dotted border-slate-200 rounded p-3">
-                        <aside class="mb-6">
-                            <h2 class="text-lg !mb-1">{{__('last posts')}}</h2>
-                            <hr class="my-1">
-                            <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1  divide-y divide-slate-200">
-                                @foreach(\Modules\Blog\Models\Post::query()->latest()->take(5)->get() as $lastPost)
-                                    <li class="py-1">
-                                        <figure class="flex items-center gap-1">
-                                            <img src="{{$lastPost->featured_image}}" alt="{{$lastPost->title}}"
-                                                 width="100" height="50">
-                                            <figcaption>
-                                                <a href="{{$lastPost->path()}}" class="link-regular text-sm">
-                                                    {{$lastPost->title}}
-                                                </a>
-                                            </figcaption>
-                                        </figure>
-                                    </li>
+                    <div class="sticky top-6">
+                        <div class="border border-dotted border-slate-200 rounded p-3">
+                            <aside class="mb-6">
+                                <h2 class="text-lg !mb-1">{{__('last posts')}}</h2>
+                                <hr class="my-1">
+                                <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1  divide-y divide-slate-200">
+                                    @foreach(\Modules\Blog\Models\Post::query()->latest()->take(5)->get() as $lastPost)
+                                        <li class="py-1">
+                                            <figure class="flex items-center gap-1">
+                                                <img src="{{$lastPost->featured_image}}" alt="{{$lastPost->title}}"
+                                                     width="100" height="50">
+                                                <figcaption>
+                                                    <a href="{{$lastPost->path()}}" class="link-regular text-sm">
+                                                        {{$lastPost->title}}
+                                                    </a>
+                                                </figcaption>
+                                            </figure>
+                                        </li>
 
-                                @endforeach
+                                    @endforeach
 
-                            </ul>
-                        </aside>
-                    </div>
-                    <aside class="my-12 mb-6 sticky top-2">
-                        <div class="border-2 border-slate-200 rounded-lg p-3 relative">
-                            <h5 class="text-sm bg-slate-100 dark:bg-slate-900 px-3 py-1 absolute start-1.5 -top-5 z-10 border border-transparent dark:border-slate-200 rounded">
-                                درخواست دمو
-                            </h5>
-                            <div
-                                class="rounded bg-primary-900 p-3 overflow-hidden relative group transition-all duration-700 h-12">
-                                <a href="/demo-request"
-                                   class="text-white font-bold flex items-center gap-6 absolute top-1/2 start-1.5 z-20 -translate-y-1/2">
-                                    <i class="tkicon present fill-none stroke-white" size="32"></i>
-                                    <span>
+                                </ul>
+                            </aside>
+                        </div>
+                        <aside class="my-12 mb-6">
+                            <div class="border-2 border-slate-200 rounded-lg p-3 relative">
+                                <h5 class="text-sm bg-slate-100 dark:bg-slate-900 px-3 py-1 absolute start-1.5 -top-5 z-10 border border-transparent dark:border-slate-200 rounded">
+                                    درخواست دمو
+                                </h5>
+                                <div
+                                    class="rounded bg-primary-900 p-3 overflow-hidden relative group transition-all duration-700 h-12">
+                                    <a href="/demo-request"
+                                       class="text-white font-bold flex items-center gap-6 absolute top-1/2 start-1.5 z-20 -translate-y-1/2">
+                                        <i class="tkicon present fill-none stroke-white" size="32"></i>
+                                        <span>
                                         لینک فرم
                                     </span>
-                                </a>
-                                <div
-                                    class="transition-all duration-700 ease-in-out bg-secondary-500 h-full w-0 group-hover:w-full absolute z-10 top-0 start-0"></div>
+                                    </a>
+                                    <div
+                                        class="transition-all duration-700 ease-in-out bg-secondary-500 h-full w-0 group-hover:w-full absolute z-10 top-0 start-0"></div>
+                                </div>
                             </div>
-                        </div>
-                    </aside>
+                        </aside>
+                    </div>
                 </div>
-                <main class="order-1 lg:order-2 md:col-span-3 lg:col-span-2 xl:col-span-3 p " id="bodyArticle">
+                <main class="order-1 lg:order-2 md:col-span-3 lg:col-span-2 xl:col-span-3 p blog-post" id="bodyArticle">
                     <div>
-                       <div class="mb-6">
-                           {!! $post->except !!}
-                       </div>
-                       <x-content-list />
+                        @if( $post->except)
+                        <div class="mb-6">
+                            {!! $post->except !!}
+                        </div>
+                        @endif
+                        <x-content-list/>
                         {!! $post->body !!}
                     </div>
                 </main>
             </div>
+            <x-share.share :url="$post->path()" :text="$post->title" :qrcode="$svg"/>
             @if(\Nwidart\Modules\Facades\Module::isAvailable('Comment'))
                 <x-comment.comment-section :model="$post"/>
             @endif

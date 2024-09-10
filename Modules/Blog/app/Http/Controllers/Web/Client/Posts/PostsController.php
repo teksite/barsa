@@ -3,6 +3,12 @@
 namespace Modules\Blog\Http\Controllers\Web\Client\Posts;
 
 use App\Http\Controllers\Controller;
+use BaconQrCode\Renderer\Color\Rgb;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\Fill;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
@@ -39,16 +45,25 @@ class PostsController extends Controller
 
         $categories = Category::all();
         $lastNews = Category::query()->where('title', 'اخبار برسا')->first()?->posts()->latest()->limit(5)->get();
+        $pinnedPosts = Post::query()->where('pinned',true)->limit(5)->get();
 
-        return view("pages.blog.index" ,compact('posts' ,'categories' ,'lastNews' ,'seo'));
+        return view("pages.blog.index" ,compact('posts' ,'categories' ,'lastNews' ,'pinnedPosts' ,'seo'));
     }
 
 
     public function show(Post $post)
     {
+        $svg = (new Writer(
+            new ImageRenderer(
+                new RendererStyle(100, 0, null, null, Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(45, 55, 72))),
+                new SvgImageBackEnd
+            )
+        ))->writeString($post->path());
+
         $seo =$post->generateSeo();
 
-        return View::first(["pages.blog.templates.$post->template",'pages.blog.show'],compact('post' ,'seo'));
+
+        return View::first(["pages.blog.templates.$post->template",'pages.blog.show'],compact('post' ,'seo' ,'svg'));
     }
 
 }

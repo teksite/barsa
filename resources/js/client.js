@@ -438,7 +438,6 @@ if(bodyArticle){
     const headings = bodyArticle.querySelectorAll('h1, h2, h3');
     if (headings.length > 2){
     const contentTableEl=bodyArticle.querySelector('#tableContent');
-        contentTableEl.insertAdjacentHTML('afterbegin',`<span class="font-bold">لیست محتوا</span>`)
     const tocList = document.createElement('ul');
     tocList.classList.add('list-disc' ,'inside-list','space-y-1' ,'text-sm');
     tocList.setAttribute('aria-label', 'Table of Contents');
@@ -606,8 +605,6 @@ function autoplayingVideos(){
     if(autoplayVideos.length){
         autoplayVideos.forEach(video=>video.play());
     }
-
-
 }
 //
 // Event listeners for online and offline events
@@ -618,9 +615,9 @@ window.addEventListener('offline', updateOnlineStatusToOffline);
 //
 // // Check if the activeMenuItem exists
 //
-// document.addEventListener('DOMContentLoaded', () => {
-//     Counter.initialize();
-//     new CommentSection();
-//     autoplayingVideos()
-// });
+ document.addEventListener('DOMContentLoaded', () => {
+     Counter.initialize();
+     new CommentSection();
+     autoplayingVideos()
+ });
 

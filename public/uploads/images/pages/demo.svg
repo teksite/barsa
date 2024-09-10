@@ -30,6 +30,24 @@
 
 	}
 
+    #box_x5F_1{
+         animation: dropShadow1 5s linear infinite;
+    }
+    #box_x5F_2{
+         animation: dropShadow2 5s linear infinite;
+    }
+    #box_x5F_3{
+         animation: dropShadow3 5s linear infinite;
+    }
+
+    #box_x5F_4{
+         animation: dropShadow4 5s linear infinite;
+    }
+
+    #box_x5F_5{
+         animation: dropShadow5 5s linear infinite;
+    }
+
 	@keyframes reveal{
 		75%{
 			opacity: 0;
@@ -37,8 +55,63 @@
 		90%{
 			opacity: 1;
 		}
-
  	}
+
+    @keyframes dropShadow1{
+       0%{
+         filter: drop-shadow(0px 0px 0px orange);
+       }
+        10%{
+         filter: drop-shadow(0px 0px 8px orange);
+        }
+         20%{
+            filter: drop-shadow(0px 0px 0px orange);
+        }
+    }
+    @keyframes dropShadow2{
+       0%{
+         filter: drop-shadow(0px 0px 0px orange);
+       }
+        20%{
+         filter: drop-shadow(0px 0px 8px orange);
+        }
+         30%{
+            filter: drop-shadow(0px 0px 0px orange);
+        }
+    }
+    @keyframes dropShadow3{
+       35%{
+         filter: drop-shadow(0px 0px 0px orange);
+       }
+       45%{
+        filter: drop-shadow(0px 0px 8px orange);
+       }
+        55%{
+           filter: drop-shadow(0px 0px 0px orange);
+       }
+    }
+    @keyframes dropShadow4{
+       55%{
+         filter: drop-shadow(0px 0px 0px orange);
+       }
+       65%{
+        filter: drop-shadow(0px 0px 8px orange);
+       }
+        75%{
+           filter: drop-shadow(0px 0px 0px orange);
+       }
+    }
+    @keyframes dropShadow5{
+       75%{
+         filter: drop-shadow(0px 0px 0px orange);
+       }
+       85%{
+        filter: drop-shadow(0px 0px 8px orange);
+       }
+        95%{
+           filter: drop-shadow(0px 0px 0px orange);
+       }
+    }
 
 </style>
     <path id="path" class="st0" d="M117.1,225.1l25.9-0.5c12.9-0.3,20.7-14.3,14.1-25.4l-26.4-44.5c-6.6-11.2,1.4-25.4,14.5-25.4H175
@@ -141,7 +214,7 @@
 			c0.2,0.2,0.3,0.4,0.5,0.6c0.1,0.2,0.3,0.4,0.4,0.7c0.1,0.2,0.2,0.4,0.2,0.6s0.1,0.3,0.1,0.5v0.4c0,0.1-0.1,0.2-0.1,0.3
 			c0,0.1-0.1,0.2-0.1,0.2c-0.3,0.4-0.7,0.6-1.3,0.7c-0.1,0-0.3,0.1-0.4,0.1S81.4,294.2,81.3,294.2L81.3,294.2z"/>
 	</g>
-</g>
+    </g>
     <g id="text_x5F_2">
 	<path class="st1" d="M266.7,75.7c0.1-1.5,0.5-2.8,1.1-3.9s1.6-2.2,2.9-3.2c0.4-0.3,1-0.8,1.8-1.3s1.4-1,1.8-1.3
 		c0.6-0.5,1.1-1,1.4-1.6c0.3-0.5,0.5-1.1,0.5-1.6c0-0.8-0.2-1.5-0.6-1.9s-1-0.7-1.7-0.7c-0.8,0-1.5,0.3-1.9,0.9s-0.6,1.5-0.6,2.6
@@ -421,7 +494,8 @@
 	</g>
 </g>
     <g id="text_x5F_4">
-	<path class="st1" d="M552.1,130.3v-3.8h-8v-3.6l7.2-11.2h5.3v11.4h2v3.4h-2v3.8H552.1z M552.3,123.2v-7.3l-4.8,7.3H552.3z"/>
+	<path class="st1"
+          d="M552.1,130.3v-3.8h-8v-3.6l7.2-11.2h5.3v11.4h2v3.4h-2v3.8H552.1z M552.3,123.2v-7.3l-4.8,7.3H552.3z"/>
         <g>
 		<path class="st2" d="M474.6,116.8c-0.8,0-1.4-0.2-1.8-0.6c-0.1-0.1-0.2-0.2-0.2-0.4c0-0.1-0.1-0.2-0.1-0.4v-0.3
 			c0-0.1,0-0.2,0.1-0.3c0.1-0.2,0.2-0.3,0.3-0.5s0.3-0.3,0.4-0.4s0.3-0.2,0.4-0.3c0.1-0.1,0.3-0.2,0.4-0.3s0.3-0.1,0.4-0.2
@@ -654,7 +728,8 @@
 		s0.2,0.1,0.3,0.2c0.1,0,0.2,0.1,0.4,0.1h1.1c0-0.2-0.1-0.4-0.1-0.7C656.3,170.4,656.3,170.1,656.2,169.6L656.2,169.6z"/>
 </g>
     <g id="arrow_x5F_1">
-	<ellipse transform="matrix(0.8123 -0.5832 0.5832 0.8123 -79.9215 121.4272)" class="st1" cx="148.7" cy="184.9" rx="5" ry="4.8"/>
+	<ellipse transform="matrix(0.8123 -0.5832 0.5832 0.8123 -79.9215 121.4272)" class="st1" cx="148.7" cy="184.9" rx="5"
+             ry="4.8"/>
         <path class="st3" d="M151.4,183.9l-4.3-1l-0.4,4.4l1.3,0.2l0.3-3l2.9,0.7L151.4,183.9z"/>
 </g>
     <g id="arrow_x5F_2">
@@ -662,11 +737,13 @@
         <path class="st3" d="M289.8,189.2l2.9,3.3l2.9-3.3l-0.9-0.9l-2,2.2l-2-2.2L289.8,189.2z"/>
 </g>
     <g id="arrow_x5F_3">
-	<ellipse transform="matrix(0.7217 -0.6922 0.6922 0.7217 -30.0147 379.2036)" class="st1" cx="456.6" cy="226.9" rx="5" ry="4.8"/>
+	<ellipse transform="matrix(0.7217 -0.6922 0.6922 0.7217 -30.0147 379.2036)" class="st1" cx="456.6" cy="226.9" rx="5"
+             ry="4.8"/>
         <path class="st3" d="M459.4,225.2l-4.8-0.4l0.2,4.8h1.4l-0.1-3.2l3.2,0.3V225.2z"/>
 </g>
     <g id="arrow_x5F_4">
-	<ellipse transform="matrix(0.993 -0.1184 0.1184 0.993 -24.2081 75.9248)" class="st1" cx="626.9" cy="241.7" rx="4.8" ry="5"/>
+	<ellipse transform="matrix(0.993 -0.1184 0.1184 0.993 -24.2081 75.9248)" class="st1" cx="626.9" cy="241.7" rx="4.8"
+             ry="5"/>
         <path class="st3" d="M626.4,244.6l3-3.3l-3.7-2.4l-0.8,1l2.5,1.7l-2,2.2L626.4,244.6z"/>
 </g>
     <g id="box_x5F_1">
@@ -721,7 +798,8 @@
 		H215.4z"/>
         <path class="st4" d="M236.1,121c0.4,0,0.6-0.3,0.6-0.6c0-0.4-0.3-0.6-0.6-0.6h-18.3c-0.4,0-0.6,0.3-0.6,0.6c0,0.4,0.3,0.6,0.6,0.6
 		H236.1z"/>
-        <path class="st4" d="M215.6,127.1h-5.7c-0.4,0-0.6,0.3-0.6,0.6s0.3,0.6,0.6,0.6h5.7c0.4,0,0.6-0.3,0.6-0.6S216,127.1,215.6,127.1z"
+        <path class="st4"
+              d="M215.6,127.1h-5.7c-0.4,0-0.6,0.3-0.6,0.6s0.3,0.6,0.6,0.6h5.7c0.4,0,0.6-0.3,0.6-0.6S216,127.1,215.6,127.1z"
         />
         <path class="st4" d="M237,127.7c0-0.4-0.3-0.6-0.6-0.6H218c-0.4,0-0.6,0.3-0.6,0.6s0.3,0.6,0.6,0.6h18.3
 		C236.7,128.4,237,128.1,237,127.7z"/>

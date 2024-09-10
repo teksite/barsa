@@ -44,11 +44,11 @@
             <x-input.error :messages="$errors->get('position')" class="mt-2"/>
         </div>
     </div>
-    <div class="mb-6">
+{{--    <div class="mb-6">
         <x-input.label for="message" :value="__('message')"/>
         <x-input.textarea id="message" class="block mt-1 w-full" rows="6" max="512"
                           name="message" autocomplete="off" required placeholder="{{__('your message')}}">{{old('message')}}</x-input.textarea>
         <x-input.error :messages="$errors->get('message')" class="mt-2"/>
-    </div>
+    </div>--}}
 
 </x-form::layout>

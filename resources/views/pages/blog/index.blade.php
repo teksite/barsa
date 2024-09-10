@@ -2,61 +2,60 @@
     <x-slot name="editAddressPage">{{route('admin.posts.index')}}</x-slot>
     <main>
         <h1 class="text-center mt-24">{{__('blog')}}</h1>
-        @if(!request()->has('categories'))
-        <section class="inner-container mb-24 flex items-center">
-            <div>
-                <h2>
-                    {{__('last news')}}
-                </h2>
-                <div class="grid gap-6 lg:grid-cols-2">
-                    <div>
-                        <figure class="text-center relative flex justify-between flex-col gap-3 !mb-0">
-                            <img src="{{$lastNews->take(1)->first()->featured_image}}" alt="آخرین خبر برسا نوین رای"
-                                 fetchpriority="high" decoding="sync"
-                                 width="1200" height="400" class="w-full h-auto rounded-lg" loading="eager">
-                            <i class="tkicon circle-texture fill-gray-300  absolute -z-10 -start-6 -top-8" view-box="0 0 67 67" size="67"></i>
 
-                            <figcaption class="!mb-0">
-                                <a href="{{$lastNews->take(1)->first()->path()}}"
-                                   class="font-bold text-center text-primary-900 dark:text-primary-300 hover:text-secondary-500 dark:hover:text-secondary-300">
-                                    {{$lastNews->take(1)->first()->title}}
-                                </a>
-                            </figcaption>
-                        </figure>
-                    </div>
-                    <div>
-                        <ul class="flex flex-col gap-6 justify-between divide-y">
-                            @foreach($lastNews as $lastNew)
-                                @if($loop->index == 0)
-                                    @continue
-                                @endif
-                                <li>
-                                    <article class="flex items-center gap-3 p-3">
-                                        <img src="{{$lastNew->featured_image}}" alt="{{$lastNew->title}}"
-                                             width="150" height="100" class="rounded-lg" loading="lazy"
-                                             fetchpriority="high" decoding="sync">
-                                        <div class="w-full">
-                                            <header>
-                                                <h3 class="text-sm !mb-0">
-                                                    {{$lastNew->title}}
-                                                </h3>
-                                            </header>
-                                            <footer class="text-end">
-                                                <a href="{{$lastNew->path()}}"
-                                                   class="regular my-6 font-bold text-sm">
-                                                    {{__('read')}}
-                                                </a>
-                                            </footer>
-                                        </div>
-                                    </article>
-                                </li>
-                            @endforeach
-                        </ul>
+            <section class="inner-container mb-24 flex items-center">
+                <div>
+                    <h2>
+                        {{__('important posts')}}
+                    </h2>
+                    <div class="grid gap-6 lg:grid-cols-2">
+                        <div>
+                            <figure class="text-center relative flex justify-between flex-col gap-3 !mb-0">
+                                <img src="{{$pinnedPosts->take(1)->first()->featured_image}}" alt="آخرین خبر برسا نوین رای"
+                                     fetchpriority="high" decoding="sync"
+                                     width="1200" height="400" class="w-full h-auto rounded-lg" loading="eager">
+                                <i class="tkicon circle-texture fill-gray-300  absolute -z-10 -start-6 -top-8" view-box="0 0 67 67" size="67"></i>
+
+                                <figcaption class="!mb-0">
+                                    <a href="{{$pinnedPosts->take(1)->first()->path()}}"
+                                       class="font-bold text-center text-primary-900 dark:text-primary-300 hover:text-secondary-500 dark:hover:text-secondary-300">
+                                        {{$pinnedPosts->take(1)->first()->title}}
+                                    </a>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <div>
+                            <ul class="flex flex-col gap-6 justify-between divide-y">
+                                @foreach($pinnedPosts as $pinnedPost)
+                                    @if($loop->index == 0)
+                                        @continue
+                                    @endif
+                                    <li>
+                                        <article class="flex items-center gap-3 p-3">
+                                            <img src="{{$pinnedPost->featured_image}}" alt="{{$pinnedPost->title}}"
+                                                 width="150" height="100" class="rounded-lg" loading="lazy"
+                                                 fetchpriority="high" decoding="sync">
+                                            <div class="w-full">
+                                                <header>
+                                                    <h3 class="text-sm !mb-0">
+                                                        {{$pinnedPost->title}}
+                                                    </h3>
+                                                </header>
+                                                <footer class="text-end">
+                                                    <a href="{{$pinnedPost->path()}}"
+                                                       class="regular my-6 font-bold text-sm">
+                                                        {{__('read')}}
+                                                    </a>
+                                                </footer>
+                                            </div>
+                                        </article>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        @endif
+            </section>
         <section class="mb-24">
             <div class="bg-zinc-900">
                 <div class="bg-no-repeat bg-cover bg-fixed bg-theme-4 pb-24 pt-24">
@@ -107,16 +106,16 @@
                                          class="w-full h-auto mb-6" loading="lazy" fetchpriority="low"
                                          decoding="async">
                                     <h3 class="text-base text-center px-3 !mb-0">
-                                        {{$post->title}}
+                                        <a  href="{{$post->path()}}">{{$post->title}}</a>
                                     </h3>
                                 </header>
                                 <hr class="my-6">
                                 <footer class="text-end px-3 py-1">
                                     <div class="flex items-center justify-between gap-3">
-                                                <span
-                                                    class="text-gray-700 text-xs relative z-10">
-                                                    {{$post->categories->first()->title}}
-                                                </span>
+                                        <span
+                                            class="text-gray-700 text-xs relative z-10">
+                                            {{$post->categories->first()->title}}
+                                        </span>
                                         <a href="{{$post->path()}}"
                                            title="{{__('visit :title',['title'=>$post->title])}}"
                                            class="regular font-bold text-xs p-1">
