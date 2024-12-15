@@ -3,20 +3,28 @@
 namespace Modules\Main\Providers;
 
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+use Modules\Announcement\Console\ClearAnnouncement;
+use Modules\Main\Console\ClearOtpCommand;
+use Modules\Main\Console\ClearStaleCache;
+use Modules\Main\Console\GenerateSitemap;
 use Modules\Main\Console\MakeAdministratorUser;
 use Modules\Main\Console\MakeApiRequest;
 use Modules\Main\Console\MakeDeleteResourceController;
-use Modules\Main\Console\MakeServiceClass;
+use Modules\Main\Console\MakeLogicCommand;
+use Modules\Main\Console\RefreshApp;
 use Nwidart\Modules\Facades\Module;
 use Nwidart\Modules\Json;
+use Nwidart\Modules\Traits\PathNamespace;
 
 class MainServiceProvider extends ServiceProvider
 {
-    protected string $moduleName = 'Main';
+    use PathNamespace;
 
-    protected string $moduleNameLower = 'main';
+    protected string $name = 'Main';
+
+    protected string $nameLower = 'main';
 
     /**
      * Boot the application events.
@@ -28,10 +36,7 @@ class MainServiceProvider extends ServiceProvider
         $this->registerTranslations();
         $this->registerConfig();
         $this->registerViews();
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'database/migrations'));
-        $this->methods();
-
-
+        $this->loadMigrationsFrom(module_path($this->name, 'database/migrations'));
 
 
     }
@@ -42,8 +47,11 @@ class MainServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->register(EventServiceProvider::class);
-        $this->app->register(RouteServiceProvider::class);
         $this->app->register(ResponseProvider::class);
+        $this->app->register(MacroProvider::class);
+        $this->app->register(RouteServiceProvider::class);
+
+
     }
 
     /**
@@ -51,12 +59,17 @@ class MainServiceProvider extends ServiceProvider
      */
     protected function registerCommands(): void
     {
-         $this->commands([
-             MakeDeleteResourceController::class,
-             MakeServiceClass::class,
-             MakeApiRequest::class,
-             MakeAdministratorUser::class,
-         ]);
+        $this->commands([
+            MakeLogicCommand::class,
+            RefreshApp::class,
+            MakeAdministratorUser::class,
+            MakeApiRequest::class,
+            MakeDeleteResourceController::class,
+            ClearOtpCommand::class,
+            GenerateSitemap::class,
+            ClearAnnouncement::class,
+            ClearStaleCache::class,
+        ]);
     }
 
     /**
@@ -75,14 +88,14 @@ class MainServiceProvider extends ServiceProvider
      */
     public function registerTranslations(): void
     {
-        $langPath = resource_path('lang/modules/'.$this->moduleNameLower);
+        $langPath = resource_path('lang/modules/' . $this->nameLower);
 
         if (is_dir($langPath)) {
-            $this->loadTranslationsFrom($langPath, $this->moduleNameLower);
+            $this->loadTranslationsFrom($langPath, $this->nameLower);
             $this->loadJsonTranslationsFrom($langPath);
         } else {
-            $this->loadTranslationsFrom(module_path($this->moduleName, 'lang'), $this->moduleNameLower);
-            $this->loadJsonTranslationsFrom(module_path($this->moduleName, 'lang'));
+            $this->loadTranslationsFrom(module_path($this->name, 'lang'), $this->nameLower);
+            $this->loadJsonTranslationsFrom(module_path($this->name, 'lang'));
         }
     }
 
@@ -91,8 +104,9 @@ class MainServiceProvider extends ServiceProvider
      */
     protected function registerConfig(): void
     {
-        $this->publishes([module_path($this->moduleName, 'config/config.php') => config_path($this->moduleNameLower.'.php')], 'config');
-        $this->mergeConfigFrom(module_path($this->moduleName, 'config/config.php'), $this->moduleNameLower);
+        $this->publishes([module_path($this->name, 'config/config.php') => config_path($this->nameLower . '.php')], 'config');
+        $this->mergeConfigFrom(module_path($this->name, 'config/config.php'), $this->nameLower);
+
 
         foreach (Module::all() as $module){
             $modulePath=$module->getPath();
@@ -100,14 +114,19 @@ class MainServiceProvider extends ServiceProvider
             $moduleLowerName=$module->getLowerName();
             $seoConfigPath=$modulePath."/config/sitemapable.php";
             $searchConfigPath=$modulePath."/config/searchable.php";
+            $templateConfigPath=$modulePath."/config/templatable.php";
 
             if(file_exists($seoConfigPath)){
-                $this->mergeConfigFrom( module_path($moduleName , 'config/sitemapable.php'), "sitemapable.$moduleLowerName" );
+                $this->mergeConfigFrom(module_path($moduleName , 'config/sitemapable.php'), "sitemapable.$moduleLowerName" );
             }
             if(file_exists($searchConfigPath)){
                 $this->mergeConfigFrom( module_path($moduleName , 'config/searchable.php'), "searchable.$moduleLowerName" );
             }
+            if(file_exists($templateConfigPath)){
+                $this->mergeConfigFrom( module_path($moduleName , 'config/templatable.php'), "templatable.$moduleLowerName" );
+            }
         }
+
     }
 
     /**
@@ -115,38 +134,36 @@ class MainServiceProvider extends ServiceProvider
      */
     public function registerViews(): void
     {
-        $viewPath = resource_path('views/modules/'.$this->moduleNameLower);
-        $sourcePath = module_path($this->moduleName, 'resources/views');
+        $viewPath = resource_path('views/modules/' . $this->nameLower);
+        $sourcePath = module_path($this->name, 'resources/views');
 
-        $this->publishes([$sourcePath => $viewPath], ['views', $this->moduleNameLower.'-module-views']);
+        $this->publishes([$sourcePath => $viewPath], ['views', $this->nameLower . '-module-views']);
 
-        $this->loadViewsFrom(array_merge($this->getPublishableViewPaths(), [$sourcePath]), $this->moduleNameLower);
+        $this->loadViewsFrom(array_merge($this->getPublishableViewPaths(), [$sourcePath]), $this->nameLower);
 
-        $componentNamespace = str_replace('/', '\\', config('modules.namespace').'\\'.$this->moduleName.'\\'.ltrim(config('modules.paths.generator.component-class.path'), config('modules.paths.app_folder', '')));
-        Blade::componentNamespace($componentNamespace, $this->moduleNameLower);
+//        $componentNamespace = $this->module_namespace($this->name, $this->app_path(config('modules.paths.generator.component-class.path')));
+//        Blade::componentNamespace($componentNamespace, $this->nameLower);
+
+
+        $componentNamespace = str_replace('/', '\\', config('modules.namespace') . '\\' . $this->name . '\\' . ltrim(config('modules.paths.generator.component-class.path'), config('modules.paths.app_folder', '')));
+        Blade::componentNamespace($componentNamespace, $this->nameLower);
     }
 
     /**
      * Get the services provided by the provider.
-     *
-     * @return array<string>
      */
     public function provides(): array
     {
         return [
-
         ];
     }
 
-    /**
-     * @return array<string>
-     */
     private function getPublishableViewPaths(): array
     {
         $paths = [];
         foreach (config('view.paths') as $path) {
-            if (is_dir($path.'/modules/'.$this->moduleNameLower)) {
-                $paths[] = $path.'/modules/'.$this->moduleNameLower;
+            if (is_dir($path . '/modules/' . $this->nameLower)) {
+                $paths[] = $path . '/modules/' . $this->nameLower;
             }
         }
 
@@ -154,44 +171,4 @@ class MainServiceProvider extends ServiceProvider
     }
 
 
-    public function methods()
-    {
-        Module::macro('isInstalled', function (string $moduleName) {
-            return Module::find('name');
-        });
-        Module::macro('isEnableModule', function (string $moduleName) {
-            return in_array($moduleName, array_keys(Module::getByStatus(1)));
-        });
-        Module::macro('isAvailable', function (string $moduleName) {
-            return Module::find($moduleName) && in_array($moduleName, array_keys(Module::getByStatus(1)));
-        });
-        Module::macro('moduleInfo', function (string $module) {
-            return (new Json(module_path($module, 'module.json')))->getAttributes();
-
-        });
-        Module::macro('getInfo', function (string $module, null|string $item = null) {
-            return $this->moduleInfo($module)[$item] ?? null;
-        });
-        Module::macro('canDisable', function (string $module) {
-            return $this->getInfo($module, 'canDisable') || is_null($this->getInfo($module, 'canDisable'));
-
-        });
-        Module::macro('canDelete', function (string $module) {
-            return $this->getInfo($module, 'canDelete') == true || is_null($this->getInfo($module, 'canDelete'));
-
-        });
-        Module::macro('getMenu', function (string $place, $position , object|array|null $data=null) {
-            $views = [];
-            foreach (Module::all() as $module) {
-                $moduleName = $module->getLowerName();
-                $viewFile = "$moduleName::layouts.$place.partials.$position";
-                if (View::exists($viewFile)) {
-                    $views[] = view($viewFile ,compact('data'))->render();
-                }
-            }
-            return (implode("\n", $views));
-        });
-
-
-    }
 }

@@ -3,14 +3,12 @@
 namespace Modules\Main\Action;
 
 use Closure;
-
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Schema;
-use Modules\Main\Models\Permission;
 
 class FetchServiceData
 {
@@ -21,6 +19,7 @@ class FetchServiceData
         if (is_string($model)) return $this->getFromModel($model, $searchColumns, $paginating, $relation, $only);
 
         if ($model instanceof Relation) return $this->getFromRelation($model, $searchColumns, $paginating);
+        dd('sdfsd');
     }
 
 

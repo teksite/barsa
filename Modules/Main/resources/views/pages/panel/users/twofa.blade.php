@@ -30,15 +30,13 @@
                     <div class="grid gap-6 md:grid-cols-2 items-center">
                         <div>
                             <h3 class="">
-                                {{__('two factor QR code')}}
+                                {{__('QR code')}}
                             </h3>
-                            <p class="text-gray-700 dark:text-gray-200 mb-3">
+                            <p class="p mb-3">
                                 {{__('to use qr code you should download Google Authenticator app on your phone and then scan below code')}}   </p>
-                            <a class="text-blue-700 dark:text-blue-300 flex gap-3 mb-3"
+                            <a class="regular flex gap-3 mb-3"
                                href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en&gl=US">
-                                <img src="{{asset('/admin/images/google-play.svg')}}" alt="{{__('google play')}}"
-                                     width="25"
-                                     height="25"> {{__('download')}}
+                                <img src="{{asset('/admin/images/google-play.svg')}}" alt="{{__('google play')}}" width="25" height="25"> {{__('download')}}
                             </a>
 
                         </div>
@@ -52,12 +50,12 @@
             <x-main::box class="mb-6">
                 <div>
                     <div class="my-3">
-                        <x-main::input-label for="phone" value="{{__('phone')}}"/>
-                        <x-main::input-text id="phone" class="block mt-1 w-full" :disabled="true" type="text" :value="$user->phone"/>
+                        <x-main::input.label for="phone" value="{{__('phone')}}"/>
+                        <x-main::input.text id="phone" class="block mt-1 w-full" :disabled="true" type="text" :value="$user->phone"/>
                     </div>
                     <div class="my-3">
-                        <x-main::input-label for="email" value="{{__('email')}}"/>
-                        <x-main::input-text id="email" class="block mt-1 w-full" :disabled="true" type="text" value="{{$user->email}}"/>
+                        <x-main::input.label for="email" value="{{__('email')}}"/>
+                        <x-main::input.text id="email" class="block mt-1 w-full" :disabled="true" type="text" value="{{$user->email}}"/>
                     </div>
                 </div>
             </x-main::box>
@@ -67,11 +65,11 @@
                     @method('DELETE')
                     <div class="mb-3  flex flex-col md:flex-row items-center justify-between gap-6">
                         <p class="mb-0 w-full">
-                            {{__('the Two Factor Authentication is enabled, to disable it please click on the button')}}
+                            {{__('the Two Factor Authentication is enabled, to disable it please click on the "disable" button')}}
                         </p>
-                        <x-main::button-primary class="w-64">
+                        <x-main::button.primary class="w-64">
                             {{ __('disable') }}
-                        </x-main::button-primary>
+                        </x-main::button.primary>
                     </div>
                 </form>
             </x-main::box>
@@ -81,11 +79,11 @@
                     @csrf
                     <div class="mb-3  flex flex-col md:flex-row items-center justify-between gap-6">
                         <p class="mb-0 w-full">
-                            {{__('the Two Factor Authentication is disabled, to enable it please click on the button')}}
+                            {{__('the Two Factor Authentication is disabled, to enable it please click on the "enable" button')}}
                         </p>
-                        <x-main::button-primary class="w-64">
+                        <x-main::button.primary class="w-64">
                             {{ __('enable') }}
-                        </x-main::button-primary>
+                        </x-main::button.primary>
                     </div>
 
                 </form>

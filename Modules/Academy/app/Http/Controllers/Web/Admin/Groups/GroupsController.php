@@ -3,20 +3,17 @@
 namespace Modules\Academy\Http\Controllers\Web\Admin\Groups;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Academy\Http\Controllers\Services\GroupsServices;
-use Modules\Academy\Http\Requests\Admin\NewCourseGroupRequest;
-use Modules\Academy\Http\Requests\Admin\UpdateCourseGroupRequest;
+use Modules\Academy\Http\Logics\CourseGroupsLogic;
+use Modules\Academy\Http\Requests\Admin\GroupCourseRequest;
 use Modules\Academy\Models\CourseGroup;
 use Modules\Main\Services\Facade\WebResponse;
 
 class GroupsController extends Controller implements HasMiddleware
 {
-    public function __construct(public GroupsServices $services)
+    public function __construct(public CourseGroupsLogic $logic)
     {
 
     }
@@ -33,7 +30,7 @@ class GroupsController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllGroups();
+        $results = $this->logic->getAllGroups();
         $groups = $results->data;
 
         return view('academy::pages.admin.groups.index', compact('groups'));
@@ -42,14 +39,14 @@ class GroupsController extends Controller implements HasMiddleware
 
     public function create()
     {
-        return redirect()->route('admin.courses.groups.index');
+        return redirect()->route('admin.academy.groups.index');
     }
 
 
-    public function store(NewCourseGroupRequest $request): RedirectResponse
+    public function store(GroupCourseRequest $request)
     {
-        $result = $this->services->registerGroup($request->validated());
-        return WebResponse::byResult($result, 'admin.courses.groups.index')->go();
+        $result = $this->logic->registerGroup($request->validated());
+        return WebResponse::byResult($result, 'admin.academy.groups.index')->go();
     }
 
 
@@ -65,16 +62,16 @@ class GroupsController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdateCourseGroupRequest $request, CourseGroup $group): RedirectResponse
+    public function update(GroupCourseRequest $request, CourseGroup $group)
     {
-        $result = $this->services->changeGroup($request->validated(), $group);
-        return WebResponse::redirect()->byResult($result, 'admin.courses.groups.index')->routeParams($group)->go();
+        $result = $this->logic->changeGroup($request->validated(), $group);
+        return WebResponse::redirect()->byResult($result, 'admin.academy.groups.index')->params($group)->go();
     }
 
 
     public function destroy(CourseGroup $group)
     {
-        $result = $this->services->destroyGroup($group);
-        return WebResponse::redirect()->byResult($result, 'admin.courses.groups.index')->go();
+        $result = $this->logic->destroyGroup($group);
+        return WebResponse::redirect()->byResult($result, 'admin.academy.groups.index')->go();
     }
 }

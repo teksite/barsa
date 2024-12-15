@@ -3,24 +3,21 @@
 namespace Modules\Comment\Http\Controllers\Web\Client\Comments;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Modules\Comment\Http\Controllers\Services\ClientCommentsServices;
-use Modules\Comment\Http\Requests\Client\SubmitNewCommentRequest;
+use Modules\Comment\Http\Logics\CommentClientSideLogic;
+use Modules\Comment\Http\Requests\Client\CommentRequest;
 use Modules\Main\Services\Facade\WebResponse;
 
 class CommentsController extends Controller
 {
-    public function __construct(public ClientCommentsServices $services)
+    public function __construct(public CommentClientSideLogic $logic)
     {
     }
 
-    public function store(SubmitNewCommentRequest $request)
+    public function store(CommentRequest $request)
     {
-        $result = $this->services->submitNewComment($request->validated());
+        $result = $this->logic->submitNewComment($request->validated());
         return WebResponse::redirect()->byResult($result)->go();
     }
-
 
 }

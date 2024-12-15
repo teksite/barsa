@@ -3,10 +3,10 @@
 namespace Modules\Comment\Models;
 
 use App\Models\User;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
+
 
 class Comment extends Model
 {
@@ -22,14 +22,5 @@ class Comment extends Model
     {
         return $this->morphTo('model');
     }
-
-
-
-//    protected function modelRelation(): Attribute
-//    {
-//        return Attribute::make(
-//            get: fn (string $value) =>[],
-//        );
-//    }
 
 }

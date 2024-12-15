@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /ajax/
+Disallow: /ajax
+
+
+Sitemap: https://barsasoft.com/sitemaps/sitemap.xml

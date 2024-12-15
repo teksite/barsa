@@ -1,12 +1,12 @@
 <?php
 
-use App\Http\Middleware\MinifyHtmlOutputMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Modules\Main\Http\Middleware\ConvertNumberMiddleware;
-use Modules\RestrictIp\Http\Middleware\RestrictIpMiddleWare;
+use Modules\Main\Http\Middleware\ContentSecurityPolicyMiddleware;
+//use Modules\RestrictIP\Http\Middleware\RestrictIPMiddleware;
 use Spatie\ResponseCache\Middlewares\CacheResponse;
 use Spatie\ResponseCache\Middlewares\DoNotCacheResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -18,15 +18,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->web(append: [
+        $middleware->web(append:[
+            // RestrictIPMiddleware::class,
             CacheResponse::class,
             ConvertNumberMiddleware::class,
-            RestrictIpMiddleWare::class,
-            //MinifyHtmlOutputMiddleware::class
+//            ContentSecurityPolicyMiddleware::class,
         ]);
         $middleware->api(append: [
             ConvertNumberMiddleware::class,
-            RestrictIpMiddleWare::class,
+           // RestrictIpMiddleWare::class,
         ]);
         $middleware->alias([
             'doNotCacheResponse' => DoNotCacheResponse::class,
@@ -40,5 +40,4 @@ return Application::configure(basePath: dirname(__DIR__))
                 ], 404);
             }
         });
-    })
-    ->create();
+    })->create();

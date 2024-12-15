@@ -23,11 +23,6 @@ class SlugCast implements CastsAttributes
         return  $value ;
     }
 
-    /**
-     * Prepare the given value for storage.
-     *
-     * @param  array<string, mixed>  $attributes
-     */
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
         return changeToSlug($value);

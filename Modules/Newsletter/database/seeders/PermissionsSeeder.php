@@ -4,6 +4,7 @@ namespace Modules\Newsletter\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Modules\Main\Models\Permission;
+use Nwidart\Modules\Facades\Module;
 
 class PermissionsSeeder extends Seeder
 {
@@ -17,7 +18,6 @@ class PermissionsSeeder extends Seeder
             ["title" => "newsletter-create", "description" => "Can create newsletters mail"],
             ["title" => "newsletter-edit", "description" => "Can edit newsletters mail"],
             ["title" => "newsletter-delete", "description" => "Can delete newsletters mail"],
-            ["title" => "newsletter-send", "description" => "Can send newsletters"],
         ]);
     }
 }

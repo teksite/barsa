@@ -1,20 +1,6 @@
 {
     "customers": "مشتری‌ها",
     "customer": "مشتری",
-
-    "fields": "حوزه‌ها",
-    "field": "حوزه",
     "customer fields": "حوزه‌های مشتری",
-
-    "attributes": "ویژگی‌ها",
-    "attribute": "ویژگی",
-    "customer attributes": "ویژگی‌های مشتری",
-
-    "attribute values": "مقادیر ویژگی",
-
-    "systems": "سیستم‌ها",
-    "system": "سیستم",
-    "logo": "لوگو",
-
-    "quote": "نقل قول"
+    "customer attributes": "ویژگی‌های مشتری"
 }

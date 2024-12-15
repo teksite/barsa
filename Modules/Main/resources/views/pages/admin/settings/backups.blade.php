@@ -13,7 +13,7 @@
     <x-main::box>
         <x-main::table :header="['#','title',]">
                 @foreach($tables ?? [] as $table)
-                    <tr class="group hover:bg-slate-100 dark:hover:bg-slate-700">
+                    <tr class="group hover:bg-slate-100">
                         <td class="p-3">{{$loop->iteration}}</td>
                         <td class="p-3">{{$table}}</td>
                         <td class="p-3">

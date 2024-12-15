@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'fa' ? 'rtl' : 'ltr'}}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/png" sizes="16x16" href="/uploads/favicon/favicon-16x16.png">
@@ -11,29 +11,42 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/uploads/favicon/android-chrome-192x192.png">
     <link rel="icon" type="image/png" href="/uploads/favicon/favicon.png">
     <link rel="icon" href="/uploads/favicon/favicon.ico">
+    <base href="{{env('APP_URL')}}">
+    <link rel="alternate" hreflang="fa" href="https://barsasoft.com" />
+
     {!! $seo ?? '' !!}
     @stack('seo')
-    @vite(['resources/js/app.js', 'resources/css/app.css', 'resources/js/client.js','resources/css/client.css', 'Modules/Main/resources/assets/js/tkicon.js','Modules/Widget/resources/assets/js/client.js','Modules/Main/resources/assets/js/daynightmode.js','resources/font/font.css'])
-    @stack('headerScripts')
-    <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
-</head>
-<body x-data="{sidebar:false ,togglesSidebar() { this.sidebar = !this.sidebar }}" @resize.window="sidebar = false"
-      :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir relative bg-white dark:bg-slate-700 bg-gradient-to-bl dark:from-slate-700 dark:to-slate-800 overflow-x-hidden">
-<x-show-errors/>
-@include('layouts.client.partials.header')
-{{--Main content--}}
-<div class="">
-    {{$slot ?? ''}}
-</div>
 
+    @if(env('APP_URL') === 'production')
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KBSCMZSEJX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-KBSCMZSEJX');
+    </script>
+    @endif
+
+    @vite(['resources/js/app.js', 'resources/css/app.css','resources/font/font.css'])
+    <link rel="stylesheet" href="/assets/css/style.css">
+    @stack('headerScripts')
+</head>
+<body x-data="{sidebar:false ,togglesSidebar() { this.sidebar = !this.sidebar }}" @resize.window="sidebar = false" :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir relative bg-white  overflow-x-hidden min-h-svh">
+<x-show-errors/>
+<x-loader.circle />
+@include('layouts.client.partials.header')
+    {{$slot ?? ''}}
 @include('layouts.client.partials.footer')
 @if(session()->has('reply'))
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        import Swal from "sweetalert2";
         Swal.fire({
             toast: true,
-            position: 'bottom-start',
+            position: 'center-center',
             showConfirmButton: false,
             title: '{{session()->get('reply')['title'] ?? ''}}',
             text: '{{session()->get('reply')['message'] ?? ''}}',
@@ -41,14 +54,16 @@
             timer: 2000,
         });
     </script>
-@endif
 
+@endif
 @can('admin')
-    <x-admin.admin-navbar :editAddressPage="$editAddressPage ?? null"/>
+    <x-main::admin-navbar :editAddressPage="$editAddressPage ?? null"/>
 @endcan
-<div :class="sidebar ? 'block overflow-hidden' : 'hidden'" @click="sidebar=false" class="z-40 absolute w-full h-full bg-gray-600/50 backdrop-blur-2xl inset-0 xl:hidden overflow-hidden pointer-events-none"></div>
-<x-loader.circle />
+<div x-bind:aria-expanded="sidebar" :class="sidebar ? 'block overflow-hidden' : 'hidden'" @click="sidebar=false" class="z-40 absolute w-full h-full bg-gray-600/50 backdrop-blur-2xl inset-0 xl:hidden overflow-hidden pointer-events-none"></div>
 @stack('footerScripts')
 <script src="{{asset('assets/js/javascript.js')}}"></script>
+<script type="text/javascript">
+    !function(){var i="5SPxYp",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();
+</script>
 </body>
 </html>

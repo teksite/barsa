@@ -1,24 +1,21 @@
-@php use Modules\Main\Models\Role; @endphp
-@props(['multiple'=>false ,'none'=>false])
+@props(['multiple'=>false ,'open'=>'false'])
 @php
-    if (!cache()->has('allRoles')) {
-               cache()->put('allRoles', Role::query()->select(['id','title'])->get(), now()->addYears(2));
-    }
-    $roles = cache()->get('allRoles');
+    $minCurrentRole=auth()->user()->roles()->min('hierarchy');
 @endphp
-<x-main::box>
-    <x-main::input-label for="roles" :value="__('roles')"/>
 
-    <x-main::input-select id="relative_courses" class="block mt-1 w-full" name="roles[]" :multiple="$multiple" >
-        @if($none)
-            <option value="">{{__('none')}}</option>
-        @endif
-        @foreach($roles as $role)
-            <option value="{{$role->id}}" {{old('role')==$role->id  ? 'selected':''}}>{{$role->title}}</option>
-        @endforeach
-
-    </x-main::input-select>
-    <x-main::input-error :messages="$errors->get('roles')" class="mt-2"/>
-    <x-main::input-error :messages="$errors->get('roles.*')" class="mt-2"/>
-
-</x-main::box>
+<div>
+    <x-main::accordion.single :title="__('roles')" open="{{$open}}">
+        <x-main::input.select name="roles[]" id="rolesSelection" class="block w-full" :multiple="$multiple" aria-label="{{__('roles')}}">
+            @foreach(cache()->get('allRoles') ?? \Modules\Main\Models\Role::query()->select(['id','title','hierarchy'])->get() ?? [] as $role)
+                @if($minCurrentRole <= $role->hierarchy)
+                    <option
+                            value="{{$role->id}}" {{isset($instance) && in_array($role->id, $instance->roles->pluck(['id'])->toArray()) ? 'selected' : ''}}>
+                        {{$role->title}}
+                    </option>
+                @endif
+            @endforeach
+        </x-main::input.select>
+    </x-main::accordion.single>
+    <x-main::input.error :messages="$errors->get('permissions')" class="mt-2"/>
+    <x-main::input.error :messages="$errors->get('permissions.*')" class="mt-2"/>
+</div>

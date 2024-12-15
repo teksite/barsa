@@ -20,10 +20,10 @@ class PermissionsSeeder extends Seeder
             ["title" => "course-force-delete", "description" => "can delete courses and episodes from database"],
 
             ["title" => "client-episode-download", "description" => "can download video file of episode in the academy"],
+
             ["title" => "client-course-read", "description" => "an see all courses that owned"],
 
             ["title" => "course-user-edit", "description" => "can edit courses that owned by users and roles"],
-
         ]);
     }
 }

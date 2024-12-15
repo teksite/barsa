@@ -9,65 +9,56 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Modules\Main\Services\Facade\WebResponse;
-use Modules\Page\Http\Controllers\Services\PagesServices;
+use Modules\Page\Http\Logics\PagesLogic;
+use Modules\Page\Models\Page;
 
 class PagesTrashController extends Controller implements HasMiddleware
 {
-    public function __construct(public PagesServices $services)
+    public function __construct(public PagesLogic $logic)
     {
-
     }
+
     public static function middleware(): array
     {
         return [
-            new Middleware('can:page-force-delete'),
+            new Middleware('can:page-delete'),
+            new Middleware('can:page-force-delete' ,only:['prune','flush']),
         ];
     }
-
     public function index()
     {
-        $res =$this->services->getAllTrashes();
+        $res =$this->logic->getAllTrashes();
         $pages=$res->data;
-
-        return view('page::pages.admin.pages.trash',compact('pages'));
+        $trash = $this->logic->trashesCount();
+        $trashCount = $trash->data;
+        return view('page::pages.admin.pages.trash',compact('pages' ,'trashCount'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
+
     public function undo($id): RedirectResponse
     {
-        $result = $this->services->restoreOne($id);
+        $result = $this->logic->restoreOne($id);
         return WebResponse::byResult($result, 'admin.pages.trash.index')->go();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function prune($id): RedirectResponse
     {
-        $result = $this->services->deleteOne($id);
+        $result = $this->logic->deleteOne($id);
         return WebResponse::byResult($result, 'admin.pages.trash.index')->go();
     }
 
-    /**
-     * Show the specified resource.
-     */
     public function restore(): RedirectResponse
     {
-        $result = $this->services->restoreAll();
+        $result = $this->logic->restoreAll();
         return WebResponse::byResult($result, 'admin.pages.index')->go();
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+
     public function flush(): RedirectResponse
     {
-        $result = $this->services->deleteAll();
+        $result = $this->logic->deleteAll();
         return WebResponse::byResult($result, 'admin.pages.index')->go();
     }
-
-
 
 }

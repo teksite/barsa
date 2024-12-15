@@ -3,19 +3,16 @@
 namespace Modules\Main\Http\Controllers\Web\Admin\Seo;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Main\Http\Controllers\Services\SeoGeneralServices;
-use Modules\Main\Http\Requests\Admin\UpdateSeoGeneralRequest;
-use Modules\Main\Models\SeoGeneral;
+use Modules\Main\Http\Logics\SeoGeneralLogic;
+use Modules\Main\Http\Requests\Admin\UpdateGeneralSeoRequest;
 use Modules\Main\Services\Facade\WebResponse;
 
 class GeneralSeoController extends Controller implements HasMiddleware
 {
-    public function __construct(public SeoGeneralServices $services)
+    public function __construct(public SeoGeneralLogic $logic)
     {
     }
 
@@ -28,19 +25,18 @@ class GeneralSeoController extends Controller implements HasMiddleware
 
     public function edit()
     {
-        if (!isset(request()->type) || !in_array(request()->type, ['seo_general', 'seo_organization', 'seo_localBusiness']))
-            abort(404);
+        if (!isset(request()->type) || !in_array(request()->type, ['seo_general', 'seo_organization', 'seo_localBusiness'])) abort(404);
 
-        $result = $this->services->getGeneralSeo(request()->type);
+        $result = $this->logic->getGeneralSeo(request()->type);
         $seo = $result->data;
 
         return view('main::pages.admin.seo.general', compact('seo'));
     }
 
 
-    public function update(UpdateSeoGeneralRequest $request): RedirectResponse
+    public function update(UpdateGeneralSeoRequest $request)
     {
-        $result = $this->services->changeGeneralSeo($request->validated());
+        $result = $this->logic->changeGeneralSeo($request->validated());
         return WebResponse::redirect()->byResult($result)->go();
     }
 

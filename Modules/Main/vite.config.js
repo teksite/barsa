@@ -12,15 +12,15 @@ export default defineConfig({
             publicDirectory: '../../public',
             buildDirectory: 'build-main',
             input: [
-                __dirname + '/resources/assets/css/admin.css',
-                __dirname + '/resources/assets/js/admin.js'
+                __dirname + '/resources/assets/sass/app.scss',
+                __dirname + '/resources/assets/js/app.js'
             ],
             refresh: true,
         }),
     ],
 });
 
-export const paths = [
-    'Modules/Main/resources/assets/css/admin.css',
-    'Modules/Main/resources/assets/js/admin.js',
-];
+//export const paths = [
+//    'Modules/Main/resources/assets/sass/app.scss',
+//    'Modules/Main/resources/assets/js/app.js',
+//];

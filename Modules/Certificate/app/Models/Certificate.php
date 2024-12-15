@@ -3,8 +3,10 @@
 namespace Modules\Certificate\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use \Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Main\Casts\ImageCast;
+
 
 class Certificate extends Model
 {

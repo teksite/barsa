@@ -2,7 +2,7 @@
 
 namespace Modules\{{ Module }}\Http\Requests\{{ Namespace }};
 
-use Modules\Main\Http\Requests\ApiRequest;
+use Modules\Main\Action\ApiRequest;
 
 class {{ class }} extends ApiRequest
 {

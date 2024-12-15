@@ -2,12 +2,9 @@
 
 namespace App\Providers;
 
-use DateTime;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
-
 use Illuminate\Support\ServiceProvider;
 use Modules\Main\Models\Permission;
 
@@ -18,47 +15,50 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
-    }
-
-    public function boot(): void
-    {
-        $this->gatesDefinitions();
-
-        $this->customRoutes();
+        $this->app->usePublicPath(base_path('public_html'));
 
     }
 
     /**
-     * @return void
+     * Bootstrap any application services.
      */
+    public function boot(): void
+    {
+        $this->gatesDefinitions();
+        $this->trashResource();
+
+    }
     public function gatesDefinitions(): void
     {
         if (Schema::hasTable('permissions') && Schema::hasTable('roles')) {
-            if (!cache()->has('allPermissionsGates')) cache()->forever('allPermissionsGates', Permission::query()->pluck('title'));
-            $permissions = Permission::query()->pluck('title');//cache()->get('allPermissionsGates');
-            foreach ($permissions as $permissionTitle) {
-                Gate::define($permissionTitle, function ($user) use ($permissionTitle) {
-                    return $user->hasPermission($permissionTitle);
+            if (!cache()->has('allPermissionsGates')) cache()->forever('allPermissionsGates', Permission::query()->select('title' ,'id')->get());
+            $permissions = Permission::query()->select('title' ,'id')->get();//cache()->get('allPermissionsGates');
+            foreach ($permissions as $permission) {
+                Gate::define($permission->title, function ($user) use ($permission) {
+                    return $user->hasPermission($permission->title);
                 });
             }
         }
     }
 
-    /**
-     * @return void
-     */
-    public function customRoutes(): void
+    public function trashResource()
     {
         Route::macro('trashResource', function ($name, $controller, $options = []) {
-            Route::group($options, function () use ($name, $controller) {
-                Route::get("/$name/trash", $controller . '@index')->name("$name.trash.index");
-                Route::patch("/$name/trash/{id}", $controller . '@undo')->name("$name.trash.undo");
-                Route::delete("/$name/trash/{id}", $controller . '@prune')->name("$name.trash.prune");
-                Route::patch("/$name/trash", $controller . '@restore')->name("$name.trash.restore");
-                Route::delete("/$name/trash", $controller . '@flush')->name("$name.trash.flush");
+            $actions = [
+                'index'   => ['get', '/trash', 'index'],
+                'undo'    => ['patch', '/trash/{id}', 'undo'],
+                'prune'   => ['delete', '/trash/{id}', 'prune'],
+                'restore' => ['patch', '/trash', 'restore'],
+                'flush'   => ['delete', '/trash', 'flush'],
+            ];
+
+            Route::group($options, function () use ($name, $controller, $actions) {
+                foreach ($actions as $action => [$method, $uri, $methodController]) {
+                    Route::$method("$name$uri", "$controller@$methodController")->name("$name.trash.$action");
+                }
             });
         });
+
+
     }
 }
-

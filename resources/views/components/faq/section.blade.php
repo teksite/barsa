@@ -9,17 +9,15 @@
                 </h2>
                 <x-box class="h-fit w-full p-6 relative">
                     <h3>
-                        به راهنمایی نیاز دارید؟
+                        {{__('do you need guides?')}}
                     </h3>
                     <p>
-                        در صورتی که سوالات شما در این برگه پاسخ داده نشده است، می‌توانید با همکاران ما تماس
-                        حاصل فرمایید.
+                        {{__('if your questions are not answered in the page, you can contact our colleagues')}}.
                     </p>
                     <div class="flex items-center justify-end">
-                        <x-links.link-slide href="/contact-us" target="_blank" title="تماس با برسا نوین رای" text="تماس با ما"/>
+                        <x-link.slide href="/contact-us" target="_blank" :title="__('contact :title',['title'=>__(config('app.name'))])" text="{{__('contact us')}}"/>
                     </div>
-                    <i class="tkicon circle-texture fill-gray-300 absolute -z-10 -start-8 -bottom-8"
-                       view-box="0 0 67 67" size="67"></i>
+                    <i class="tkicon fill-gray-200 absolute -z-10 -start-8 -bottom-8" data-icon="circle-texture" size="67"></i>
                 </x-box>
             </div>
             <div class="lg:col-span-2">

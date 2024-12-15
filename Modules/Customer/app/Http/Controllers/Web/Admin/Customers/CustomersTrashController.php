@@ -6,48 +6,58 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+use Modules\Customer\Http\Logics\CustomersLogic;
+use Modules\Main\Services\Facade\WebResponse;
 
-class CustomersTrashController extends Controller
+class CustomersTrashController extends Controller implements HasMiddleware
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct(public CustomersLogic $logic)
+    {
+    }
+
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('can:customer-delete'),
+            new Middleware('can:customer-force-delete' ,only:['prune','flush']),
+        ];
+    }
     public function index()
     {
-        return view('Customer::index');
+        $res =$this->logic->getAllTrashes();
+        $customers=$res->data;
+        $trash = $this->logic->trashesCount();
+        $trashCount = $trash->data;
+        return view('customer::pages.admin.customers.trash',compact('customers' ,'trashCount'));
     }
 
-    /**
-     * restore one instance from trash
-     */
+
+
     public function undo($id): RedirectResponse
     {
-        //
+        $result = $this->logic->restoreOne($id);
+        return WebResponse::byResult($result, 'admin.customers.trash.index')->go();
     }
 
-    /**
-     * delete one instance from DB
-     */
     public function prune($id): RedirectResponse
     {
-      //;
+        $result = $this->logic->deleteOne($id);
+        return WebResponse::byResult($result, 'admin.customers.trash.index')->go();
     }
 
-    /**
-     *  restore all instances.
-     */
     public function restore(): RedirectResponse
     {
-       //
+        $result = $this->logic->restoreAll();
+        return WebResponse::byResult($result, 'admin.customers.index')->go();
     }
 
-    /**
-     * delete all instances.
-     */
+
     public function flush(): RedirectResponse
     {
-        //
+        $result = $this->logic->deleteAll();
+        return WebResponse::byResult($result, 'admin.customers.index')->go();
     }
-
 
 }

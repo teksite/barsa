@@ -17,14 +17,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Modules\\RestrictIp\\": "app/",
-            "Modules\\RestrictIp\\Database\\Factories\\": "database/factories/",
-            "Modules\\RestrictIp\\Database\\Seeders\\": "database/seeders/"
+            "Modules\\RestrictIP\\": "app/",
+            "Modules\\RestrictIP\\Database\\Factories\\": "database/factories/",
+            "Modules\\RestrictIP\\Database\\Seeders\\": "database/seeders/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Modules\\RestrictIp\\Tests\\": "tests/"
+            "Modules\\RestrictIP\\Tests\\": "tests/"
         }
     }
 }

@@ -3,23 +3,17 @@
 namespace Modules\Academy\Http\Controllers\Web\Admin\Episodes;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Academy\Http\Controllers\Services\EpisodesServices;
-use Modules\Academy\Http\Requests\Admin\NewEpisodeByCourseRequest;
-use Modules\Academy\Http\Requests\Admin\NewEpisodeRequest;
-use Modules\Academy\Http\Requests\Admin\UpdateEpisodeByCourseRequest;
-use Modules\Academy\Http\Requests\Admin\UpdateEpisodeRequest;
-use Modules\Academy\Models\Course;
+use Modules\Academy\Http\Logics\EpisodesLogic;
+use Modules\Academy\Http\Requests\Admin\EpisodeRequest;
 use Modules\Academy\Models\Episode;
 use Modules\Main\Services\Facade\WebResponse;
 
 class EpisodesController extends Controller implements HasMiddleware
 {
-    public function __construct(public EpisodesServices $services)
+    public function __construct(public EpisodesLogic $logic)
     {
 
     }
@@ -33,49 +27,31 @@ class EpisodesController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllEpisodes();
+        $results = $this->logic->getAllEpisodes();
         $episodes = $results->data;
-        $res = $this->services->trashesCount();
+        $res = $this->logic->trashesCount();
         $trashCount = $res->data;
 
         return view('academy::pages.admin.episodes.index', compact('episodes', 'trashCount'));
     }
 
 
-    public function create()
-    {
-       // return view('academy::pages.admin.courses.episodes.create', compact('course'));
-    }
-
-
-    public function store(NewEpisodeRequest $request): RedirectResponse
-    {
-        $result = $this->services->registerEpisode($request->validated());
-        return WebResponse::redirect()->byResult($result, 'admin.episodes.edit')->routeParams($result->data)->go();
-    }
-
-
-    public function show(Episode $episode)
-    {
-        return redirect($episode->path());
-    }
-
     public function edit(Episode $episode)
     {
         return view('academy::pages.admin.episodes.edit', compact('episode'));
+
     }
 
-
-    public function update(UpdateEpisodeRequest $request, Episode $episode): RedirectResponse
+    public function update(EpisodeRequest $request ,Episode $episode)
     {
-        $result = $this->services->changeEpisode($request->validated(),$episode);
-        return WebResponse::redirect()->byResult($result, 'admin.episodes.edit')->routeParams($episode)->go();
-    }
+        $result = $this->logic->changeEpisode($request->validated(),$episode);
+        return WebResponse::redirect()->byResult($result, 'admin.academy.episodes.edit')->params($episode)->go();
 
+    }
 
     public function destroy(Episode $episode)
     {
-        $result = $this->services->destroyEpisode($episode);
-        return WebResponse::redirect()->byResult($result, 'admin.episodes.index')->go();
+        $result = $this->logic->destroyEpisode($episode);
+        return WebResponse::redirect()->byResult($result, 'admin.academy.episodes.index')->go();
     }
 }

@@ -4,10 +4,12 @@ namespace Modules\Captcha\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
-use Modules\Captcha\Http\Controllers\Web\Client\LocalCaptchaController;
+use Modules\Captcha\Http\Controllers\Ajax\Client\LocalCaptchaController;
 
 class RouteServiceProvider extends ServiceProvider
 {
+    protected string $name = 'Captcha';
+
     /**
      * Called before routes are registered.
      *
@@ -16,7 +18,6 @@ class RouteServiceProvider extends ServiceProvider
     public function boot(): void
     {
         parent::boot();
-
         if (!config('captcha-setting.disable')) {
             $router = $this->app['router'];
             $router->get('captcha/{config?}', [LocalCaptchaController::class ,'getCaptcha'])->middleware('web');
@@ -29,7 +30,6 @@ class RouteServiceProvider extends ServiceProvider
     public function map(): void
     {
         $this->mapApiRoutes();
-
         $this->mapWebRoutes();
     }
 
@@ -40,7 +40,7 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapWebRoutes(): void
     {
-        Route::middleware('web')->group(module_path('Captcha', '/routes/web.php'));
+        Route::middleware('web')->group(module_path($this->name, '/routes/web.php'));
     }
 
     /**
@@ -50,6 +50,6 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes(): void
     {
-        Route::middleware('api')->prefix('api')->name('api.')->group(module_path('Captcha', '/routes/api.php'));
+        Route::middleware('api')->prefix('api')->name('api.')->group(module_path($this->name, '/routes/api.php'));
     }
 }

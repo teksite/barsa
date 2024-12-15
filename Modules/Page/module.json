@@ -3,7 +3,7 @@
     "alias": "page",
     "description": "",
     "keywords": [],
-    "priority": 0,
+    "priority": 10,
     "providers": [
         "Modules\\Page\\Providers\\PageServiceProvider"
     ],

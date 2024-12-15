@@ -3,15 +3,16 @@
 namespace Modules\Main\Http\Requests\Admin;
 
 use Illuminate\Validation\Rule;
-use Modules\Main\Http\Requests\ApiRequest;
+use Modules\Main\Action\ApiRequest;
 
-class getSeoTypeRequest extends ApiRequest
+class GetSeoTypeRequest extends ApiRequest
 {
 
     public function rules(): array
     {
+
         return [
-            'seoType' => ['string', Rule::in(collect(config('seoschema.pageType'))->keys()->toArray())],
+            'seoType' => ['string', Rule::in(array_keys(config('global.seoschematype.pageType')))],
             'instance' => ['nullable'],
             'id' => ['nullable'],
         ];
@@ -19,6 +20,6 @@ class getSeoTypeRequest extends ApiRequest
 
     public function authorize(): bool
     {
-        return auth()->check();
+        return auth()->check() && auth()->user()->can('admin');
     }
 }

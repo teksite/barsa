@@ -8,7 +8,7 @@
 })->breadthFirst()->get()->sortBy('position')->toTree();
 }
 @endphp
-@if($items->count() && $selectedMenu)
+@if($items && $items->count() && $selectedMenu)
     <div class="">
         <x-menus.menu-level-0 :items="$items" :menu="$selectedMenu"/>
     </div>

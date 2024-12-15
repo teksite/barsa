@@ -5,8 +5,10 @@ namespace Modules\Main\Models;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Main\Casts\JsonCast;
 
+
 class Setting extends Model
 {
+
     protected $fillable =['key','value','stance'];
 
     protected function casts(): array
@@ -22,4 +24,5 @@ class Setting extends Model
         if(is_null($raw)) return  null;
         return is_null($column) ?  $raw : $raw->$column;
     }
+
 }

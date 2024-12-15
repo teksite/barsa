@@ -2,12 +2,11 @@
 
 namespace Modules\Main\Traits\Trash;
 
-use Illuminate\Database\Eloquent\Model;
 use Modules\Main\Action\ServiceWrapper;
-use Modules\Widget\Models\Widget;
 
 trait HasTrash
 {
+
     public function trashesCount()
     {
         return app(ServiceWrapper::class)(fn() => self::model::onlyTrashed()->count());
@@ -47,5 +46,4 @@ trait HasTrash
             self::model::onlyTrashed()->forceDelete();
         });
     }
-
 }

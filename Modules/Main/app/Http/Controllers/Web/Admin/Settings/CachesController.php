@@ -3,41 +3,56 @@
 namespace Modules\Main\Http\Controllers\Web\Admin\Settings;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Main\Http\Controllers\Services\CachesServices;
-use Modules\Main\Http\Requests\Admin\CacheRequest;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Modules\Main\Http\Logics\CachesLogic;
 use Modules\Main\Services\Facade\WebResponse;
 
-class CachesController extends Controller
+class CachesController extends Controller implements HasMiddleware
 {
+
+
+    public function __construct(public CachesLogic $logic)
+    {
+    }
+
     public static function middleware(): array
     {
         return [
-            new Middleware('can:app-setting'),
+            new Middleware('can:setting-edit'),
         ];
     }
-
-    public function __construct(public CachesServices $cachesServices)
-    {
-    }
-
     public function index()
     {
-        return view('main::pages.admin.settings.caches');
+        $types=$this->logic->cacheTypes()->data;
+        return view('main::pages.admin.settings.caches',compact('types'));
     }
 
 
-    public function save(CacheRequest $request)
+    public function store(Request $request)
     {
-        $result =  $this->cachesServices->saveCache($request->validated());
-        return WebResponse::byResult($result, 'admin.settings.caches.index', successMessage:__(":type caching is done" ,['type'=>$request->validated()['type']]))->go();
-
+        $validated = $this->validating($request);
+        $result = $this->logic->saveCache($validated);
+        return WebResponse::redirect()->byResult($result)->go();
     }
 
-
-    public function destroy(CacheRequest $request)
+    public function destroy(Request $request)
     {
-        $result =  $this->cachesServices->destroyCache($request->validated());
-        return WebResponse::byResult($result, 'admin.settings.caches.index',successMessage: __("clearing :type clear is done" ,['type'=>$request->validated()['type']]))->go();
+        $validated = $this->validating($request);
+        $result = $this->logic->destroyCache($validated);
+        return WebResponse::redirect()->byResult($result)->go();
+    }
+
+    private function validating($request)
+    {
+        $validation=Validator::make($request->all(),[
+            'type'=>['required','string',Rule::in($this->logic->cacheTypes()->data)],
+        ]);
+        if ($validation->fails()) abort(404);
+
+        return $validation->validated();
     }
 }

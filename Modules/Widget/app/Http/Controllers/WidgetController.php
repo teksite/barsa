@@ -3,21 +3,16 @@
 namespace Modules\Widget\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
-use Modules\Widget\Http\Controllers\Services\WidgetsServices;
 
 class WidgetController extends Controller
 {
-
-
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         return view('widget::index');
-
     }
 
     /**
@@ -31,7 +26,7 @@ class WidgetController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         //
     }
@@ -55,7 +50,7 @@ class WidgetController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id): RedirectResponse
+    public function update(Request $request, $id)
     {
         //
     }
@@ -67,6 +62,4 @@ class WidgetController extends Controller
     {
         //
     }
-
-
 }

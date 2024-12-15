@@ -7,9 +7,7 @@ use Illuminate\Validation\Rules;
 
 class UpdateUserPasswordRequest extends FormRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     */
+
     public function rules(): array
     {
         return [
@@ -23,6 +21,6 @@ class UpdateUserPasswordRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->can('client-edit');
+        return auth()->check() && auth()->user()->can('client-password-edit');
     }
 }

@@ -7,7 +7,9 @@ return [
     [
         'name' => 'blog',
         'model' => Post::class,
-        'columns' => ['title', 'body']
+        'columns' => ['title', 'body'],
+        'relations' => ['tags'],
+
     ],
 
 ];

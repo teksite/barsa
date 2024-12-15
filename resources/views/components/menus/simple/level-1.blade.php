@@ -2,12 +2,12 @@
 @if($items->count())
     <ul class="space-y-3">
         @foreach($items as $item)
-            <li class="{{$item->children->count() ? "relative group" :''}}  hover:bg-neutral-100">
+            <li class="{{$item->children->count() ? "relative group" :''}} hover:bg-neutral-100">
                 <a {{$item->url ? "href=$item->url" :''}}
-                   class="relative flex justify-start w-full cursor-pointer select-none group items-center rounded px-2 py-1.5 hover:text-neutral-900  {{'/'.request()->path() == $item->url ? 'active-menu-item' : ''}}">
+                   class="relative flex justify-start w-full cursor-pointer select-none group items-center rounded px-2 py-1.5 {{'/'.request()->path() == $item->url ? 'active-menu-item' : ''}}">
                     {!! $item->title !!}
                     @if($item->children()->count())
-                        <i class="tkicon angle-left fill-none stroke-gray-700 dark:stroke-gray-200" size="10"></i>
+                        <i class="tkicon fill-none stroke-gray-700" size="10" data-icon="angle-left"></i>
                     @endif
                     @if($item->subtitle)
                        <span class="text-xs">

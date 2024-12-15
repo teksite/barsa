@@ -3,8 +3,8 @@
 namespace Modules\Comment\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Modules\Comment\Events\NewCommentRegisteredEvent;
-use Modules\Comment\Listeners\NewCommentRegisteredListener;
+use Modules\Comment\Events\NewCommentSubmittedEvent;
+use Modules\Comment\Listeners\NewCommentSubmittedListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -14,10 +14,9 @@ class EventServiceProvider extends ServiceProvider
      * @var array<string, array<int, string>>
      */
     protected $listen = [
-        NewCommentRegisteredEvent::class=>[
-            NewCommentRegisteredListener::class
+        NewCommentSubmittedEvent::class => [
+            NewCommentSubmittedListener::class,
         ]
-
     ];
 
     /**
@@ -29,11 +28,9 @@ class EventServiceProvider extends ServiceProvider
 
     /**
      * Configure the proper event listeners for email verification.
-     *
-     * @return void
      */
     protected function configureEmailVerification(): void
     {
-
+        //
     }
 }

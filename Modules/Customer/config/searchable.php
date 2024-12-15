@@ -8,7 +8,7 @@ return [
         'name' => 'customers',
         'model' => Customer::class,
         'columns' => ['title', 'body'],
-        'permissions' => ['client-panel']
+        'relations' => ['tags']
     ],
 
 

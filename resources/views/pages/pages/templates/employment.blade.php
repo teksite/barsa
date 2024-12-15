@@ -29,7 +29,7 @@
     'image'=>'/uploads/images/pages/loan-icon.png'
     ],
     [
-    'title'=>'پذیرش امریه ساربازی',
+    'title'=>'پذیرش امریه سربازی',
     'image'=>'/uploads/images/pages/soldiers-icon.png'
     ],
         ];
@@ -40,42 +40,32 @@
         <section class="my-24 inner-container ">
             <div class="grid gap-6 lg:grid-cols-2">
                 <div>
-                    <span class="font-bold text-center block h2">
-                        جای شما در خانواده برسا خالی است...
-                    </span>
-                    <p class="text-center">
-                        استخدام در
-                        <a href="/about-barsa" title="مشاهده توضیحات درباره برسا نوین رای"> شرکت برسا نوین</a>
-                        رای یک فرصت بزرگ برای شروع یک مسیر
-                        حرفه‌ای و موفق است. برسا نوین رای، یکی از شرکت‌های پیشرو در زمینه فناوری اطلاعات است که به دنبال
-                        جذب نیروهای متخصص و بااستعداد می‌باشد. وجود تنوع فرصت‌های شغلی باعث ایجاد بستری برای پیشرفت و
-                        ارتقا افراد شده است.
-                    </p>
-                    <p class="text-center">
-                        همکاری در برسا به شما این امکان را
-                        می‌دهد که توانمندی‌های خود را در زمینه‌های مختلف مانند توسعه نرم‌افزار، طراحی وب، مدیریت پروژه و
-                        تحلیل داده گسترش دهید. همکاری با برسا می‌تواند به شما فرصتی برای یادگیری و به اشتراک‌گذاری دانش
-                        بیشتر بدهد.
-                    </p>
-                    <p class="text-center">
-                        اگر فکر می‌کنید تخصص شما می‌تواند به برسا
-                        کمک کند که خدمات و محصولاتی لایق مشتریان عزیزمان ارائه دهیم، همین حالا رزومه خود را برای ما
-                        ارسال کنید.
-                    </p>
+                   {!! $page->body !!}
+                    <div class="text-center mt-6">
+                        <x-link.solid  color="white-primary" :title="__('see all :title' ,['title'=>__('opportunities')])" :text="__('see all :title' ,['title'=>__('opportunities')])" href="{{url()->current()}}#formOpp"/>
+
+                    </div>
                 </div>
+
                 <div>
-                    <video width="900" height="506" src="https://barsasoft.com/wp-content/uploads/2022/08/Intro-Seminar-Egiov-1.m4v" preload
-                           controls poster="{{$page->featured_image}}" class="border-2 border-slate-200 rounded shadow">
-                    </video>
+                    <img src="{{$page->featured_image}}" alt="فرصت های شغلی برسا نوین رای" width="600" height="400" loading="lazy" fetchpriority="high" decoding="sync">
                 </div>
             </div>
 
-            @if(isset($benefits) && count($benefits))
+            @if(isset($extra['items']) && count($benefits))
                 <div class="my-24">
+                    @isset($extra['items']['title'])
+                        <h2 class="text-center">
+                            {{$extra['items']['title']}}
+                        </h2>
+                    @endisset
+                    @isset($extra['items']['description'])
+                        {!! $extra['items']['description'] !!}
+                    @endisset
                     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                        @foreach($benefits as  $benefit)
+                        @foreach($extra['items']['items'] ?? [] as  $benefit)
                             <li>
-                                <x-box class="bg-gray-100 dark:bg-slate-600" data-aos="zoom-in"  data-aos-delay="{{300 * $loop->iteration}}" data-aos-anchor-placement="top-bottom">
+                                <x-box class="bg-gray-100" data-aos="zoom-in"  data-aos-delay="{{100 * $loop->iteration}}" data-aos-anchor-placement="center-bottom">
                                     <figure class="text-center font-bold text-sm">
                                         <img src="{{$benefit['image']}}" alt="{{$benefit['title']}}"
                                              width="100" height="100" loading="lazy" fetchPriority="low"
@@ -91,25 +81,31 @@
                 </div>
             @endif
 
-            <div class="mt-12">
+            <div class="mt-12" id="formOpp">
                 <h3 class="text-center">
                     {{__('available job opportunities')}}
                 </h3>
-                <x-opportunities.items :instance="cache()->get('jobOpportunities') ?? \Modules\Employment\Models\OccupationOpportunity::all()"/>
+                @php($opportunities=cache()->get('jobOpportunities') ?? \Modules\Employment\Models\Opportunity::whereIn('status',['published','postpone'])->orderBy('status','DESC')->orderBy('order')->get())
+                <x-opportunities.table :instance="$opportunities"/>
+                <x-opportunities.accordion :instance="$opportunities"/>
+               <div class="flex items-center justify-center mt-12">
+                   <x-opportunities.form :instance="$opportunities"/>
+               </div>
+
             </div>
             <hr class="my-12">
             <div class="">
-                <p>
-                    در صورت داشتن هرگونه سؤال در خصوص استدام و همکاری در برسا نوین رای می‌توانید از طریق راه‌های زیر با
-                    ما تماس بگیرید.
+                <p class="text-center">
+                    در صورت داشتن هرگونه سؤال در خصوص استخدام و همکاری در برسا نوین رای می‌توانید از طریق راه‌های زیر با
+                    ما در ارتباط باشید.
                 </p>
-                <nav class="flex flex-col md:flex-row gap-6">
+                <nav class="flex flex-col md:flex-row items-center justify-center gap-6">
                     <a href="mailto:hr@barsasoft.com" class="regular flex gap-3 item justify-center p-3 rounded-lg">
-                        <i class="tkicon email fill-none"></i>
+                        <i class="tkicon fill-none stroke-current" data-icon="mail"></i>
                         hr@barsasoft.com
                     </a>
                     <a href="mailto:hr@barsasoft.com" class="regular flex gap-3 item justify-center p-3 rounded-lg">
-                        <i class="tkicon phone fill-none"></i>
+                        <i class="tkicon fill-none stroke-current" data-icon="phone"></i>
                         021-43000090 (داخلی 101)
                     </a>
 

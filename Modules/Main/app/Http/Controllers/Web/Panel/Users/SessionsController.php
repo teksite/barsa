@@ -9,12 +9,13 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
 use Modules\Main\Http\Controllers\Services\UsersServices;
+use Modules\Main\Http\Logics\UsersLogic;
 use Modules\Main\Http\Requests\Panel\UserPasswordRequest;
 use Modules\Main\Services\Facade\WebResponse;
 
 class SessionsController extends Controller
 {
-    public function __construct(public UsersServices $usersServices)
+    public function __construct(public UsersLogic $logic)
     {
     }
     public static function middleware(): array
@@ -25,13 +26,12 @@ class SessionsController extends Controller
     }
     public function index()
     {
-        $user=auth()->user();
-        return view('main::pages.panel.users.sessions', compact('user'));
+        return view('main::pages.panel.users.sessions');
     }
 
     public function destroy(UserPasswordRequest $request)
     {
-        $result = $this->usersServices->changePassword($request->validated(), auth()->user());
-        return WebResponse::redirect()->toRoute('login')->go();
+        $result = $this->logic->terminateSession($request->validated(), auth()->user());
+        return WebResponse::redirect()->byResult($result, 'login')->go();
     }
 }

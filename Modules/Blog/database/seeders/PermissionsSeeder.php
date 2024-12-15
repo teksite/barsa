@@ -24,6 +24,12 @@ class PermissionsSeeder extends Seeder
             ["title"=>"post-category-edit",'description'=>"Can change posts"],
             ["title"=>"post-category-delete",'description'=>"Can delete posts"],
 
+            ["title" => "article-read", "description" => "Can read articles"],
+            ["title" => "article-create", "description" => "Can create articles"],
+            ["title" => "article-edit", "description" => "Can edit articles"],
+            ["title" => "article-delete", "description" => "Can delete articles"],
+            ["title" => "article-force-delete", "description" => "can delete article from database"],
+
             ["title" => "client-post-read", "description" => "Client can read posts"],
             ["title" => "client-post-create", "description" => "Client can create posts"],
             ["title" => "client-post-edit", "description" => "Client can edit posts"],

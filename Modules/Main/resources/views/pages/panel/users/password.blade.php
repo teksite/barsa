@@ -15,32 +15,32 @@
             @csrf  @method('PATCH')
             <x-main::box class="mb-6">
                 <div class="mb-3">
-                    <x-main::input-label for="current_password" value="{{__('current password')}}"/>
-                    <x-main::input-text id="current_password" name="current_password" type="password"
+                    <x-main::input.label for="current_password" value="{{__('current password')}}"/>
+                    <x-main::input.text id="current_password" name="current_password" type="password"
                                         class="block w-full" autocomplete="current-password"  placeholder="{{__('current password')}}"/>
-                    <x-main::input-error :messages="$errors->get('current_password')" class="mt-2"/>
+                    <x-main::input.error :messages="$errors->get('current_password')" class="mt-2"/>
                 </div>
 
                 <div class="mb-3">
-                    <x-main::input-label for="password" value="{{__('new password')}}"/>
-                    <x-main::input-text id="password" name="password" type="password" class=" block w-full"
+                    <x-main::input.label for="password" value="{{__('new password')}}"/>
+                    <x-main::input.text id="password" name="password" type="password" class=" block w-full"
                                         placeholder="{{__('new password')}}" autocomplete="new-password"
                     />
-                    <x-main::input-error :messages="$errors->get('password')" class="mt-2"/>
+                    <x-main::input.error :messages="$errors->get('password')" class="mt-2"/>
                 </div>
 
                 <div class="mb-3">
-                    <x-main::input-label for="password_confirmation" value="{{__('repeat new password')}}"/>
-                    <x-main::input-text id="password_confirmation" name="password_confirmation" type="password"
+                    <x-main::input.label for="password_confirmation" value="{{__('repeat new password')}}"/>
+                    <x-main::input.text id="password_confirmation" name="password_confirmation" type="password"
                                         placeholder="{{__('repeat new password')}}" class="block w-full"
                                         autocomplete="new-password"/>
-                    <x-main::input-error :messages="$errors->get('password_confirmation')" class="mt-2"/>
+                    <x-main::input.error :messages="$errors->get('password_confirmation')" class="mt-2"/>
                 </div>
 
                 <div class="flex items-center justify-end">
-                    <x-main::button-primary>
+                    <x-main::button.primary>
                         {{__('update')}}
-                    </x-main::button-primary>
+                    </x-main::button.primary>
                 </div>
             </x-main::box>
 

@@ -1,0 +1,28 @@
+.main-slider-2 .h1{
+    color: #fff!important;
+    font-size: 4rem;
+
+}
+.main-slider-2 .homepageSlider_description{
+    color: #fff!important;
+    line-height: 2.8rem;
+}
+.main-slider-2 a{
+    border: 1px solid #fff!important;
+    color: #fff!important;
+
+}
+.main-slider-2 a:hover{
+    border: 1px solid #fff!important;
+    color: #fff!important;
+
+}
+
+@media screen and (min-width: 1024px) {
+    /*.main-slider-2 .h1{*/
+    /*    margin-right: 100px;*/
+    /*}*/
+    /*.main-slider-2 .homepageSlider_description{*/
+    /*    margin-right: 100px;*/
+    /*}*/
+}

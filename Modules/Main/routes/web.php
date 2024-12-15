@@ -1,12 +1,10 @@
 <?php
 
-use App\Http\Controllers\Web\Client\StaticPages\HomeController;
 use Illuminate\Support\Facades\Route;
-use Modules\Main\Http\Controllers\Web\Client\Files\DownloadFilesController;
-use Modules\Main\Http\Controllers\Web\Client\Search\SearchController;
+use Modules\Theme\Http\Controllers\Web\Client\Files\DownloadFilesController;
+use Modules\Theme\Http\Controllers\Web\Client\Search\SearchController;
 
-Route::get('/', [HomeController::class ,'show'])->name('home');
+Route::get('/ajax/downloads',[DownloadFilesController::class,'download'])->name('files.download');
 
-Route::get('downloads/{fielname}',[DownloadFilesController::class,'downloads'])->name('downloads.get');
 
-Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('search', [SearchController::class, 'index'])->name('search');

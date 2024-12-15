@@ -3,21 +3,17 @@
 namespace Modules\Blog\Http\Controllers\Web\Admin\Categories;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Blog\Http\Controllers\Services\CategoriesServices;
-use Modules\Blog\Http\Requests\Admin\NewCategoryRequest;
-use Modules\Blog\Http\Requests\Admin\UpdateCategoryRequest;
-use Modules\Blog\Models\Article;
+use Modules\Blog\Http\Logics\CategoriesLogic;
+use Modules\Blog\Http\Requests\Admin\CategoryRequest;
 use Modules\Blog\Models\Category;
 use Modules\Main\Services\Facade\WebResponse;
 
 class CategoriesController extends Controller implements HasMiddleware
 {
-    public function __construct(public CategoriesServices $services)
+    public function __construct(public CategoriesLogic $logic)
     {
 
     }
@@ -34,7 +30,7 @@ class CategoriesController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllCategories();
+        $results = $this->logic->getAllCategories();
         $categories = $results->data;
         return view('blog::pages.admin.categories.index', compact('categories'));
     }
@@ -42,49 +38,45 @@ class CategoriesController extends Controller implements HasMiddleware
     public function create()
     {
 
-        $results = $this->services->getTreeCategories();
+        $results = $this->logic->getTreeCategories();
         $categories = $results->data;
         return view('blog::pages.admin.categories.create', compact('categories'));
     }
 
 
 
-    public function store(NewCategoryRequest $request): RedirectResponse
+    public function store(CategoryRequest $request)
     {
-        $result = $this->services->registerCategory($request->validated());
-        return WebResponse::byResult($result, 'admin.posts.categories.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerCategory($request->validated());
+        return WebResponse::byResult($result, 'admin.blog.categories.edit')->params($result->data)->go();
     }
-
-
 
     public function show(Category $category)
     {
+        if ($category->path()) return redirect()->route('blog.categories.show', $category);
         abort(404);
     }
 
-
     public function edit(Category $category)
     {
-        $results = $this->services->getTreeCategories();
+        $results = $this->logic->getTreeCategories();
         $categories = $results->data;
         return view('blog::pages.admin.categories.edit', compact('category', 'categories'));
 
     }
 
-
-
-    public function update(UpdateCategoryRequest $request , Category $category): RedirectResponse
+    public function update(CategoryRequest $request , Category $category)
     {
-        $result = $this->services->changeCategory($request->validated(), $category);
-        return WebResponse::redirect()->byResult($result, 'admin.posts.categories.edit')->routeParams($result->data)->go();
+
+        $result = $this->logic->changeCategory($request->validated(), $category);
+        return WebResponse::redirect()->byResult($result, 'admin.blog.categories.edit')->params($category)->go();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(Category $category)
     {
-        $result = $this->services->destroyCategory($category);
-        return WebResponse::redirect()->byResult($result, 'admin.posts.categories.index')->routeParams($result->data)->go();
+        $result = $this->logic->destroyCategory($category);
+        return WebResponse::redirect()->byResult($result, 'admin.blog.categories.index')->params($result->data)->go();
     }
+
 }

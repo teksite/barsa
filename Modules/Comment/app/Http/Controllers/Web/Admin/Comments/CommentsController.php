@@ -3,20 +3,18 @@
 namespace Modules\Comment\Http\Controllers\Web\Admin\Comments;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Comment\Http\Controllers\Services\CommentsServices;
-use Modules\Comment\Http\Requests\Admin\NewCommentRequest;
-use Modules\Comment\Http\Requests\Admin\UpdateCommentRequest;
+use Modules\Comment\Http\Logics\CommentsLogic;
+use Modules\Comment\Http\Requests\Admin\CommentRequest;
+use Modules\Comment\Http\Requests\Admin\CommentSelectiveDeleteRequest;
 use Modules\Comment\Models\Comment;
 use Modules\Main\Services\Facade\WebResponse;
 
 class CommentsController extends Controller implements HasMiddleware
 {
-    public function __construct(public CommentsServices $services)
+    public function __construct(public CommentsLogic $logic)
     {
 
     }
@@ -34,32 +32,31 @@ class CommentsController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $result=$this->services->getAllComments();
-        $comments=$result->data;
-        $trash=$this->services->trashesCount();
+        $result = $this->logic->getAllComments();
+        $comments = $result->data;
+        $trash = $this->logic->trashesCount();
         $trashCount = $trash->data;
         return view('comment::pages.admin.comments.index', compact('comments', 'trashCount'));
     }
 
 
-    public function create()
+    public function create(Comment $comment)
     {
-        return view('comment::create');
+        return redirect()->action($this->show($comment));
     }
 
 
-    public function store(NewCommentRequest $request): RedirectResponse
+    public function store(CommentRequest $request)
     {
-        $result=$this->services->replyToComment($request->validated());
-        $comment=$result->data;
-        return WebResponse::redirect()->byResult($result , 'admin.comments.edit')->routeParams($comment)->go();
+        $result = $this->logic->replyToComment($request->validated());
+        $comment = $result->data;
+        return WebResponse::redirect()->byResult($result, 'admin.comments.edit')->params($comment)->go();
     }
 
 
     public function show(Comment $comment)
     {
         return view('comment::pages.admin.comments.create', compact('comment'));
-
     }
 
 
@@ -70,16 +67,23 @@ class CommentsController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdateCommentRequest $request, Comment $comment): RedirectResponse
+    public function update(CommentRequest $request, Comment $comment)
     {
-        $result=$this->services->changeComment($request->validated(), $comment);
-        return WebResponse::redirect()->byResult($result , 'admin.comments.edit')->routeParams($comment)->go();
+        $result = $this->logic->changeComment($request->validated(), $comment);
+        return WebResponse::redirect()->byResult($result, 'admin.comments.edit')->params($comment)->go();
     }
 
 
     public function destroy(Comment $comment)
     {
-        $result = $this->services->destroyComment($comment);
+        $result = $this->logic->destroyComment($comment);
+        return WebResponse::redirect()->byResult($result, 'admin.comments.index')->go();
+    }
+
+
+    public function delete(CommentSelectiveDeleteRequest $request)
+    {
+        $result = $this->logic->deleteSelectedComment($request->validated());
         return WebResponse::redirect()->byResult($result, 'admin.comments.index')->go();
     }
 }

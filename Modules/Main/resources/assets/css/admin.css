@@ -2,19 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-
-@layer components{
+@layer base{
     h1{
         @apply font-bold lg:text-3xl md:text-2xl text-xl;
     }
     h2{
         @apply font-bold lg:text-2xl md:text-xl text-lg;
     }
-    p , .p , .paragraph{
-        @apply text-gray-900 dark:text-gray-200
+    h3{
+        @apply font-bold lg:text-xl text-lg;
+    }
+    p{
+        @apply text-gray-900 mb-3
+    }
+}
+
+@layer components{
+
+    .p , .paragraph{
+        @apply text-gray-900
     }
 
-    p , .paragraph{
+    .paragraph{
         @apply mb-3
     }
     .inner-container {
@@ -23,25 +32,36 @@
     a.header-link{
         @apply border border-slate-200 rounded shadow
     }
-    a.regular{
-        @apply text-blue-600 dark:text-blue-600 stroke-blue-600 fill-none
+    a.regular , .regular-link{
+        @apply text-blue-600 hover:text-blue-400
     }
     pre.pre-text{
-        @apply text-wrap font-sans
+        @apply text-wrap
+    }
+    .tkicon{
+        @apply fill-none
+    }
+    .xbox{
+        @apply p-6 rounded-2xl shadow-xl bg-white
+    }
+    .fieldset{
+        @apply border border-slate-200 rounded-lg p-3 mb-6
     }
 }
-input[type="number"], input[type="date"], input[type="localdate"], input[type="url"] , input[type="email"], input[name="slug"] {
+input[type="number"],input[type="phone"], input[type="date"], input[type="localdate"], input[type="url"] , input[type="email"], input[name="slug"] {
     direction: ltr;
 }
+
 .ts-control{
-    border: none!important;
-    padding: 0!important;
     background: none!important;
+    border-radius: 0.5rem!important;
+    border-color: rgb(226 232 240)!important;
 }
 .ts-control > div{
     background: #1e816a!important;
     color: #fff!important;
     border-radius: 4px;
+    padding: 0.25rem 0.5rem!important;
 }
 .tox-statusbar__right-container{
     display:none!important;

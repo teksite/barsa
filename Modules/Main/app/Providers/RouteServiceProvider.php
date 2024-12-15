@@ -8,6 +8,8 @@ use Nwidart\Modules\Facades\Module;
 
 class RouteServiceProvider extends ServiceProvider
 {
+    protected string $name = 'Main';
+
     /**
      * Called before routes are registered.
      *
@@ -16,6 +18,8 @@ class RouteServiceProvider extends ServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+
     }
 
     /**
@@ -23,142 +27,59 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function map(): void
     {
-        $this->mapApiRoutes();
-
-        $this->mapWebRoutes();
-    }
-
-    /**
-     * Define the "web" routes for the application.
-     *
-     * These routes all receive session state, CSRF protection, etc.
-     */
-    protected function mapWebRoutes(): void
-    {
-        Route::middleware('web')->group(module_path('Main', '/routes/web.php'));
-
-        $this->mapWebRoute();
-        $this->mapAuthWebRoute();
-        $this->mapAdminWebRoute();
-        $this->mapPanelWebRoute();
+        $this->mapClientRoutes();
+        $this->mapAuthRoutes();
+        $this->mapAdminRoutes();
+        $this->mapPanelRoute();
     }
 
 
-    protected function mapApiRoutes(): void
+    protected function mapAuthRoutes(): void
     {
-        Route::middleware('api')->prefix('api')->name('api.')->group(module_path('Main', '/routes/api.php'));
-        $this->mapAdminApiRoute();
+        $prefix = config('sitesetting.auth_prefix');
+        $this->mapping(path: '/routes/auth/web.php' ,prefix: $prefix.'/' , name: 'auth.',middleware: ['web']);
+        $this->mapping(path: '/routes/auth/ajax.php' ,prefix: '/ajax/'.$prefix.'/' , name: 'auth.ajax.',middleware: ['web']);
+        $this->mapping(path: '/routes/auth/api.php' ,prefix: '/api/'.$prefix.'/' , name: 'auth.api.',middleware: ['api']);
+
+    }
+    protected function mapAdminRoutes(): void
+    {
+        $prefix = config('sitesetting.admin_prefix');
+
+        $this->mapping(path: '/routes/admin/web.php' ,prefix: $prefix , name: 'admin.' ,middleware: ['web', 'auth','verified', 'can:admin','auth.session','doNotCacheResponse']);
+        $this->mapping(path: '/routes/admin/ajax.php' ,prefix: $prefix.'/ajax/' , name: 'admin.ajax.',middleware: ['web', 'auth','verified', 'can:admin','auth.session','doNotCacheResponse']);
+        $this->mapping(path: '/routes/admin/api.php' ,prefix: $prefix.'/api/' , name: 'admin.api.',middleware: ['api','doNotCacheResponse']);
+
+    }
+    protected function mapPanelRoute(): void
+    {
+        $prefix = config('sitesetting.panel_prefix');
+        $this->mapping(path: '/routes/panel/web.php' ,prefix: $prefix , name: 'panel.' ,middleware: ['web', 'auth','verified', 'can:client-panel' ,'auth.session' , 'doNotCacheResponse']);
+        $this->mapping(path: '/routes/panel/ajax.php' ,prefix: $prefix.'/ajax/' , name: 'panel.ajax.' ,middleware: ['web', 'auth','verified', 'can:client-panel' ,'auth.session']);
+        $this->mapping(path: '/routes/panel/api.php' ,prefix: $prefix.'/api/' , name: 'panel.api.');
+
+    }
+
+    protected function mapClientRoutes(): void
+    {
+        Route::middleware('web')->group(module_path($this->name, '/routes/web.php'));
+
+        //  $this->mapping(path: '/routes/web.php' ,prefix: '' , name: '' ,middleware: ['web',]);
+        $this->mapping(path: '/routes/ajax.php' ,prefix: 'ajax' , name: 'ajax.',middleware: ['web',]);
 
     }
 
 
-    protected function mapWebRoute(): void
+
+    private function mapping(string $path ,?string $prefix=null,?string $name=null, array $middleware =[]): void
     {
+
         foreach (Module::all() as $module){
             $modulePath=$module->getPath();
             $moduleName=$module->getName();
-            $ajaxRouteFile=$modulePath."/routes/ajax.php";
-            if(file_exists($ajaxRouteFile)){
-                Route::middleware(['web'])
-                    ->name('ajax.')
-                    ->prefix('ajax')
-                    ->group(module_path($moduleName, '/routes/ajax.php'));
-            }
-        }
-    }
-
-    protected function mapAuthWebRoute(): void
-    {
-        $authnPrefix = config('sitesetting.auth_prefix');
-        foreach (Module::all() as $module){
-            $modulePath=$module->getPath();
-            $moduleName=$module->getName();
-            $authRouteFile=$modulePath."/routes/auth/web.php";
-            if(file_exists($authRouteFile)){
-                Route::prefix($authnPrefix)
-                    ->middleware(['web'])
-                    ->name('auth.')
-                    ->group(module_path($moduleName, '/routes/auth/web.php'));
-            }
-
-            $authAjaxRouteFile=$modulePath."/routes/auth/ajax.php";
-            if(file_exists($authAjaxRouteFile)){
-                Route::prefix($authAjaxRouteFile.'/auth/ajax/')
-                    ->middleware(['web'])
-                    ->name('auth.ajax.')
-                    ->group(module_path($moduleName, '/routes/auth/ajax.php'));
-            }
-        }
-    }
-    protected function mapAdminWebRoute(): void
-    {
-        $adminPrefix = config('sitesetting.admin_prefix');
-        foreach (Module::all() as $module){
-            $modulePath=$module->getPath();
-            $moduleName=$module->getName();
-            $adminRouteFile=$modulePath."/routes/admin/web.php";
+            $adminRouteFile=$modulePath.$path;
             if(file_exists($adminRouteFile)){
-                Route::prefix($adminPrefix)
-                    ->middleware(['web', 'auth','verified', 'can:admin','auth.session'])
-                    ->name('admin.')
-                    ->group(module_path($moduleName, '/routes/admin/web.php'));
-            }
-
-            $ajaxAdminRouteFile=$modulePath."/routes/admin/ajax.php";
-            if(file_exists($ajaxAdminRouteFile)){
-                Route::prefix($adminPrefix.'/ajax/')
-                    ->middleware(['web', 'auth','verified', 'can:admin','auth.session'])
-                    ->name('admin.ajax.')
-                    ->group(module_path($moduleName, '/routes/admin/ajax.php'));
-            }
-        }
-    }
-
-    protected function mapPanelWebRoute(): void
-    {
-        $panelPrefix = config('sitesetting.panel_prefix');
-        foreach (Module::all() as $module){
-            $modulePath=$module->getPath();
-            $moduleName=$module->getName();
-            $panelRouteFile=$modulePath."/routes/panel/web.php";
-            if(file_exists($panelRouteFile)){
-                Route::prefix($panelPrefix)
-                    ->middleware(['web', 'auth','verified', 'can:client-panel' ,'auth.session'])
-                    ->name('panel.')
-                    ->group(module_path($moduleName, '/routes/panel/web.php'));
-            }
-
-            $panelAjaxRouteFile=$modulePath."/routes/panel/ajax.php";
-            if(file_exists($panelAjaxRouteFile)){
-                Route::prefix($panelPrefix.'/ajax/')
-                    ->middleware(['web', 'auth','verified', 'can:client-panel' ,'auth.session'])
-                    ->name('panel.ajax.')
-                    ->group(module_path($moduleName, '/routes/panel/ajax.php'));
-            }
-        }
-    }
-
-
-    protected function mapAdminApiRoute(): void
-    {
-        $adminPrefix = config('sitesetting.admin_prefix');
-        foreach (Module::all() as $module){
-            $modulePath=$module->getPath();
-            $moduleName=$module->getName();
-            $adminRouteFile=$modulePath."/routes/admin/api.php";
-            if(file_exists($adminRouteFile)){
-                Route::prefix('api/'.$adminPrefix)
-                    ->middleware(['api'])
-                    ->name('api.admin.')
-                    ->group(module_path($moduleName, '/routes/admin/api.php'));
-            }
-
-            $ajaxAdminRouteFile=$modulePath."/routes/admin/ajax.php";
-            if(file_exists($ajaxAdminRouteFile)){
-                Route::prefix($adminPrefix.'/ajax/')
-                    ->middleware(['web', 'auth','verified', 'can:admin','auth.session'])
-                    ->name('admin.ajax.')
-                    ->group(module_path($moduleName, '/routes/admin/ajax.php'));
+               Route::middleware($middleware)->prefix($prefix)->name($name)->group(module_path($moduleName, $path));
             }
         }
     }

@@ -3,20 +3,17 @@
 namespace Modules\System\Http\Controllers\Web\Admin\Solutions;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Modules\Main\Services\Facade\WebResponse;
-use Modules\System\Http\Controllers\Services\SolutionsServices;
-use Modules\System\Http\Requests\Admin\NewSolutionRequest;
-use Modules\System\Http\Requests\Admin\UpdateSolutionRequest;
+use Modules\System\Http\Logics\SolutionsLogic;
+use Modules\System\Http\Requests\Admin\SolutionRequest;
 use Modules\System\Models\Solution;
 
 class SolutionsController extends Controller implements HasMiddleware
 {
-    public function __construct(public SolutionsServices $services)
+    public function __construct(public SolutionsLogic $logic)
     {
 
     }
@@ -33,10 +30,10 @@ class SolutionsController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllSolutions();
+        $results = $this->logic->getAllSolutions();
         $solutions = $results->data;
 
-        $trash = $this->services->trashesCount();
+        $trash = $this->logic->trashesCount();
         $trashCount = $trash->data;
 
         return view('system::pages.admin.solutions.index', compact('solutions', 'trashCount'));
@@ -49,10 +46,10 @@ class SolutionsController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewSolutionRequest $request): RedirectResponse
+    public function store(SolutionRequest $request)
     {
-        $result = $this->services->registerSolution($request->validated());
-        return WebResponse::byResult($result, 'admin.solutions.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerSolution($request->validated());
+        return WebResponse::byResult($result, 'admin.solutions.edit')->params($result->data)->go();
     }
 
 
@@ -68,16 +65,16 @@ class SolutionsController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdateSolutionRequest $request, Solution $solution): RedirectResponse
+    public function update(SolutionRequest $request, Solution $solution)
     {
-        $result = $this->services->changeSolution($request->validated(), $solution);
-        return WebResponse::redirect()->byResult($result, 'admin.solutions.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changeSolution($request->validated(), $solution);
+        return WebResponse::redirect()->byResult($result, 'admin.solutions.edit')->params($solution)->go();
     }
 
 
     public function destroy(Solution $solution)
     {
-        $result = $this->services->destroySolution($solution);
+        $result = $this->logic->destroySolution($solution);
         return WebResponse::redirect()->byResult($result, 'admin.solutions.index')->go();
     }
 }

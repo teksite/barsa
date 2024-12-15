@@ -1,7 +1,5 @@
 {
-    "announcements": "اعالان‌ها",
+    "announcements": "اعلان‌ها",
     "announcement": "اعلان",
-    "pinned": "پین‌شده",
-    "ways": "راه‌ها",
-    "mark as read" : "علامت‌گذاری بعنوان خوانده‌شده"
+    "sending the email to all active mail in the newsletter": "ارسال ایمیل به تمام ایمیل‌های فعال در خبرنامه"
 }

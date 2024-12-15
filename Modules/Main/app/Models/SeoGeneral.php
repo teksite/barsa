@@ -7,7 +7,7 @@ use Modules\Main\Casts\JsonCast;
 
 class SeoGeneral extends Model
 {
-    protected $fillable=['title','value','stance'];
+    protected $fillable=['key','value','stance'];
 
     protected $casts = [
         'value'=>  JsonCast::class,

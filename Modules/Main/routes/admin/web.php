@@ -1,74 +1,63 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Main\Http\Controllers\Web\Admin\Appearance\IconsController;
-use Modules\Main\Http\Controllers\Web\Admin\Authorization\PermissionsController;
-use Modules\Main\Http\Controllers\Web\Admin\Authorization\RolesController;
-use Modules\Main\Http\Controllers\Web\Admin\Filemanager\FileManagerController;
-use Modules\Main\Http\Controllers\Web\Admin\MainController;
+use Modules\Main\Http\Controllers\Web\Admin\Appearances\FilesManagerController;
+use Modules\Main\Http\Controllers\Web\Admin\Appearances\IconsController;
+use Modules\Main\Http\Controllers\Web\Admin\Authorize\PermissionsController;
+use Modules\Main\Http\Controllers\Web\Admin\Authorize\RolesController;
+use Modules\Main\Http\Controllers\Web\Admin\DashboardController;
 use Modules\Main\Http\Controllers\Web\Admin\Seo\GeneralSeoController;
-use Modules\Main\Http\Controllers\Web\Admin\Seo\RobotDotTxtController;
+use Modules\Main\Http\Controllers\Web\Admin\Seo\OtherSeoController;
+use Modules\Main\Http\Controllers\Web\Admin\Seo\RoboTDotTxtController;
 use Modules\Main\Http\Controllers\Web\Admin\Seo\SitemapController;
+use Modules\Main\Http\Controllers\Web\Admin\Settings\BatchJobsController;
 use Modules\Main\Http\Controllers\Web\Admin\Settings\CachesController;
-use Modules\Main\Http\Controllers\Web\Admin\Settings\DatabaseBackupController;
-use Modules\Main\Http\Controllers\Web\Admin\Settings\HtAccessFileController;
 use Modules\Main\Http\Controllers\Web\Admin\Settings\InformationController;
-use Modules\Main\Http\Controllers\Web\Admin\Settings\ModulesController;
-use Modules\Main\Http\Controllers\Web\Admin\Settings\SettingsController;
+use Modules\Main\Http\Controllers\Web\Admin\Settings\LogsController;
+use Modules\Main\Http\Controllers\Web\Admin\Settings\JobsController;
 use Modules\Main\Http\Controllers\Web\Admin\Tags\TagsController;
 use Modules\Main\Http\Controllers\Web\Admin\Users\UsersController;
+use Illuminate\Support\Facades\Artisan;
 
 
-Route::get('/', [MainController::class, 'index'])->name('index');
+Route::get('/', [DashboardController::class, 'index'])->name('index');
 
-Route::resource('users', UsersController::class);
 
-Route::resource('tags', TagsController::class);
+Route::prefix('appearance')->name('appearance.')->middleware('can:admin')->group(function () {
+    Route::get('icon', [IconsController::class, 'index'])->name('icons.index');
+    Route::get('/file-manager', [FilesManagerController::class, 'index'])->name('file-manager.index');
 
-Route::prefix('appearance')->name('appearance.')->group(function () {
-    Route::get('/icons', [IconsController::class, 'index'])->name('icons.index');
-    Route::get('/file-manager', [FileManagerController::class, 'index'])->name('file-manager.index');
+
 });
-
-Route::prefix('settings')->name('settings.')->middleware('can:app-setting')->group(function () {
+Route::prefix('settings')->name('settings.')->middleware('can:setting-edit')->group(function () {
     Route::get('information', [InformationController::class, 'index'])->name('info');
 
-    Route::get('/', [SettingsController::class, 'edit'])->name('edit');
-    Route::patch('/', [SettingsController::class, 'update'])->name('update');
-    Route::post('/reset-site', [SettingsController::class, 'resetSite'])->name('resetSite');
+    Route::prefix('logs')->name('logs.')->group(function () {
+        Route::get('/', [LogsController::class, 'index'])->name('index');
+        Route::delete('/', [LogsController::class, 'clear'])->name('clear');
+    });
 
+    Route::prefix('batch-jobs')->name('batchjobs.')->group(function () {
+        Route::get('/', [BatchJobsController::class, 'index'])->name('index');
+        Route::patch('/retry/{id}', [BatchJobsController::class, 'retry'])->name('retry');
+        Route::delete('/cancel/{id}', [BatchJobsController::class, 'cancel'])->name('cancel');
+        Route::delete('/delete/{id}', [BatchJobsController::class, 'destroy'])->name('destroy');
+    });
     Route::prefix('caches')->name('caches.')->group(function () {
         Route::get('/', [CachesController::class, 'index'])->name('index');
-        Route::post('/', [CachesController::class, 'save'])->name('save');
+        Route::post('/', [CachesController::class, 'store'])->name('store');
         Route::delete('/', [CachesController::class, 'destroy'])->name('destroy');
     });
-
-    Route::prefix('backups')->name('backups.')->group(function () {
-        Route::get('/', [DatabaseBackupController::class, 'index'])->name('index');
-        Route::get('/export', [DatabaseBackupController::class, 'export'])->name('export');
-    });
-
 });
 
-Route::prefix('settings/modules')->name('modules.')->group(function () {
-    Route::get('/', [ModulesController::class, 'index'])->name('index');
-    Route::patch('/{module}/enable', [ModulesController::class, 'enable'])->name('enable');
-    Route::patch('/{module}/disable', [ModulesController::class, 'disable'])->name('disable');
-    Route::delete('/{module}/destroy', [ModulesController::class, 'delete'])->name('destroy');
-    Route::delete('/{module}/wipe', [ModulesController::class, 'wipe'])->name('wipe');
-
-});
-Route::prefix('settings/htaccess')->name('settings.htaccess.')->group(function () {
-    Route::get('/', [HtAccessFileController::class, 'edit'])->name('edit');
-    Route::patch('/', [HtAccessFileController::class, 'update'])->name('update');
-
-
-});
+Route::resource('users', UsersController::class);
 
 Route::prefix('authorization')->group(function () {
     Route::resource('roles', RolesController::class);
     Route::resource('permissions', PermissionsController::class);
 });
+
+Route::resource('tags', TagsController::class);
 
 Route::prefix('seo')->name('seo.')->group(function () {
     Route::prefix('robot_txt')->name('robot.')->group(function () {
@@ -80,6 +69,7 @@ Route::prefix('seo')->name('seo.')->group(function () {
         Route::get('/', [GeneralSeoController::class, 'edit'])->name('edit');
         Route::patch('/', [GeneralSeoController::class, 'update'])->name('update');
     });
+    Route::get('/others', [OtherSeoController::class, 'index'])->name('others.index');
 
     Route::prefix('sitemap')->name('sitemap.')->group(function () {
         Route::get('/', [SitemapController::class, 'index'])->name('index');
@@ -88,4 +78,7 @@ Route::prefix('seo')->name('seo.')->group(function () {
 
 
 });
+Route::get('/app-clear',function (){
+    $res=Artisan::call('app:clear');
 
+})->name('app-clear');

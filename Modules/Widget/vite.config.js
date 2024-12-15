@@ -12,7 +12,7 @@ export default defineConfig({
             publicDirectory: '../../public',
             buildDirectory: 'build-widget',
             input: [
-                __dirname + '/resources/assets/css/app.scss',
+                __dirname + '/resources/assets/sass/app.scss',
                 __dirname + '/resources/assets/js/app.js'
             ],
             refresh: true,
@@ -21,6 +21,6 @@ export default defineConfig({
 });
 
 //export const paths = [
-//    'Modules/Widget/resources/assets/css/app.scss',
+//    'Modules/Widget/resources/assets/sass/app.scss',
 //    'Modules/Widget/resources/assets/js/app.js',
 //];

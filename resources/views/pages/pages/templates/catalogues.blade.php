@@ -1,55 +1,57 @@
 <x-client-layout :seo="$seo">
-
-<x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
-
+    <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
     <main id="page-content" class="about-page">
-
-        <x-banner :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
-
-        <x-box class="!p-0 inner-container my-24 relative ">
-            <table class="border-collapse table-auto w-full text-sm p">
-                <thead class="border-b border-slate-200">
-                <tr>
-                    <th class="p-3">
-                        #
-                    </th>
-                    <th class="p-3">
-                        {{__('title')}}
-                    </th>
-                    <th class="p-3">
-                        {{__('download')}}
-                    </th>
-                </tr>
-                </thead>
-                 @foreach(\Modules\Catalog\Models\Catalog::all() as $catalogue)
-                        <tr class="transition-all hover:bg-gray-200 dark:hover:bg-blue-900 hover:shadow-lg">
+        <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
+        <div class="inner-container">
+            @if($page->body)
+                <div class="mt-6">
+                    {!! $page->body !!}
+                </div>
+            @endif
+            <x-box class="!p-0 my-24 relative">
+                <table class="border-collapse table-auto w-full text-sm p">
+                    <thead class="border-b border-slate-200">
+                    <tr>
+                        <th class="p-3">
+                            #
+                        </th>
+                        <th class="p-3">
+                            {{__('title')}}
+                        </th>
+                        <th class="p-3">
+                            {{__('file')}}
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody class="p">
+                    @foreach(\Modules\Catalog\Models\Catalog::all() as $catalog)
+                        <tr class="transition-all hover:bg-gray-200 hover:shadow-lg">
                             <td class="p-3">
-                                {{$loop->index + 1}}
+                                {{$loop->iteration}}
                             </td>
                             <td class="p-3">
-                                {{$catalogue->title}}
+                                {{$catalog->title}}
                             </td>
 
                             <td class="p-3">
                                 <div
                                     class="action-col">
-                                    <a href="{{$catalogue->file}}" download
-                                       title="{{__('download :title' ,['title'=>$catalogue->title])}}" class="regular">
-                                        <i class="tkicon download stroke-current fill-none" icon-class="inline"></i>
+                                    <a href="{{$catalog->file}}" download
+                                       title="{{__('download :title' ,['title'=>$catalog->title])}}" class="link-secondary">
+                                        <i class="tkicon stroke-current fill-none" data-icon="download"></i>
                                     </a>
                                 </div>
                             </td>
                         </tr>
                     @endforeach
+                    </tbody>
 
 
-            </table>
-            <i class="tkicon circle-texture fill-gray-300  absolute -z-10 -start-6 -top-8" view-box="0 0 67 67"
-               size="67"></i>
-            <i class="tkicon circle-texture fill-gray-300  absolute -z-10 -end-6 -bottom-8" view-box="0 0 67 67"
-               size="67"></i>
-        </x-box>
-
+                </table>
+                <i class="tkicon fill-gray-200 stroke-gray-200 stroke-1 absolute -z-10 -start-6 -top-8" data-icon="circle-texture" size="60"></i>
+                <i class="tkicon fill-gray-200 stroke-gray-200 stroke-1 absolute -z-10 -end-6 -bottom-8" data-icon="circle-texture" size="60"></i>
+            </x-box>
+        </div>
     </main>
 
 

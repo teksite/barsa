@@ -11,8 +11,9 @@ class ClientLayout extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct( public $seo = null)
+    public function __construct(public ?string $seo = null)
     {
+        //
     }
 
     /**

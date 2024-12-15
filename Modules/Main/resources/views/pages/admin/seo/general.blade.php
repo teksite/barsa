@@ -1,11 +1,10 @@
-<x-main::admin-editor-layout method="PATCH">
-    @section('header-description' , __("in this window you can edit the :title", ['title'=>__('seo of the site')]))
+<x-main::admin-editor-layout  method="PATCH">
+    @section('header-description',__('in this window you can see change details of seo'))
     @section('formRoute',route('admin.seo.general.update'))
-
     @section('hero-start-section')
-        <x-main::link-header :title="__('general seo')" href="{{route('admin.seo.general.edit')}}?type=seo_general"/>
-        <x-main::link-header :title="__('local business seo')" href="{{route('admin.seo.general.edit')}}?type=seo_localBusiness"/>
-        <x-main::link-header :title="__('organization seo')" href="{{route('admin.seo.general.edit')}}?type=seo_organization"/>
+        <x-main::link.header :title="__('general')" href="{{route('admin.seo.general.edit')}}?type=seo_general"/>
+        <x-main::link.header :title="__('local business')" href="{{route('admin.seo.general.edit')}}?type=seo_localBusiness"/>
+        <x-main::link.header :title="__('organization')" href="{{route('admin.seo.general.edit')}}?type=seo_organization"/>
     @endsection
     @section('main')
 

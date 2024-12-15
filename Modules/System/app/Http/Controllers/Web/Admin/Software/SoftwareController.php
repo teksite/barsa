@@ -3,21 +3,18 @@
 namespace Modules\System\Http\Controllers\Web\Admin\Software;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Modules\Main\Services\Facade\WebResponse;
-use Modules\System\Http\Controllers\Services\SoftwareServices;
-use Modules\System\Http\Requests\Admin\NewSoftwareRequest;
-use Modules\System\Http\Requests\Admin\UpdateSoftwareRequest;
+use Modules\System\Http\Logics\SoftwareLogic;
+use Modules\System\Http\Requests\Admin\SoftwareRequest;
 use Modules\System\Models\Software;
 use Modules\System\Models\Solution;
 
 class SoftwareController extends Controller implements HasMiddleware
 {
-    public function __construct(public SoftwareServices $services)
+    public function __construct(public SoftwareLogic $logic)
     {
 
     }
@@ -31,13 +28,13 @@ class SoftwareController extends Controller implements HasMiddleware
     }
     public function index(Solution $solution)
     {
-        $results = $this->services->getAllSoftware($solution);
-        $software = $results->data;
+        $results = $this->logic->getAllSoftware($solution);
+        $softwares = $results->data;
 
-        $trash = $this->services->trashesCount();
+        $trash = $this->logic->trashesCount();
         $trashCount = $trash->data;
 
-        return view('system::pages.admin.software.index', compact('software','solution','trashCount'));
+        return view('system::pages.admin.software.index', compact('softwares','solution','trashCount'));
     }
 
 
@@ -47,10 +44,10 @@ class SoftwareController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewSoftwareRequest $request ,Solution $solution)
+    public function store(SoftwareRequest $request ,Solution $solution)
     {
-        $result = $this->services->registerSoftware($request->validated() ,$solution);
-        return WebResponse::redirect()->byResult($result, 'admin.solutions.software.edit')->routeParams([$solution ,$result->data])->go();
+        $result = $this->logic->registerSoftware($request->validated() ,$solution);
+        return WebResponse::redirect()->byResult($result, 'admin.solutions.software.edit')->params([$solution ,$result->data])->go();
 
     }
 
@@ -67,16 +64,16 @@ class SoftwareController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdateSoftwareRequest $request, Solution $solution ,Software $software): RedirectResponse
+    public function update(SoftwareRequest $request, Solution $solution ,Software $software)
     {
-        $result = $this->services->changeSoftware($request->validated(), $software);
-        return WebResponse::byResult($result, 'admin.solutions.software.edit')->routeParams([$solution ,$software])->go();
+        $result = $this->logic->changeSoftware($request->validated(), $software);
+        return WebResponse::byResult($result, 'admin.solutions.software.edit')->params([$solution ,$software])->go();
     }
 
 
     public function destroy(Solution $solution ,Software $software)
     {
-        $result = $this->services->destroySoftware($software);
-        return WebResponse::redirect()->byResult($result, 'admin.solutions.software.index')->routeParams($solution)->go();
+        $result = $this->logic->destroySoftware($software);
+        return WebResponse::redirect()->byResult($result, 'admin.solutions.software.index')->params($solution)->go();
     }
 }

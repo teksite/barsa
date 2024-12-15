@@ -3,20 +3,17 @@
 namespace Modules\Blog\Http\Controllers\Web\Admin\Posts;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Blog\Http\Controllers\Services\PostsServices;
-use Modules\Blog\Http\Requests\Admin\NewPostRequest;
-use Modules\Blog\Http\Requests\Admin\UpdatePostRequest;
+use Modules\Blog\Http\Logics\PostsLogic;
+use Modules\Blog\Http\Requests\Admin\PostRequest;
 use Modules\Blog\Models\Post;
 use Modules\Main\Services\Facade\WebResponse;
 
 class PostsController extends Controller implements HasMiddleware
 {
-    public function __construct(public PostsServices $services)
+    public function __construct(public PostsLogic $logic)
     {
 
     }
@@ -33,11 +30,9 @@ class PostsController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllPosts();
-        $posts = $results->data;
+        $posts = $this->logic->getAllPosts()->data;
 
-        $trash = $this->services->trashesCount();
-        $trashCount = $trash->data;
+        $trashCount = $this->logic->trashesCount()->data;
 
         return view('blog::pages.admin.posts.index', compact('posts', 'trashCount'));
     }
@@ -49,10 +44,10 @@ class PostsController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewPostRequest $request): RedirectResponse
+    public function store(PostRequest $request)
     {
-        $result = $this->services->registerPost($request->validated());
-        return WebResponse::byResult($result, 'admin.posts.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerPost($request->validated());
+        return WebResponse::byResult($result, 'admin.blog.posts.edit')->params($result->data)->go();
     }
 
 
@@ -68,16 +63,16 @@ class PostsController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdatePostRequest $request, Post $post): RedirectResponse
+    public function update(PostRequest $request, Post $post)
     {
-        $result = $this->services->changePost($request->validated(), $post);
-        return WebResponse::redirect()->byResult($result, 'admin.posts.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changePost($request->validated(), $post);
+        return WebResponse::redirect()->byResult($result, 'admin.blog.posts.edit')->params($post)->go();
     }
 
 
     public function destroy(Post $post)
     {
-        $result = $this->services->destroyPost($post);
-        return WebResponse::redirect()->byResult($result, 'admin.posts.index')->go();
+        $result = $this->logic->destroyPost($post);
+        return WebResponse::redirect()->byResult($result, 'admin.blog.posts.index')->go();
     }
 }

@@ -7,7 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Modules\Main\Action\ServiceResult;
 
-class apiResponse
+class ApiResponse
 {
     private array $message = [];
     private int $statusCode = 200;

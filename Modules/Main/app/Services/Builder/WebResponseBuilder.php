@@ -21,49 +21,64 @@ class WebResponseBuilder
     {
         return $this;
     }
-    public function replyMessage(string $message): static
+    public function message(string $message): static
     {
         $this->webResponse->setReplyMessage($message);
         return $this;
     }
 
-    public function replyTitle(string $title): static
+    public function title(string $title): static
     {
         $this->webResponse->setReplyTitle($title);
         return $this;
     }
 
 
-    public function replyType(string $type): static
+    public function type(string $type): static
     {
         $this->webResponse->setReplyType($type);
         return $this;
 
     }
 
-    public function setData(mixed $data): static
+    public function data(mixed $data): static
     {
         $this->webResponse->setData($data);
         return $this;
     }
 
-    public function toRoute(string|Closure $route)
+    public function route(string|Closure|null $route)
     {
         $this->webResponse->setRoute($route);
         return $this;
     }
-
-    public function byResult(Collection | ServiceResult $result ,$successRoute = null , $failedRoute = null ,  $successMessage = null , ?string $failedMessage = null): static
+    public function successRoute(string|Closure $route)
     {
-        $this->webResponse->setResult($result , $successRoute , $failedRoute , $successMessage , $failedMessage);
+        $this->webResponse->setSuccessRoute($route);
         return $this;
     }
-
-
-    public function routeParams(mixed $params ): static
+    public function failedRoute(string|Closure $route)
+    {
+        $this->webResponse->setFailedRoute($route);
+        return $this;
+    }
+    public function params(mixed $params ): static
     {
         $this->webResponse->setRouteParams($params);
         return $this;
+    }
+
+    public function byResult(Collection | ServiceResult $result,string $successRoute = null , $failedRoute = null ,mixed $params=null): static
+    {
+        if($result->result){
+        $this->message(__('message.admin_success_message'))->type('success')->data($result)->route($successRoute)->params($params);
+
+        }else{
+            $this->message(__('message.admin_failed_message'))->type('error')->data($result)->route($failedRoute)->params($params);
+        }
+        return $this;
+
+
     }
 
     public function go(){

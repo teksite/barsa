@@ -1,10 +1,10 @@
-import './main-bootstrap.js'
-import Swal from "sweetalert2";
+import './bootstrap.js';
+import iconSetter, {iconList} from "./icon.js";
 import TomSelect from "tom-select";
 import 'tom-select/dist/css/tom-select.css';
-import iconList from "./icon.js";
-
-
+import Swal from "sweetalert2";
+import trans from "./lang.js"
+import {debounce} from "./utilities.js";
 
 
 //     Slug maker and Changer     //
@@ -52,33 +52,31 @@ if (slugEl.length > 0) {
 }
 
 
-//     DELETE BUTTON CONFIRMATION     //
-let deleteItemBtnEls = document.querySelectorAll('.delete-item-btn');
-if (deleteItemBtnEls.length) {
-    deleteItemBtnEls.forEach(deleteItemBtnEl => {
-        deleteItemBtnEl.addEventListener('click', event => {
-            event.preventDefault();
-
-            let targetId = deleteItemBtnEl.getAttribute('target')
+const deleteItemButtons = document.querySelectorAll('.delete-item-btn');
+if (deleteItemButtons.length) {
+    deleteItemButtons.forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            let targetId = btn.getAttribute('data-target')
             let target = document.getElementById(targetId);
-            let targetLi = target.closest('tr') ?? target.closest('li') ?? target;
-            if(!!targetLi){
-                targetLi.style.transition = "all 0.3s linear";
-                targetLi.style.opacity = "0.2";
+            let targetWrapper = target?.closest('tr') ?? target?.closest('li') ?? target;
+            if (!!targetWrapper) {
+                targetWrapper.style.transition = "all 0.3s linear";
+                targetWrapper.style.opacity = "0.2";
             }
             Swal.fire({
                 icon: 'warning',
-                title: 'حذف',
-                text: 'از حذف این مورد مطمن هستید؟',
+                title: trans('delete'),
+                text: trans("are sure to delete this item?"),
                 showCancelButton: true,
-                cancelButtonText: 'کنسل',
-                confirmButtonText: 'بله',
+                cancelButtonText: trans('cansel'),
+                confirmButtonText: trans('yes'),
             }).then((result) => {
                 if (result.isConfirmed) {
                     target.submit();
                 } else {
-                    if(!!targetLi){
-                        targetLi.removeAttribute('style');
+                    if (!!targetWrapper) {
+                        targetWrapper.removeAttribute('style');
                     }
                 }
             })
@@ -87,32 +85,29 @@ if (deleteItemBtnEls.length) {
     })
 }
 
-
-//     DELETE BUTTON CONFIRMATION     //
-let deleteItems = document.querySelectorAll('.deleteItemBtn');
-if (deleteItems.length) {
-    deleteItems.forEach(deleteItem => {
-        deleteItem.addEventListener('click', event => {
-            event.preventDefault();
-
-            let targetId = deleteItem.getAttribute('target')
+const deleteRowButtons = document.querySelectorAll('.deleteItemBtn');
+if (deleteRowButtons.length) {
+    deleteRowButtons.forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            let targetId = btn.getAttribute('data-target')
             let target = document.getElementById(targetId);
-            if(!!target){
+            if (!!target) {
                 target.style.transition = "all 0.3s linear";
                 target.style.opacity = "0.2";
             }
             Swal.fire({
                 icon: 'warning',
-                title: 'حذف',
-                text: 'از حذف این مورد مطمن هستید؟',
+                title: trans('delete'),
+                text: trans("are sure to delete this item?"),
                 showCancelButton: true,
-                cancelButtonText: 'کنسل',
-                confirmButtonText: 'بله',
+                cancelButtonText: trans('cansel'),
+                confirmButtonText: trans('yes'),
             }).then((result) => {
                 if (result.isConfirmed) {
                     target.remove();
                 } else {
-                    if(!!target){
+                    if (!!target) {
                         target.removeAttribute('style');
                     }
                 }
@@ -122,84 +117,54 @@ if (deleteItems.length) {
     })
 }
 
-
-
 //     Icons Page     //
-let IconListEl = document.querySelector('#iconList')
-if (!!IconListEl) {
+let IconListEl = document.querySelector('#iconList');
+if (IconListEl) {
+    // Use a document fragment to minimize reflows and repaints
+    let fragment = document.createDocumentFragment();
 
-    for (const [key, value] of Object.entries(iconList).sort()) {
+    const sortedIconList = Object.entries(iconList).sort();
+
+    sortedIconList.forEach(([key, value]) => {
+        // Create section element
         let newIconItem = document.createElement('section');
-        newIconItem.classList.add('rounded-lg', 'border', 'border-slate-200' ,  'bg-white' ,'dark:bg-slate-800' ,'box-item');
+        newIconItem.classList.add('xbox', 'box-item');
 
-        let iconEl= `<i class="tkicon ${key} fill-none stroke-gray-700 dark:stroke-gray-200"></i>`;
-        console.log(key)
-        newIconItem.innerHTML =
-            `<div class="flex flex-col justify-between items-center gap-3 p-3">
-${iconEl}
-<button role="button" class="rounded border border-slate-200 px-3 py-1 text-gray-700 dark:text-gray-200">
-${key}
-</button>
-</div>`
-        IconListEl.insertAdjacentElement('beforeend', newIconItem)
-    }
+        // Create div for the icon and button
+        let containerDiv = document.createElement('div');
+        containerDiv.classList.add('flex', 'flex-col', 'justify-between', 'items-center', 'gap-3', 'p-3');
 
-}
+        // Create icon element
+        let iconEl = document.createElement('i');
+        iconEl.classList.add('tkicon', key, 'fill-none', 'stroke-gray-700');
+        iconEl.setAttribute('data-icon', key);
 
+        // Create button element
+        let buttonEl = document.createElement('button');
+        buttonEl.setAttribute('role', 'button');
+        buttonEl.classList.add('rounded', 'border', 'border-slate-200', 'px-3', 'py-1', 'text-gray-700');
+        buttonEl.textContent = key;
 
-//     Related Users     //
-if(document.querySelectorAll('.related_user').length){
-    new TomSelect('.related_user', {
-        valueField: 'id',
-        labelField: 'name',
-        searchField: 'name',
-        // fetch remote data
-        load: function (query, callback) {
+        // Append icon and button to container
+        containerDiv.appendChild(iconEl);
+        containerDiv.appendChild(buttonEl);
 
-            let url = '/tkadmin/ajax/users/get';
-            fetch(url, {
-                method: 'post',
-                headers: {
-                    'X-CSRF-TOKEN': document.head.querySelector('meta[name="csrf-token"]').content,
-                    'content-type': 'application/json'
-                },
-                body: JSON.stringify({'title': query})
-            })
-                .then(response => response.json())
-                .then(json => {
-                    console.log(json.data)
-                    callback(json.data);
-                }).catch(() => {
-                callback();
-            });
+        // Append container to section
+        newIconItem.appendChild(containerDiv);
 
-        },
-        // custom rendering functions for options and items
-        render: {
-            option: function (item, escape) {
-                console.log(item, escape);
-                return `<div class="py-2 flex">
-                    	  <div class="mb-1">
-                    		<span class="h5">
-             					${escape(item.name)}
-                    		</span>
-                    	  </div>
-                    	</div>`;
-            }
-        },
+        // Append section to the fragment
+        fragment.appendChild(newIconItem);
     });
 
+    // Insert fragment into the DOM in a single operation
+    IconListEl.appendChild(fragment);
 }
 
-
 //     GENERAL SELECT BOX     //
-if(document.querySelectorAll('.select-box').length) {
-    document.querySelectorAll('.select-box').forEach(el=> {
-        let createAttr = el.getAttribute('creation');
-        let create=false;
-        if(!!createAttr && createAttr==='true'){
-            create=true;
-        }
+if (document.querySelectorAll('.select-box').length) {
+    document.querySelectorAll('.select-box').forEach(el => {
+        let create = el.getAttribute('data-creation') ?? false;
+
         let settings = {
             create: create,
             sortField: {
@@ -212,8 +177,7 @@ if(document.querySelectorAll('.select-box').length) {
 }
 
 
-
-//     SEO PAGE SETTING     //
+//        Seo Section        //
 let SeoTypeSelector = document.getElementById('seo_type');
 const SchemaDetailsSec = document.getElementById('schemaDetails');
 if (!!SeoTypeSelector) {
@@ -258,58 +222,150 @@ function getSchema(seoType = 'WebPage', instance = null, id = null) {
     }
 }
 
-let metaTitleIndicator =document.getElementById('metaTitleIndicator'),
-    seoTitle =document.getElementById('seoTitle');
-if(metaTitleIndicator && seoTitle){
-    let minLength = 50;
-    let MaxLength = 60;
-    let titleLength = seoTitle.value.length;
+// Seo meta Detector
+class MetaDetector {
+    constructor(selector, min, max) {
+        this.metaDetector = document.querySelector(selector);
+        this.min = min;
+        this.max = max;
 
-    metaTitleIndicator.innerText = titleLength + "/(50-60)"
+        if (this.metaDetector) {
+            const targetId = this.metaDetector.getAttribute('data-target');
+            this.inputEl = document.getElementById(targetId);
 
-    seoTitle.addEventListener('input',e=>{
-        titleLength = seoTitle.value.length;
-        metaTitleIndicator.innerText = titleLength + "/(50-60)"
+            if (this.inputEl) {
+                this.updateMetaDetector();
 
-        if(titleLength < minLength){
-            metaTitleIndicator.classList.add('bg-gray-700')
-            metaTitleIndicator.classList.remove('bg-red-700' ,'bg-green-700')
-        }else if(titleLength > MaxLength){
-            metaTitleIndicator.classList.add('bg-red-700')
-            metaTitleIndicator.classList.remove('bg-gray-700' ,'bg-green-700')
-        }else {
-            metaTitleIndicator.classList.add('bg-green-700')
-            metaTitleIndicator.classList.remove('bg-gray-700' ,'bg-red-700')
+                this.inputEl.addEventListener('input', this.debounce(this.updateMetaDetector, 100));
+            }
         }
-    })
+    }
+
+    // Function to update the metaDetector text and background color
+    updateMetaDetector() {
+        const valueLength = this.inputEl.value.length;
+        this.metaDetector.innerText = `${valueLength} / (${this.min} - ${this.max})`;
+
+        if (valueLength < this.min) {
+            this.updateClasses('bg-gray-700', ['bg-red-700', 'bg-green-700']);
+        } else if (valueLength > this.max) {
+            this.updateClasses('bg-red-700', ['bg-gray-700', 'bg-green-700']);
+        } else {
+            this.updateClasses('bg-green-700', ['bg-gray-700', 'bg-red-700']);
+        }
+    }
+
+    updateClasses(addClass, removeClasses) {
+        this.metaDetector.classList.add(addClass);
+        removeClasses.forEach(removeClass => this.metaDetector.classList.remove(removeClass));
+    }
+
+    debounce(func, delay) {
+        let timeout;
+        return (...args) => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), delay);
+        };
+    }
+}
+
+new MetaDetector('#metaTitleIndicator', 50, 60);
+new MetaDetector('#metaDescriptionIndicator', 150, 165);
+
+
+// Ajax users //
+if (document.querySelector('#relative_users')) {
+    let relativeCourses = new TomSelect('#relative_users', {
+        valueField: 'id',
+        labelField: 'name',
+        searchField: 'name',
+        // fetch remote data with debounced load function
+        load: debounce(function (query, callback) {
+            const url = '/tkadmin/ajax/users/get';
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.head.querySelector('meta[name="csrf-token"]').content,
+                    'content-type': 'application/json'
+                },
+                body: JSON.stringify({'title': query})
+            })
+                .then(response => response.json())
+                .then(json => {
+                    callback(json.data);
+                }).catch(() => {
+                callback();
+            });
+        }, 300), // Add debounce delay (e.g., 300ms)
+        // custom rendering functions for options and items
+        render: {
+            option: function (item, escape) {
+                return `<div class="py-2 flex">
+ <div class="mb-1"><span class="p font-bold text-sm">${escape(item.title)}</span></div>
+ </div>`;
+            }
+        },
+    });
 }
 
 
-let metaDescriptionIndicator =document.getElementById('metaDescriptionIndicator'),
-    seoDescription =document.getElementById('seoDescription');
-if(metaDescriptionIndicator && seoDescription){
-    let minLength = 150;
-    let MaxLength = 160;
-    let titleLength = seoDescription.value.length;
-    metaDescriptionIndicator.innerText = titleLength + "/(150-160)"
+// General Ajax //
+// selecting relative courses and episodes
+let ajaxEls = document.querySelectorAll('.get-by-ajax');
+if (ajaxEls.length) {
+    let tomSelectInstances = {};
+    ajaxEls.forEach(ajaxEl => {
 
+        const id = ajaxEl.id;
+        const valueField = ajaxEl.getAttribute('data-value-field') ?? 'id';
+        const labelField = ajaxEl.getAttribute('data-label-field') ?? 'title';
+        const searchField = ajaxEl.getAttribute('data-search-field') ?? 'title';
+        const url = ajaxEl.getAttribute('data-url');
 
-    seoDescription.addEventListener('input',e=>{
+        tomSelectInstances[id] = new TomSelect(`#${id}`, {
+            valueField: valueField,
+            labelField: labelField,
+            searchField: searchField,
 
-        titleLength = seoDescription.value.length;
+            load: debounce(function (query, callback) {
+                // Check if query length is greater than 3
+                if (query.length >= 3) {
+                    // Proceed to fetch data and show loader
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.head.querySelector('meta[name="csrf-token"]').content,
+                            'content-type': 'application/json'
+                        },
+                        body: JSON.stringify({'title': query})
+                    })
+                        .then(response => response.json())
+                        .then(json => {
+                            callback(json.data);
+                        })
+                        .catch(() => {
+                            callback();
+                        });
+                } else {
+                    callback();
+                }
+            }, 300),
+            onType: function (str) {
+                if (str.length <= 3) {
+                }
+            },
+            render: {
+                option: function (item, escape) {
+                    return `<div class="py-2 flex mb-1"><span class="p font-bold text-sm">${escape(item?.title ?? item?.name)}</span></div>`;
+                }
+            },
 
-        metaDescriptionIndicator.innerText = titleLength + "/(150-160)"
-
-        if(titleLength < minLength){
-            metaDescriptionIndicator.classList.add('bg-gray-700')
-            metaDescriptionIndicator.classList.remove('bg-red-700' ,'bg-green-700')
-        }else if(titleLength > MaxLength){
-            metaDescriptionIndicator.classList.add('bg-red-700')
-            metaDescriptionIndicator.classList.remove('bg-gray-700' ,'bg-green-700')
-        }else {
-            metaDescriptionIndicator.classList.add('bg-green-700')
-            metaDescriptionIndicator.classList.remove('bg-gray-700' ,'bg-red-700')
-        }
-    })
+        });
+    });
 }
 
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    iconSetter();
+});

@@ -5,7 +5,7 @@ namespace Modules\Main\Http\Requests\Panel;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\Rule;
-use Modules\Main\Http\Requests\ApiRequest;
+use Modules\Main\Action\ApiRequest;
 
 class UploadApiAvatarRequest extends ApiRequest
 {

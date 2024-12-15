@@ -8,12 +8,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Certificate\Http\Controllers\Services\CertificatesServices;
+use Modules\Certificate\Http\Logics\CertificatesLogic;
 use Modules\Main\Services\Facade\WebResponse;
 
 class CertificatesTrashController extends Controller implements HasMiddleware
 {
-    public function __construct(public CertificatesServices $services)
+    public function __construct(public CertificatesLogic $services)
     {
 
     }
@@ -67,6 +67,8 @@ class CertificatesTrashController extends Controller implements HasMiddleware
         $result = $this->services->deleteAll();
         return WebResponse::byResult($result, 'admin.certificates.index')->go();
     }
+
+
 
 
 

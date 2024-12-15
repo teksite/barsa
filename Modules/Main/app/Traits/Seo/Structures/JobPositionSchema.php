@@ -44,7 +44,7 @@ trait JobPositionSchema
                 ->validThrough($jobPosition['validThrough'] ?? now())
                 ->datePosted($jobPosition['datePosted'] ?? now()->addMonths(3))
                 ->employmentType($jobPosition['type'] ?? 'full-type')
-                ->hiringOrganization($companyType->name($jobPosition['companyTitle'] ?? config('app.name')))
+                ->hiringOrganization($companyType->name($jobPosition['companyTitle'] ?? __(config('app.name'))))
                 ->baseSalary((new MonetaryAmount())
                     ->currency('Rial')
                     ->value((new QuantitativeValue())->unitText($jobPosition['unit'])->value($jobPosition['salary']))

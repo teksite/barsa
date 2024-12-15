@@ -1,40 +1,24 @@
 {
     "employments": "استخدامی‌ها",
     "employment": "استخدامی",
-
     "job opportunities": "فرصت‌های شغلی",
     "job opportunity": "فرصت شغلی",
     "opportunities": "فرصت‌ها",
     "opportunity": "فرصت",
-
-    "conditions": "شرایط",
-    "condition": "شرط",
-    "your request has been submitted successfully": "درخواست شما با موفقیت ثبت شد",
-
     "job demands": "درخواست‌های شغلی",
     "job demand": "درخواست شغلی",
-    "demands": "درخواست‌ها",
-    "demand": "درخواست",
-
-    "results": "نتیجه‌ها",
-    "result": "نتیجه",
-
     "send your resume": "رزومه خود را ارسال کنید",
     "available job opportunities": "فرصت‌های شغلی دردسترس",
-
-    "accepted": "پذیرفته شده",
-    "rejected": "رد شده ",
     "the file is deleted or is not uploaded": "فایل حذف شده‌است یا آپلود نشده است",
     "the resume is deleted or is not uploaded": "رزومه حذف شده‌است یا آپلود نشده است",
     "resume": "رزومه",
-    "requirements": "نیازمندی‌ها",
-    "requirement": "نیازمندی",
-    "advantages": "برتری‌ها",
-    "advantage": "برتری",
-    "item": "آیتم",
     "upload your resume": "رزومه خود را آپلود کنید",
-
-    "a new occupation demand is submitted": "یک تقاضای شغلی جدید ثبت شده است",
-    "a new occupation demand is submitted based on requirements of :title": "یک تقاضای شغلی جدید بر اساس :title ثبت شده است",
-    "details": "جزپیات"
+    "this opportunity is not active": "این فرصت فعال نیست",
+    "these skills are required": "این مهارت‌ها الزامی هستند",
+    "these skills are consider as advantages": "این مهارت‌ها مزیت محسوب مش‌شوند",
+    "employment in :title": "استخدامی در :title",
+    "active opportunities": "فرصت‌های فعال",
+    "a new demand of job opportunity is submitted": "یک درخواست فرصت کاری جدید ثبت شده است",
+    "a new demand of job opportunity (:title) is submitted,": "یک درخواست جدید کاری (:title) ثبت شده است",
+    "please check it and inform the job applicant about the demand": "لطفا ان را چک کنید و متقاضی کار را از نتیجه آن آگاه سازید"
 }

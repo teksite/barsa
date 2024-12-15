@@ -5,16 +5,13 @@
             @if(!request()->status)
                 {{__('all :title',['title'=>__('comments')])}}
             @elseif(request()->status =='seen')
-                {{__('seen :title',['title'=>__('comments')])}}
+                {{__('confirmed :title',['title'=>__('comments')])}}
             @elseif(request()->status)
-                {{__('unseen :title',['title'=>__('comments')])}}
-
+                {{__('pending :title',['title'=>__('comments')])}}
             @endif
         </h2>
     @endsection
-    @section('hero-end')
-        @include('announcement::layouts.panel.partials.announcement-menu')
-    @endsection
+
     @section('main')
         @if($comments->count())
             <ul class="gap-6 mb-6 grid lg:grid-cols-2">
@@ -26,23 +23,22 @@
                                     <span class="text-sm">{{__('page')}} :</span>
                                     <span class="font-bold">{{$comment->model->title}}</span>
                                     <span class="invisible group-hover:visible">
-                                        <x-main::link-show :route="$comment->model->path()"
-                                                           title="{{$comment->model->title}}"/>
+                                        <x-main::link.show :route="$comment->model->path()" title="{{$comment->model->title}}"/>
                                     </span>
                                 </div>
                                 <div>
                                     <div class="flex gap-3 items-center justify-end invisible group-hover:visible">
 
-                                        @if (now() < \Carbon\Carbon::parse($comment->created_at)->addMinutes(config('comment.edit_until')) && !$comment->confirmed)
+                                        @if (now() < \Carbon\Carbon::parse($comment->created_at)->addMinutes(config('sitesetting.comment_edit_until',120)) && !$comment->confirmed)
 
                                             @can('client-comment-edit')
-                                                <x-main::link-edit :route="route('panel.comments.edit' , $comment)"  title="{{__('comment')}}"/>
+                                                <x-main::link.edit :route="route('panel.comments.edit' , $comment)"  title="{{__('comment')}}"/>
                                             @endcan
                                         @endif
 
-                                        @if (now() < \Carbon\Carbon::parse($comment->created_at)->addMinutes(config('comment.delete_until')) && !$comment->confirmed)
+                                        @if (now() < \Carbon\Carbon::parse($comment->created_at)->addMinutes(config('sitesetting.comment_delete_until',120)) && !$comment->confirmed)
                                             @can('client-comment-delete')
-                                            <x-main::link-delete :route="route('panel.comments.destroy',$comment)" title="{{__('comment')}}"/>
+                                            <x-main::link.delete :route="route('panel.comments.destroy',$comment)" title="{{__('comment')}}"/>
                                             @endcan
                                             @endif
                                     </div>
@@ -60,7 +56,7 @@
                                 </div>
                                 <div class="flex items-center gap-1 pt-1 text-xs">
                                     <span>{{__('created at')}}:</span>
-                                    <span>{{dateAdapter($comment->created_at)}}</span>
+                                    <span dir="ltr">{{dateAdapter($comment->created_at)}}</span>
                                 </div>
                             </div>
 

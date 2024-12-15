@@ -15,7 +15,9 @@ return [
                     'title_column' => 'title',
                 ],
                 'priority' => 0.6,
-                'changeFrequently_column' => 'updated_at'
+                'changeFrequently_column' => 'updated_at',
+                'changeFrequently' => 'yearly'
+
 
             ],
             'bulk' => [

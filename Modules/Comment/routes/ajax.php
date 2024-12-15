@@ -1,5 +1,6 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
 use Modules\Comment\Http\Controllers\Ajax\Client\Comments\CommentsController;
 

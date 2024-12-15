@@ -12,8 +12,8 @@ trait SiteTypeSchema
 {
     public function siteTypeSchema()
     {
-        $business = SeoGeneral::query()->firstWhere('title', 'seo_localBusiness');
-        $organ = SeoGeneral::query()->firstWhere('title', 'seo_organization');
+        $business = SeoGeneral::query()->firstWhere('key', 'seo_localBusiness');
+        $organ = SeoGeneral::query()->firstWhere('key', 'seo_organization');
 
         if ($business->stance == 'on') {
             return $this->businessSchema($business->value);
@@ -42,7 +42,7 @@ trait SiteTypeSchema
             }
         }
         return (new Schema())::localBusiness()
-            ->name($data['name'] ?? config('app.name'))
+            ->name($data['name'] ??__( config('app.name')))
             ->url(config('app.url'))
             ->identifier($data['id'])
             ->image($data['image'])
@@ -72,7 +72,7 @@ trait SiteTypeSchema
             }
         }
         return (new Schema())::organization()
-            ->name($data['name'] ?? config('app.name'))
+            ->name($data['name'] ?? __(config('app.name')))
             ->description($data['description'] ?? null)
             ->alternateName($data['alt_name'])
             ->logo($data['logo_url'])

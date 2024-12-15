@@ -8,7 +8,7 @@
             <div class="bg-no-repeat bg-center bg-cover bg-theme-5">
                 <div class="mx-auto w-11/12">
                     <div class="flex flex-col items-center justify-center h-screen-1/2  min-h-screen-1/2 gap-6">
-                        <h1 class="text-center text-3xl md:text-5xl xl:text-7xl text-bold text-blue-700 ">
+                        <h1 class="text-center text-3xl md:text-5xl xl:text-7xl text-bold text-blue-600">
                             {{$solution->title}}
                         </h1>
                         <p class="text-gray-600 text-center font-bold">
@@ -67,7 +67,7 @@
         @endif
         {{--advantages--}}
         @if($solution->features && isset($solution->features->toArray()['items']) && count($solution->features->toArray()['items']))
-            <section class="bg-gray-50 dark:bg-gray-900">
+            <section class="bg-gray-50">
                 <div class="bg-no-repeat bg-cover md:bg-theme-4 py-24">
                     <div class=" w-11/12 max-w-screen-2xl mx-auto ">
                         <div class="mb-12 relative">
@@ -75,21 +75,23 @@
                                 {{__('advantages of')}}
                                 <span class="text-secondary-600">
                                     {{$solution->title}}</span>
-                                {{config('app.name')}}
+                                {{__(config('app.name'))}}
                             </h2>
-                            <span class="text-2xl text-center text-white opacity-25 block mt-6">
+                            <span class="text-2xl text-center text-gray-200 opacity-25 block mt-6">
                             {!! $solution->features['title'] !!}
                         </span>
                         </div>
                         <div x-data="{open:false}">
-                            <ul class="grid gap-12 md:grid-cols-2 xl:grid-cols-3 items-stretch" id="advantages-list" role="list">
+                            <ul class="grid gap-12 md:grid-cols-2 xl:grid-cols-3 items-stretch" id="advantages-list"
+                                role="list">
                                 @foreach($solution->features->toArray()['items'] as $feature)
                                     @if($feature['title'] && $feature['content'])
                                         <li x-data="{item:{{$loop->index}}}" data-aos="zoom-in"
                                             class="advantages-item transition-all duration-300 ease-linear"
-                                            :class="{'hidden' : item > 5 && !open}" role="listitem">
+                                            :class="{'hidden' : item > 5 && !open}"
+                                            role="listitem">
                                             <div
-                                                class="bg-white border border-slate-200 rounded-2xl p-6 h-full flex flex-col justify-between gap-3 shadow-lg">
+                                                class="bg-white border border-slate-200 rounded-2xl p-6 h-full flex flex-col justify-between gap-3 shadow-lg ">
                                                 <div>
                                                     <h3 class="">
                                                         {{$feature['title']}}
@@ -115,7 +117,7 @@
                                     <button type="button" role="button" id="reveal-advantages-list"
                                             aria-controls="advantages-list" @click="open=!open"
                                             :class="open ? 'hidden' : ''"
-                                            class="text-slate-100 bg-blue-900 hover:bg-blue-700 px-6 py-1 rounded-lg transition-colors ease-linear shadow-lg font-semibold ring-2 ring-offset-2 ring-blue-900 ring-offset-gray-50">
+                                            class="slate-gray-200 bg-blue-900 hover:bg-blue-700 px-6 pe-6 ps-6 py-1 rounded-lg transition-colors ease-linear shadow-lg font-semibold ring-2 ring-offset-2 ring-blue-900 ring-offset-gray-50">
                                         {{__('more items')}}
                                     </button>
                                 </div>
@@ -131,18 +133,17 @@
             <div class="bg-no-repeat bg-cover bg-fixed bg-theme-4 py-24">
                 <div class="grid gap-12 xl:grid-cols-2 items-center w-11/12 mx-auto">
                     <div>
-                        <span class="text-slate-200  text-xl md:text-3xl font-bold mb-3 block">
-                            به دنبال اطلاعات بیشتری درباره {{ $solution->title }} می گردید؟
+                        <span class="text-slate-200  text-xl md:text-3xl font-bold mb-3 block p-light">
+                            {{__('looking for more information on :title?',['title'=>$solution->title])}}
                         </span>
                         <p class="w-full text-slate-200 !mb-0">
-                            جهت دریافت اطلاعات بیشتر می‌توانیدکاتالوگ‌های روبرو را دانلود کنید و یا یک زمان دمو رزرو
-                            کنید
+                            {{__('to get more information, you can download the catalogs or book a demo time')}}
+
                         </p>
                         <a href="/demo-request"
-                           class="text-white border-slate-200 border-2 rounded-lg px-3 py-1 inline-block my-12 hover:text-zinc-900 hover:bg-slate-200">
-                            درخواست دمو
+                           class="text-gray-200 border-slate-200 border-2 rounded-lg px-3 py-1 inline-block my-12 hover:text-zinc-900 hover:bg-slate-200">
+                            {{__('book a demo time')}}
                         </a>
-
                     </div>
                     <div class="lg:col-span-2 xl:col-span-1">
                         <div class="grid gap-12 {{$solution->catalog_id ? 'md:grid-cols-2' : 'md:grid-cols-1'}}">
@@ -165,64 +166,62 @@
             @endif
 
             @if(count($softwareGroup))
-                    <div x-data="{ activeAccordion: 'accordion-1', setActiveAccordion(id) { this.activeAccordion = (this.activeAccordion == id) ? '' : id } }"
-                         class="space-y-6 inner-container relative w-full mx-auto bg-white border border-slate-200 divide-y divide-gray-200 rounded-lg">
-                        @foreach($softwareGroup as $group=>$softwareList)
+                <div x-data="{ activeAccordion: 'accordion-1', setActiveAccordion(id) { this.activeAccordion = (this.activeAccordion == id) ? '' : id } }"
+                     class="space-y-6 inner-container relative w-full mx-auto bg-white border border-slate-200 divide-y divide-gray-200 rounded-lg">
+                    @foreach($softwareGroup as $group=>$softwareList)
                         <div x-data="{ id: $id('accordion') }" class="cursor-pointer group shadow-lg " role="tablist">
-                            <button type="button" role="tab" @click="setActiveAccordion(id)" class="flex items-center justify-between w-full p-4 select-none group-hover:underline hover:bg-gray-50" :class="activeAccordion==id? 'bg-gray-100' : ''">
+                            <button id="group-{{$loop->iteration}}" :aria-expanded="activeAccordion==id" aria-controls="content-{{$loop->index}}" aria-label="نمایش  {{__($group)}}" type="button" role="tab" @click="setActiveAccordion(id)" class="flex items-center justify-between w-full p-4 select-none group-hover:underline hover:bg-gray-50" :class="activeAccordion==id? 'bg-gray-100' : ''">
                                 <span>
                                     {{__($group)}}
                                 </span>
                                 <svg class="w-3 h-3 duration-200 ease-out" :class="{ 'rotate-180': activeAccordion==id }" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </button>
-                            <div x-show="activeAccordion==id" x-collapse x-cloak>
+                            <div x-show="activeAccordion==id" x-collapse x-cloak  aria-labelledby="group-{{$loop->iteration}}"  id="content-{{$loop->index}}">
                                 <div class="p-3">
                                     @isset($softwareList['description'])
-                                        <p>
                                             {!! $softwareList['description'] !!}
-                                        </p>
                                     @endisset
                                     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-center mt-12">
-                                    @foreach($softwareList['software'] as $software)
-                                       @php($parent=$loop->parent->index)
-                                       <li class="">
-                                                    <div class="p-3 rounded-xl text-center bg-gradient-to-tr to-gray-900 {{$parent==0 ? 'from-blue-950 ':''}} {{$parent==1 ? 'from-red-950 ':''}} {{$parent==2 ? 'from-green-950 ':''}} {{$parent==3 ? 'from-yellow-950 ':''}} {{$parent==4 ? 'from-blue-950 ':''}} {{$parent==5 ? 'from-red-950 ':''}} {{$parent==6 ? 'from-green-950 ':''}}">
-                                                        <div class="border border-primary-600 rounded-lg p-3 bg-theme-1">
-                                                            <figure class="text-center p-3">
-                                                                <img src="{{$software->icon}}" width="80" height="80"
-                                                                     loading="lazy"
-                                                                     fetchpriority="low" decoding="async"
-                                                                     alt="{{$software->title}}" class="mx-auto mb-3">
-                                                                <figcaption class="text-lg font-bold text-white">
-                                                                    <a href="{{$software->path()}}"
-                                                                       title="{{__('visit :title' ,['title'=>$software->title])}}">
-                                                                        {{$software->title}}
-                                                                    </a>
-                                                                </figcaption>
-                                                            </figure>
-                                                            <span class="block text-center text-gray-200 text-sm">
+                                        @foreach($softwareList['software'] as $software)
+                                            @php($parent=$loop->parent->index)
+                                            <li class="">
+                                                <div class="p-3 rounded-xl text-center bg-gradient-to-tr to-gray-900 {{$parent==0 ? 'from-blue-950 ':''}} {{$parent==1 ? 'from-red-950 ':''}} {{$parent==2 ? 'from-green-950 ':''}} {{$parent==3 ? 'from-yellow-950 ':''}} {{$parent==4 ? 'from-blue-950 ':''}} {{$parent==5 ? 'from-red-950 ':''}} {{$parent==6 ? 'from-green-950 ':''}}">
+                                                    <div class="border border-primary-600 rounded-lg p-3 bg-theme-1">
+                                                        <figure class="text-center p-3">
+                                                            <img src="{{$software->icon}}" width="80" height="80"
+                                                                 loading="lazy"
+                                                                 fetchpriority="low" decoding="async"
+                                                                 alt="{{$software->title}}" class="mx-auto mb-3">
+                                                            <figcaption class="text-lg font-bold text-gray-200">
+                                                                <a href="{{$software->path()}}"
+                                                                   title="{{__('visit :title' ,['title'=>$software->title])}}">
+                                                                    {{$software->title}}
+                                                                </a>
+                                                            </figcaption>
+                                                        </figure>
+                                                        <span class="block text-center text-gray-200 text-sm">
                                                                 @if($software->excerpt)
-                                                                    <p>
+                                                                <p>
                                                                         {{$software->excerpt}}
                                                                     </p>
-                                                                @endif
+                                                            @endif
                                                             </span>
-                                                            <a href="{{$software->path()}}"
-                                                               class="inline-block mt-6 bg-yellow-400 hover:bg-yellow-600 px-3 py-1 rounded-lg text-primary-950"
-                                                               title="{{__('visit :title' ,['title'=>$software->title])}}">
-                                                                {{__('visit')}}
-                                                            </a>
-                                                        </div>
+                                                        <a href="{{$software->path()}}"
+                                                           class="inline-block mt-6 bg-yellow-400 hover:bg-yellow-600 px-3 py-1 rounded-lg text-primary-950"
+                                                           title="{{__('visit :title' ,['title'=>$software->title])}}">
+                                                            {{__('visit')}}
+                                                        </a>
                                                     </div>
-                                                </li>
-                                    @endforeach
+                                                </div>
+                                            </li>
+                                        @endforeach
                                     </ul>
 
                                 </div>
                             </div>
                         </div>
-                        @endforeach
-                    </div>
+                    @endforeach
+                </div>
             @endif
         </section>
 
@@ -231,7 +230,7 @@
             @php($benefits = $solution->benefits->toArray())
             <section class="inner-container my-24">
                 <h3 class="">
-                    مزایای {{ $solution->title }}
+                    {{__('benefits of :title',['title'=>$solution->title]) }}
                 </h3>
                 <ul class="p gap-6 grid lg:grid-cols-2">
                     @foreach($benefits['items'] as $benefit)
@@ -251,7 +250,7 @@
             <section class="inner-container mb-12 py-12">
                 {{--Article--}}
                 @if($solution->article_id)
-                    <x-article-reveal :instance="$solution"/>
+                    <x-reveal :instance="$solution"/>
                 @endif
                 {{--relative posts (category) --}}
                 @if($solution->category_id && $solution->postCategory->posts->count())
@@ -262,7 +261,7 @@
                             </h2>
                             <hr class="w-full">
                             <a href="{{route('posts.index')}}?categories=مقالات دولت الکترونیک#posts"
-                               class="text-blue-700 text-sm min-w-fit">
+                               class="text-blue-600 text-sm min-w-fit">
                                 {{__('all relative :title',['title'=>__('posts')])}}
                             </a>
                         </div>
@@ -270,7 +269,7 @@
                             @foreach($solution->postCategory->posts->take(4) as $post)
                                 <li role="listitem">
                                     <article
-                                        class="group bg-gray-50 dark:bg-slate-800  rounded-lg overflow-hidden h-full flex flex-col justify-between border border-slate-200 shadow relative"
+                                        class="group bg-gray-50 rounded-lg overflow-hidden h-full flex flex-col justify-between border border-slate-200 shadow relative"
                                         role="article">
                                         <header class="mb-1">
                                             <img src="{{$post->featured_image}}" alt="{{$post->title}}"
@@ -288,9 +287,9 @@
                                             </a>
                                         </footer>
                                         <span
-                                            class="bottom-0 start-0 w-3/4 h-16 rounded-full group-hover:bg-primary-600 absolute duration-300 ease-linear bg-gray-200 dark:bg-slate-900 translate-x-1/2 translate-y-1/2"></span>
+                                            class="bottom-0 start-0 w-3/4 h-16 rounded-full group-hover:bg-primary-600 absolute duration-300 ease-linear bg-gray-200 translate-x-1/2 translate-y-1/2"></span>
                                         <span
-                                            class="w-full h-1 bottom-0 inset-x-0 absolute group-hover:bg-primary-600 transition-all duration-300 ease-linear bg-gray-200 dark:bg-slate-900"></span>
+                                            class="w-full h-1 bottom-0 inset-x-0 absolute group-hover:bg-primary-600 transition-all duration-300 ease-linear bg-gray-200"></span>
                                     </article>
                                 </li>
                             @endforeach

@@ -24,6 +24,7 @@ class PermissionsSeeder extends Seeder
             ["title" => "form-receive-edit", "description" => "Can edit receives of form"],
             ["title" => "form-receive-delete", "description" => "Can delete receives of form"],
             ["title" => "form-receive-force-delete", "description" => "can delete receive of form from database"],
+
             ["title" => "form-receive-export", "description" => "can export receives of a form"],
         ]);
     }

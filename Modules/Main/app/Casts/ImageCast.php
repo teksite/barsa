@@ -12,36 +12,29 @@ use Intervention\Image\Encoders\WebpEncoder;
 
 class ImageCast implements CastsAttributes
 {
-    /**
-     * Cast the given value.
-     *
-     * @param array<string, mixed> $attributes
-     */
+    #TODO generate this Cast for images
+
     public function get(Model $model, string $key, mixed $value, array $attributes): mixed
     {
         return $value;
-        if (request()->routeIs('admin.*') || !str_starts_with($value, '/')) return $value;
 
-        $path = public_path($value);
+//        if (request()->routeIs('admin.*') || !str_starts_with($value, '/')) return $value;
+//
+//        $path = public_path($value);
+//
+//        if (File::exists($path . '.webp')) return $value . '.webp';
+//
+//        $manager = new ImageManager(Driver::class);
+//        $image = $manager->read(public_path($value));
+//
+//        $encoded = $image->encode(new WebpEncoder(quality: 80));
+//
+//        $encoded->save($path. '.webp') ;
 
-        if (File::exists($path . '.webp')) return $value . '.webp';
-
-        $manager = new ImageManager(Driver::class);
-        $image = $manager->read(public_path($value));
-
-        $encoded = $image->encode(new WebpEncoder(quality: 80));
-
-        $encoded->save($path. '.webp') ;
-
-        return  $value . '.webp';
+//        return  $value . '.webp';
 
     }
 
-    /**
-     * Prepare the given value for storage.
-     *
-     * @param array<string, mixed> $attributes
-     */
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
         return $value;

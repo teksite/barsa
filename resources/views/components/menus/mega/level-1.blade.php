@@ -1,12 +1,12 @@
 @props(['menu','items'])
 
 @if($items->count())
-    <ul class="grid @if($items->count() >= 3) grid-cols-3 @elseif($items->count() == 2) grid-cols-2 @else grid-cols-1 @endif gap-6 xl:gap-12 w-11/12 mx-auto">
+    <ul class="grid @if($items->count() >= 3) grid-cols-3 @elseif($items->count() == 2) grid-cols-2 @else grid-cols-1 @endif gap-6 xl:gap-12 px-3 mx-auto">
         @foreach($items as $index=>$item)
             <li class="{{$item->children()->count() ? 'group' :''}} {{$item->classes}}">
-                <a {{$item->url ? "href=$item->url" :''}} class="relative flex justify-between w-full select-none group items-center rounded px-2 py-1.5 {{$item->url ? 'hover:bg-neutral-100 ' : ''}} hover:text-neutral-900">
+                <a {{$item->url ? "href=$item->url" :''}} class="relative flex justify-between w-full select-none group items-center rounded px-2 py-1.5 {{$item->url ? 'hover:bg-neutral-100' : 'text-gray-400'}}">
                     @if($item->pre_icon)
-                        <i class="inline-block tkicon fill-none stroke-gray-900 {{$item->pre_icon}}"></i>
+                        <i class="inline-block tkicon fill-none stroke-sky-600" data-icon="{{$item->pre_icon}}"></i>
                     @endif
                         @if($item->image)
                             <figure class="flex items-center gap-3 flex-col justify-center">
@@ -18,7 +18,7 @@
                             {{ $item->title }}
                         @endif
                     @if($item->next_icon)
-                        <i class="inline-block tkicon fill-none stroke-gray-900 {{$item->next_icon}}"></i>
+                        <i class="inline-block tkicon fill-none stroke-sky-600" data-icon="{{$item->next_icon}}"></i>
                     @endif
                 </a>
                 @if($item->subtitle)

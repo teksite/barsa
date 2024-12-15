@@ -3,20 +3,17 @@
 namespace Modules\Academy\Http\Controllers\Web\Admin\Courses;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Academy\Http\Controllers\Services\CoursesServices;
-use Modules\Academy\Http\Requests\Admin\NewCourseRequest;
-use Modules\Academy\Http\Requests\Admin\UpdateCourseRequest;
+use Modules\Academy\Http\Logics\CoursesLogic;
+use Modules\Academy\Http\Requests\Admin\CourseRequest;
 use Modules\Academy\Models\Course;
 use Modules\Main\Services\Facade\WebResponse;
 
 class CoursesController extends Controller implements HasMiddleware
 {
-    public function __construct(public CoursesServices $services)
+    public function __construct(public CoursesLogic $logic)
     {
 
     }
@@ -33,10 +30,10 @@ class CoursesController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllCourses();
+        $results = $this->logic->getAllCourses();
         $courses = $results->data;
 
-        $res = $this->services->trashesCount();
+        $res = $this->logic->trashesCount();
         $trashCount = $res->data;
 
         return view('academy::pages.admin.courses.index', compact('courses', 'trashCount'));
@@ -49,10 +46,10 @@ class CoursesController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewCourseRequest $request): RedirectResponse
+    public function store(CourseRequest $request)
     {
-        $result = $this->services->registerCourse($request->validated());
-        return WebResponse::redirect()->byResult($result, 'admin.courses.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerCourse($request->validated());
+        return WebResponse::redirect()->byResult($result, 'admin.academy.courses.edit')->params($result->data)->go();
     }
 
 
@@ -68,16 +65,16 @@ class CoursesController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdateCourseRequest $request, Course $course): RedirectResponse
+    public function update(CourseRequest $request, Course $course)
     {
-        $result = $this->services->changeCourse($request->validated(), $course);
-        return WebResponse::redirect()->byResult($result, 'admin.courses.edit')->routeParams($course)->go();
+        $result = $this->logic->changeCourse($request->validated(), $course);
+        return WebResponse::redirect()->byResult($result, 'admin.academy.courses.edit')->params($course)->go();
     }
 
 
     public function destroy(Course $course)
     {
-        $result = $this->services->destroyCourse($course);
-        return WebResponse::redirect()->byResult($result, 'admin.courses.index')->go();
+        $result = $this->logic->destroyCourse($course);
+        return WebResponse::redirect()->byResult($result, 'admin.academy.courses.index')->go();
     }
 }

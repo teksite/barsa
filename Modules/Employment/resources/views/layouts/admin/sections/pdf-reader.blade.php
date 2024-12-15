@@ -1,12 +1,13 @@
-<x-main::accordion-editor :title="__('resume')" :open="$open">
+<x-main::accordion.single :title="__('resume')" :open="$open">
 
 @if(isset($instance) && $instance->file && file_exists(public_path($instance->file)))
-        <object  data="{{url($instance->file)}}" width="800" height="600" class="w-full block" type="application/pdf"></object>
-@else
+        <iframe src="{{url($instance->file)}}" width="100%" height="600px" type="application/pdf"></iframe>
+
+    @else
         <p>
             {{__('the resume is deleted or is not uploaded')}}
         </p>
 @endif
-</x-main::accordion-editor>
+</x-main::accordion.single>
 
 

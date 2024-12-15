@@ -3,25 +3,30 @@
 namespace Modules\Form\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Main\Casts\JsonCast;
+
+// use Modules\Form\Database\Factories\FormFactory;
 
 class Form extends Model
 {
-    protected $fillable = ['title','body','emails','phones','urls','telegram_id',];
+    use HasFactory;
 
-    protected $casts=[
-        'emails'=>JsonCast::class,
-        'phones'=>JsonCast::class,
-        'urls'=>JsonCast::class,
+    /**
+     * The attributes that are mass assignable.
+     */
+    protected $fillable = ['title', 'body', 'emails', 'phones', 'telegram_id', 'urls','template','rules','has_file'];
+
+    protected $casts = [
+        'emails' => JsonCast::class,
+        'phones' => JsonCast::class,
+        'telegram_id' => JsonCast::class,
+        'urls' => JsonCast::class,
+        'rules' => JsonCast::class,
     ];
 
-    public function receives()
+    public function inboxes()
     {
-        return $this->hasMany(FormReceive::class);
-    }
-
-    public function receivesWithTrash()
-    {
-        return $this->hasMany(FormReceive::class)->onlyTrashed();
+        return $this->hasMany(FormInbox::class);
     }
 }

@@ -21,6 +21,6 @@ export default defineConfig({
 });
 
 //export const paths = [
-//    'Modules/RestrictIp/resources/assets/sass/app.scss',
-//    'Modules/RestrictIp/resources/assets/js/app.js',
+//    'Modules/RestrictIP/resources/assets/sass/app.scss',
+//    'Modules/RestrictIP/resources/assets/js/app.js',
 //];

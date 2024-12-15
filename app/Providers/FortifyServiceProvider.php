@@ -11,23 +11,17 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
-use Laravel\Fortify\Actions\AttemptToAuthenticate;
-use Laravel\Fortify\Actions\CanonicalizeUsername;
-use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
-use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
-use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
-use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
-use Laravel\Fortify\Http\Requests\LoginRequest;
-use Modules\Captcha\Rules\RecaptchaRule;
-use Modules\Main\Http\Requests\Auth\AuthRequest;
-use Modules\Main\Models\Setting;
+use Modules\Captcha\Rules\CaptchaRule;
+use Modules\Main\Http\Requests\Auth\LoginRequest;
 
 class FortifyServiceProvider extends ServiceProvider
 {
+    private int $loop= 1;
     /**
      * Register any application services.
      */
@@ -41,31 +35,34 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->routesLimiter();
+
+
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::authenticateUsing(function (Request $request) {
-//            $request->validate([
-//                'g-recaptcha-response'=>['required' , new RecaptchaRule()],
-//            ]);
-            $user = User::where('email', $request->email)->orWhere('phone', $request->email)->first();
+            if ($this->loop < 2) {
+                Validator::make($request->all(), [
+                    'g-recaptcha-response' => ['required', new CaptchaRule()],
+                ])->validate();
+             }
+            $this->loop++;
+            $user = User::where('email', request()->email)->orWhere('username', request()->email)->first();
 
-            if ($user && Hash::check($request->password, $user->password)) return $user;
+            if ($user && Hash::check(request()->password, $user->password)) {
+                session()->forget('recap');
 
+                return $user;
+            }
         });
 
+        $this->views();
+    }
 
-        RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())) . '|' . $request->ip());
-
-            return Limit::perMinute(5)->by($throttleKey);
-        });
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
-        });
-
-
+    public function views(): void
+    {
         Fortify::loginView(fn() => View::first(['pages.auth.login', 'main::pages.auth.login']));
         Fortify::registerView(fn() => View::first(['pages.auth.register', 'main::pages.auth.register']));
         Fortify::requestPasswordResetLinkView(fn() => View::first(['pages.auth.forgot-password', 'main::pages.auth.forgot-password']));
@@ -75,6 +72,15 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::twoFactorChallengeView(fn() => View::first(['pages.auth.two-factor-challenge', 'main::pages.auth.two-factor-challenge']));
     }
 
+    public function routesLimiter(): void
+    {
+        RateLimiter::for('login', function (Request $request) {
+            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())) . '|' . $request->ip());
+            return Limit::perMinute(5)->by($throttleKey);
+        });
 
-
+        RateLimiter::for('two-factor', function (Request $request) {
+            return Limit::perMinute(5)->by($request->session()->get('login.id'));
+        });
+    }
 }

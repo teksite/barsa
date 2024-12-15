@@ -3,9 +3,7 @@
 namespace Modules\Academy\Http\Controllers\Ajax\Admin\Courses;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Modules\Academy\Models\Course;
 
 class CoursesController extends Controller

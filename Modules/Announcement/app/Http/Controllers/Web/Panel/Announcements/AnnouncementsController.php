@@ -3,20 +3,17 @@
 namespace Modules\Announcement\Http\Controllers\Web\Panel\Announcements;
 
 use App\Http\Controllers\Controller;
-use Carbon\Carbon;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Announcement\Http\Controllers\Services\AnnouncementsServices;
-use Modules\Announcement\Http\Controllers\Services\ClientAnnouncementsServices;
+use Modules\Announcement\Http\Logics\AnnouncementsLogic;
+use Modules\Announcement\Http\Logics\UserAnnouncementsLogic;
 use Modules\Announcement\Models\Announcement;
 use Modules\Main\Services\Facade\WebResponse;
 
 class AnnouncementsController extends Controller implements HasMiddleware
 {
-    public function __construct(public ClientAnnouncementsServices $announcementsServices)
+    public function __construct(public UserAnnouncementsLogic $logic)
     {
 
     }
@@ -25,13 +22,12 @@ class AnnouncementsController extends Controller implements HasMiddleware
     {
         return [
             new Middleware('can:client-announcement-read'),
-
         ];
     }
 
     public function index()
     {
-        $result = $this->announcementsServices->getAllAnnouncements();
+        $result = $this->logic->getAllAnnouncements();
         $pinnedAnnouncements = $result->data['pinned'];
         $announcements = $result->data['all'];
 
@@ -41,15 +37,16 @@ class AnnouncementsController extends Controller implements HasMiddleware
 
     public function show(Announcement $announcement)
     {
-        $this->announcementsServices->markAsRead($announcement);
+        $this->logic->markAsRead([$announcement->id]);
         return view('announcement::pages.panel.announcements.show', compact('announcement'));
     }
 
 
 
-    public function readall(Request $request)
+    public function markAsRead()
     {
-        $result = $this->announcementsServices->markAllAsRead();
-        return WebResponse::byResult($result ,successMessage: 'panel.success.process')->go();
+        $result =$this->logic->markAsRead();
+        return WebResponse::byResult($result)->go();
     }
+
 }

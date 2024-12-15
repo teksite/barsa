@@ -1,8 +1,7 @@
 <?php
-
-
 use Illuminate\Support\Facades\Route;
 use Modules\Announcement\Http\Controllers\Web\Admin\Announcements\AnnouncementsController;
+
 
 Route::prefix('announcements/trash')->name('announcements.trash.')->group(function () {
 

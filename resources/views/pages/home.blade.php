@@ -5,41 +5,39 @@
             <div dir="rtl" class="swiper" id="homepageSlider">
                 <div class="swiper-wrapper">
                     @foreach($data['homepage_banners'] as $banner)
-                        <div class="swiper-slide min-h-screen-1/2">
-                            <div
-                                class="w-full min-h-screen-1/2 lg:h-[600px] bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden">
-                                <img src="{{$banner['background']}}" alt="{{$banner['title']}}" loading="lazy"
+                        <div class="swiper-slide min-h-screen-1/2  w-screen-1/2 main-slider-{{$loop->iteration}}">
+                            <div class="w-full min-h-screen-1/2  w-screen-1/2 lg:h-[600px] bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden">
+                                <img src="{{$banner['background']}}" alt="{{$banner['title']}}" loading="lazy" width="1900" height="600"
                                      class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
-
                                 <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
-                                    <div class="homepageSlider_desc_box">
+                                    <div class="homepageSlider_desc_box order-2 lg:order-1">
                                 <span class="h1 font-bold mb-12 block homepageSlider_title">
                                    {{$banner['title']}}
                                 </span>
                                         @if($banner['description'])
                                             <span class="p text-lg block homepageSlider_description">
-                                     {!! $banner['description'] !!}
-                                 </span>
+                                                 {!! $banner['description'] !!}
+                                            </span>
                                         @endif
                                         <div class="flex flex-col md:flex-row items-center gap-6 my-6">
                                             @if(isset($banner['link1_title'] , $banner['link1_url']))
                                                 <a href="{{$banner['link1_url']}}"
-                                                   class="min-w-72 text-center inline-block bg-primary-900 hover:bg-primary-950 w-fit px-12 py-3 font-bold rounded text-gray-50 homepageSlider_link_1">
+                                                   class="min-w-72 text-center inline-block bg-primary-900 hover:bg-primary-950 w-fit px-6 py-2 font-bold rounded text-gray-50 homepageSlider_link_1">
                                                     {{$banner['link1_title']}}
                                                 </a>
                                             @endif
                                             @if(isset($banner['link2_title'] , $banner['link2_url']))
                                                 <a href="{{$banner['link2_url']}}"
-                                                   class="min-w-72 text-center inline-block text-primary-900 border border-primary-900 hover:bg-primary-900 hover:text-gray-50 w-fit px-12 py-3 font-bold rounded homepageSlider_link_2">
+                                                   class="min-w-72 text-center inline-block text-primary-900 border border-primary-900 hover:bg-primary-900 hover:text-gray-50 w-fit px-6 py-2 font-bold rounded homepageSlider_link_2">
                                                     {{$banner['link2_title']}}
                                                 </a>
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="homepageSlider_image_box">
+                                    <div class="homepageSlider_image_box self-center order-1 lg:order-2">
                                         @isset($banner['image'])
-                                            <img src="{{$banner['image']}}" alt="{{$banner['title']}}" width="900"
-                                                 height="500" fetchpriority="high" decoding="async" loading="lazy"
+                                            <img src="{{$banner['image']}}" alt="{{$banner['title']}}" width="600"
+                                                 height="333" fetchpriority="high" decoding="async" loading="lazy"
                                                  class="homepageSlider_image mx-auto">
                                         @endisset
                                     </div>
@@ -56,21 +54,22 @@
         {{--System Maker--}}
         <section class="pt-24">
             <div class="inner-container ">
-                <h1 class="text-center">
-                    برسا نوین رای چگونه به شما کمک می‌کند؟
-                </h1>
-                <p class="text-center-justify">
-                    برسا با ارائه پلتفرم سیستم‌ ساز، به سازمان‌ها این امکان را می‌دهد که نرم‌ افزارهای مورد نیازشان را بدون نیاز به دانش عمیق برنامه‌نویسی و با سرعت بالا طراحی و پیاده‌سازی کنند. سیستم‌ ساز برسا یک ابزار قدرتمند و منعطف است که کمک می‌کند تا سازمان‌ها نیازهای خاص خود را به نرم افزارهای فرآیندگرا تبدیل کنند. علاوه بر سیستم ساز، برسا مجموعه‌ای از راهکارهای فرآیند محور آماده، بر اساس آخرین دانش و استانداردهای روز نیز در اختیار سازمان‌ها قرار می‌دهد. سازمان‌های می‌توانند به سادگی این راهکارها را به کار گرفته و بهره‌وری و کارآمدی را در سازمان خود افزایش دهند. با برسا، سازمان‌ها دیگر محدود به نرم‌ افزارهای از پیش‌ساخته نیستند و می‌توانند نرم‌ افزارهایی دقیقا مطابق با نیازهای خود ایجاد کنند.
-
-                </p>
+                @isset($data['homepage_introduction']['title'])
+                    <h1 class="text-center">
+                        {{$data['homepage_introduction']['title']}}
+                    </h1>
+                @endisset
+                    @isset($data['homepage_introduction']['body'])
+                            {!!$data['homepage_introduction']['body']!!}
+                    @endisset
                 <div class="flex items-center gap-6 justify-center my-12">
-                    <x-links.link-solid href="/demo-request" :text="__('more details')"/>
-                    <x-links.link-hollow href="/barsa-system-builder/trial-download" :text="__('trial version')"/>
+                    <x-link.solid href="/demo-request" text="مطالعه جزئیات بیشتر"/>
+                    <x-link.hollow href="/barsa-system-builder/trial-download" text="دانلود نسخه آموزشی" class=""/>
                 </div>
                 <div class="relative bg-no-repeat bg-center bg-cover bg-theme-process">
                     <div class="relative">
                         <img src="/uploads/images/pages/person-system.png" alt="سیستم ساز برسا نوین رای" width="450"
-                             height="auto" class="mx-auto" loading="eager" fetchpriority="high" decoding="sync">
+                             height="404" class="mx-auto" loading="eager" fetchpriority="high" decoding="sync">
                         <span
                             class="w-2/3 lg:1/2 xl:w-1/3 aspect-2/1 rounded-t-full bg-secondary-600 absolute bottom-0 left-1/2 -translate-x-1/2 -z-10 bg-theme-4"></span>
 
@@ -127,165 +126,88 @@
                     نرم افزارهای برسا چه ویژگی‌هایی دارند؟
                 </h2>
             <div class="inner-container grid lg:grid-cols-2 xl:grid-cols-4 xl:grid-rows-2 gap-6 items-stretch mt-12" >
-                <div>
-                    <div class="border border-gray-200 rounded-lg p-3 h-full">
-                        <h3 class="!text-gray-200">
-                            یکپارچه با سایر نرم افزارهای سازمان
-                        </h3>
-                        <p class="text-sm text-white leading-7">
-                            با سیستم‌های جزیره‌ای خداحافظی کنید و همه چیز را در یک میز کار مدیریت کنید…
+                @foreach($data['homepage_features']['items'] ?? [] as $feature)
+                    <div @class([
+                     'h-full'=>$loop->iteration==1,
+                     'h-full xl:col-span-2'=>$loop->iteration==2,
+                     'h-full xl:col-span-2 xl:col-start-1 xl:row-start-2'=>$loop->iteration==3,
+                     'h-full xl:col-start-3 xl:row-start-2'=>$loop->iteration==4,
+                     'h-full xl:col-start-4 xl:row-start-1'=>$loop->iteration==5,
+                     'h-full xl:col-start-4 xl:row-start-2'=>$loop->iteration==6,
+                    ])>
+                        <div class="border border-gray-200 rounded-lg p-3 h-full">
+                            @isset($feature['title'])
+                                <h3 class="!text-gray-200">
+                                    {{$feature['title']}}
+                                </h3>
+                            @endisset
 
-                        </p>
+                            @isset($feature['description'])
+                                <p class="text-sm !text-white leading-7">
+                                    {!!  $feature['description']!!}
+
+                                </p>
+                            @endisset
+                            @isset($feature['url']['title'],$feature['url']['address'])
+                            <div>
+                                 <a href="{{$feature['url']['address']}}" title="{{$feature['url']['title']}}" class="mt-6 mx-auto w-full text-white text-center block py-2 bg-gray-700 hover:bg-gray-800 rounded">
+                                     {{$feature['url']['title']}}
+                                 </a>
+                            </div>
+                    @endisset
                     </div>
-                </div>
-                <div class="h-full xl:col-span-2">
-                    <div class="border border-gray-200 rounded-lg p-3 h-full">
-                        <h3 class="!text-gray-200">
-                            قابلیت فرآیندگرایی
-                        </h3>
-                        <p class="text-sm text-white leading-7">
-                            تمام نرم‌ افزارهای برسا از قابلیت فرآیندگرایی برخوردارند، به این معنا که می‌توانند به صورت خودکار و هماهنگ با فرآیندهای کسب‌ و کار شما عمل کنند. نرم افزارهای تولید شده توسط سیستم ساز برسا می‌توانند از فرآیند ساز موجود در سیستم ساز بهره‌مند شوند.
-
-                        </p>
                     </div>
-                </div>
-                <div class="h-full xl:col-span-2 xl:col-start-1 xl:row-start-2">
-                    <div class="border border-gray-200 rounded-lg p-3 h-full">
-                        <h3 class="!text-gray-200">
-                            قابل اجرا روی انواع سیستم عامل‌ها و PWA
-
-                        </h3>
-                        <p class="text-sm text-white leading-7">
-                            تمام نرم‌ افزارهای برسا قابلیت نصب و اجرا بر روی انواع سیستم‌ عامل‌ها را دارند، از جمله ویندوز، مک و لینوکس، اندروید و IOS. این انعطاف‌پذیری به سازمان‌ها اجازه می‌دهد که با هر وسیله‌ای که کار می‌کنند، از نرم‌ افزارهای برسا بهره‌مند شوند و بدون نگرانی از سازگاری، بهترین عملکرد را تجربه کنند.
-
-                        </p>
-                    </div>
-                </div>
-                <div class="h-full xl:col-start-3 xl:row-start-2">
-                    <div class="border border-gray-200 rounded-lg p-3 h-full">
-                        <h3 class="!text-gray-200">
-                            قابلیت توسعه و شخصی‌سازی
-
-                        </h3>
-                        <p class="text-sm text-white leading-7">
-                            در برسا نداریم، نداریم! اینجا همه چیز قابل توسعه و شخصی سازی است…
-                        </p>
-                    </div>
-                </div>
-                <div class="h-full xl:col-start-4 xl:row-start-1 ">
-                    <div class="border border-gray-200 rounded-lg h-full overflow-hidden">
-                       <div class="p-3">
-                           <h3 class="!text-gray-200">
-                               پیاده‌سازی دانش روز
-                           </h3>
-                           <p class="text-sm text-white leading-7">
-                               علم هر روز در حال پیشرفت است. برسا از این پیشرفت عقب نمی‌ماند! تمام راهکارها و نرم افزارهای برسا بر اساس دانش روز تولید شده‌اند و توسعه می‌یابند…
-                           </p>
-                       </div>
-                    </div>
-                </div>
-                <div class="h-full xl:col-start-4 xl:row-start-2 ">
-                    <div class="border border-gray-200 rounded-lg h-full overflow-hidden">
-                        <div class="p-3">
-
-                            <p class="text-sm text-white leading-7">
-                                آماده‌اید تا با امکانات منحصر به فرد نرم ‌افزارهای برسا آشنا شوید؟ برای کشف قابلیت‌های راهکارهای هوشمند ما، روی دکمه دموی نرم‌افزارها کلیک کنید و کارایی و هوشمندی نرم‌ افزارهای برسا را از نزدیک لمس کنید.                            </p>
-                        </div>
-                        <a href="/demo-request" title="{{__('request demo')}}" class="mt-6 mx-auto w-full text-white text-center block py-2 bg-gray-700 hover:bg-gray-800 ">
-                            {{__('request demo')}}
-                        </a>
-
-                    </div>
-                </div>
+                @endforeach
             </div>
 
         </section>
         {{--Solutions--}}
-        <div class="min-h-screen-1/2 bg-white flex items-center py-12">
-            <section class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
-                <div>
-                    <h3 class="lg:text-6xl">
-                        اتوماسیون اداری
-                    </h3>
-                    <p>
-                        نرم افزار اتوماسیون ساده را کنار بگذارید. برسا، تجربه‌ای نوین و هوشمند از اتوماسیون اداری
-                    </p>
-                        <a class="text-primary-700 hover:text-primary-900 font-bold text-sm" title="مشاهده راهکار  اتوماسیون اداری" href="/solutions/office-automation-system">مشاهده راهکار  اتوماسیون اداری</a>
+        @isset($data['homepage_solutions'])
+        <div class="relative bg-slate-200 py-24">
+            <div class="inner-container">
+               @foreach($data['homepage_solutions']['items'] ?? [] as $solution)
+                    <div class="sticky top-0 min-h-screen-2/3 flex items-center">
+                    <section class=" grid gap-12 xl:grid-cols-2 p-6 items-center bg-slate-200">
+                        <div>
+                            <h3 class="lg:text-3xl">
+                                {{$solution['title']}}
+                            </h3>
+                            <hr class="border-slate-300">
+                           {!! $solution['description'] !!}
+                            @isset($solution['url']['title'] , $solution['url']['address'])
+                            <a class="text-primary-700 hover:text-primary-900 font-bold text-sm" title="{{$solution['url']['title']}}" href="{{$solution['url']['address']}}">{{$solution['url']['title']}}</a>
+                            @endisset
+                        </div>
+                        <div>
+                            <img src="{{$solution['image']}}" width="900" height="600" alt="{{$solution['title']}} برسا نوین رای" class="w-full mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
+                        </div>
+                    </section>
                 </div>
-                <div>
-                    <img src="/uploads/images/pages/automation-intro.png" width="900" height="600" alt="اتوماسیون اداری برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
-                </div>
-            </section>
-        </div>
-        <div class="min-h-screen-1/2 bg-slate-200 flex items-center py-12">
-            <section class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
-                <div class="order-2 lg:order-2">
-                    <h3 class="lg:text-6xl">
-                        منابع انسانی
-                    </h3>
-                    <p>
-                        همگام با استانداردهای بین‌المللی منابع انسانی، از استخدام تا ارتقاء، مدیریت آسان با برسا
-                    </p>
-                        <a class="text-primary-700 hover:text-primary-900 font-bold text-sm"  title="مشاهده راهکار  منابع انسانی" href="/solutions/human-resource-system">مشاهده راهکار  منابع انسانی</a>
-                </div>
-                <div class="order-2 lg:order-1">
-                    <img src="/uploads/images/pages/hr-intro.png" width="900" height="600" alt="مدیریت منابع انسانی برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
-                </div>
-            </section>
-        </div>
-        <div class="min-h-screen-1/2 bg-white flex items-center py-12">
-            <div class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
-              <div>
-                  <h3 class="lg:text-6xl">
-                      دولت هوشمند
-                  </h3>
-                  <p>
-                      برسا، راه حل شما برای پیوستن بی دردسر به دنیای دولت هوشمند، کلید ارتقاء کارایی و شفافیت
-                  </p>
-                      <a class="text-primary-700 hover:text-primary-900 font-bold text-sm" title="مشاهده راهکار دولت هوشمند" href="/solutions/e-government">مشاهده راهکار دولت هوشمند</a>
-              </div>
-                <div>
-                    <img src="/uploads/images/pages/egov-intro.png" width="900" height="600" alt="دولت هوشمند و دولت الکترونیک برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
-                </div>
+               @endforeach
             </div>
         </div>
-        <div class="min-h-screen-1/2 bg-slate-200 flex items-center py-12">
-            <div class="inner-container grid gap-6 lg:grid-cols-2 p-6 items-center">
-               <div class="order-2 lg:order-2">
-                   <h3 class="lg:text-6xl">
-                       مدیریت هلدینگ
-                   </h3>
-                   <p>
-                       مدیریت یکپارچه و هوشمندانه هلدینگ، کنترل مؤثر و تحلیل جامع تمامی شرکت‌های زیرمجموعه
-                   </p>
-                       <a class="text-primary-700 hover:text-primary-900 font-bold text-sm"  title="مشاهده راهکار مدیریت هلدینگ"  href="/solutions/corporate-governance">مشاهده راهکار مدیریت هلدینگ</a>
-               </div>
-                <div class="order-2 lg:order-1">
-                    <img src="/uploads/images/pages/holdings-intro.png" width="900" height="600" alt="مدریریت هلدینگ برسا نوین رای" class="w-4/5 mx-auto" loading="lazy" decoding="auto" fetchpriority="low">
-
-                </div>
-
-            </div>
-        </div>
+        @endisset
 
         {{--customers and about--}}
         <div class="pt-24 pb-12 bg-gray-50 shadow-inner">
             <div class="inner-container grid gap-12 lg:grid-cols-2">
                 <div>
-                    <h2 class="">
-                        کمی درباره برسا نوین رای
-                    </h2>
-                    <p >
-                        برسا نوین رای، از سال ۱۳۸۴ به دنیای توسعه نرم‌ افزارهای سازمانی قدم گذاشت و با تیمی از برجسته‌ترین برنامه‌نویسان و تحلیلگران کشور، راهی جدید در دنیای فناوری باز کرد. در این مسیر، سه اصل ارزشمند دانش، تجربه و مسئولیت‌پذیری همیشه چراغ راه تیم برسا نوین رای بوده است. یکی از بزرگترین دستاوردهای این مسیر، ثبت "سیستم ساز" برای اولین بار در ایران است.
-                    </p>
-                    <p>
-                        امروز، برسا نه‌ تنها پلتفرم بی رقیب سیستم ساز و نرم‌افزارهای پیشرفته و سفارشی‌سازی‌شده به سازمان‌ها ارائه می‌دهد، بلکه با ارائه خدمات پس از فروش و پشتیبانی قدرتمند، همراه همیشگی مشتریان خود است. اگر به دنبال تحول در کسب‌وکار خود هستید، برسا همان جایی است که برای هر نیاز شما راهکاری هوشمندانه دارد.
-                    </p>
+                    @isset($data['homepage_about']['title'])
+                        <h2>
+                          {!! $data['homepage_about']['title'] !!}
+                        </h2>
+                    @endisset
+                        @isset($data['homepage_about']['body'])
+                      {!! $data['homepage_about']['body'] !!}
+                    @endisset
                 </div>
                 <div>
-                    <img src="/uploads/images/pages/logo-animation.svg" alt="درباره برسا نوین رای" width="682"
-                         height="512" loading="lazy" fetchpriority="low" decoding="async" type="image/svg+xml"
-                         class="w-1/2 sm:w-1/3 lg:w-2/3 h-auto mx-auto lg:me-0 lg:ms-auto">
+                    @isset($data['homepage_about']['image'])
+                        <img src="{{$data['homepage_about']['image']}}" alt="درباره برسا نوین رای" width="682"
+                             height="512" loading="lazy" fetchpriority="low" decoding="async" type="image/svg+xml"
+                             class="w-1/2 sm:w-1/3 lg:w-2/3 h-auto mx-auto lg:me-0 lg:ms-auto">
+                    @endisset
+
                 </div>
 
             </div>
@@ -301,7 +223,7 @@
                         @foreach(\Modules\Customer\Models\Customer::query()->whereIn('id' , $data['homepage_customers'])->get() as $customer)
                             <li class="swiper-slide">
                                 <figure class="group">
-                                    <img src="{{$customer->icon}}" alt="{{$customer->title}}" width="50" height="50"
+                                    <img src="{{$customer->icon}}" alt="{{$customer->title}} مشتری برسا نوین رای" width="50" height="50"
                                          class="grayscale group-hover:grayscale-0 mx-auto" loading="lazy"
                                          fetchpriority="low" decoding="async">
                                     <figcaption class="p text-sm !text-center mx-auto">
@@ -312,7 +234,6 @@
                         @endforeach
                     </ul>
                         <div class="flex items-center justify-center mt-12">
-{{--                            <x-links.link-hollow :href="route('customers.index')" :title="" :text="__('all :title',['title'=>__('customers')])"/>--}}
                             <a href="{{route('customers.index')}}" title="{{__('all :title',['title'=>__('customers')])}}" class="text-primary-900 font-bold text-base">
                                 {{__('all :title',['title'=>__('customers')])}}
                             </a>
@@ -335,17 +256,22 @@
                 <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
                     @foreach(\Modules\Blog\Models\Post::query()->latest()->take(5)->get() as $post)
                         <li>
-                            <article class="rounded-lg border border-slate-200 shadow overflow-hidden">
-                                <header>
-                                    @if($post->featured_image)
-                                        <img src="{{$post->featured_image}}" alt="{{$post->title}}" width="600"
-                                             height="300"
-                                             loading="lazy" decoding="async" fetchpriority="low" class="max-w-full">
-                                    @endif
-                                    <h3 class="text-lg text-center my-3">
-                                        {{$post->title}}
-                                    </h3>
-                                </header>
+                            <article class="rounded-lg border border-slate-200 shadow overflow-hidden h-full flex flex-col justify-between">
+                                <div>
+                                    <header>
+                                        @if($post->featured_image)
+                                            <img src="{{$post->featured_image}}" alt="{{$post->title}}" width="600"
+                                                 height="300"
+                                                 loading="lazy" decoding="async" fetchpriority="low" class="max-w-full">
+                                        @endif
+                                        <h3 class="text-lg text-center my-3">
+                                            <a href="{{$post->path()}}">
+
+                                                {{$post->title}}
+                                            </a>
+                                        </h3>
+                                    </header>
+                                </div>
                                 <footer class="flex items-center justify-end px-3 py-1">
                                     <a href="{{$post->path()}}" class="regular">
                                         {{__('read')}}

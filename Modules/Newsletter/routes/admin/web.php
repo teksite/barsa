@@ -1,10 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Newsletter\Http\Controllers\Web\Admin\NewsLetters\MailsListController;
-use Modules\Newsletter\Http\Controllers\Web\Admin\NewsLetters\SendMailsController;
+use Modules\Newsletter\Http\Controllers\Web\Admin\Newsletters\EmailsController;
 
-Route::prefix('newsletters')->name('newsletters.')->group(callback: function () {
-    Route::resource('mails', MailsListController::class);
-    Route::resource('send', SendMailsController::class);
+Route::prefix('newsletters')->name('newsletters.')->group(function () {
+    Route::resource('emails', EmailsController::class);
+
 });

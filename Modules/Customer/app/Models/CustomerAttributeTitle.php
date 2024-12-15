@@ -3,12 +3,9 @@
 namespace Modules\Customer\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Modules\Customer\Database\Factories\CustomerAttributeTitleFactory;
 
 class CustomerAttributeTitle extends Model
 {
-
     protected $fillable = ['title'];
 
     public function customers()
@@ -20,5 +17,4 @@ class CustomerAttributeTitle extends Model
     {
         return $this->hasMany(CustomerAttributeValue::class ,'attribute_id' );
     }
-
 }

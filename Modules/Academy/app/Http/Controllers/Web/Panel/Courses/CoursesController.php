@@ -3,19 +3,31 @@
 namespace Modules\Academy\Http\Controllers\Web\Panel\Courses;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 class CoursesController extends Controller
 {
+
     public function index()
     {
-        $user = auth()->user();
+        $user = auth()->user()->load([
+            'courses',
+            'roles.courses',
+            'roles.courseGroups.courses',
+        ]);
+
         $courses = $user->courses;
-        foreach ($user->roles as $role) {
-            $courses = $courses->merge($role->courses)->unique();
-        }
+
+        $roleCourses = $user->roles->flatMap(function ($role) {
+            return $role->courses->merge(
+                $role->courseGroups->flatMap(fn($group) => $group->courses)
+            );
+        });
+
+        $courses = $courses->merge($roleCourses)->unique('id');
+
         return view('academy::pages.panel.courses.index', compact('courses'));
     }
+
+
 }

@@ -13,13 +13,15 @@ use Modules\Main\Casts\JsonCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishStatusScope;
-use Modules\Main\Traits\Seo\Seoable;
-use Modules\Main\Traits\Tag\Taggable;
+use Modules\Main\Traits\Meta\HasMeta;
+use Modules\Main\Traits\Seo\HasSeo;
+use Modules\Main\Traits\Tag\HasTag;
 
 class Solution extends Model
 {
-    use Taggable, Seoable ,SoftDeletes;
+    use SoftDeletes ,HasSeo ,HasTag , HasMeta;
 
+    protected $table='system_solutions';
     protected $fillable = ['title','slug','excerpt','introduction','body','motto','video','featured_image','gallery','icon','catalog_id','category_id','article_id','features','benefits','properties','faq','template','status',];
 
     protected $casts=[
@@ -54,11 +56,11 @@ class Solution extends Model
     }
 
     public function softwareGroups(){
-        return $this->hasMany(SoftwareGroup::class);
+        return $this->hasMany(SolutionGroup::class);
     }
 
     public function groups(){
-        return $this->hasMany(SoftwareGroup::class);
+        return $this->hasMany(SolutionGroup::class);
     }
 
     public function software()
@@ -74,20 +76,17 @@ class Solution extends Model
     }
     public function postCategory()
     {
-        return $this->belongsTo(Category::class ,'category_id');
+        return $this->belongsTo(Category::class ,'category_id')->select('id','title','slug');
     }
 
     public function article()
     {
-        return $this->belongsTo(Article::class);
+        return $this->belongsTo(Article::class)->select(['id','title']);
     }
-
-
 
 
     public function customers()
     {
-        return $this->morphToMany(Customer::class, 'model', 'customer_models', 'model_id', 'customer_id');
+        return $this->morphToMany(Customer::class, 'model', 'customer_models', 'model_id', 'customer_id')->select('id','title','slug');
     }
-
 }

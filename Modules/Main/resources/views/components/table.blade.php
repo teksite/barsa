@@ -17,7 +17,10 @@
                         @if(is_string($column))
                             <a href="{{ url()->current() }}?{{ $queryString }}"
                                class="{{request()->order == $column ? 'font-bold text-black' : ''}}">
-                                {{__($title)}} ⇅</a>
+                                @if(is_string($title))
+                                    {{__($title)}}
+                                @endif ⇅
+                            </a>
                         @else
                             {{__($title)}}
                         @endif
@@ -29,7 +32,7 @@
         </tr>
         </thead>
     @endif
-    <tbody class="divide-y divide-gray-200 border text-gray-900 dark:text-white ">
+    <tbody class="divide-y divide-gray-200 border text-gray-900 ">
     {{$slot ?? ''}}
     </tbody>
     @isset($foot)

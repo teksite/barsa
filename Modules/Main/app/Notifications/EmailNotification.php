@@ -7,18 +7,15 @@ use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 
-class EmailNotification extends Notification implements ShouldQueue
+class EmailNotification extends Notification
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
+
     public function __construct(public string $subject, public array|string $messages, public array|null $url = null, public array|string|null $afterMessage = null, public ?string $greeting =null , public string|array|null $bcc = null)
     {
-       $this->onQueue('notification');
+        $this->onQueue('notification');
     }
-
 
     /**
      * Get the notification's delivery channels.
@@ -34,10 +31,11 @@ class EmailNotification extends Notification implements ShouldQueue
     public function toMail($notifiable): MailMessage
     {
         $mail = new MailMessage;
-        $mail = $mail->markdown('main::emails.admin-mail')
-            ->subject($this->subject . ' - ' . config('app.name'));
+        $mail = $mail->markdown('main::emails.notification')
+            ->subject($this->subject . ' - ' . __(config('app.name')));
 
         if ($this->bcc) $mail->bcc($this->bcc);
+
         if ($this->greeting) $mail->greeting($this->greeting);
 
         if (is_array($this->messages)) {
@@ -46,7 +44,7 @@ class EmailNotification extends Notification implements ShouldQueue
             $mail->line($this->messages);
         }
 
-        $mail->action($this->url[0] ??  config('app.name') , $this->url[1] ?? config('app.url'));
+        $mail->action($this->url['title'] ??  __(config('app.name')) , $this->url['url'] ?? config('app.url'));
 
         if ($this->afterMessage) {
             if (is_array($this->afterMessage)) {
@@ -55,15 +53,14 @@ class EmailNotification extends Notification implements ShouldQueue
                 $mail->line($this->afterMessage);
             }
         }
-            return $mail;
-        }
-
-        /**
-         * Get the array representation of the notification.
-         */
-        public
-        function toArray($notifiable): array
-        {
-            return [];
-        }
+        return $mail;
     }
+
+    /**
+     * Get the array representation of the notification.
+     */
+    public function toArray($notifiable): array
+    {
+        return [];
+    }
+}

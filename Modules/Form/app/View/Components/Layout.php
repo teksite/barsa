@@ -7,10 +7,8 @@ use Illuminate\View\View;
 
 class Layout extends Component
 {
-    /**
-     * Create a new component instance.
-     */
-    public function __construct(public $id)
+
+    public function __construct(public int $id ,public null|string $classes=null)
     {
         //
     }

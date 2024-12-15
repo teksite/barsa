@@ -45,12 +45,12 @@ trait BreadcrumbSchema
                 ->position(2)
                 ->item([
                     'type' => 'WebPage',
-                    'id' => Request::fullUrl(),
-                    'url' => Request::fullUrl(),
+                    'id' =>url()->current(),
+                    'url' => url()->current(),
                     'name' => $instance['title'] ?? $instance['name'],
                 ]);
         }
 
-        return $schema->breadcrumbList()->identifier(Request::fullUrl() . '#breadcrumb')->itemListElement($items);
+        return $schema->breadcrumbList()->identifier(url()->current() . '#breadcrumb')->itemListElement($items);
     }
 }

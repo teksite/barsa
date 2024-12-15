@@ -33,9 +33,9 @@
                            @endif
                        </span>
                         @if($item->children->count())
-                            <i class="tkicon angle-left fill-none stroke-slate-600 transition-all duration-700"
+                            <i class="tkicon fill-none stroke-slate-600 transition-all duration-700"
                                :class="{'transform transition-transform -rotate-90': selected == {{$loop->index}}}"
-                               size="16"></i>
+                               size="14" data-icon="angle-left"></i>
                         @endif
                     </a>
                 </div>
@@ -46,7 +46,7 @@
                         <ul class="space-y-2 py-3 list-inside list-disc">
                             @foreach($item->children as $itm)
                                 <li class="{{$itm->classes}} hover:bg-slate-200">
-                                    <a {{$itm->url ? "href=$itm->url" :''}}  class="w-full px-3 py-1 dark:text-white text-sm {{'/'.request()->path() == $itm->url ? 'active-menu-item' : ''}}">
+                                    <a {{$itm->url ? "href=$itm->url" :''}}  class="w-full px-3 py-1 text-sm {{'/'.request()->path() == $itm->url ? 'active-menu-item' : ''}}">
                                         @if($itm->pre_icon)
                                             <i class="inline-block tkicon fill-none stroke-sky-600 {{$item->pre_icon}}"></i>
                                         @endif

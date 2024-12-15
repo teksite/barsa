@@ -86,75 +86,75 @@
     @endpush
 @endonce
 @php
-$random=\Illuminate\Support\Str::random(8).rand(10,100);
-    if($placeholder == 'profile'){
-    $placeholderImage=asset('/admin/images/no-profile.jpg');
-    }else{
-    $placeholderImage=asset('/admin/images/no-cover.jpg');
-    }
+    $random=\Illuminate\Support\Str::random(8).rand(10,100);
+        if($placeholder == 'profile'){
+        $placeholderImage=asset('/admin/images/no-profile.jpg');
+        }else{
+        $placeholderImage=asset('/admin/images/no-cover.jpg');
+        }
 @endphp
-<x-main::accordion-editor :title="$title" :open="$open">
+<x-main::accordion.single :title="$title" :open="$open">
     @if($type == 'image')
         <section class="mb-3 w-full">
-                @if($label)
-                    <x-main::input-label :value="__($label)"/>
-                @endif
-                <div class="relative">
-                    <img width="250" height="140" class="block w-full" id="{{$random}}-preview" alt="" placeholder="{{$placeholderImage}}"
-                         src="{{old($name) ?? $instance->$name ?? $placeholderImage ?? '' }}">
+            @if($label)
+                <x-main::input.label :value="__($label)"/>
+            @endif
+            <div class="relative">
+                <img width="250" height="140" class="block w-full" id="{{$random}}-preview" alt="" placeholder="{{$placeholderImage}}"
+                     src="{{old($name) ?? $instance->$name ?? $placeholderImage ?? '' }}">
 
-                    <button type="button" title="{{__('delete featured image')}}" data-for="{{$random}}"
-                            class="text-red-700 right-0-0 top-0 absolute image-delete-btn">
-                        {{__('delete')}}
-                    </button>
+                <button type="button" title="{{__('delete featured image')}}" data-for="{{$random}}"
+                        class="text-red-700 right-0-0 top-0 absolute image-delete-btn">
+                    {{__('delete')}}
+                </button>
 
-                </div>
+            </div>
 
-                <x-main::input-text type="text" class="block mb-3 w-full input-image" dir="ltr" id="{{$random}}-input"
-                              :value="old($name) ?? $instance->$column ?? '' " data-for="{{$random}}" name="{{$name ?? 'featured_image'}}"/>
+            <x-main::input.text type="text" class="block mb-3 w-full input-image" dir="ltr" id="{{$random}}-input"
+                                :value="old($name) ?? $instance->$column ?? '' " data-for="{{$random}}" name="{{$name ?? 'featured_image'}}"/>
 
-                <x-main::button-hollow-primary type="button" class="w-full !block text-center button-image" data-for="{{$random}}">
-                    {{__('choose')}}
-                </x-main::button-hollow-primary>
+            <x-main::button.hollow-primary type="button" class="w-full !block text-center button-image" data-for="{{$random}}">
+                {{__('choose')}}
+            </x-main::button.hollow-primary>
 
-                <x-main::input-error :messages="$errors->get($name)" class="mt-2"/>
+            <x-main::input.error :messages="$errors->get($name)" class="mt-2"/>
         </section>
     @elseif($type == 'gallery')
         <section class="my-3">
-                @if($label)
-                    <x-main::input-label :value="__($label)"/>
-                @endif
-                <div id="gallery_preview" class="grid gap-3 grid-cols-2 md:grid-cols-4">
-                    @php
-                        if(isset($instance->gallery)){
-                                    $items = old('gallery') ?? json_decode($instance->gallery) ?? null;
-                          }else{
-                            $items = old('gallery')  ?? null;
-                            }
-                    @endphp
-                    @if(!is_null($items))
-                        @foreach($items as $item)
-                            <div class="gallery-item">
-                                @if($label)
-                                    <x-main::input-label :value="__($label)"/>
-                                @endif
-                                <img width="400" class="w-full" src="{{$item}}" loading="lazy" alt="">
-                                <input type="hidden" value="{{$item}}" name="gallery[]">
-                                <button onclick="deleteGalleryItem(event)" type="button" class="text-red-700">delete
-                                </button>
-                            </div>
+            @if($label)
+                <x-main::input.label :value="__($label)"/>
+            @endif
+            <div id="gallery_preview" class="grid gap-3 grid-cols-2 md:grid-cols-4">
+                @php
+                    if(isset($instance->gallery)){
+                                $items = old('gallery') ?? json_decode($instance->gallery) ?? null;
+                      }else{
+                        $items = old('gallery')  ?? null;
+                        }
+                @endphp
+                @if(!is_null($items))
+                    @foreach($items as $item)
+                        <div class="gallery-item">
+                            @if($label)
+                                <x-main::input.label :value="__($label)"/>
+                            @endif
+                            <img width="400" class="w-full" src="{{$item}}" loading="lazy" alt="">
+                            <input type="hidden" value="{{$item}}" name="gallery[]">
+                            <button onclick="deleteGalleryItem(event)" type="button" class="text-red-700">delete
+                            </button>
+                        </div>
 
-                        @endforeach
-                    @endif
-                </div>
-                <div class="my-3">
-                    <x-main::button-hollow-primary type="button" class="ml-3 w-full block button-image" id="button-gallery"
-                                      data-for="gallery_type">
-                        {{ __('add gallery image') }}
-                    </x-main::button-hollow-primary>
-                </div>
-                <x-main::input-error :messages="$errors->get('gallery')" class="mt-2"/>
-                <x-main::input-error :messages="$errors->get('gallery.*')" class="mt-2"/>
+                    @endforeach
+                @endif
+            </div>
+            <div class="my-3">
+                <x-main::button.hollow-primary type="button" class="ml-3 w-full block button-image" id="button-gallery"
+                                               data-for="gallery_type">
+                    {{ __('add gallery image') }}
+                </x-main::button.hollow-primary>
+            </div>
+            <x-main::input.error :messages="$errors->get('gallery')" class="mt-2"/>
+            <x-main::input.error :messages="$errors->get('gallery.*')" class="mt-2"/>
         </section>
     @endif
-</x-main::accordion-editor>
+</x-main::accordion.single>

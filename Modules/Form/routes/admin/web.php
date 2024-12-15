@@ -1,32 +1,22 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
-use Modules\Form\Http\Controllers\Web\Admin\Analytics\AnalyticsController;
-use Modules\Form\Http\Controllers\Web\Admin\Exports\ExportController;
 use Modules\Form\Http\Controllers\Web\Admin\Forms\FormsController;
-use Modules\Form\Http\Controllers\Web\Admin\Forms\FormReceivesController;
-use Modules\Form\Http\Controllers\Web\Admin\Receives\ReceivesController;
-use Modules\Form\Http\Controllers\Web\Admin\Forms\FormsReceivesTrashController;
-use Modules\Form\Http\Controllers\Web\Admin\Receives\ReceivesTrashController;
+use Modules\Form\Http\Controllers\Web\Admin\Receives\AnalyticsController;
+use Modules\Form\Http\Controllers\Web\Admin\Receives\ExportsController;
+use Modules\Form\Http\Controllers\Web\Admin\Receives\InboxesController;
+use Modules\Form\Http\Controllers\Web\Admin\Receives\InboxesTrashController;
 
 Route::prefix('forms')->name('forms.')->group(function () {
-
+    Route::trashResource('inboxes', InboxesTrashController::class);
+    Route::resource('inboxes', InboxesController::class);
     Route::get('analytics', [AnalyticsController::class, 'show'])->name('analytics.show');
 
-    Route::prefix('{form}')->group(function () {
-        Route::trashResource('receives', FormsReceivesTrashController::class);
-    })->scopeBindings();
-
-    Route::name('all.')->group(function () {
-        Route::trashResource('receives', ReceivesTrashController::class);
-        Route::resource('receives', ReceivesController::class)->parameter('receives', 'receive');
+    Route::prefix('forms/export')->name('inboxes.export.')->group(function () {
+        Route::get('/', [ExportsController::class, 'index'])->name('index');
+        Route::get('/execute', [ExportsController::class, 'export'])->name('execute');
     });
-});
-
-Route::resource('forms.receives', FormReceivesController::class)->parameter('receives', 'receive')->scoped();
-Route::prefix('forms/export')->name('forms.receives.export.')->group(function () {
-    Route::get('/', [ExportController::class, 'index'])->name('index');
-    Route::get('/execute', [ExportController::class, 'export'])->name('execute');
 });
 
 Route::resource('forms', FormsController::class);

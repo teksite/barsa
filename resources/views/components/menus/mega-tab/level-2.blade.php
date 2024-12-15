@@ -7,10 +7,10 @@
                 @foreach($item->children as $itm)
                     <li>
                         <a {{$itm->url ? "href=$itm->url" :''}}
-                           class="w-full block select-none group items-center rounded py-1.5 {{'/'.request()->path() == $itm->url ? 'active-menu-item' : ''}} {{$itm->url ? "hover:text-neutral-900 hover:bg-neutral-100" : '' }}">
+                           class="w-full block select-none group items-center rounded py-1.5 {{'/'.request()->path() == $itm->url ? 'active-menu-item' : ''}} {{$itm->url ? "hover:bg-neutral-100" : '' }}">
                             <span class="flex items-center gap-3">
                                 @if($itm->pre_icon)
-                                    <i class="inline-block tkicon fill-none stroke-blue-900 {{$itm->pre_icon}}" size="16"></i>
+                                    <i class="inline-block tkicon fill-none stroke-sky-600" size="16" data-icon="{{$itm->pre_icon}}"></i>
                                 @endif
 
                                 @if($itm->image)
@@ -22,7 +22,7 @@
                                         {{ $itm->title }}
                                     @endif
                                 @if($itm->next_icon)
-                                    <i class="inline-block tkicon fill-none stroke-blue-900  {{$itm->next_icon}}" size="16"></i>
+                                    <i class="inline-block tkicon fill-none stroke-sky-600" size="16" data-icon="{{$itm->next_icon}}"></i>
                                 @endif
                             </span>
                             @if($itm->subtitle)

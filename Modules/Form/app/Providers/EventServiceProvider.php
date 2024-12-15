@@ -3,8 +3,8 @@
 namespace Modules\Form\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Modules\Form\Events\NewFormIsSubmittedEvent;
-use Modules\Form\Listeners\NewFormIsSubmittedListener;
+use Modules\Form\Events\NewFormSubmittedEvent;
+use Modules\Form\Listeners\NewFormSubmittedListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -14,8 +14,8 @@ class EventServiceProvider extends ServiceProvider
      * @var array<string, array<int, string>>
      */
     protected $listen = [
-        NewFormIsSubmittedEvent::class=>[
-            NewFormIsSubmittedListener::class
+        NewFormSubmittedEvent::class => [
+            NewFormSubmittedListener::class,
         ]
     ];
 
@@ -28,11 +28,9 @@ class EventServiceProvider extends ServiceProvider
 
     /**
      * Configure the proper event listeners for email verification.
-     *
-     * @return void
      */
     protected function configureEmailVerification(): void
     {
-
+        //
     }
 }

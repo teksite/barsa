@@ -9,18 +9,21 @@
         $templates[]= $variable = substr($fileName, 0, strpos($fileName, ".blade"));
     }
 @endphp
-<x-main::accordion-editor :title="__('template')" :open="$open">
-        <x-main::input-select id="templates" class="block w-full" name="template">
+<div>
+    <x-main::accordion.single :title="__('templates')" :open="$open">
+        <x-main::input.select id="templates" class="block w-full" name="template">
             <option value="" {{old('template')==null || isset($instance) && $instance->template == null ? 'selected' : ''}}>
                 {{__('default')}}
             </option>
             @if(count($templates))
                 @foreach($templates as $template)
-                    <option value="{{$template}}" {{isset($instance) && $instance->template == $template ? 'selected' : ''}} >
+                    <option value="{{$template}}" @selected(isset($instance) && $instance->template == $template) >
                         {{$template}}
                     </option>
                 @endforeach
             @endif
-        </x-main::input-select>
-        <x-main::input-error :messages="$errors->get('template')" class="mt-2"/>
-</x-main::accordion-editor>
+        </x-main::input.select>
+    </x-main::accordion.single>
+    <x-main::input.error :messages="$errors->get('template')" class="mt-2"/>
+
+</div>

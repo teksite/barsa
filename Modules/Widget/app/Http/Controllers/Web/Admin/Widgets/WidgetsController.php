@@ -5,17 +5,16 @@ namespace Modules\Widget\Http\Controllers\Web\Admin\Widgets;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Modules\Main\Services\Facade\WebResponse;
-use Modules\Widget\Http\Controllers\Services\WidgetsServices;
-use Modules\Widget\Http\Requests\Admin\NewWidgetRequest;
-use Modules\Widget\Http\Requests\Admin\UpdateWidgetRequest;
+use Modules\Widget\Http\Logics\WidgetsLogic;
+use Modules\Widget\Http\Requests\Admin\WidgetRequest;
 use Modules\Widget\Models\Widget;
 
-class WidgetsController extends Controller
+class WidgetsController extends Controller implements HasMiddleware
 {
-    public function __construct(public WidgetsServices $widgetsServices)
+    public function __construct(public WidgetsLogic $logic)
     {
     }
     public static function middleware(): array
@@ -29,11 +28,10 @@ class WidgetsController extends Controller
     }
     public function index()
     {
-        $res = $this->widgetsServices->getAllWidgets();
-        $trash = $this->widgetsServices->trashesCount();
-        $widgets = $res->data;
+        $widgets = $this->logic->getAllWidgets()->data;
+        $trash = $this->logic->trashesCount();
         $trashCount = $trash->data;
-        return view('widget::pages.admin.widgets.index', compact('widgets', 'trashCount'));
+        return view('widget::pages.admin.widgets.index', compact('widgets' ,'trashCount'));
     }
 
     public function create()
@@ -41,10 +39,10 @@ class WidgetsController extends Controller
         return view('widget::pages.admin.widgets.create');
     }
 
-    public function store(NewWidgetRequest $request): RedirectResponse
+    public function store(WidgetRequest $request): RedirectResponse
     {
-        $result = $this->widgetsServices->registerWidget($request->validated());
-        return WebResponse::byResult($result, 'admin.widgets.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerWidget($request->validated());
+        return WebResponse::byResult($result, 'admin.widgets.edit')->params($result->data)->go();
     }
 
     public function show(Widget $widget)
@@ -59,15 +57,15 @@ class WidgetsController extends Controller
     }
 
 
-    public function update(UpdateWidgetRequest $request, Widget $widget): RedirectResponse
+    public function update(WidgetRequest $request, Widget $widget)
     {
-        $result = $this->widgetsServices->changeWidget($request->validated(), $widget);
-        return WebResponse::redirect()->byResult($result, 'admin.widgets.edit')->routeParams($widget)->go();
+        $result = $this->logic->changeWidget($request->validated(), $widget);
+        return WebResponse::redirect()->byResult($result, 'admin.widgets.edit')->params($widget)->go();
     }
 
     public function destroy(Widget $widget)
     {
-        $result = $this->widgetsServices->destroyWidget($widget);
+        $result = $this->logic->destroyWidget($widget);
         return WebResponse::redirect()->byResult($result, 'admin.widgets.index')->go();
     }
 }

@@ -1,5 +1,5 @@
 <x-admin-editor-layout :instance="$user" method="PATCH">
-    @section('title' , __('edit :title',['title'=>__('course')]))))
+    @section('title' , __('edit :title',['title'=>__('course')]))
     @section('header-description' , __("in this window you can edit the :title (:item)", ['title'=>__('related courses') , 'item'=>$user->name]))
 
     @section('formRoute',route('admin.users.courses.update', $user))

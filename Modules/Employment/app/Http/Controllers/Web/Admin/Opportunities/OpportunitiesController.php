@@ -3,20 +3,17 @@
 namespace Modules\Employment\Http\Controllers\Web\Admin\Opportunities;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Employment\Http\Controllers\Services\OpportunitiesServices;
-use Modules\Employment\Http\Requests\Admin\NewOpportunityRequest;
-use Modules\Employment\Http\Requests\Admin\UpdateOpportunityRequest;
-use Modules\Employment\Models\OccupationOpportunity;
+use Modules\Employment\Http\Logics\OpportunitiesLogic;
+use Modules\Employment\Http\Requests\Admin\OpportunityRequest;
+use Modules\Employment\Models\Opportunity;
 use Modules\Main\Services\Facade\WebResponse;
 
 class OpportunitiesController extends Controller implements HasMiddleware
 {
-    public function __construct(public OpportunitiesServices $services)
+    public function __construct(public OpportunitiesLogic $logic)
     {
 
     }
@@ -33,9 +30,10 @@ class OpportunitiesController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllOpportunities();
+        $results = $this->logic->getAllOpportunities();
         $opportunities = $results->data;
-        $trash = $this->services->trashesCount();
+
+        $trash = $this->logic->trashesCount();
         $trashCount = $trash->data;
         return view('employment::pages.admin.opportunities.index', compact('opportunities', 'trashCount'));
     }
@@ -47,35 +45,35 @@ class OpportunitiesController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewOpportunityRequest $request): RedirectResponse
+    public function store(OpportunityRequest $request)
     {
-        $result = $this->services->registerOpportunity($request->validated());
-        return WebResponse::byResult($result, 'admin.occupations.opportunities.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerOpportunity($request->validated());
+        return WebResponse::byResult($result, 'admin.occupations.opportunities.edit')->params($result->data)->go();
     }
 
 
-    public function show(OccupationOpportunity $opportunities)
+    public function show(Opportunity $opportunities)
     {
         abort(404);
     }
 
 
-    public function edit(OccupationOpportunity $opportunity)
+    public function edit(Opportunity $opportunity)
     {
         return view('employment::pages.admin.opportunities.edit', compact('opportunity'));
     }
 
 
-    public function update(UpdateOpportunityRequest $request, OccupationOpportunity $opportunity): RedirectResponse
+    public function update(OpportunityRequest $request, Opportunity $opportunity)
     {
-        $result = $this->services->changeOpportunity($request->validated(), $opportunity);
-        return WebResponse::redirect()->byResult($result, 'admin.occupations.opportunities.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changeOpportunity($request->validated(), $opportunity);
+        return WebResponse::redirect()->byResult($result, 'admin.occupations.opportunities.edit')->params($opportunity)->go();
     }
 
 
-    public function destroy(OccupationOpportunity $opportunity)
+    public function destroy(Opportunity $opportunity)
     {
-        $result = $this->services->destroyOpportunity($opportunity);
+        $result = $this->logic->destroyOpportunity($opportunity);
         return WebResponse::redirect()->byResult($result, 'admin.occupations.opportunities.index')->go();
     }
 }

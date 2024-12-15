@@ -15,8 +15,7 @@
                         <li>
                             <x-main::box class="!p-0 overflow-hidden">
                                 <img src="{{$course->featured_image}}" alt="{{$course->title}}" width="900"
-                                     height="600" class="w-full h-auto" loading="lazy" fetchPriority="low"
-                                     decoding="async">
+                                     height="600" class="w-full h-auto" loading="lazy" fetchPriority="low" decoding="async">
                                 <span class="text-center block my-3 p font-bold">
                                     <a href="{{$course->path()}}">
                                         {{$course->title}}

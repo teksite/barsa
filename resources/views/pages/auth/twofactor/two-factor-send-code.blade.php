@@ -2,7 +2,7 @@
     <h3 class="text-white">
         {{__('using on time code')}}
     </h3>
-    <p class="text-sm text-gray-50 mb-6">
+    <p class="text-sm text-gray-200 mb-6">
         {{ __('enter your the code has been sent you to login')}}.
     </p>
     <form method="POST" action="{{route('auth.otp.login')}}" class="formAction">
@@ -11,19 +11,19 @@
         <input type="hidden" name="type" value="web">
 
         <div class="mb-3">
-            <div class="flex items-center border border-slate-200 dark:border-gray-200 rounded">
-                <x-main::input-label for="sent_code" :value="__('code')" class="flex flex-col justify-center items-center !mb-0 p-3 text-white border-e border-slate-200"/>
+            <div class="flex items-center border border-slate-200 rounded">
                 <input type="text" id="sent_code" name="sent_code" title="{{__('sent code')}}"
                        class="block w-full bg-transparent px-3 py-2 focus:outline-none text-white"
-                       placeholder="{{__('enter the code sent by email or sms')}}"/>
+                       placeholder="{{__('enter the sent code')}}"/>
+                <x-input.label for="sent_code" :value="__('code')" class="flex flex-col justify-center items-center !mb-0 p-3 text-white border-e border-slate-200"/>
             </div>
-            <x-main::input-error :messages="$errors->get('sent_code')" class="mt-2"/>
+            <x-input.error :messages="$errors->get('sent_code')" class="mt-2"/>
         </div>
 
         <div class="">
-            <x-main::button-primary class="block w-full" type="submit" rol="button" title="{{ __('confirm') }}">
+            <x-button.primary class="block w-full" type="submit" rol="button" title="{{ __('confirm') }}">
                 {{ __('confirm') }}
-            </x-main::button-primary>
+            </x-button.primary>
         </div>
 
     </form>
@@ -34,7 +34,7 @@
         @csrf
         <input type="hidden" value="login-web">
         <div class="mb-3 flex items-center gap-6">
-            <x-main::input-label class="!mb-0 text-white font-bold" :value="__('send code via')"/>
+            <x-input.label class="!mb-0 text-white font-bold" :value="__('send code via')"/>
             <span class="text-white font-bold">:</span>
             <div class="flex gap-3 items-center">
                 @php($user=\App\Models\User::find(session()->get('login')['id']))

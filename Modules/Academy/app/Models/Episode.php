@@ -4,23 +4,21 @@ namespace Modules\Academy\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Academy\Database\Factories\EpisodeFactory;
 use Modules\Academy\Enums\CourseTypeEnum;
 use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
-use Modules\Main\Models\Scopes\PublishedAtScope;
 use Modules\Main\Models\Scopes\PublishStatusScope;
-use Modules\Main\Traits\Seo\Seoable;
-use Modules\Main\Traits\Tag\Taggable;
+use Modules\Main\Traits\Seo\HasSeo;
+use Modules\Main\Traits\Tag\HasTag;
 
 class Episode extends Model
 {
-    use Seoable, Taggable, SoftDeletes;
+    use HasTag, HasSeo, SoftDeletes;
+    protected $table = 'course_episodes';
 
-    protected $fillable = ['course_id', 'order', 'chapter_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'video', 'downloadable', 'file', 'duration', 'type', 'status', 'publish_at',];
+    protected $fillable = ['course_id', 'order', 'chapter_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'm3u8', 'mp4', 'file', 'duration', 'type', 'status', 'published_at',];
 
     protected $casts = [
         'slug' => SlugCast::class,
@@ -33,7 +31,6 @@ class Episode extends Model
     protected static function boot()
     {
         parent::boot();
-        static::addGlobalScope(new PublishedAtScope);
         static::addGlobalScope(new PublishStatusScope);
 
     }
@@ -49,7 +46,7 @@ class Episode extends Model
         return
             [
                 __('course') => route('courses.index'),
-                $this->course->title . '(' . $this->course->group->title. ')' => $this->course->path(),
+                $this->course->title . '(' . $this->course->group->title. ')' => $this->course->path() ?? $this->path(),
                 $this->attributes['title'] => $this->path(),
             ];
     }
@@ -57,7 +54,7 @@ class Episode extends Model
 
     public function chapter()
     {
-        return $this->belongsTo(Chapter::class);
+        return $this->belongsTo(Chapter::class ,'course_chapter');
     }
 
     public function course()
@@ -67,29 +64,28 @@ class Episode extends Model
 
     public function relatedEpisodes()
     {
-        return $this->morphedByMany(Episode::class,'model','episode_relatives','episode_id');
+        return $this->morphedByMany(Episode::class,'model','course_episode_relatives','episode_id');
     }
     public function relatedCourses()
     {
-        return $this->morphedByMany(Course::class,'model','episode_relatives','episode_id');
+        return $this->morphToMany(Course::class,'model','course_relatives');
     }
 
 
-      public function views()
+    public function views()
     {
-        return $this->belongsToMany(User::class, 'episode_viewed_by_user')->using(EpisodeView::class)->withPivot(['time', 'status']);
+        return $this->belongsToMany(User::class, 'course_episode_views')->using(EpisodeView::class)->withPivot(['time', 'stance']);
     }
 
     public function userView(User|int|null $user = null)
     {
         if (auth()->check()) {
             $userId = $user instanceof User ? $user->id : (is_integer($user) ? $user : auth()->user()->id);
-            $view = $this->hasMany(EpisodeView::class)->where('user_id', $userId)->first();
+            $view = $this->views()->where('user_id', $userId)->first();
             if ($view) {
                 return $view;
             }
             return null;
         }
     }
-
 }

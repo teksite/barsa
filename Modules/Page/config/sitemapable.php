@@ -1,6 +1,6 @@
 <?php
 
-use Modules\Page\Models\page;
+use Modules\Page\Models\Page;
 
 return [
     'diver' => 'instance',
@@ -17,7 +17,9 @@ return [
                     'title_column' => 'title',
                 ],
                 'priority' => 0.8,
-                'changeFrequently_column' => 'updated_at'
+                'changeFrequently_column' => 'updated_at',
+                'changeFrequently' => 'yearly'
+
 
             ],
         ],

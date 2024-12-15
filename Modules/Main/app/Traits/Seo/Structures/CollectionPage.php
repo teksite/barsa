@@ -26,8 +26,8 @@ trait CollectionPage
         }
 
         return (new Schema())::collectionPage()
-            ->identifier(Request::fullUrl() . '#webpage')
-            ->url(Request::fullUrl())
+            ->identifier(url()->current() . '#webpage')
+            ->url(url()->current())
             ->name($data['title'])
             ->description($data['description'])
             ->isPartOf((new Schema())::webSite()->identifier(config('app.url') . '#website'))

@@ -1,5 +1,6 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
 use Modules\Widget\Http\Controllers\Web\Admin\Widgets\WidgetsController;
 use Modules\Widget\Http\Controllers\Web\Admin\Widgets\WidgetsTrashController;

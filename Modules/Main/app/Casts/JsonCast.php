@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class JsonCast implements CastsAttributes
 {
-
     /**
      * Cast the given value.
      *
@@ -23,7 +22,7 @@ class JsonCast implements CastsAttributes
      *
      * @param  array<string, mixed>  $attributes
      */
-    public function set(Model $model, string $key, mixed $value, array $attributes): string|null|false
+    public function set(Model $model, string $key, mixed $value, array $attributes): mixed
     {
         if(is_string($value)) $value=[$value];
         return (collect($value)->count()) ? json_encode($value) : null;

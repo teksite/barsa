@@ -5,20 +5,21 @@ namespace Modules\System\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Main\Casts\ImageCast;
-use Modules\Main\Casts\JsonCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
-use Modules\Main\Models\MetaModel;
 use Modules\Main\Models\Scopes\PublishStatusScope;
-use Modules\Main\Traits\Meta\MetaData;
-use Modules\Main\Traits\Seo\Seoable;
-use Modules\Main\Traits\Tag\Taggable;
+use Modules\Main\Traits\Meta\HasMeta;
+use Modules\Main\Traits\Seo\HasSeo;
+use Modules\Main\Traits\Tag\HasTag;
+
 
 class PlatformPage extends Model
 {
-    use Taggable, Seoable ,SoftDeletes ,MetaData;
+    use SoftDeletes ,HasSeo ,HasTag , HasMeta;
 
-    protected $fillable = ['platform_id','title','slug','excerpt','introduction','body','banner','featured_image','template','status'];
+    protected $table='system_platform_pages';
+
+    protected $fillable = ['title','slug','motto','excerpt','introduction','body','banner','featured_image','template','status'];
 
 
     protected $casts = [
@@ -35,10 +36,6 @@ class PlatformPage extends Model
 
     }
 
-    public function platform()
-    {
-        return $this->belongsTo(Platform::class);
-    }
 
     public function path()
     {
@@ -52,7 +49,5 @@ class PlatformPage extends Model
                 $this->attributes['title'] => $this->path(),
             ];
     }
-
-
 
 }

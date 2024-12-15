@@ -1,69 +1,67 @@
-<x-main::admin-layout>
-    @section('title' , __(':title list',['title'=>__('software')]))
-    @section('header-description' , __("in this window you can see all :title (:item)", ['title'=>__('solutions') ,'item'=>$solution->title]))
+<x-main::admin-list-layout>
+        @section('title' , __(':title list',['title'=>__('softwares')]))
+        @section('header-description' , __("in this window you can see all :title of :item", ['title'=>__('software') ,'item'=>$solution->title]))
 
-    @section('hero-start')
-        <x-main::link-header :title="__(':title list',['title' =>__('solutions')])" :href="route('admin.solutions.index')"/>
-        <x-main::link-header :title="__('edit :title',['title' =>__('solution')])" :href="route('admin.solutions.edit', $solution)"/>
-        <x-main::link-header :title="__('new :title',['title' =>__('software')])" :href="route('admin.solutions.software.create' , $solution)"/>
+        @section('hero-start-section')
+            @can('software-create')
+                <x-main::link.header :title="__('new :title',['title' =>__('software')])" :href="route('admin.solutions.software.create',$solution)"/>
+            @endcan
+{{--                @can('software-delete')--}}
+{{--                    <x-main::link.trash :route="route('admin.solutions.software.trash.index')" count="{{$trashCount}}"/>--}}
+{{--                @endcan--}}
+        @endsection
+        @section('hero-end-section')
+            <x-main::search/>
+        @endsection
 
-        @can('software-delete')
-            {{--<x-main::link-trash :route="route('admin.solutions.trash.index')" count="{{$trashCount}}"/>--}}
-        @endcan
+    @section('main')
 
-    @endsection
-
-    @section('hero-end')
-        <x-main::link-header :title="__(':title list',['title' =>__('groups')])" :href="route('admin.solutions.groups.index' , $solution)"/>
-
-        <x-main::search/>
-    @endsection
-
-    <x-main::box>
-        <x-main::table :header="['id'=>'#',__('featured image'),'title'=>__('title'), 'group_id'=>__('group'),]">
-            @if($software->count())
-                @foreach($software as $sftware)
-                    <tr class="group hover:bg-slate-100 dark:hover:bg-slate-700">
-                        <td class="p-3">{{$software->firstItem() + $loop->index}}</td>
-                        <td class="p-3">
-                            <img width="50" src="{{$sftware->featured_image}}"
-                                 alt="{{__('featured image')}} {{$sftware->title}}" loading="lazy" decoding="async"
-                                 fetchPriority="low">
-                        </td>
-                        <td class="p-3">{{$sftware->title}}</td>
-                        <td class="p-3">{{$sftware->group?->title ?? '-'}}</td>
-                        <td class="p-3">
-                            <div class="flex items-center justify-end invisible group-hover:visible gap-3">
-                                <x-main::link-show :route="route('admin.solutions.software.show' , [$solution ,$sftware])" title="{{$sftware->title}}"/>
+        <x-main::box>
+            <x-main::table :header="['id'=>'#','image' ,'title'=>'title' ,'status'=>'status','created_at'=>'created at',]">
+                @if($softwares->count())
+                    @foreach($softwares as $key=>$software)
+                        <tr class="group hover:bg-slate-100">
+                            <td class="p-3">{{$softwares->firstItem() + $key}}</td>
+                            <td class="p-3"><img src="{{$software->featured_image}}" alt="{{$software->title}}" width="150" height="50"></td>
+                            <td class="p-3">{{$software->title}}</td>
+                            <td class="p-3">{{__($software->status->value)}}</td>
+                            <td class="p-3">{{$software->created_at}}</td>
+                            <td class="p-3">
+                                <div class="flex items-center justify-end invisible group-hover:visible gap-3">
+                                    <x-main::link.show :route="route('admin.solutions.software.show' , [$solution, $software])" title="{{$software->title}}"/>
 
                                 @can('software-edit')
-                                    <x-main::link-edit :route="route('admin.solutions.software.edit' , [$solution ,$sftware])" title="{{$sftware->title}}"/>
+                                        <x-main::link.edit :route="route('admin.solutions.software.edit' , [$solution, $software])" title="{{$software->title}}"/>
                                 @endcan
+
                                 @can('software-delete')
-                                    <x-main::link-delete :route="route('admin.solutions.software.destroy' , [$solution ,$sftware])" title="{{$sftware->title}}"/>
+                                    <x-main::link.delete :route="route('admin.solutions.software.destroy' , [$solution, $software])" title="{{$software->title}}"/>
                                 @endcan
-                            </div>
-                        </td>
-                    </tr>
-                @endforeach
-            @else
-                <tr>
-                    <td colspan="8" class="p-3">
-                        <p class="text-center">
-                            {{__('no item has been found')}}
-                        </p>
-                    </td>
-                </tr>
-            @endif
-            @if($software?->links())
-                <x-slot:foot>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                @else
                     <tr>
-                        <td colspan="8" class="p-3">
-                            {{$software->appends($_GET)->links()}}
+                        <td colspan="6" class="p-3">
+                            <p class="text-center">
+                                {{__('no item has been found')}}
+                            </p>
                         </td>
                     </tr>
-                </x-slot:foot>
-            @endif
-        </x-main::table>
-    </x-main::box>
-</x-main::admin-layout>
+                @endif
+                @if($softwares?->links())
+                    <x-slot:foot>
+                        <tr>
+                            <td colspan="4" class="p-3">
+                                {{$softwares->appends($_GET)->links()}}
+                            </td>
+                        </tr>
+                    </x-slot:foot>
+                @endif
+            </x-main::table>
+        </x-main::box>
+    @endsection
+
+</x-main::admin-list-layout>
+

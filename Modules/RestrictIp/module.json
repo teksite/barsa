@@ -1,11 +1,11 @@
 {
-    "name": "RestrictIp",
+    "name": "RestrictIP",
     "alias": "restrictip",
     "description": "",
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\RestrictIp\\Providers\\RestrictIpServiceProvider"
+        "Modules\\RestrictIP\\Providers\\RestrictIPServiceProvider"
     ],
     "files": []
 }

@@ -24,7 +24,7 @@ return [
     | may even configure multiple disks for the same driver. Examples for
     | most supported storage drivers are configured here for reference.
     |
-    | Supported Drivers: "local", "ftp", "sftp", "s3"
+    | Supported drivers: "local", "ftp", "sftp", "s3"
     |
     */
 
@@ -32,7 +32,8 @@ return [
 
         'local' => [
             'driver' => 'local',
-            'root' => storage_path('app'),
+            'root' => storage_path('app/private'),
+            'serve' => true,
             'throw' => false,
         ],
 
@@ -43,12 +44,9 @@ return [
             'visibility' => 'public',
             'throw' => false,
         ],
-
-        'admin' => [
+        'storage' => [
             'driver' => 'local',
-            'root' => storage_path('app/admin'),
-            'url' => env('APP_URL').'/storage',
-            'visibility' => 'public',
+            'root' => storage_path('/'),
             'throw' => false,
         ],
 
@@ -63,11 +61,17 @@ return [
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
         ],
-
-        'file-image' => [
+        'upload' => [
             'driver' => 'local',
-            'root' => public_path('uploads') . '/images',
-            'url' => '/uploads/images',
+            'root' => base_path('/public_html/uploads/'),
+            'url' => '/uploads/',
+        ],
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/downloads'),
+            'serve' => true,
+            'throw' => false,
+            'url' => false,
         ],
 
     ],

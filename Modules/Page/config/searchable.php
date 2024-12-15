@@ -8,6 +8,7 @@ return [
         'name' => 'pages',
         'model' => Page::class,
         'columns' => ['title', 'body'],
-    ]
+        'relations' => ['tags','meta'],
 
+    ]
 ];

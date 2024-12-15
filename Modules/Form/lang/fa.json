@@ -1,22 +1,19 @@
 {
-    "forms": "فرم‌ها",
     "form": "فرم",
-    "count unread": "تعداد خوانده‌نشده",
-    "count all": "تعداد همه",
-    "emails": "ایمیل‌ها",
-    "telegram chat id": "چت آی‌دی تلگرام",
-    "separate email with ,": "ایمیل‌ها رو با , جدا کنید",
-
+    "forms": "فرم‌ها",
+    "rule": "قاعده",
+    "rules": "قاعده‌ها",
     "receives": "دریافتی‌ها",
     "receive": "دریافتی",
-    "total received": "مجموع دریافت شده‌ها",
-    "total unseens": "مجموع خوانده‌نشده‌ها",
-
-    "messages": "پیغام‌ها",
-    "message": "پیغام",
-    "who read it": "کسی که خوانده‌است",
-    "form received": "دریافتی فرم",
-    "in this window you can export form receives of a form": "در این پنجره می‌تواندی از ورودی‌های یک فرم خروجی بگیرید",
-
-    "the form has been submitted successfully": "فرم با موفقیت ثبت شد"
+    "inboxes": "صندوق دریافتی‌ها",
+    "inbox": "صندوق دریافتی",
+    "forms receives": "دریافتی‌های فرم‌ها",
+    "form receives": "دریافتی‌های فرم‌",
+    "emails": "ایمیل‌ها",
+    "phones": "تلفن‌ها",
+    "telegram ids": "آی‌دی‌های تلگرام",
+    "urls": "آدرس‌های اینترنتی",
+    "a new form is submitted": "یک فرم جدید ثبت شده است",
+    "a new form is submitted, the form is :title": "یک فرم جدید در :title  ثبت شده‌است",
+    "has file": "فایل دارد"
 }

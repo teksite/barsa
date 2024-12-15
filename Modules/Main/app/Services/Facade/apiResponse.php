@@ -8,7 +8,7 @@ use Modules\Main\Action\ServiceResult;
 /**
  * @method static response()
  */
-class apiResponse extends Facade
+class ApiResponse extends Facade
 {
     protected static function getFacadeAccessor(): string
     {

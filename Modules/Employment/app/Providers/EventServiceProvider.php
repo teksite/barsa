@@ -3,8 +3,8 @@
 namespace Modules\Employment\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Modules\Employment\Events\NewOccupationDemandEvent;
-use Modules\Employment\Listeners\NewOccupationDemandListener;
+use Modules\Employment\Events\NewDemadEvent;
+use Modules\Employment\Listeners\NewDemadListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -14,8 +14,8 @@ class EventServiceProvider extends ServiceProvider
      * @var array<string, array<int, string>>
      */
     protected $listen = [
-        NewOccupationDemandEvent::class=>[
-            NewOccupationDemandListener::class,
+        NewDemadEvent::class=>[
+            NewDemadListener::class
         ]
     ];
 
@@ -28,11 +28,9 @@ class EventServiceProvider extends ServiceProvider
 
     /**
      * Configure the proper event listeners for email verification.
-     *
-     * @return void
      */
     protected function configureEmailVerification(): void
     {
-
+        //
     }
 }

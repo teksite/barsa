@@ -25,6 +25,8 @@ class MakeAdministratorUser extends Command
     /**
      * Create a new command instance.
      */
+    protected array $data = [];
+
     public function __construct()
     {
         parent::__construct();
@@ -40,26 +42,28 @@ class MakeAdministratorUser extends Command
         $data['nickname'] = $this->ask('choose a nickname to show?', $data['name']);
         $data['phone'] = $this->ask('What is your phone number?', '09126037279');
         $data['email'] = $this->ask('What is your email?', 'sina.zangiband@gmail.com');
+        $data['slug'] = $this->ask('What is your slug?', 'szb9126037279');
+
         $password = $this->secret('choose a strong password (the password is hidden for safety purpose)?');
+        $madePassword='sina.zangiband@gmail.com' ?? Str::password(16);
+        $data['password'] = Hash::make($password  ?? $madePassword);
 
-        $pass = $password ?? 'sina.zangiband@gmail.com' ?? Str::password(16);
+        $this->data = $data;
 
-        $data['password'] = Hash::make($pass);
-        $user =User::query()->forceCreate($data);
+        $this->checkUser();
+        $user = User::query()->forceCreate($data);
         $user->markEmailAsVerified();
 
-        if (is_null($password)) $this->warn("you didn't choose a password so we made you a one. your password is: $pass");
+        if (is_null($password)) $this->warn("you didn't choose a password so we made you a one. your password is: " . $madePassword);
 
-        $administratorRole=Role::query()->firstWhere('title','administrator');
+        $administratorRole = Role::query()->firstWhere('title', 'administrator');
 
-        if($administratorRole->exists()) $user->roles()->attach($administratorRole->id);
-        $this->info('superadmin is created');
+        if (!!$administratorRole) $user->roles()->attach($administratorRole->id);
+        $this->info('super admin is created');
 
     }
 
-    /**
-     * Get the console command arguments.
-     */
+
     protected function getArguments(): array
     {
         return [
@@ -67,13 +71,42 @@ class MakeAdministratorUser extends Command
         ];
     }
 
-    /**
-     * Get the console command options.
-     */
     protected function getOptions(): array
     {
         return [
             ['example', null, InputOption::VALUE_OPTIONAL, 'An example option.', null],
         ];
     }
+
+    protected function checkUser()
+    {
+        foreach ($this->data as $column => $text) {
+            if (in_array($column, ['name', 'password'])) continue;
+            $this->checkColumn($column, $text);
+
+        }
+
+    }
+
+    protected function checkColumn($column, $text)
+    {
+        if ($userExist = User::query()->where($column, $text)->exists()) {
+            $this->error($text . " has already taken choose another one.");
+            $text = $this->ask("new $column:");
+
+            $this->notValid($column, $text);
+
+            $this->checkColumn($column, $text);
+        }
+        $this->data[$column]=$text;
+    }
+    protected function notValid($column , $text){
+        if(is_null($text) || trim($text) == "") {
+            $text = $this->ask("new $column: ");
+            $this->notValid($column , $text);
+        }
+    }
+
+
+
 }

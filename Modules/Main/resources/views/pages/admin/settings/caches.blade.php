@@ -1,26 +1,21 @@
 <x-main::admin-layout>
-    @section('title' , __('edit :title',['title'=>__('site caches')]))
+    @section('title' , __('caches'))
     @section('header-description' , __("in this window you can see all :title", ['title'=>__('caches')]))
 
-    @php($types=['cache','view','config','route','event','optimize'])
 
     <section class="mb-6 grid md:grid-cols-2 gap-6">
     <div>
-        @foreach($types as $type)
+        @foreach($types ?? [] as $type)
             <x-main::box class="flex items-center justify-between mb-6">
-                <div class="px-3 py-1">
-                    <h2 class="mb-3">{{__($type)}}</h2>
-                    <p class="text-sm">
-                        {{__('handling the caches :title',['title'=>__($type)])}}
-                    </p>
-                </div>
+                <h2 class="!mb-0">{{$type}}</h2>
+
                 <div class="flex items-center justify-end">
                     <div class="px-3 py-1">
-                        @if(!in_array($type ,['cache' , 'optimize']))
-                            <form method="POST" action="{{route('admin.settings.caches.save' ,['type'=>$type])}}">
+                        @if(!in_array($type ,['cache' , 'optimize','response']))
+                            <form method="POST" action="{{route('admin.settings.caches.store' ,['type'=>$type])}}">
                                 @csrf
                                 <button type="submit" role="button" title="{{__('save')}}">
-                                    <i class="tkicon floppy stroke-blue-600 fill-none" size="16"></i>
+                                    <i class="tkicon stroke-sky-700 hover:stroke-sky-900 hover:stroke-2" data-icon="box-arrow-in" size="18"></i>
                                 </button>
                             </form>
                         @endif
@@ -29,7 +24,7 @@
                         <form method="POST" action="{{route('admin.settings.caches.destroy' ,['type'=>$type])}}">
                             @csrf @method('DELETE')
                             <button type="submit" role="button" title="{{__('destroy')}}">
-                                <i class="tkicon trash stroke-red-600 fill-none" size="16"></i>
+                                <i class="tkicon stroke-red-700 hover:stroke-red-900 fill-none hover:stroke-2" data-icon="trash" size="18"></i>
                             </button>
                         </form>
                     </div>
@@ -37,27 +32,7 @@
             </x-main::box>
         @endforeach
     </div>
-        <div>
-            <x-main::box class="flex items-center justify-between mb-6">
-                <div class="px-3 py-1">
-                    <h2 class="mb-3">{{__('caching responses')}}</h2>
-                    <p class="text-sm">
-                        {{__('handling the caches :title',['title'=>__('responses')])}}
-                    </p>
-                </div>
-                <div class="flex items-center justify-end">
-                    <div class="px-3 py-1">
-                    <div class="px-3 py-1">
-                        <form method="POST" action="{{route('admin.settings.caches.destroy' ,['type'=>'response'])}}">
-                            @csrf @method('DELETE')
-                            <button type="submit" role="button" title="{{__('destroy')}}">
-                                <i class="tkicon trash stroke-red-600 fill-none" size="16"></i>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </x-main::box>
-        </div>
+
     </section>
 
 </x-main::admin-layout>

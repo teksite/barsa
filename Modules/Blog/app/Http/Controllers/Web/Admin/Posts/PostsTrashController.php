@@ -8,12 +8,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Blog\Http\Controllers\Services\PostsServices;
+use Modules\Blog\Http\Logics\PostsLogic;
 use Modules\Main\Services\Facade\WebResponse;
 
 class PostsTrashController extends Controller implements HasMiddleware
 {
-    public function __construct(public PostsServices $services)
+    public function __construct(public PostsLogic $logic)
     {
 
     }
@@ -26,46 +26,36 @@ class PostsTrashController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $res =$this->services->getAllTrashes();
+        $res =$this->logic->getAllTrashes();
         $posts=$res->data;
 
         return view('blog::pages.admin.posts.trash',compact('posts'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function undo($id): RedirectResponse
     {
-        $result = $this->services->restoreOne($id);
-        return WebResponse::byResult($result, 'admin.posts.trash.index')->go();
+        $result = $this->logic->restoreOne($id);
+        return WebResponse::byResult($result, 'admin.blog.posts.trash.index')->go();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function prune($id): RedirectResponse
     {
-        $result = $this->services->deleteOne($id);
-        return WebResponse::byResult($result, 'admin.posts.trash.index')->go();
+        $result = $this->logic->deleteOne($id);
+        return WebResponse::byResult($result, 'admin.blog.posts.trash.index')->go();
     }
 
-    /**
-     * Show the specified resource.
-     */
     public function restore(): RedirectResponse
     {
-        $result = $this->services->restoreAll();
-        return WebResponse::byResult($result, 'admin.posts.index')->go();
+        $result = $this->logic->restoreAll();
+        return WebResponse::byResult($result, 'admin.blog.posts.index')->go();
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+
     public function flush(): RedirectResponse
     {
-        $result = $this->services->deleteAll();
-        return WebResponse::byResult($result, 'admin.posts.index')->go();
+        $result = $this->logic->deleteAll();
+        return WebResponse::byResult($result, 'admin.blog.posts.index')->go();
     }
 
 

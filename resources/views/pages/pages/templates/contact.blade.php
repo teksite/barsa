@@ -1,20 +1,23 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
     <main id="page-content" class="contact-page">
-        <x-banner :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
-        <section class="my-12">
-            <div class="min-h-screen flex items-center inner-container">
-                <div class="w-full grid lg:grid-cols-2 gap-6 my-3 ">
-                    <div class="bg-zinc-900 dark:bg-transparent p-6  rounded-2xl border border-transparent dark:border-slate-200">
-                        <div class="bg-no-repeat bg-cover h-full bg-theme-1 dark:bg-none">
+        <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
+        <section class="mt-12 mb-24 inner-container">
+           @if($page->body)
+              <div class="mb-12">
+                  {!! $page->body !!}
+              </div>
+           @endif
+                <div class="w-full grid lg:grid-cols-2 gap-6 mt-12">
+                    <div class="bg-zinc-900  p-6 rounded-2xl border border-transparent">
+                        <div class="bg-no-repeat bg-cover h-full bg-theme-1">
                             <h2 class="text-white">
                                 راه‌های ارتباطی ما و شما
                             </h2>
                             <ul class="space-y-6">
                                 <li>
-                                    <div class="flex gap-3 text-white p-1">
-                                        <i class="tkicon marker-location !fill-blue-600 !stroke-zinc-900 p-1"
-                                           size="34"></i>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-blue-600 stroke-zinc-900 p-1" data-icon="marker-location"  size="34"></i>
                                         <div class="flex flex-col gap-1">
                                             <span class="text-xl font-bold">آدرس</span>
                                             <address>
@@ -30,8 +33,8 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="flex gap-3 text-white p-1">
-                                        <i class="tkicon phone !fill-blue-600 !stroke-zinc-900 p-1" size="34"></i>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-blue-600 stroke-zinc-900 p-1" size="34" data-icon="phone"></i>
                                         <div class="flex flex-col gap-1">
                                             <span class="text-xl font-bold">تلفن تماس</span>
                                             <div class="flex flex-col gap-1">
@@ -48,8 +51,8 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="flex gap-3 text-white p-1">
-                                        <i class="tkicon email !fill-blue-600 !stroke-zinc-900 p-1" size="34"></i>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-blue-600 stroke-zinc-900 p-1" size="34" data-icon="mail"></i>
                                         <div class="flex flex-col gap-1">
                                             <span class="text-xl font-bold">ایمیل</span>
                                             <div class="flex items-center gap-3">
@@ -72,39 +75,39 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="flex gap-3 text-white p-1">
-                                        <i class="tkicon world !fill-blue-600 stroke-zinc-900 p-1" size="34"></i>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-none stroke-blue-600 p-1" size="34" data-icon="world"></i>
                                         <div
                                             class="flex flex-col md:flex-row md:items-center lg:items-start xl:items-center lg:flex-col xl:flex-row justify-between w-full gap-3">
                                             <span class="text-xl font-bold">شبکه‌های اجتماعی</span>
                                             <nav>
-                                                <ul class="flex gap-6 text-white p-1 items-center">
+                                                <ul class="flex gap-6 text-gray-200 p-1 items-center">
                                                     <li>
                                                         <a href="https://instagram.com/barsanesh"
                                                            title="اینستاگرام برسا نوین رای">
-                                                            <i class="tkicon instagram stroke-blue-500 hover:stroke-secondary-700"
-                                                               size="24"></i>
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="instagram"></i>
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a href="https://t.me/barsanesh"
                                                            title="تلگرام برسا نوین رای">
-                                                            <i class="tkicon telegram stroke-blue-500 hover:stroke-secondary-700"
-                                                               size="24"></i>
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="telegram"></i>
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a href="https://my.linkedin.com/company/barsanesh"
                                                            title="لینکدین برسا نوین رای">
-                                                            <i class="tkicon linkedin stroke-blue-500 hover:stroke-secondary-700"
-                                                               size="24"></i>
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="linkedin"></i>
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a href="https://chat.whatsapp.com/DLsAej8Sm0PH0p8fTQvYbq"
                                                            title="واتساپ برسا نوین رای">
-                                                            <i class="tkicon whatsapp stroke-blue-500 hover:stroke-secondary-700"
-                                                               size="24"></i>
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="whatsapp"></i>
                                                         </a>
                                                     </li>
                                                 </ul>
@@ -131,16 +134,15 @@
                                 با استفاده از راه‌های ارتباطی گفته شده در این صفحه می‌توانید با واحد‌های مختلف شرکت
                                 برسا نوین رای در تماس باشید و نقطه نظرات و پیشنهادات خود را با ما در میان بگذارید.
                             </p>
-                            <x-forms.contact-form />
+                            <x-form::layout id="1" />
 
                         </x-box>
-                        <i class="tkicon circle-texture fill-gray-300 absolute hidden md:block -z-10 -start-8 -bottom-8"
-                           view-box="0 0 67 67" size="67"></i>
-                        <i class="tkicon circle-texture fill-gray-300 absolute hidden md:block -z-10 -end-8 -top-6"
-                           view-box="0 0 67 67" size="67"></i>
+                        <i class="tkicon fill-gray-200 absolute hidden md:block -z-10 -start-8 -bottom-8"
+                          data-icon="circle-texture" size="67"></i>
+                        <i class="tkicon fill-gray-200 absolute hidden md:block -z-10 -end-8 -top-6"
+                         data-icon="circle-texture" size="67"></i>
                     </div>
                 </div>
-            </div>
         </section>
 
     </main>

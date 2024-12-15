@@ -11,12 +11,15 @@ use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\JsonCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
-use Modules\Main\Traits\Seo\Seoable;
-use Modules\Main\Traits\Tag\Taggable;
+use Modules\Main\Traits\Meta\HasMeta;
+use Modules\Main\Traits\Seo\HasSeo;
+use Modules\Main\Traits\Tag\HasTag;
 
 class Software extends Model
 {
-    use Taggable, Seoable ,SoftDeletes;
+    use SoftDeletes ,HasSeo ,HasTag , HasMeta;
+
+    protected $table='system_software';
 
     protected $fillable = ['solution_id', 'title', 'slug', 'motto', 'excerpt', 'introduction', 'body', 'features', 'benefits', 'properties', 'video', 'banner', 'featured_image', 'icon', 'category_id', 'article_id','group_id', 'faq','template','status'];
 
@@ -50,7 +53,7 @@ class Software extends Model
 
     public function group()
     {
-        return $this->belongsTo(SoftwareGroup::class);
+        return $this->belongsTo(SolutionGroup::class);
     }
 
     public function solution()
@@ -72,5 +75,4 @@ class Software extends Model
     {
         return $this->morphToMany(Customer::class, 'model', 'customer_models', 'model_id', 'customer_id');
     }
-
 }

@@ -1,5 +1,5 @@
-<x-main::accordion-editor :title="$title" :open="$open">
-    <x-main::input-select id="parent_id" type="text" name="parent_id" class="block mt-1 w-full">
+<x-main::accordion.single :title="$title" :open="$open">
+    <x-main::input.select id="parent_id" type="text" name="parent_id" class="block mt-1 w-full">
         <option value="0" {{old('parent_id') == 0  ? 'selected':''}} >
            {{__('as parent')}}
         </option>
@@ -16,8 +16,8 @@
                 </option>
             @endforeach
         @endif
-    </x-main::input-select>
-    <x-main::input-error :messages="$errors->get('parent_id')" class="mt-2"/>
+    </x-main::input.select>
+    <x-main::input.error :messages="$errors->get('parent_id')" class="mt-2"/>
 
-</x-main::accordion-editor>
+</x-main::accordion.single>
 

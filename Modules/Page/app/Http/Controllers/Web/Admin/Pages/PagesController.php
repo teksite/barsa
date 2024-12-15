@@ -5,18 +5,17 @@ namespace Modules\Page\Http\Controllers\Web\Admin\Pages;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Modules\Main\Services\Facade\WebResponse;
-use Modules\Page\Http\Controllers\Services\PagesServices;
-use Modules\Page\Http\Requests\Admin\NewPageRequest;
-use Modules\Page\Http\Requests\Admin\UpdatePageRequest;
-use Modules\Page\Models\page;
+use Modules\Page\Http\Logics\PagesLogic;
+use Modules\Page\Http\Requests\Admin\PageRequest;
+use Modules\Page\Models\Page;
 
 class PagesController extends Controller implements HasMiddleware
 {
-    public function __construct(public PagesServices $services)
+
+    public function __construct(public PagesLogic $logic)
     {
 
     }
@@ -33,10 +32,8 @@ class PagesController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $results = $this->services->getAllPages();
-        $pages = $results->data;
-        $trash = $this->services->trashesCount();
-        $trashCount = $trash->data;
+        $pages = $this->logic->getAllPages()->data;
+        $trashCount = $this->logic->trashesCount()->data;
         return view('page::pages.admin.pages.index', compact('pages', 'trashCount'));
     }
 
@@ -47,10 +44,10 @@ class PagesController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewPageRequest $request): RedirectResponse
+    public function store(PageRequest $request): RedirectResponse
     {
-        $result = $this->services->registerPage($request->validated());
-        return WebResponse::byResult($result, 'admin.pages.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerPage($request->validated());
+        return WebResponse::byResult($result, 'admin.pages.edit')->params($result->data)->go();
     }
 
 
@@ -66,16 +63,17 @@ class PagesController extends Controller implements HasMiddleware
     }
 
 
-    public function update(UpdatePageRequest $request, Page $page): RedirectResponse
+    public function update(PageRequest $request, Page $page): RedirectResponse
     {
-        $result = $this->services->changePage($request->validated(), $page);
-        return WebResponse::redirect()->byResult($result, 'admin.pages.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changePage($request->validated(), $page);
+        return WebResponse::redirect()->byResult($result, 'admin.pages.edit')->params($result->data)->go();
     }
 
 
     public function destroy(Page $page)
     {
-        $result = $this->services->destroyPage($page);
+        $result = $this->logic->destroyPage($page);
         return WebResponse::redirect()->byResult($result, 'admin.pages.index')->go();
     }
+
 }

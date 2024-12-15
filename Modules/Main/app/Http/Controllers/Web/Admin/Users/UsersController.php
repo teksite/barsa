@@ -4,21 +4,19 @@ namespace Modules\Main\Http\Controllers\Web\Admin\Users;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Main\Http\Controllers\Services\UsersServices;
-use Modules\Main\Http\Requests\Admin\NewUserRequest;
-use Modules\Main\Http\Requests\Admin\UpdateUserRequest;
-use Modules\Main\Models\Permission;
-use Modules\Main\Models\Role;
+use Illuminate\Support\Facades\Route;
+use Modules\Main\Http\Logics\UsersLogic;
+use Modules\Main\Http\Requests\Admin\UserRequest;
 use Modules\Main\Services\Facade\WebResponse;
 
-class UsersController extends Controller
+class UsersController extends Controller implements HasMiddleware
 {
-    public function __construct(public UsersServices $usersServices)
+    public function __construct(public UsersLogic $logic)
     {
+
     }
 
     public static function middleware(): array
@@ -33,10 +31,7 @@ class UsersController extends Controller
 
     public function index()
     {
-        $res = $this->usersServices->getAllUsers();
-
-        $users = $res->data;
-
+        $users = $this->logic->getAllUsers()->data;
         return view('main::pages.admin.users.index', compact('users'));
     }
 
@@ -47,38 +42,48 @@ class UsersController extends Controller
     }
 
 
-    public function store(NewUserRequest $request)
+    public function store(UserRequest $request)
     {
-        $result = $this->usersServices->registerUser($request->validated());
-        return WebResponse::byResult($result, 'admin.users.edit')->routeParams($result->data)->go();
+        $result=$this->logic->registerUser($request->validated());
+        return WebResponse::byResult($result, 'admin.users.edit')->params($result->data)->go();
     }
 
 
     public function show(User $user)
     {
-        return view('main::show');
+        if (Route::has('users.show')) {
+            return redirect()->route('users.show', $user);
+
+        }
+        abort(404);
     }
 
 
     public function edit(User $user)
     {
-        $roles=Role::query()->get(['id','title']);
-        $permissions=Permission::query()->get(['id','title']);
-        return view('main::pages.admin.users.edit', compact('user','roles','permissions'));
+        $social=$user->getMeta('social','value');
+        $creation=$user->getMeta('max_user_creation','value');
+        return view('main::pages.admin.users.edit', compact('user','social','creation'));
+
     }
 
 
-    public function update(UpdateUserRequest $request, User $user): RedirectResponse
+    public function update(UserRequest $request, User $user)
     {
-        $result = $this->usersServices->changeUser($request->validated(), $user);
-        return WebResponse::redirect()->byResult($result, 'admin.users.edit')->routeParams($result->data)->go();
+        $result=$this->logic->changeUser($request->validated(), $user);
+        return WebResponse::byResult($result, 'admin.users.edit')->params($result->data)->go();
     }
+
 
     public function destroy(User $user)
     {
-        $result = $this->usersServices->destroyUser($user);
-        return WebResponse::redirect()->byResult($result, 'admin.users.index')->go();
+        if(auth()->user()->roles()->min('hierarchy') >= $user->roles()->min('hierarchy')) {
+            return  WebResponse::type('error')->message('you can delete users with higher position')->go();
+        }
 
+        $result = $this->logic->destroyUser($user);
+        return WebResponse::redirect()->byResult($result, 'admin.users.index')->go();
     }
+
 
 }

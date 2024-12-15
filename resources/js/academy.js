@@ -1,6 +1,7 @@
 import videojs from 'video.js';
 import 'video.js/dist/video-js.min.css';
-import 'videojs-contrib-quality-levels';
+// import 'videojs-hls-quality-selector/dist/videojs-hls-quality-selector.js';
+
 import axios from 'axios';
 import Swal from 'sweetalert2';
 
@@ -17,35 +18,39 @@ class VideoPlayer {
         if (videos.length) {
             videos.forEach(video => {
                 const videoId = video.id;
+                const episodeId = video.getAttribute('data-id') ?? null;
                 const dataSaver = video.getAttribute('data-saver') ?? "true";
-                this.setupPlayer(videoId, dataSaver);
+                this.setupPlayer(videoId, dataSaver ,episodeId);
             });
         }
     }
 
-    setupPlayer(videoId, dataSaver) {
+    setupPlayer(videoId, dataSaver  , episodeId) {
         const player = videojs(videoId, this.options, () => {
-            if (dataSaver === "true" && !!this.savingDataUrl) {
-                player.on('firstplay', () => this.saveData(0, 'watching'));
-                player.on('pause', () => this.saveData(player.currentTime(), 'watching'));
-                player.on('ended', () => this.saveData(player.currentTime(), 'ended'));
+            if (dataSaver === "true" && episodeId && !!this.savingDataUrl) {
+                player.on('firstplay', () => this.saveData(0, 'start' ,episodeId));
+                player.on('pause', () => this.saveData(player.currentTime(), 'watching' , episodeId));
+                player.on('ended', () => this.saveData(player.currentTime(), 'ended' , episodeId));
             }
+            player.hlsQualitySelector();
+
         });
     }
 
-    async saveData(time, status) {
+    async saveData(time, status ,episodeId) {
         try {
-            const response = await axios.get(this.savingDataUrl, {
-                params: {
+            const response = await axios.post(this.savingDataUrl, {
                     'time': time.toFixed(1),
-                    'status': status,
+                    'stance': status,
+                    'id':episodeId,
                     'content-type': 'text/json',
                     'X-CSRF-TOKEN': this.csrfToken
-                }
             });
             if (status === "ended") {
-                const nextUrl = response.data.nextUrl ?? false;
-                if (nextUrl) {
+                console.log(response)
+                console.log(response.data)
+                const nextUrl = response.data.data ?? false;
+                if (nextUrl && typeof nextUrl =='string') {
                     Swal.fire({
                         title: 'ویدیوی بعدی را می بینید؟',
                         text: 'اینم ویدیو به اتمام رسیده است.',

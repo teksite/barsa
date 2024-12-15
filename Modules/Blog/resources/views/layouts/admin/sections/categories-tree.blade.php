@@ -6,26 +6,24 @@
                 <li>
                     <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="font-bold w-fit flex items-center gap-3">
-                              <span class="whitespace-nowrap text-gray-700 dark:text-gray-200">
+                              <span class="whitespace-nowrap p">
                                   {{ $loop->depth ? str_repeat('↚' , $loop->depth -1) : ''}}
                               </span>
                             <span class="min-w-fit w-fit text-nowrap">
                                     {{$category->title}}
-                                </span>
+                            </span>
                         </div>
                         <hr class="border-t border-dotted w-full">
 
                         <div class="flex items-center justify-end gap-3 w-fit">
 
                             @if($category->label == null)
-
                                 @can('post-category-edit')
-                                    <x-main::link-edit :route="route('admin.posts.categories.edit', $category)"
-                                                       title="{{$category->title}}"/>
+                                    <x-main::link.edit :route="route('admin.blog.categories.edit', $category)" title="{{$category->title}}"/>
                                 @endcan
 
                                 @can('post-category-delete')
-                                    <x-main::link-delete :route="route('admin.posts.categories.destroy', $category)"
+                                    <x-main::link.delete :route="route('admin.blog.categories.destroy', $category)"
                                                          title="{{$category->title}}"/>
                                 @endcan
                             @endif

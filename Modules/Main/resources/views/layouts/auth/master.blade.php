@@ -5,23 +5,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="robots" content="noindex,nofollow">
+    <meta name="robots" content="{{request()->routeIs('login') ? 'index,follow' :'noindex,nofollow'}}">
     <link rel="icon" type="image/png" sizes="32x32" href="/uploads/favicon/favicon-32x32.png">
 
-
-    @vite(['Modules/Main/resources/assets/css/panel.css', 'Modules/Main/resources/assets/js/panel.js', 'Modules/Main/resources/assets/js/daynightmode.js', 'Modules/Main/resources/assets/js/tkicon.js',])
+    @vite(['Modules/Main/resources/assets/css/panel.css', 'Modules/Main/resources/assets/js/panel.js'])
 
     @stack('headerScripts')
 
-    <title>@yield('title') | {{config('app.name', 'TEKsite') }}</title>
+    <title>@yield('title') | {{__(config('app.name', 'TEKsite'))}}</title>
 </head>
 
-<body
-    class="m-0 text-base antialiased font-normal text-start bg-slate-200 dark:bg-slate-900 p relative overflow-x-hidden">
+<body class="m-0 text-base antialiased font-normal bg-slate-200 relative overflow-x-hidden">
 
 <main class="relative transition-all duration-200 ease-in-out rounded-xl">
-    <section
-        class="retaw-full min-h-screen flex flex-col justify-center items-center bg-back-1 bg-no-repeat bg-cover bg-center p-3">
+    <section class="w-full min-h-screen flex flex-col justify-center items-center bg-back-1 bg-no-repeat bg-cover bg-center p-3">
         <div class="w-11/12 md:w-3/4 2xl:w-2/3">
             <div class="grid lg:grid-cols-2 overflow-hidden">
                 <div>

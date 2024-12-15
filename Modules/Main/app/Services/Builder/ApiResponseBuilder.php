@@ -6,15 +6,15 @@ use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Modules\Main\Action\ServiceResult;
-use Modules\Main\Services\apiResponse;
+use Modules\Main\Services\ApiResponse;
 use Modules\Main\Services\WebResponse;
 
 class ApiResponseBuilder
 {
-    private apiResponse $apiResponse;
+    private ApiResponse $apiResponse;
     public function __construct()
     {
-        $this->apiResponse = new apiResponse();
+        $this->apiResponse = new ApiResponse();
     }
 
     public function response(): ApiResponseBuilder

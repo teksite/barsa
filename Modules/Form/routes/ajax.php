@@ -1,9 +1,6 @@
 <?php
 
-
 use Illuminate\Support\Facades\Route;
-use Modules\Form\Http\Controllers\Ajax\Client\FormRegistrationController;
+use Modules\Form\Http\Controllers\Ajax\Client\Receives\SubmitFormController;
 
-Route::middleware(['throttle:5,1'])->group(function (){
-    Route::post('/form/store', [FormRegistrationController::class,'store'])->name('form.store');
-});
+Route::post('/forms/submit',[SubmitFormController::class,'store'])->name('forms.submit');

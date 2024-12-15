@@ -14,7 +14,7 @@
                                 name="kaveh_negar_api_key"
                                 class="block w-full"
                                 placeholder="{{__('enter your username or phone')}}"/>
-            <x-main::input-error :messages="$errors->get('kaveh_negar_api_key')" class="mt-2"/>
+            <x-main::input.error :messages="$errors->get('kaveh_negar_api_key')" class="mt-2"/>
 
         </x-main::box>
     @endsection

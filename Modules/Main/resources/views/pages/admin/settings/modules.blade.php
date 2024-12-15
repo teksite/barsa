@@ -7,7 +7,7 @@
         <x-main::table :header="[__('status'),__('title')]" class="data-table" :linkable="false">
             @if(count($modules))
                 @foreach($modules as $module)
-                    <tr class="group hover:bg-slate-100 dark:hover:bg-slate-700">
+                    <tr class="group hover:bg-slate-100">
                         <td class="p-3 w-10 text-center">
                             <span class="relative flex items-center justify-center h-3 w-3 mx-auto"
                                   title="{{__('active')}}">

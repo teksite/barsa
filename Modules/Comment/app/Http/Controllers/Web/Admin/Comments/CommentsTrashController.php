@@ -6,14 +6,15 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Comment\Http\Controllers\Services\CommentsServices;
+use Modules\Comment\Http\Logics\CommentsLogic;
 use Modules\Main\Services\Facade\WebResponse;
 
-class CommentsTrashController extends Controller
+class CommentsTrashController extends Controller implements HasMiddleware
 {
 
-    public function __construct(public CommentsServices $services)
+    public function __construct(public CommentsLogic $logic)
     {
 
     }
@@ -26,7 +27,7 @@ class CommentsTrashController extends Controller
 
     public function index()
     {
-        $res =$this->services->getAllTrashes();
+        $res =$this->logic->getAllTrashes();
         $comments=$res->data;
 
         return view('comment::pages.admin.comments.trash',compact('comments'));
@@ -35,28 +36,28 @@ class CommentsTrashController extends Controller
 
     public function undo($id): RedirectResponse
     {
-        $result = $this->services->restoreOne($id);
+        $result = $this->logic->restoreOne($id);
         return WebResponse::byResult($result, 'admin.comments.trash.index')->go();
     }
 
 
     public function prune($id): RedirectResponse
     {
-        $result = $this->services->deleteOne($id);
+        $result = $this->logic->deleteOne($id);
         return WebResponse::byResult($result, 'admin.comments.trash.index')->go();
     }
 
 
     public function restore(): RedirectResponse
     {
-        $result = $this->services->restoreAll();
+        $result = $this->logic->restoreAll();
         return WebResponse::byResult($result, 'admin.comments.index')->go();
     }
 
 
     public function flush(): RedirectResponse
     {
-        $result = $this->services->deleteAll();
+        $result = $this->logic->deleteAll();
         return WebResponse::byResult($result, 'admin.comments.index')->go();
     }
 

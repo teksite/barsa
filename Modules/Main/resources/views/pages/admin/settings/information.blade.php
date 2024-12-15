@@ -1,5 +1,5 @@
 <x-main::admin-layout>
-    @section('title' , __('site information'))
+    @section('title' , __(':title list',['title'=>__('information')]))
     @section('header-description' , __("in this window you can see all :title", ['title'=>__('information')]))
 
 

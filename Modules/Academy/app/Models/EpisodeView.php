@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class EpisodeView extends Pivot
 {
-    protected $table = 'episode_viewed_by_user';
+    protected $table = 'course_episode_view';
+
     protected $fillable = ['user_id', 'episode_id', 'time', 'stance',];
+
 }

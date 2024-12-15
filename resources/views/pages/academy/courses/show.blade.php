@@ -1,7 +1,7 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.courses.edit',$course)}}</x-slot>
     <main>
-        <x-banner :title="$course->title" :image="compressImage('/uploads/images/courses/course-banner.jpg')"
+        <x-banner.big :title="$course->title" :image="compressImage('/uploads/images/courses/course-banner.jpg')"
                   :breadcrumb="$course->breadcrumb()"/>
 
         <section class="inner-container my-24">
@@ -20,14 +20,14 @@
                 لیست زیر شامل ویدوهای آموزشی مربوط به {{$course->title}} می باشد. با کلیک روی هر فصل ویدیوهای مروبطه
                 نشان داده خواهد شد.
             </p>
-            <ul class="p-3 border border-dotted border-slate-400 dark:border-slate-200 rounded">
+            <ul class="p-3 border border-dotted border-slate-400 drounded">
                 @foreach($course->chapters()->orderBy('order')->get() as $chapter)
                     <li class="relative" x-data="{selected:null}">
                         <button role="combobox" type="button" x-bind:aria-expanded="selected == {{$loop->index}}"
-                                class="w-full p-1 flex items-center justify-between font-bold text-gray-700 dark:text-gray-300 "
+                                class="w-full p-1 flex items-center justify-between font-bold text-gray-700"
                                 @click="selected !== {{$loop->index}} ? selected ={{$loop->index}} : selected = null">
                             {{$chapter->title}}
-                            <i class="tkicon  fill-none  stroke-gray-700 dark:stroke-gray-300"
+                            <i class="tkicon  fill-none  stroke-gray-700"
                                :class="selected !== {{$loop->index}} ? 'angle-left' :'angle-left' "
                                size="16"></i>
                         </button>
@@ -35,7 +35,7 @@
                              x-ref="container1"
                              x-bind:style="selected == {{$loop->index}}  ? 'max-height: ' + $refs.container1.scrollHeight + 'px' : ''">
                             <div class="p-3">
-                                <ul class="space-y-1 text-gray-700 dark:text-gray-300" role="list">
+                                <ul class="space-y-1 text-gray-700" role="list">
                                     @foreach($chapter->episodes()->orderBy('order')->get()  as $episode)
                                         <li role="listitem">
                                             <x-box class="flex items-center gap-6">

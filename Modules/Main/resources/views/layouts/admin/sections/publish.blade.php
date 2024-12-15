@@ -26,14 +26,18 @@
                     <span>{{$instance->deleted_at_at}}</span>
                 </div>
             @endif
-            @if($instance->status)
-                <div class="flex justify-between items-center text-xs p">
+            <div class="flex justify-between items-center text-xs p">
                     <span class="font-semibold">{{__('publish status')}}</span>
+                @if($instance->status)
                     <span>{{$instance->status ? __($instance->status->value) : __('published')}}</span>
-                </div>
-            @endif
+                @else
+                    <span>{{__('published')}}</span>
 
+                @endif
+            </div>
         </div>
+
+
     </x-main::box>
 @endif
 

@@ -2,7 +2,6 @@
 
 namespace Modules\Academy\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Route;
@@ -10,14 +9,14 @@ use Modules\Academy\Enums\CourseTypeEnum;
 use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
-use Modules\Main\Models\Scopes\PublishedAtScope;
 use Modules\Main\Models\Scopes\PublishStatusScope;
-use Modules\Main\Traits\Seo\Seoable;
-use Modules\Main\Traits\Tag\Taggable;
+use Modules\Main\Traits\Seo\HasSeo;
+use Modules\Main\Traits\Tag\HasTag;
+
 
 class Course extends Model
 {
-    use Seoable ,Taggable ,SoftDeletes;
+    use HasSeo ,HasTag ,SoftDeletes;
 
     protected $fillable = ['group_id','order','title','slug','body','excerpt','featured_image','duration','mentor','type','is_completed','status'];
 
@@ -32,13 +31,14 @@ class Course extends Model
     protected static function boot()
     {
         parent::boot();
-        static::addGlobalScope(new PublishStatusScope);
+        static::addGlobalScope(new PublishStatusScope());
     }
 
     public function path()
     {
-         if(Route::has('courses.show')) return route('courses.show',$this);
-         else return route('courses.episodes.show',[$this , $this->episodes->first()]);
+        if(Route::has('courses.show')) return route('courses.show',$this);
+        return null;
+
     }
     public function breadcrumb()
     {
@@ -48,7 +48,6 @@ class Course extends Model
                 $this->attributes['title'] => $this->path(),
             ];
     }
-
 
     public function group()
     {
@@ -63,9 +62,4 @@ class Course extends Model
     {
         return $this->hasMany(Episode::class);
     }
-
-//    public function ownedUsers()
-//    {
-//        return $this->belongsToMany(User::class);
-//    }
 }

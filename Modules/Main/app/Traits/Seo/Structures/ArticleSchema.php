@@ -21,7 +21,7 @@ trait ArticleSchema
             ->image($instance['featured_image'] ?? null)
             ->sdDatePublished($instance['published_at'] ?? $instance['created_at'])
             ->dateModified($instance['updated_at'])
-            ->mainEntityOfPage((new \Spatie\SchemaOrg\WebPage)->identifier(Request::fullUrl()))
+            ->mainEntityOfPage((new \Spatie\SchemaOrg\WebPage)->identifier(url()->current()))
 
             ->if($schema['publisherName'], function (\Spatie\SchemaOrg\Article $article) use ($schema) {
                 $article->publisher((new Organization())->name($schema['publisherName'])->logo($schema['publisherLogo']));

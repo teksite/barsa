@@ -20,6 +20,6 @@ class AuthLayout extends Component
      */
     public function render(): View|string
     {
-       return \Illuminate\Support\Facades\View::first(['layouts.auth.master','main::layouts.auth.master']);
+        return view('main::layouts.auth.master');
     }
 }

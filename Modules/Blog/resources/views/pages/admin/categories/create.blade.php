@@ -1,11 +1,11 @@
 <x-main::admin-editor-layout>
-    @section('title' , __('new :title',['title'=>__('category')]))))
-    @section('formRoute',route('admin.posts.categories.store'))
+    @section('title' , __('new :title',['title'=>__('category')]))
+    @section('formRoute',route('admin.blog.categories.store'))
     @section('header-description' , __("in this window you create a new :title" , ["title"=>__('category')]))
 
 
     @section('hero-start-section')
-        <x-main::link-header :title="__(':title list',['title'=>__('categories')])" :href="route('admin.posts.categories.index')"/>
+        <x-main::link.header :title="__(':title list',['title'=>__('categories')])" :href="route('admin.blog.categories.index')"/>
     @endsection
     @section('hero-end-section') @endsection
 

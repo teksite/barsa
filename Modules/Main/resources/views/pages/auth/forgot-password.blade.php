@@ -1,4 +1,6 @@
 <x-main::auth-layout>
+    @section('title','request resetting password')
+
     <div class="p-3">
         <x-main::box class="">
             <h2 class="text-center">{{__('reset password form')}}</h2>
@@ -13,7 +15,7 @@
                     <x-main::input-text id="email" class="block mt-1 w-full" type="email" name="email"
                                         :value="old('email')" required autofocus
                                         placeholder="{{__('write your email registered when you signed up')}}"/>
-                    <x-main::input-error :messages="$errors->get('email')" class="mt-2"/>
+                    <x-main::input.error :messages="$errors->get('email')" class="mt-2"/>
                 </div>
 
                 <div class="flex items-center justify-between">
@@ -34,8 +36,8 @@
             @endif
             <div>
                 <a href="/"
-                   class="text-gray-200 stroke-current hover:text-secondary-500 text-sm flex items-center gap-1">
-                    <i class="tkicon home fill-none" size="20"></i>
+                   class="text-gray-200  hover:text-secondary-500 text-sm flex items-center gap-1">
+                    <i class="tkicon stroke-current fill-none" size="20" data-icon="home"></i>
                     {{__('back to home')}}
                 </a>
             </div>

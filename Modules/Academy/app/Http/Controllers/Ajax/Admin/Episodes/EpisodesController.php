@@ -3,9 +3,8 @@
 namespace Modules\Academy\Http\Controllers\Ajax\Admin\Episodes;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Modules\Academy\Models\Course;
 use Modules\Academy\Models\Episode;
 
 class EpisodesController extends Controller
@@ -18,13 +17,11 @@ class EpisodesController extends Controller
 
         $keyword=$request->title;
 
-        $episodes=Episode::query()->where('title','LIKE',"%$keyword%")->with('course',function ($query){
-            return $query->get(['title','id'])->toArray();
-        })->get(['title','id'])->toArray();
+        $courses=Episode::query()->where('title','LIKE',"%$keyword%")->get(['title','id'])->toArray();
         return response()->json([
             'message'=>null,
             'result'=>'success',
-            'data'=>$episodes,
+            'data'=>$courses,
             'status'=>200
         ])->setStatusCode(200);
 

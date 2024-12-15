@@ -7,9 +7,6 @@ use Illuminate\Http\Request;
 
 class ConvertNumberMiddleware
 {
-    /**
-     * Handle an incoming request.
-     */
     public function handle(Request $request, Closure $next)
     {
         $request->merge($this->convertDigits($request->all()));
@@ -31,7 +28,4 @@ class ConvertNumberMiddleware
 
         return $input;
     }
-
-
-
 }

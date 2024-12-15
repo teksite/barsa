@@ -8,7 +8,7 @@ use Modules\Main\Casts\JsonCast;
 
 class SeoModel extends Model
 {
-    protected $fillable=['model_id','model_type','title','description','keywords','conical_url','indexable','followable','seo_type','schema','sitemap','meta_schema_type','meta_schema'];
+    protected $fillable=['model_id','model_type','title','description','keywords','conical_url','indexable','followable','seo_type','schema','sitemap'];
 
     protected $casts = [
         'keywords'=>JsonCast::class,

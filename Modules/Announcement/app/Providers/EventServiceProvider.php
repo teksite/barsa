@@ -3,6 +3,8 @@
 namespace Modules\Announcement\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Modules\Announcement\Events\NewAnnouncementEvent;
+use Modules\Announcement\Listeners\NewAnnouncementListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -11,7 +13,11 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        NewAnnouncementEvent::class=>[
+            NewAnnouncementListener::class,
+        ]
+    ];
 
     /**
      * Indicates if events should be discovered.
@@ -22,11 +28,9 @@ class EventServiceProvider extends ServiceProvider
 
     /**
      * Configure the proper event listeners for email verification.
-     *
-     * @return void
      */
     protected function configureEmailVerification(): void
     {
-
+        //
     }
 }

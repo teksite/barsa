@@ -3,21 +3,17 @@
 namespace Modules\Catalog\Http\Controllers\Web\Admin\Catalogs;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Catalog\Http\Controllers\Services\CatalogsServices;
-
-use Modules\Catalog\Http\Requests\Admin\NewCatalogRequest;
-use Modules\Catalog\Http\Requests\Admin\UpdateCatalogRequest;
+use Modules\Catalog\Http\Logics\CatalogsLogic;
+use Modules\Catalog\Http\Requests\Admin\CatalogRequest;
 use Modules\Catalog\Models\Catalog;
 use Modules\Main\Services\Facade\WebResponse;
 
 class CatalogsController extends Controller implements HasMiddleware
 {
-    public function __construct(public CatalogsServices $services)
+    public function __construct(public CatalogsLogic $services)
     {
 
     }
@@ -34,11 +30,11 @@ class CatalogsController extends Controller implements HasMiddleware
 
     public function index()
     {
-       $result = $this->services->getAllCatalogs();
-       $catalogs=$result->data;
+        $result = $this->services->getAllCatalogs();
+        $catalogs=$result->data;
 
-       $res=$this->services->trashesCount();
-       $trashCount=$res->data;
+        $res=$this->services->trashesCount();
+        $trashCount=$res->data;
         return view('catalog::pages.admin.catalogs.index', compact('catalogs', 'trashCount'));
     }
 
@@ -49,17 +45,15 @@ class CatalogsController extends Controller implements HasMiddleware
     }
 
 
-    public function store(NewCatalogRequest $request): RedirectResponse
+    public function store(CatalogRequest $request)
     {
         $result = $this->services->registerCatalog($request->validated());
 
-        return WebResponse::byResult($result, 'admin.catalogs.edit')->routeParams($result->data)->go();
+        return WebResponse::byResult($result, 'admin.catalogs.edit')->params($result->data)->go();
 
     }
 
-    /**
-     * Show the specified resource.
-     */
+
     public function show(Catalog $catalog)
     {
         abort(404);
@@ -71,21 +65,18 @@ class CatalogsController extends Controller implements HasMiddleware
         return view('catalog::pages.admin.catalogs.edit', compact('catalog'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateCatalogRequest $request, Catalog $catalog): RedirectResponse
+
+    public function update(CatalogRequest $request, Catalog $catalog)
     {
         $result = $this->services->changeCatalog($request->validated(), $catalog);
-        return WebResponse::redirect()->byResult($result, 'admin.catalogs.edit')->routeParams($result->data)->go();
+        return WebResponse::redirect()->byResult($result, 'admin.catalogs.edit')->params($catalog)->go();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(Catalog $catalog)
     {
         $result = $this->services->destroyCatalog($catalog);
         return WebResponse::redirect()->byResult($result, 'admin.catalogs.index')->go();
     }
+
 }

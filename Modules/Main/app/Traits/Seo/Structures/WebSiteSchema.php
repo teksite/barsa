@@ -11,11 +11,11 @@ trait WebSiteSchema
 {
     public function websiteSchema()
     {
-        $General = SeoGeneral::query()->firstWhere('title', 'seo_general')?->value;
+        $General = SeoGeneral::query()->firstWhere('key', 'seo_general')?->value;
 
         $schema = new Schema();
         return $schema::webSite()
-            ->name($General['title'] ?? config('app.name'))
+            ->name($General['title'] ??__(config('app.name')))
             ->url(config('app.url'))
             ->description($General['description'] ?? null)
             ->inLanguage($General['language'] ?? "fa_IR")

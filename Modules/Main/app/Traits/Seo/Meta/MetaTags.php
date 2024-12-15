@@ -23,7 +23,7 @@ trait MetaTags
 
         $followable =$meta['follow'] ?? 'follow';
         $indexable =$meta['$indexable'] ?? 'index';
-        $conical = $meta['conical_url'] ?? Request::fullUrl();
+        $conical = $meta['conical_url'] ?? url()->current();
         $keyword = isset($meta['keywords']) ? implode(', ' , $meta['keywords']) : null;
 
         $tagHTML="<title>$title</title> \n";
@@ -60,14 +60,14 @@ trait MetaTags
         $description = $meta['description'] ?? $instance['excerpt'] ?? null;
         $image = $meta['image'] ?? $instance['featured_image'] ?? $instance['avatar'] ?? null;
         $locale = config('app.locale') ?? 'fa';
-        $site =config('app.name');
-        $url = Request::fullUrl();
+        $site =__(config('app.name'));
+        $url = url()->current();
         $ogType=$meta['og_type'] ?? 'website';
         $publishedAt=$instance['published_at'] ?? $instance['created_at'] ?? null;
 
         $opengraphHTML = "<meta property='og:type' content='$ogType'> \n";
         $opengraphHTML .= "<meta property='og:title' content='$title'> \n";
-        $opengraphHTML .= "<meta name='og:url' content='$url'> \n";
+        $opengraphHTML .= "<meta name='og:url' content=".$url."> \n";
         $opengraphHTML .= "<meta name='og:site_name' content='$site'> \n";
         $opengraphHTML .= "<meta property='og:brand' content='$site'> \n";
         $opengraphHTML .= "<meta property='og:locale' content='$locale'> \n";

@@ -1,4 +1,4 @@
-<div aria-label="Table of Contents" class="mb-12 bg-gray-50 p-6 rounded-lg dark:bg-slate-900" x-data="{
+<div aria-label="{{__('table of contents')}}" class="mb-12 bg-gray-50 p-6 rounded-lg" x-data="{
         activeAccordion: '',
         setActiveAccordion(id) {
             this.activeAccordion = (this.activeAccordion == id) ? '' : id

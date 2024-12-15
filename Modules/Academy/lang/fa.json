@@ -1,52 +1,24 @@
 {
-    "courses": "دوره‌ها",
     "course": "دوره",
-    "related courses": "دوره‌های مرتبط",
-
-    "chapters": "فصل‌ها",
+    "courses": "دوره‌ها",
     "chapter": "فصل",
-    "chapter title": "عنوان فصل",
-
-    "episodes": "قسمت‌ها",
+    "chapters": "فصل‌ها",
     "episode": "قسمت",
-    "related episodes": "قسمت‌های مرتبط",
-
-    "courses groups": "گروه‌های دوره‌ها",
-    "course groups": "گروه‌های دوره",
-    "course group": "گروه دوره",
-    "courses group": "گروه دوره‌ها",
-
-    "duration": "مدت",
+    "episodes": "قسمت‌ها",
+    "group": "گروه",
+    "groups": "گروه‌ها",
+    "academy": "آکادمی",
+    "is completed": "آیا تکمیل شده است",
     "mentor": "مدرس",
-    "order": "ترتیب",
-    "accessibility": "دسترسی",
-
-    "is complete?": "آیا تکمیل است؟",
-    "completed": "تکمیل شده",
-    "in progress": "در حال تکمیل",
-    "downloadable video address": "آدرس وییو قابل دانلود",
-    "downloadable file": "فایل قابل دانلود",
-    "download file": "دانلود فایل",
-    "download video": "دانلود ویدیو",
-    "courses access": "دسترسی به دوره‌ها",
-    "about this course": "درباره این دوره",
-
-    "the video is not available right now. please try later.": "در حال حاضر این ویدیو در دسترس نمی‌باشد. لطفا بعدا تلاش کنید.",
-    "dear :name, unfortunately you do not have permission to watch this video. if it is necessary you can call :site": ":name عزیز، متاسفانه شما اجازه مشاهده این ویدیو را ندارد. در صورت لزوم با :site تماس بگیرید",
-    "you should login to your account to watch this video.": "جهت مشاهده این ویدیو باید ابتدا وارد حساب کاربری خود شوید.",
-    "to watch a brief video about this course, play the video": "جهت مشاهده ویدئو کوتاهی از این دوره، ویدیو را پلی کنید",
-
-    "expired courses": "دوره‌های منقضی شده",
-    "watching": "درحال تماشا",
-    "ended": "پایان یافته",
-    "the courses of :title":"دوره‌های آموزشی :title",
+    "related course": "دوره مرتبط",
+    "related courses": "دوره‌های مرتبط",
+    "related episode": "قسمت مرتبط",
+    "related episodes": "قسمت‌های مرتبط",
+    "related groups": "گروه‌های مرتبط",
+    "available courses": "دوره‌های دردسترس",
     "visited episodes": "قسمت‌های دیده شده",
-    "available episodes":"قسمت‌های در دسترس",
-    "available courses":"دوره‌های در دسترس",
-    "educational courses": "دوره‌های آموزشی",
-
-    "you have access to this course": "شما دسترسی به این دوره را دارید",
-    "you do not have access to this course": "شما دسترسی به این دوره را ندارید",
-
-    "to load videos deactivate your vpn or proxy and use an IP from IRAN": "برای مشاهده ویدیو وی‌*پی*‌ان و پروکسی خود را غیر فعال کرده و از یک آی‌پی از ایران استفاده کنید"
+    "watching": "در حال تماشا",
+    "ended":"اتمام",
+    "start": "شروع",
+    "visited :title": ":title مشاهده شده"
 }

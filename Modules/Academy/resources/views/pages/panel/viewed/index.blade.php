@@ -31,7 +31,7 @@
                                                              $percentView = $percentView >= 100 ? '100' : (integer)floor($percentView);
                                             }
                                     @endphp
-                                    <div class="w-full bg-slate-300 rounded-full h-1 dark:bg-slate-100"  title="{{$percentView}}%">
+                                    <div class="w-full bg-slate-300 rounded-full h-1"  title="{{$percentView}}%">
                                         <div class="{{$episode->pivot->stance == 'ended'? 'bg-green-700' : 'bg-blue-600'}} h-1 rounded-full" style="width:{{$percentView}}%"></div>
                                     </div>
                                     <span class="w-fit min-w-fit {{$episode->pivot->stance == 'ended'? 'text-green-700' : 'text-blue-600'}} text-xs">

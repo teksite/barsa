@@ -9,9 +9,7 @@ use Illuminate\Http\Response;
 
 class PanelController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
         return view('main::pages.panel.index');

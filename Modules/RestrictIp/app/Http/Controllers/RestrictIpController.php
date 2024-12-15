@@ -1,13 +1,11 @@
 <?php
 
-namespace Modules\RestrictIp\Http\Controllers;
+namespace Modules\RestrictIP\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
-class RestrictIpController extends Controller
+class RestrictIPController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -28,7 +26,7 @@ class RestrictIpController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         //
     }
@@ -52,7 +50,7 @@ class RestrictIpController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id): RedirectResponse
+    public function update(Request $request, $id)
     {
         //
     }

@@ -4,6 +4,7 @@ namespace Modules\Main\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Modules\Main\Models\Permission;
+use Nwidart\Modules\Facades\Module;
 
 class PermissionsSeeder extends Seeder
 {
@@ -83,14 +84,9 @@ class PermissionsSeeder extends Seeder
 
             //Settings
             [
-                'title' => 'app-setting',
+                'title' => 'setting-edit',
                 'description' => 'can read and edit overall site setting',
             ],
-            [
-                'title' => 'app-cache',
-                'description' => 'can clear app caches',
-            ],
-
 
             //Tags
             [
@@ -140,6 +136,25 @@ class PermissionsSeeder extends Seeder
 
         ]);
 
-        cache()->forever('allPermissionsGates', Permission::query()->select('title')->get());
+        $this->call([
+            \Modules\Widget\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Page\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Form\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Menu\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Blog\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Comment\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Academy\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Catalog\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Certificate\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Customer\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Newsletter\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Employment\Database\Seeders\PermissionsSeeder::class,
+            \Modules\System\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Theme\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Announcement\Database\Seeders\PermissionsSeeder::class,
+        ]);
+
+        cache()->forever('allPermissionsGates', Permission::query()->select(['title','id'])->get());
+        cache()->forever('allPermissions', Permission::query()->select(['title','id'])->get());
     }
 }

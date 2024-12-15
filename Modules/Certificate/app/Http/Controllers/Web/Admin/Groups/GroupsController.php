@@ -3,38 +3,33 @@
 namespace Modules\Certificate\Http\Controllers\Web\Admin\Groups;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Certificate\Http\Controllers\Services\GroupCertificatesServices;
-use Modules\Certificate\Http\Requests\Admin\NewGroupsRequest;
-use Modules\Certificate\Http\Requests\Admin\UpdateGroupsRequest;
+use Modules\Certificate\Http\Logics\GroupsLogic;
+use Modules\Certificate\Http\Requests\Admin\GroupRequest;
 use Modules\Certificate\Models\CertificateGroup;
 use Modules\Main\Services\Facade\WebResponse;
 
 class GroupsController extends Controller implements HasMiddleware
 {
-    public function __construct(public GroupCertificatesServices $services)
+    public function __construct(public GroupsLogic $logic)
     {
 
     }
+
 
     public static function middleware(): array
     {
         return [
-            new Middleware('can:certificate-read'),
-            new Middleware('can:certificate-create', except: ['index']),
+            new Middleware('can:certificate-group-edit'),
         ];
     }
 
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-        $results = $this->services->getAllGroups();
+        $results = $this->logic->getAllGroups();
         $groups = $results->data;
 
         return view('certificate::pages.admin.groups.index', compact('groups'));
@@ -43,47 +38,38 @@ class GroupsController extends Controller implements HasMiddleware
 
     public function create()
     {
-        return redirect()->action('Certificate\Http\Controllers\Web\Admin\Groups\GroupsController@index');
+        abort(404);
     }
 
 
-    public function store(NewGroupsRequest $request): RedirectResponse
+    public function store(GroupRequest $request)
     {
-        $result = $this->services->registerGroup($request->validated());
+        $result = $this->logic->registerGroup($request->validated());
         return WebResponse::byResult($result, 'admin.certificates.groups.index')->go();
     }
 
-    /**
-     * Show the specified resource.
-     */
     public function show(CertificateGroup $group)
     {
         abort(404);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+
     public function edit(CertificateGroup $group)
     {
         return view('certificate::pages.admin.groups.edit',compact('group'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateGroupsRequest $request, CertificateGroup $group): RedirectResponse
+
+    public function update(GroupRequest $request, CertificateGroup $group)
     {
-        $result = $this->services->changeGroup($request->validated(), $group);
-        return WebResponse::redirect()->byResult($result, 'admin.certificates.groups.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changeGroup($request->validated(), $group);
+        return WebResponse::redirect()->byResult($result, 'admin.certificates.groups.edit')->params($group)->go();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(CertificateGroup $group)
     {
-        $result = $this->services->destroyGroup($group);
+        $result = $this->logic->destroyGroup($group);
         return WebResponse::redirect()->byResult($result, 'admin.certificates.groups.index')->go();
     }
 }

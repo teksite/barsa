@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\RestrictIp\Database\Seeders;
+namespace Modules\RestrictIP\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-class RestrictIpDatabaseSeeder extends Seeder
+class RestrictIPDatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.

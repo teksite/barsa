@@ -7,8 +7,5 @@
     "providers": [
         "Modules\\Main\\Providers\\MainServiceProvider"
     ],
-    "files": [],
-    "id": "Main",
-    "title": "Main",
-    "version":"1.1.0"
+    "files": []
 }

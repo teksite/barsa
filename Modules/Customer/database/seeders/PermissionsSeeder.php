@@ -7,7 +7,9 @@ use Modules\Main\Models\Permission;
 
 class PermissionsSeeder extends Seeder
 {
-
+    /**
+     * Run the database seeds.
+     */
     public function run(): void
     {
         Permission::query()->insert([
@@ -16,6 +18,7 @@ class PermissionsSeeder extends Seeder
             ["title" => "customer-edit", "description" => "Can edit customers"],
             ["title" => "customer-delete", "description" => "Can delete customers"],
             ["title" => "customer-force-delete", "description" => "can delete customer from database"],
+
         ]);
     }
 }

@@ -16,10 +16,10 @@
                 {{__('flush all sessions')}}
             </div>
             <div class="flex items-center justify-end">
-                <x-main::button-danger type="button" role="button"
+                <x-main::button.danger type="button" role="button"
                                        x-data="" x-on:click.prevent="$dispatch('open-modal', 'open-flush-sessions')">
                     {{__('flush all')}}
-                </x-main::button-danger>
+                </x-main::button.danger>
 
                 <x-main::modal name="open-flush-sessions">
                     <div class="p-3">
@@ -34,26 +34,24 @@
                             @csrf @method('DELETE')
 
                             <div class="flex items-center gap-6">
-                                <x-main::input-label for="password" :value="__('password')" class="mb-0 min-w-fit"/>
-                                <x-main::input-text type="password" name="password" id="password" class="block w-full"/>
+                                <x-main::input.label for="password" :value="__('password')" class="mb-0 min-w-fit"/>
+                                <x-main::input.text type="password" name="password" id="password" class="block w-full"/>
                             </div>
 
                         </form>
                         <div class="flex items-center justify-between">
-                            <x-main::button-danger type="submit" role="submit"
+                            <button type="button" role="button" @click="show=false" class="font-bold text-blue-600 hover:text-blue-800">
+                                {{__('cancel')}}
+                            </button>
+                            <x-main::button.danger type="submit" role="submit"
                                                    onclick="document.getElementById('flush-logout').submit()">
                                 {{__('submit')}}
-                            </x-main::button-danger>
-                            <x-main::button-hollow type="button" role="button">
-                                {{__('cancel')}}
-                            </x-main::button-hollow>
+                            </x-main::button.danger>
                         </div>
                     </div>
 
                 </x-main::modal>
             </div>
-        </x-main::box>
-        <x-main::box>
         </x-main::box>
     @endsection
 

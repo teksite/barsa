@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\RestrictIp\Providers;
+namespace Modules\RestrictIP\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
@@ -22,11 +22,9 @@ class EventServiceProvider extends ServiceProvider
 
     /**
      * Configure the proper event listeners for email verification.
-     *
-     * @return void
      */
     protected function configureEmailVerification(): void
     {
-
+        //
     }
 }

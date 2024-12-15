@@ -1,51 +1,42 @@
-<x-main::admin-creator-layout>
+<x-main::admin-credix-layout>
+    @section('title',__('values') . "($attribute->title)")
+    @section('header-description',__('in this window you can see all :title of :item and create new one',['title'=>__('values') ,'item'=>$attribute->title]))
 
-    @section('title' , __(':title list',['title'=>__('attribute values')]))
+    @section('formRoute' ,route('admin.customers.attributes.values.store', $attribute))
+    @section('hero-start-section')
 
-    @section('header-description' , __("in this window you can see all :title and create new one", ['title'=>__('attribute values') . "($attribute->title)"]))
-
-    @section('formRoute',route('admin.customers.attributes.values.index',$attribute))
-
-
-    @section('hero-start')
-
-        <x-main::link-header :title="__(':title list',['title' =>__('attributes')])" :href="route('admin.customers.attributes.create')"/>
+        <x-main::link.header :href="route('admin.customers.attributes.index')" :title="__('all :title',['title'=>__('attributes')])" />
 
     @endsection
-    @section('hero-end')
-        <x-main::search />
-    @endsection
-
-    @section('form')
-        <h2 class="text-center">
-            {{__('new :title',['title'=>__('values')])}}
-        </h2>
-        <hr class="my-3">
+    @section('hero-end-section')  @endsection
+    @can('customer-edit')
+        @section('form')
             <div class="my-3">
-                <x-main::input-label for="value" value="{{__('value')}}"/>
-                <x-main::input-text id="value" class="block mt-1 w-full" type="text" name="value" :value="old('value') "/>
-                <x-main::input-error :messages="$errors->get('value')" class="mt-2"/>
+                <x-main::input.label for="value" value="{{__('value')}}"/>
+                <x-main::input.text id="value" class="block mt-1 w-full" type="value" name="value" :value="old('value')"/>
+                <x-main::input.error :messages="$errors->get('value')" class="mt-2"/>
             </div>
-    @endsection
+        @endsection
+    @endcanany
 
+    @section('index')
 
-    @section('end-column')
-        <x-main::box class="lg:col-span-2">
-            <h2 class="text-center">
-                {{__('list')}}
-            </h2>
-            <hr class="my-3">
-            <x-main::table :header="['id'=>'#','value'=>__('value'),]">
+        <x-main::box>
+            <div class="flex justify-end items-center mb-6">
+                <x-main::search/>
+            </div>
+            <x-main::table :header="['id'=>'#','title'=>'title',]">
                 @if($values->count())
-                    @foreach($values as $value)
-                        <tr class="group hover:bg-slate-100 dark:hover:bg-slate-700">
-                            <td class="p-3">{{$values->firstItem() + $loop->index}}</td>
+                    @foreach($values as $key=>$value)
+                        <tr class="group hover:bg-slate-100">
+                            <td class="p-3">{{$values->firstItem() + $key}}</td>
                             <td class="p-3">{{$value->value}}</td>
                             <td class="p-3">
                                 <div class="flex items-center justify-end invisible group-hover:visible gap-3">
                                     @can('customer-edit')
-                                        <x-main::link-edit :route="route('admin.customers.attributes.values.edit' , [$attribute,$value])" title="{{$value->name}}"/>
-                                        <x-main::link-delete :route="route('admin.customers.attributes.values.destroy' , [$attribute,$value])" title="{{$value->name}}"/>
+                                        <x-main::link.edit :route="route('admin.customers.attributes.values.edit' , [$attribute, $value])" title="{{$attribute->name}}"/>
+
+                                        <x-main::link.delete :route="route('admin.customers.attributes.values.destroy' , [$attribute, $value])" title="{{$attribute->name}}"/>
                                     @endcan
                                 </div>
                             </td>
@@ -74,4 +65,5 @@
 
     @endsection
 
-</x-main::admin-creator-layout>
+</x-main::admin-credix-layout>
+

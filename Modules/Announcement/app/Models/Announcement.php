@@ -5,21 +5,19 @@ namespace Modules\Announcement\Models;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Main\Casts\AvatarCast;
 use Modules\Main\Casts\JsonCast;
-use Modules\Main\Models\Role;
+
 
 class Announcement extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['title','message','creator_id','pinned' ,'details'];
+    protected $fillable = ['title','message','creator_id','pinned' ,'info'];
 
     protected function casts(): array
     {
         return [
-            'creator_info' => JsonCast::class,
-            'details' => JsonCast::class,
+            'info' => JsonCast::class,
         ];
     }
 
@@ -44,8 +42,6 @@ class Announcement extends Model
         }
         return $this->users()->where('user_id',$userId)->first();
     }
-
-
-
-
 }
+
+

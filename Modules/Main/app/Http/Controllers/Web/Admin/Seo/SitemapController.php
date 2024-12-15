@@ -3,17 +3,15 @@
 namespace Modules\Main\Http\Controllers\Web\Admin\Seo;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Main\Http\Controllers\Services\SitemapServices;
+use Modules\Main\Http\Logics\SitemapLogic;
 use Modules\Main\Services\Facade\WebResponse;
 
 class SitemapController extends Controller implements HasMiddleware
 {
-    public function __construct(public SitemapServices $services)
+    public function __construct(public SitemapLogic $logic)
     {
     }
     public static function middleware(): array
@@ -24,17 +22,14 @@ class SitemapController extends Controller implements HasMiddleware
     }
     public function index()
     {
-        $this->services->makeSitemapsDir();
+        $this->logic->makeSitemapsDir();
         return view('main::pages.admin.seo.sitemap');
     }
 
 
     public function generate()
     {
-        $result =$this->services->generateSitemaps();
+        $result =$this->logic->generateSitemaps();
         return WebResponse::redirect()->byResult($result)->go();
-
-
     }
-
 }

@@ -6,6 +6,5 @@
     "priority": -1,
     "providers": [
         "Modules\\System\\Providers\\SystemServiceProvider"
-    ],
-    "files": []
+    ]
 }

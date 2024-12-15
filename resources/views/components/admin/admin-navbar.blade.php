@@ -1,9 +1,8 @@
 @props(['editAddressPage'=>null])
 <div class="floating-menu-box">
-
     <div class="floating_menu" id="floating_menu">
         <button type="button" id="floating_menu-button" class="floating_menu-button" title="admin dashboard">
-            <i class="tkicon bar fill-none stroke-white"></i>
+            <i class="tkicon fill-none stroke-white" data-icon="bar-3"></i>
         </button>
         <ul class="floating_menu-list">
             <li class="floating_menu-item">

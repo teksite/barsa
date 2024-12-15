@@ -14,31 +14,18 @@
 
     <main id="page-content" class="aim-page">
 
-        <x-banner :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
+        <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
 
-        <div class="inner-container my-24">
+        <div class="inner-container mt-24 mn-24">
             <div class="mb-12">
-                <p>
-                    ما در
-                    <a href="/about-barsa" title="مشاهده توضیحات درباره برسا نوین رای"> برسا نوین رای </a>
-                    ، با افتخار تقدیرنامه‌ها و افتخارات متعددی را دریافت کرده‌ایم که نشان‌دهنده
-                    عملکرد برتر و کیفیت بالای محصولات و خدمات ما است. این تقدیرنامه‌ها به ما انگیزه می‌دهند تا در ارائه
-                    خدمات و محصولات خود به مراتب بهتر عمل کنیم و به نیازهای مشتریان پاسخگو باشیم. تقدیرنامه‌ها و
-                    افتخارات ما نشان‌دهنده تعهد ما به کیفیت، نوآوری و رضایت مشتریان است.
-                </p>
-                <p>
-                    محصولات و خدمات ارائه شده توسط برسا نوین رای، با تایید مجوزهای معتبر و اخذ شده، از ثبات و کیفیت
-                    بالایی برخوردارند. مجوزهایی که ما از مراجع معتبر دریافت کرده‌ایم، تضمین می‌کنند که محصولات و خدمات
-                    ما با استانداردهای لازم مطابقت دارند و از نظر قانونی تایید شده‌اند. این مجوزها نشان‌دهنده تعهد ما به
-                    ارائه محصولات با کیفیت و خدماتی کامل به مشتریان محترم می‌باشند.
-                </p>
+               {!! $page->body !!}
             </div>
             @if($certificationGroups->count())
-                <div class="relative bg-slate-100 dark:bg-slate-900">
-                    <ul class="flex flex-wrap gap-6 justify-start items-center border border-gray-200 p-3 mb-6 rounded">
+                <div class="relative bg-slate-100">
+                    <ul class="flex flex-wrap gap-3 justify-start items-center border border-gray-200 p-3 mb-6 rounded-xl" >
                         <li>
                             <button type="button" role="button" data-value="all" title="{{__('show all')}}"
-                                    class="filter-data px-3 py-1 rounded-lg text-black dark:text-gray-200 active bg-blue-700">
+                                    class="filter-data px-3 py-1 rounded-lg active bg-blue-700 p">
                                 {{__('all')}}
                             </button>
                         </li>
@@ -46,19 +33,20 @@
                             <li>
                                 <button type="button" role="tab" data-value="{{$group->title}}"
                                         title="{{__('show')}} {{$group->title}}"
-                                        class="filter-data px-3 py-1 rounded-lg border border-slate-200 text-gray-700 dark:text-gray-200">
+                                        class="filter-data px-3 py-1 rounded-lg border border-slate-200 p">
                                     {{$group->title}}
                                 </button>
                             </li>
                         @endforeach
                     </ul>
-                    <i class="tkicon circle-texture fill-gray-300  absolute -z-10 -end-6 -bottom-8" view-box="0 0 67 67" Fdsize="67"></i>
+                    <i class="tkicon fill-gray-300 stroke-gray-200 absolute -z-10 -end-4 -bottom-6" data-icon="circle-texture" size="50"></i>
+                    <i class="tkicon fill-gray-300 stroke-gray-200 absolute -z-10 -start-4 -top-6" data-icon="circle-texture" size="50"></i>
 
                 </div>
                 <hr class="my-12">
                 @if($certifications->count())
                     <section aria-labelledby="certification-list">
-                    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-12">
+                    <ul class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-12">
                         @foreach($certifications as $certification)
                             <li data-aos="zoom-in" data-for="{{$certification->group->title}}" aria-labelledby="cert-{{ $certification->id }}" class="filter-item transition-all duration-300">
                                 <x-box x-data="" class="!p-0 sample-item overflow-hidden cursor-pointer h-full"
@@ -79,7 +67,7 @@
                                          <span>
                                              {{$certification->title}}
                                          </span>
-                                        <i class="tkicon eye" size="16"></i>
+                                        <i class="tkicon fill-none stroke-green-600" data-icon="eye" size="16"></i>
                                     </button>
                                 </x-box>
                             </li>
@@ -91,17 +79,14 @@
         </div>
         <x-modal name="open-certification" focusable x-data="" >
             <section class="" id="modalInnerEl" aria-labelledby="modal-title">
-                <div class="p-3 flex justify-between item" id="">
-                    <img src="/uploads/logo/logo.png" alt="{{__('logo')}} {{config('app.name')}}" width="50" height="50"
-                         id="modal-logo">
+                <div class="px-3 py-0.5 flex justify-between items-center item" id="">
+                    <img src="/uploads/logo/logo.png" alt="{{__('logo')}} {{config('app.name')}}" width="50" height="50" id="modal-logo">
                     <h4 id="modal-title" class="!mb-0 mx-auto"></h4>
                     <div id="modal-description" class=""></div>
-                    <button title="{{__('close')}}" role="button" type="button" @click="show=false">
-                        <i class="tkicon cross fill-none stroke-red-700" size="18"></i>
+                    <button title="{{__('close')}}" class="select-none outline-none" role="button" type="button" @click="show=false">
+                        <i class="tkicon fill-none stroke-red-600" size="18" data-icon="cross"></i>
                     </button>
                 </div>
-                <hr class="my-1">
-
                 <div id="modal-images">
                     <!-- Swiper -->
                     <div class="swiper sampleGallery" id="sampleSwiperSliderEl">

@@ -18,7 +18,7 @@
                                 <x-main::input-label :value="__('title')" for="plugin-{{$loop->index}}-title"/>
                                 <x-main::input-text name="plugins[{{$loop->index}}][title]" type="text" id="plugin-{{$loop->index}}-title" class="block w-full" :value="$plugin['title'] ?? ''"/>
                             </div>
-                                <button type="button" class="text-red-900 dark:text-red-600 deleteItemBtn" target="pluginItem-{{$loop->index}}">
+                                <button type="button" class="text-red-900 deleteItemBtn" target="pluginItem-{{$loop->index}}">
                                     &times;
                                 </button>
                         </div>
@@ -67,13 +67,13 @@
                                     </span>
                                     <label x-text:="`{{__('title')}}`"
                                            x-bind:for="`plugin[${index + lngth + 1}]`"
-                                           class="block font-medium text-xs text-gray-700 dark:text-gray-100 mb-2">{{__('new :title',['title'=>__('plugin')])}}</label>
+                                           class="block font-medium text-xs p mb-2">{{__('new :title',['title'=>__('plugin')])}}</label>
                                     <x-main::input-text x-bind:id="`plugin[${index + lngth + 1}]`"
                                                         class="block w-full" x-model="field.txt1" type="text"
                                                         x-bind:name="`plugins[${index + lngth + 1}][title]`"/>
                                 </div>
                                 <div>
-                                    <button type="button" class="text-red-900 dark:text-red-600"
+                                    <button type="button" class="text-red-900"
                                             @click="removeField(index)">
                                         &times;
                                     </button>
@@ -82,7 +82,7 @@
                             <div class="grid gap-6 lg:grid-cols-3">
                                 <div>
                                     <label x-text:="`{{__('icon')}}`"  x-bind:for="`plugin[${index + lngth + 1}][icon]`"
-                                           class="block font-medium text-xs text-gray-700 dark:text-gray-100 mb-2">{{__('icon')}}</label>
+                                           class="block font-medium text-xs text-gray-700 mb-2">{{__('icon')}}</label>
                                     <x-main::input-text x-bind:id="`plugin[${index + lngth + 1}][icon]`" class="block w-full" x-model="field.txt2" type="text" x-bind:name="`plugins[${index + lngth + 1}][icon]`" dir="ltr" />
                                 </div>
                                 <div>

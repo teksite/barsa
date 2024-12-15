@@ -20,6 +20,6 @@ class AdminEditorLayout extends Component
      */
     public function render(): View|string
     {
-        return view('main::layouts.admin.editor-layout');
+        return view('main::layouts.admin.editor');
     }
 }

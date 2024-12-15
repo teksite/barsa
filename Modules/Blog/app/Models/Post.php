@@ -5,32 +5,32 @@ namespace Modules\Blog\Models;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Comment\Traits\Commentable;
+use Modules\Comment\Traits\HasComment;
 use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
-use Modules\Main\Models\Scopes\PublishedAtScope;
 use Modules\Main\Models\Scopes\PublishStatusScope;
-use Modules\Main\Traits\Seo\Seoable;
-use Modules\Main\Traits\Tag\Taggable;
+use Modules\Main\Traits\Seo\HasSeo;
+use Modules\Main\Traits\Tag\HasTag;
 
 class Post extends Model
 {
-    use Taggable, SoftDeletes , Seoable ,Commentable ;
+    use HasTag, SoftDeletes , HasSeo ,HasComment ;
+    protected $table ='blog_posts';
 
-    protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'status', 'publish_at','template' ,'pinned'];
+    protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'status', 'published_at','template' ,'pinned'];
 
     protected $casts = [
         'slug' => SlugCast::class.':posts.show',
         'featured_image' => ImageCast::class,
         'status' => PublishStatusEnum::class,
-        'pinned' => 'boolean',
+        'published_at' => 'datetime',
+
     ];
 
     protected static function boot()
     {
         parent::boot();
-        static::addGlobalScope(new PublishedAtScope);
         static::addGlobalScope(new PublishStatusScope);
 
     }
@@ -45,7 +45,7 @@ class Post extends Model
     {
         return
             [
-               __('blog')=> route('posts.index'),
+                __('blog')=> route('posts.index'),
                 $this->attributes['title'] => $this->path(),
             ];
     }
@@ -56,7 +56,7 @@ class Post extends Model
 
     public function categories()
     {
-        return $this->belongsToMany(Category::class);
+        return $this->belongsToMany(Category::class ,'blog_category_post');
     }
 
 }

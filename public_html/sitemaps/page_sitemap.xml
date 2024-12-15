@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+    <url>
+        <loc>https://barsasoft.com/contact-us</loc>
+        <lastmod>2024-09-15T11:43:23+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/contact-us-image.jpg</image:loc>
+    <image:title>تماس با ما</image:title>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/about-barsa</loc>
+        <lastmod>2024-10-28T17:24:00+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/logo.png</image:loc>
+    <image:title>برسا نوین رای</image:title>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/demo-request</loc>
+        <lastmod>2024-10-29T20:21:07+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/demo-banner.jpg</image:loc>
+    <image:title>دمو سیستم ساز</image:title>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/catalog</loc>
+        <lastmod>2024-09-15T12:35:13+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/catalog-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/certificats</loc>
+        <lastmod>2024-11-03T03:48:17+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/certificate-image.jpg</image:loc>
+    <image:title>مجوزات و گواهینامه‌ها</image:title>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/cooperation</loc>
+        <lastmod>2024-10-28T14:44:00+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/employment-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/register-event</loc>
+        <lastmod>2024-11-12T10:55:24+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/register-event-image.jpg</image:loc>
+</image:image>
+        </url>
+    <url>
+        <loc>https://barsasoft.com/university-interact</loc>
+        <lastmod>2024-11-09T06:54:08+03:30</lastmod>
+
+    <image:image>
+    <image:loc>https://barsasoft.com/uploads/images/pages/intract-university-image.jpg</image:loc>
+</image:image>
+        </url>
+</urlset>

@@ -5,17 +5,17 @@ namespace Modules\Form\Http\Controllers\Web\Admin\Forms;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Form\Http\Controllers\Services\FormsServices;
-use Modules\Form\Http\Requests\Admin\NewFormRequest;
-use Modules\Form\Http\Requests\Admin\UpdateFormRequest;
+use Modules\Form\Http\Logics\FormsLogic;
+use Modules\Form\Http\Requests\Admin\FormsRequest;
 use Modules\Form\Models\Form;
 use Modules\Main\Services\Facade\WebResponse;
 
-class FormsController extends Controller
+class FormsController extends Controller implements HasMiddleware
 {
-    public function __construct(public FormsServices $formsServices)
+
+    public function __construct(public FormsLogic $logic)
     {
 
     }
@@ -32,8 +32,8 @@ class FormsController extends Controller
 
     public function index()
     {
-        $results = $this->formsServices->getAllForms();
-        $forms = $results->data;
+        $forms = $this->logic->getAllForms()->data;
+        //$trashCount = $this->logic->trashesCount()->data;
         return view('form::pages.admin.forms.index', compact('forms'));
     }
 
@@ -44,16 +44,16 @@ class FormsController extends Controller
     }
 
 
-    public function store(NewFormRequest $request): RedirectResponse
+    public function store(FormsRequest $request): RedirectResponse
     {
-        $result = $this->formsServices->registerForm($request->validated());
-        return WebResponse::byResult($result, 'admin.forms.edit')->routeParams($result->data)->go();
+        $result = $this->logic->registerForm($request->validated());
+        return WebResponse::byResult($result, 'admin.forms.edit')->params($result->data)->go();
     }
 
 
     public function show(Form $form)
     {
-        abort(404);
+        return redirect($form->path());
     }
 
 
@@ -63,15 +63,17 @@ class FormsController extends Controller
     }
 
 
-    public function update(UpdateFormRequest $request, Form $form): RedirectResponse
+    public function update(FormsRequest $request, Form $form): RedirectResponse
     {
-        $result = $this->formsServices->changeForm($request->validated(), $form);
-        return WebResponse::redirect()->byResult($result, 'admin.forms.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changeForm($request->validated(), $form);
+        return WebResponse::redirect()->byResult($result, 'admin.forms.edit')->params($form)->go();
     }
+
 
     public function destroy(Form $form)
     {
-        $result = $this->formsServices->destroyForm($form);
+        $result = $this->logic->destroyForm($form);
         return WebResponse::redirect()->byResult($result, 'admin.forms.index')->go();
     }
+
 }

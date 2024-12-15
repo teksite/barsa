@@ -2,7 +2,7 @@
 <div {{$attributes->merge(['class'=>'x-box  flex flex-col justify-between !border-t-8 !border-t-primary-900'])}}>
 
     <div class="h-full flex flex-col justify-between">
-        <span class="mb-2 strong font-bold text-xl text-blue-600 dark:text-blue-200">
+        <span class="mb-2 strong font-bold text-xl text-blue-600">
             <strong>
                 {{$title}}
             </strong>
@@ -16,9 +16,9 @@
             <div class="">
                 <hr class="my-1">
                 <div class="flex items-center justify-between gap-1">
-                    <span class="text-gray-700 text-sm">منبع:</span>
+                    <span class="p text-sm">منبع:</span>
                     <div class="flex items-center justify-end gap-3">
-                        <a href="{{$link}}" class="text-blue-600 hover:text-secondary-600 text-sm font-bold" hreflang="en" rel="rel" target="{{$target}}">
+                        <a href="{{$link}}" class="hover:text-secondary-600 text-sm font-bold" hreflang="en" rel="rel" target="{{$target}}">
                             {{$linkText}}
                         </a>
                         @if($logo)

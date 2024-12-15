@@ -16,4 +16,5 @@ class EpisodesController extends Controller
         $seo=$episode->generateSeo();
         return view('pages.academy.episodes.show', compact('course', 'episode' ,'seo'));
     }
+
 }

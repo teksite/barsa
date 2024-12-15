@@ -3,22 +3,17 @@
 namespace Modules\Menu\Http\Controllers\Web\Admin\Menus;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Modules\Main\Action\FetchServiceData;
-use Modules\Main\Action\ServiceWrapper;
 use Modules\Main\Services\Facade\WebResponse;
-use Modules\Menu\Http\Controllers\Services\MenusServices;
-use Modules\Menu\Http\Requests\Admin\NewMenuRequest;
-use Modules\Menu\Http\Requests\Admin\UpdateMenuRequest;
+use Modules\Menu\Http\Logics\MenusLogic;
+use Modules\Menu\Http\Requests\Admin\MenuRequest;
 use Modules\Menu\Models\Menu;
 
 class MenusController extends Controller implements HasMiddleware
 {
-    public function __construct(public MenusServices $menusServices)
+    public function __construct(public MenusLogic $logic)
     {
     }
 
@@ -32,61 +27,50 @@ class MenusController extends Controller implements HasMiddleware
         ];
     }
 
+
     public function index()
     {
-        $results = $this->menusServices->getAllMenus();
+        $results = $this->logic->getAllMenus();
         $menus=$results->data;
         return view('menu::pages.admin.menus.index', compact('menus'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
         return redirect()->action([MenusController::class,'index']);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(NewMenuRequest $request): RedirectResponse
+
+    public function store(MenuRequest $request)
     {
-        $result = $this->menusServices->registerMenu($request->validated());
+        $result = $this->logic->registerMenu($request->validated());
         return WebResponse::byResult($result, 'admin.appearance.menus.index')->go();
     }
 
-    /**
-     * Show the specified resource.
-     */
+
     public function show(Menu $menu)
     {
         abort(404);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+
     public function edit(Menu $menu)
     {
         return view('menu::pages.admin.menus.edit', compact('menu'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateMenuRequest $request, Menu $menu): RedirectResponse
+
+    public function update(MenuRequest $request, Menu $menu)
     {
-        $result = $this->menusServices->changeMenu($request->validated(), $menu);
-        return WebResponse::redirect()->byResult($result, 'admin.appearance.menus.edit')->routeParams($result->data)->go();
+        $result = $this->logic->changeMenu($request->validated(), $menu);
+        return WebResponse::redirect()->byResult($result, 'admin.appearance.menus.edit')->params($result->data)->go();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(Menu $menu)
     {
-        $result = $this->menusServices->destroyMenu($menu);
+        $result = $this->logic->destroyMenu($menu);
         return WebResponse::redirect()->byResult($result, 'admin.appearance.menus.index')->go();
     }
 }

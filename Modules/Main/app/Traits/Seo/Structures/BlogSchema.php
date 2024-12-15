@@ -14,7 +14,7 @@ trait BlogSchema
         return (new Schema())::blog()
            ->name($schema['title'] ?? $data['title'] ?? $instance['title'])
             ->description($schema['description'] ?? $data['description'] ?? $instance['excerpt'])
-            ->url(Request::fullUrl())
+            ->url(url()->current())
             ->image($schema['image'] ?? $instance['featured_image'] ?? null)
             ->identifier(Request::fullUrl() . '#Blog');
     }

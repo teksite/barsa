@@ -18,8 +18,6 @@ class PermissionsSeeder extends Seeder
             ["title" => "page-edit", "description" => "Can edit pages"],
             ["title" => "page-delete", "description" => "Can delete pages"],
             ["title" => "page-force-delete", "description" => "can delete page from database"],
-
-
         ]);
     }
 }

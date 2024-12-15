@@ -1,17 +1,13 @@
 {
-    "recaptcha": "ریکپچا",
     "captcha": "کپچا",
-    "captcha code": "کد کپچا",
-    "google recaptcha": "گوگل ریکپچا",
-    "google site key": "کلید سایت گوگل",
-    "google security key": "کلید امنیتی گوگل",
+    "to use local captcha, use the below component in your form": "برای استفاده از کپچا محلی، از کامپوننت زیر در فرم خود استفاده کنید",
+    "to use google_v2 captcha, use the below component in your form": "برای استفاده از کپچا گوگل ورژن 2، از کامپوننت زیر در فرم خود استفاده کنید",
+    "then use the below rule in validation of data": "سپس از قانون زیر در اعتبار سنجی اطلاعات استفاده کنید",
     "new captcha code": "کد کپچای جدید",
     "recaptcha validation fails, please try again": "راستی‌آزمایی ریکپچا ناموفق بود، لطفا دوباره تلاش کنید",
     "something go wrong, please try again our or call support team of the website":"مشکلی پیش آمده‌است، لطفا دوباره تلاش کنید یا با تیسم پیشتیبانی وب‌سایت تماس بگیرید",
-    "to use google recaptcha validation, first of all get your secret and site key from below link, copy them in proper fields of this window. then enable the validation": "برای استفاده از گوگل ریکپچا، ایتدا از سایت زیر site key و secret key را دریافت کنید، آنها در در فیلد مربوطخ کپی کنید. سپس این راستی آزمایی را فعال کنید",
-    "you should place captcha component in your form to see the captcha field": "شما باید کامپوننت کپچا را در فرم خودر قرار دهید تا دیده شود",
-    "to implement google ra-captcha v2 after submitting your forms by clients, you should add the below rule in your request file or validation methods": "برای بکارگیری google ra-captcha v2 بعد از ثبت فرم توسط کاربر، شما باید کد زیر را بعنوان یک دستور العمل(rule) در فایل Request یا متدهای راستی‌آزمایی قرار دهید",
-
-    "to use local recaptcha validation, enable this the validation": "برای استفاده از راستی آزمایی محلی، آن را فعال کنید"
-
+    "something wrong in invalidation process": "در فرآیند اعتبارسنجی کپچا مشکلی بوجود آمده است",
+    "something goes wrong in validating google recaptcha": "در اعتبار سنجی کپچا مشکلی بوحود آمده‌است",
+    "recaptcha validation fails": "راستی آزمایی کپچا ناموفق بود",
+    "captcha code": "کد کپچا"
 }
