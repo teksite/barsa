@@ -10,12 +10,14 @@ use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishStatusScope;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
 
 class Episode extends Model
 {
-    use HasTag, HasSeo, SoftDeletes;
+    use HasTag, HasSeo, SoftDeletes, HasEntitiesChanged;
+
     protected $table = 'course_episodes';
 
     protected $fillable = ['course_id', 'order', 'chapter_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'm3u8', 'mp4', 'file', 'duration', 'type', 'status', 'published_at',];
@@ -28,6 +30,7 @@ class Episode extends Model
         'publish_at' => 'timestamp',
         'type' => CourseTypeEnum::class,
     ];
+
     protected static function boot()
     {
         parent::boot();
@@ -46,7 +49,7 @@ class Episode extends Model
         return
             [
                 __('course') => route('courses.index'),
-                $this->course->title . '(' . $this->course->group->title. ')' => $this->course->path() ?? $this->path(),
+                $this->course->title . '(' . $this->course->group->title . ')' => $this->course->path() ?? $this->path(),
                 $this->attributes['title'] => $this->path(),
             ];
     }
@@ -54,7 +57,7 @@ class Episode extends Model
 
     public function chapter()
     {
-        return $this->belongsTo(Chapter::class ,'course_chapter');
+        return $this->belongsTo(Chapter::class, 'course_chapter');
     }
 
     public function course()
@@ -64,11 +67,12 @@ class Episode extends Model
 
     public function relatedEpisodes()
     {
-        return $this->morphedByMany(Episode::class,'model','course_episode_relatives','episode_id');
+        return $this->morphedByMany(Episode::class, 'model', 'course_episode_relatives', 'episode_id');
     }
+
     public function relatedCourses()
     {
-        return $this->morphToMany(Course::class,'model','course_relatives');
+        return $this->morphToMany(Course::class, 'model', 'course_relatives');
     }
 
 

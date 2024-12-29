@@ -9,7 +9,7 @@
     "stay in touch with us": "با ما در تماس باشید",
     "presenters": "ارائه دهندگان",
     "request a time for demo": "درخواست زمان دمو",
-    "request demo form": "درخواست فرم دمو",
+    "request demo form": "فرم درخواست  دمو",
     "request demo": "درخواست دمو",
     "contact us": "تماس با ما",
     "all rights of this site is reserved by :name": "تمام حقوق این سایت متعلق به :name است",
@@ -49,5 +49,13 @@
     "over the years of its activity, Barsa Novin Ray has been able to gain the satisfaction of its customers in various fields by providing services and carrying out numerous projects": "شرکت برسا نوین رای در طول سالیان فعالیت خود با ارائه خدمات و انجام پروژه‌های متعدد، توانسته‌است رضایت مشتریان خود را درحوزه‌های گوناگون کسب کند",
     "Barsa's customers are active in various fields such as industries, petrochemicals, finance and banking, some of which are listed in the table below": "مشتریان برسا در حوزه\u200Cهای مختلفی مانند صنایع، پتروشیمی، مالی و بانکی فعالیت دارند که اسامی برخی از آنها در جدول زیر آورده شده‌است",
     "code_meli": "کد ملی",
-    "family": "نام خانوادگی"
+    "family": "نام خانوادگی",
+    "degree": "مقطع",
+    "term": "ترم",
+    "experience": "تجربه",
+    "work experience": "سابقه شغلی",
+    "work experiences": "سوابق شغلی",
+    "military service situation": "وضعیت نظام وظیفه",
+    "military": "سربازی",
+    "university field": "رشته دانشگاهی"
 }

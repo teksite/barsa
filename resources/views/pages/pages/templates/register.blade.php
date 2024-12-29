@@ -3,7 +3,7 @@
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
 
     <main id="page-content" class="event-page">
-        <x-banner.big :image="$page->banner" />
+        <x-banner.big :overlayer="false" :image="$page->banner" />
 
         {{--persons--}}
        <div class="inner-container">
@@ -15,7 +15,7 @@
                    <div class="p-6 rounded-lg border border-slate-200">
                        <h3>فرم ثبت نام</h3>
                       @if(isset($extra['active'][0]) && $extra['active'][0]==='activate')
-                           <x-form::layout id="3" />
+                           <x-form::layout id="8" />
                        @else
                            <img src="/uploads/images/site/expired-event.jpg" height="600" width="500" class="w-full h-auto" alt="زمان ثبت نام به اتمام رسیده‌است" loading="lazy" decoding="sync" fetchpriority="high">
                       @endif
@@ -34,7 +34,7 @@
                            {!! $extra['mentors']['description'] !!}
                    @endisset
                    <hr class="my-12">
-                   <div class="flex flex-wrap gap-12 mb-12 items-center justify-center">
+                   <div class="inner-container flex flex-wrap gap-12 mb-12 items-center justify-center">
                        @foreach($extra['mentors']['items'] as $person)
                            <x-box class="w-11/12 md:w-1/2 lg:w-1/3">
                                @if($person['image'])

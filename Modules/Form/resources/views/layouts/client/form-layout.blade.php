@@ -3,6 +3,14 @@
     $uuid =uuid_create().rand(10,100);
     $ajaxMode=config('sitesetting.form_ajax' ,true) ?? true;
 
+   $dynamicParamValue = request()->route()->parameterNames();
+    if($dynamicParamValue){
+        $instance = request()->route($dynamicParamValue[0]);
+        if ($instance){
+            $instanceId=$instance->id;
+            $instanceTitle=$instance->title ?? $instance->name ?? __('home page');
+        }
+    }
 @endphp
 @if($form)
     <div class="form-box">
@@ -11,6 +19,8 @@
             <input type="hidden" readonly value="{{$id}}" name="form_id">
             <input type="hidden" class="input hidden" name="formpot">
             <input type="hidden" class="hidden" name="url" value="{{url()->current()}}" readonly>
+            <input type="hidden" class="input hidden" name="title" value="{{$instanceTitle ?? __('home page') }}">
+
             @if($form->template)
                 <div>
                     @include("forms.$form->template")
@@ -34,6 +44,7 @@
                 </ul>
                 <hr class="my-3">
             @endif
+            {!! $slot ?? '' !!}
             <div class="mt-6 flex justify-end">
                 <button class="primary-solid" type="submit" role="button">
                     {{__('submit')}}

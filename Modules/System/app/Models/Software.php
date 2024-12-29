@@ -11,13 +11,14 @@ use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\JsonCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Meta\HasMeta;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
 
 class Software extends Model
 {
-    use SoftDeletes ,HasSeo ,HasTag , HasMeta;
+    use SoftDeletes ,HasSeo ,HasTag , HasMeta ,HasEntitiesChanged;
 
     protected $table='system_software';
 

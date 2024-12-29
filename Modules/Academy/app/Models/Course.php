@@ -10,13 +10,14 @@ use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishStatusScope;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
 
 
 class Course extends Model
 {
-    use HasSeo ,HasTag ,SoftDeletes;
+    use HasSeo ,HasTag ,SoftDeletes , HasEntitiesChanged;
 
     protected $fillable = ['group_id','order','title','slug','body','excerpt','featured_image','duration','mentor','type','is_completed','status'];
 

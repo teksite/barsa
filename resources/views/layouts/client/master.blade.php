@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'fa' ? 'rtl' : 'ltr'}}">
 <head>
+    <!--Sina Zangiband 09126037279 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -11,13 +12,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/uploads/favicon/android-chrome-192x192.png">
     <link rel="icon" type="image/png" href="/uploads/favicon/favicon.png">
     <link rel="icon" href="/uploads/favicon/favicon.ico">
-    <base href="{{env('APP_URL')}}">
     <link rel="alternate" hreflang="fa" href="https://barsasoft.com" />
-
-    {!! $seo ?? '' !!}
+    {!! $seo ?? "<title>".__(config('app.name'))."</title>" !!}
     @stack('seo')
 
-    @if(env('APP_URL') === 'production')
+    @if(env('APP_ENV') === 'production')
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KBSCMZSEJX"></script>

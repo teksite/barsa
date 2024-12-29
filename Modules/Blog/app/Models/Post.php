@@ -10,18 +10,20 @@ use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishStatusScope;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
 
 class Post extends Model
 {
-    use HasTag, SoftDeletes , HasSeo ,HasComment ;
-    protected $table ='blog_posts';
+    use HasTag, SoftDeletes, HasSeo, HasComment, HasEntitiesChanged;
 
-    protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'status', 'published_at','template' ,'pinned'];
+    protected $table = 'blog_posts';
+
+    protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'status', 'published_at', 'template', 'pinned'];
 
     protected $casts = [
-        'slug' => SlugCast::class.':posts.show',
+        'slug' => SlugCast::class . ':posts.show',
         'featured_image' => ImageCast::class,
         'status' => PublishStatusEnum::class,
         'published_at' => 'datetime',
@@ -45,10 +47,11 @@ class Post extends Model
     {
         return
             [
-                __('blog')=> route('posts.index'),
+                __('blog') => route('posts.index'),
                 $this->attributes['title'] => $this->path(),
             ];
     }
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -56,7 +59,7 @@ class Post extends Model
 
     public function categories()
     {
-        return $this->belongsToMany(Category::class ,'blog_category_post');
+        return $this->belongsToMany(Category::class, 'blog_category_post');
     }
 
 }

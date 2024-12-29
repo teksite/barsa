@@ -396,6 +396,12 @@ export const iconList = {
 <path d="M7.2,16.8l-6.7,6.7"/>
 `,
 
+    'square-2-2': `
+<path d="M0.5,17.2c0-1.7,1.4-3.1,3.1-3.1h3.1c1.7,0,3.1,1.4,3.1,3.1v3.1c0,1.7-1.4,3.1-3.1,3.1H3.6 c-1.7,0-3.1-1.4-3.1-3.1V17.2z M14.1,3.6c0-1.7,1.4-3.1,3.1-3.1h3.1c1.7,0,3.1,1.4,3.1,3.1v3.1c0,1.7-1.4,3.1-3.1,3.1h-3.1 c-1.7,0-3.1-1.4-3.1-3.1V3.6z"/>
+<path d="M0.5,3.6c0-1.7,1.4-3.1,3.1-3.1h3.1c1.7,0,3.1,1.4,3.1,3.1v3.1c0,1.7-1.4,3.1-3.1,3.1H3.6 c-1.7,0-3.1-1.4-3.1-3.1V3.6z M14.1,17.2c0-1.7,1.4-3.1,3.1-3.1h3.1c1.7,0,3.1,1.4,3.1,3.1v3.1c0,1.7-1.4,3.1-3.1,3.1h-3.1 c-1.7,0-3.1-1.4-3.1-3.1V17.2z"/>
+`,
+
+
     'iran-border': `
 <path d="M23.5,19.4L23.5,19.4L23.5,19.4L23.5,19.4L23.5,19.4L23.5,19.4l-0.1-0.1l0,0h0l-0.1,0l0,0l0,0h0l-0.1,0l0,0
 \tl-0.1,0l0,0l0,0l0,0l0,0l0,0l0,0h0l0,0l-0.1,0h0l0,0l0,0l0,0l0,0l0,0l0,0L23,19l0-0.1l0-0.5l-0.1-0.2l0-0.3l0-0.1l0,0l-0.2,0l0,0
@@ -501,7 +507,7 @@ export default function iconSetter() {
         const iconPath = iconList[icon];
 
        if(iconPath){
-           const svg = document.createElementNS("https://www.w3.org/2000/svg", "svg");
+           const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 
            // Get all attributes dynamically
            let attributes = {

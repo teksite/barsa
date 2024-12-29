@@ -32,9 +32,7 @@
         @include('system::layouts.admin.sections.properties' ,['open'=>'false'])
         @include('system::layouts.admin.sections.benefits' ,['open'=>'false'])
         @include('main::layouts.admin.sections.faq' ,['open'=>'false'])
-
         @include('main::layouts.admin.sections.seo')
-
     @endsection
     @section('aside')
         @include('main::layouts.admin.sections.image' ,['open'=>'true' , 'name'=>'featured_image', 'column'=>'featured_image','title'=>'featured image',])

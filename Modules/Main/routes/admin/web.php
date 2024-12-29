@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Customer\Models\CustomerAttributeValue;
 use Modules\Main\Http\Controllers\Web\Admin\Appearances\FilesManagerController;
 use Modules\Main\Http\Controllers\Web\Admin\Appearances\IconsController;
 use Modules\Main\Http\Controllers\Web\Admin\Authorize\PermissionsController;
@@ -82,3 +83,4 @@ Route::get('/app-clear',function (){
     $res=Artisan::call('app:clear');
 
 })->name('app-clear');
+

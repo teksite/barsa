@@ -3,6 +3,8 @@
 namespace Modules\Main\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Modules\Main\Events\PageChangedEvent;
+use Modules\Main\Listeners\PagedChangedListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -11,7 +13,11 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        PageChangedEvent::class=>[
+            PagedChangedListener::class
+        ],
+    ];
 
     /**
      * Indicates if events should be discovered.

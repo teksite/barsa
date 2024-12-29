@@ -8,6 +8,7 @@ use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishStatusScope;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Meta\HasMeta;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
@@ -15,7 +16,7 @@ use Modules\Main\Traits\Tag\HasTag;
 
 class PlatformPage extends Model
 {
-    use SoftDeletes ,HasSeo ,HasTag , HasMeta;
+    use SoftDeletes ,HasSeo ,HasTag , HasMeta ,HasEntitiesChanged;
 
     protected $table='system_platform_pages';
 

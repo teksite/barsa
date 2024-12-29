@@ -41,7 +41,7 @@ class PostsController extends Controller
                 $query->where('title', $keyword);
             });
         }
-        $posts = $posts->latest()->paginate(20);
+        $posts = $posts->latest('updated_at')->select(['id' ,'slug','featured_image','title'])->paginate(20);
 
         $categories = Category::all();
         $pinnedPosts = Post::query()->whereNotNull('pinned')->orderBy('pinned')->limit(5)->get();

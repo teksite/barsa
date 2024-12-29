@@ -13,13 +13,14 @@ use Modules\Main\Casts\JsonCast;
 use Modules\Main\Casts\SlugCast;
 use Modules\Main\Enums\PublishStatusEnum;
 use Modules\Main\Models\Scopes\PublishStatusScope;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Meta\HasMeta;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
 
 class Solution extends Model
 {
-    use SoftDeletes ,HasSeo ,HasTag , HasMeta;
+    use SoftDeletes ,HasSeo ,HasTag , HasMeta , HasEntitiesChanged;
 
     protected $table='system_solutions';
     protected $fillable = ['title','slug','excerpt','introduction','body','motto','video','featured_image','gallery','icon','catalog_id','category_id','article_id','features','benefits','properties','faq','template','status',];

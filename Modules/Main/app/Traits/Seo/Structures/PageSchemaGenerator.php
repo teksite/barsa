@@ -5,7 +5,7 @@ namespace Modules\Main\Traits\Seo\Structures;
 trait PageSchemaGenerator
 {
     use WebpageSchema, ArticleSchema, BlogSchema, CollectionPage, FAQSchema, JobPositionSchema, SoftwareApplicationSchema,
-        VideoObjectSchema, PersonSchema, ProductSchema;
+        VideoObjectSchema, PersonSchema, ProductSchema ,EventSchema;
 
     public function generatingPageSchema(array $data, array $default = [])
     {
@@ -21,6 +21,8 @@ trait PageSchemaGenerator
             'VideoObject' => $this->VideoObjectSchema($data, $default),
             'Person' => $this->personSchema($data, $default),
             'Product' => $this->productSchema($data, $default),
+            'Event' => $this->eventSchema($data, $default),
+
             default => null,
         };
     }

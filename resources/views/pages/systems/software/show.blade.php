@@ -106,49 +106,9 @@
         @endif
 
         <div class="bg-slate-50 py-24">
-            <div class="inner-container grid gap-6 lg:grid-cols-2 xl:grid-cols-3 items-center">
-
-                <div class="lg:col-span-2 xl:col-span-1">
-                    <p class="text-xl font-bold xl:pe-12 text-primary-900 leading-10">
-                        افتخار می‌کنیم که خدمات ما، به استانداردهای مشتریان بزرگمان پاسخ می‌دهد. اعتماد و درخشش نام
-                        بزرگتان در لیست مشتریان برسا، نقطه قوت ماست.
-                    </p>
-                </div>
-                <div class=" rounded-lg relative overflow-hidden">
-                    <div class="text-center">
-                             <span class="h2 block text-center">
-                                {{__('trusted by +1000 organizations')}}
-                             </span>
-                        <img src="/uploads/images/software/customers-icon.png" alt=" {{__('trusted by +1000 organizations')}} - {{$software->title}}"
-                             width="100" height="100" class="my-6 mx-auto relative z-10"
-                             fetchpriority="auto" decoding="async" loading="lazy">
-                        <p class="relative z-10 text-center">
-                            {{__('By providing various services and fast support, Barsa has been able to attract the opinion of a large number of organizations')}}.
-                        </p>
-                    </div>
-                    <div class="flex justify-center">
-                        <x-link.slide href="{{route('customers.index')}}" text="{{__('opinion of customers')}}" class="text-sm min-w-fit w-24 text-center"/>
-                    </div>
-                </div>
-
-                <div class=" rounded-lg relative overflow-hidden">
-                    <div class="">
-                            <span class="h2 block text-center">
-                                {{__('challenge us')}}
-                            </span>
-                        <img src="/uploads/images/software/challenge-icon.png"
-                             alt=" {{__('book a demo')}} - {{$software->title}}" width="100" height="100" class="my-6 mx-auto relative z-10" fetchpriority="auto" decoding="async" loading="lazy">
-
-                        <p class="relative z-10 text-center">
-                            {{__('click on the button below to see all the features of the :title and to set the time of the demo',['title'=>$software->title])}}
-                        </p>
-                    </div>
-                    <div class="flex justify-center">
-
-                        <x-link.slide href="/demo-request" text="{{__('book a demo')}}" class="text-sm min-w-fit w-24 text-center"/>
-                    </div>
-                </div>
-            </div>
+            <x-software.customers />
+            <hr class="my-24 w-3/4 mx-auto border-gray-700">
+            <x-software.demo />
         </div>
 
         {{--benefits--}}
@@ -187,7 +147,6 @@
         @if($software->properties && isset($software->properties->toArray()['items']) && count($software->properties->toArray()['items']))
             @php($properties = $software->properties->toArray())
             <section class="inner-container my-24">
-
                 <div class="grid gap-12 xl:grid-cols-2">
                     <div class="xl:order-2 ">
                         <h3 class="">
@@ -224,7 +183,7 @@
                     </div>
                     <div class="xl:order-1 mb-24">
                         @if(isset($properties['image']) && $properties['image'])
-                         <div class="sticky top-0" data-aos="fade-left"  data-aos-offset="300">
+                         <div class="sticky top-0" data-aos="fade-left">
                              <img src="{{$properties['image']}}" alt="مزایای کار با {{ $software->title }}" width="450"
                                   height="450" fetchPriority="low" decoding="async" loading="lazy" class="w-full h-auto">
                          </div>

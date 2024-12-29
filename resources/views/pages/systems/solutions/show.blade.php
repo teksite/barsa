@@ -129,7 +129,7 @@
         @endif
 
         {{--Catalogues--}}
-        <section class="bg-zinc-900 mb-12">
+        <section class="bg-zinc-900">
             <div class="bg-no-repeat bg-cover bg-fixed bg-theme-4 py-24">
                 <div class="grid gap-12 xl:grid-cols-2 items-center w-11/12 mx-auto">
                     <div>
@@ -156,6 +156,11 @@
                 </div>
             </div>
         </section>
+        <div class="bg-slate-50 py-24">
+            <x-software.customers />
+            <hr class="my-24 w-3/4 mx-auto border-gray-700">
+            <x-software.demo />
+        </div>
 
         {{--Body and Software--}}
         <section class="my-24">

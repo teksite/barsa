@@ -6,12 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Main\Casts\ImageCast;
 use Modules\Main\Casts\SlugCast;
+use Modules\Main\Traits\EntitiesChanged\HasEntitiesChanged;
 use Modules\Main\Traits\Seo\HasSeo;
 use Modules\Main\Traits\Tag\HasTag;
 
 class Customer extends Model
 {
-    use HasSeo ,HasTag , SoftDeletes;
+    use HasSeo ,HasTag , SoftDeletes ,HasEntitiesChanged;
 
     protected $fillable = ['title', 'slug', 'featured_image', 'video', 'body','excerpt', 'quote','active','icon',];
 

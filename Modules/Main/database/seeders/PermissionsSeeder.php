@@ -152,6 +152,7 @@ class PermissionsSeeder extends Seeder
             \Modules\System\Database\Seeders\PermissionsSeeder::class,
             \Modules\Theme\Database\Seeders\PermissionsSeeder::class,
             \Modules\Announcement\Database\Seeders\PermissionsSeeder::class,
+            \Modules\Documentary\Database\Seeders\PermissionsSeeder::class,
         ]);
 
         cache()->forever('allPermissionsGates', Permission::query()->select(['title','id'])->get());

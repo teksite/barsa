@@ -34,8 +34,8 @@ if (errorItems.length > 0) {
 function updateOnlineStatusToOffline() {
     const statusDiv = `<div dir="ltr" id="statusLine" style="position: fixed;top: 0;width:100%;z-index: 999999;;text-align: center;font-size: 12px;font-weight: bold;color: white;background-color: red">You are offline. Check your connection.</div>`;
     document.body.insertAdjacentHTML('afterbegin', statusDiv);
-    window.removeEventListener('offline',updateOnlineStatusToOffline)
-
+    window.removeEventListener('offline', updateOnlineStatusToOffline)
+    window.addEventListener('online', updateOnlineStatusToOnline);
 }
 
 function updateOnlineStatusToOnline() {
@@ -48,7 +48,8 @@ function updateOnlineStatusToOnline() {
             statusDiv.remove();
         }, 2500);
     }
-    window.removeEventListener('online',updateOnlineStatusToOnline)
+    window.removeEventListener('online', updateOnlineStatusToOnline)
+    window.addEventListener('offline', updateOnlineStatusToOffline);
 
 }
 
@@ -96,10 +97,10 @@ function handleError(form, responseEl, messages) {
 
 //Required mark
 const requiredInputs = document.querySelectorAll('input[required]');
-if(requiredInputs.length){
-    requiredInputs.forEach(requiredInput=>{
-        let inputId= requiredInput.getAttribute('id');
-        let labelEl= document.querySelector(`label[for="${inputId}"]`);
+if (requiredInputs.length) {
+    requiredInputs.forEach(requiredInput => {
+        let inputId = requiredInput.getAttribute('id');
+        let labelEl = document.querySelector(`label[for="${inputId}"]`);
 
         labelEl.innerHTML = labelEl.innerText + '<span class="text-red-600">*</span>';
     })
@@ -141,7 +142,7 @@ async function submitForm(e, form, submitBtn, primaryBtnText) {
         await showAlert('با موفقیت انجام شد', "success");
         const formBoxParent = form.closest('.form-box');
 
-        if(formBoxParent){
+        if (formBoxParent) {
             successFormSchema(formBoxParent);
             // form.remove();
 
@@ -168,8 +169,9 @@ forms.forEach(form => {
 
     form.addEventListener('submit', (e) => submitForm(e, form, submitBtn, primaryBtnText));
 });
-function successFormSchema(el){
-    el.innerHTML =`<div class="flex flex-col items-center justify-center gap-6 text-green-600 mt-12">
+
+function successFormSchema(el) {
+    el.innerHTML = `<div class="flex flex-col items-center justify-center gap-6 text-green-600 mt-12">
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-1/3">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 </svg>
@@ -178,6 +180,7 @@ function successFormSchema(el){
 </span>
 </div>`;
 }
+
 // DEMO Form
 class SoftwareSelector {
     constructor(formSelector, selectedBoxSelector) {
@@ -414,10 +417,10 @@ if (filterDataEls.length && filterItemEls.length) {
 
 
 // Autoplay //
-function autoplayingVideos(){
-    const autoplayVideos= document.querySelectorAll('video[autoplay]');
-    if(autoplayVideos.length){
-        autoplayVideos.forEach(video=>video.play());
+function autoplayingVideos() {
+    const autoplayVideos = document.querySelectorAll('video[autoplay]');
+    if (autoplayVideos.length) {
+        autoplayVideos.forEach(video => video.play());
     }
 }
 
@@ -432,7 +435,7 @@ class Counter {
 
         this.step = Math.abs(this.start - this.end) / this.speed < 0 ? Math.abs(this.start - this.end) / this.speed : 1;
 
-        if (this.start > this.end)  this.step = -this.step;
+        if (this.start > this.end) this.step = -this.step;
 
         this.time = (this.speed * this.step) / Math.abs(this.start - this.end);
     }
@@ -492,7 +495,7 @@ class TypedText {
     getTextArray() {
         const textAttr = this.element.getAttribute('data-text');
         if (textAttr) {
-            this.element.innerText='';
+            this.element.innerText = '';
             return textAttr.split(',');
         } else {
             return [this.element.innerText];
@@ -531,6 +534,7 @@ class TypedText {
         }
     }
 }
+
 const typedTextEls = document.querySelectorAll(".typed-text");
 typedTextEls.forEach(el => new TypedText(el));
 
@@ -538,8 +542,8 @@ typedTextEls.forEach(el => new TypedText(el));
 // Check if a Swiper container exists
 if (document.querySelector('.swiper')) {
     // Dynamically import Swiper and its modules
-    import('swiper').then(({ default: Swiper }) => {
-        import('swiper/modules').then(({ Autoplay, Navigation }) => {
+    import('swiper').then(({default: Swiper}) => {
+        import('swiper/modules').then(({Autoplay, Navigation}) => {
             // Import Swiper CSS dynamically
             Promise.all([
                 import('swiper/css'),
@@ -571,6 +575,19 @@ if (document.querySelector('.swiper')) {
                         disableOnInteraction: false,
                     },
                 });
+
+                new Swiper("#customersSoftware", {
+                    modules: [Autoplay],
+                    slidesPerView: 4,
+                    direction: 'horizontal',
+                    loop: true,
+                    autoplay:
+                        {
+                            delay: 3000,
+                        },
+                    freeMode: true,
+                });
+
             });
         });
     }).catch(error => console.error('Error loading Swiper:', error));

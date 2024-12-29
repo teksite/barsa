@@ -17,8 +17,20 @@
     color: #fff!important;
 
 }
+.main-slider-3 .h1{
+    color: #fff!important;
+    font-size: 5rem;
+    display: block;
+    text-align: center;
 
-@media screen and (min-width: 1024px) {
+}
+.main-slider-3 .homepageSlider_description{
+    color: #cfcfcf !important;
+    line-height: 2.8rem;
+    text-align: center;
+    font-size: 2rem;
+}
+@media screen and (max-width: 1024px) {
     /*.main-slider-2 .h1{*/
     /*    margin-right: 100px;*/
     /*}*/

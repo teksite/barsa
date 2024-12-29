@@ -12,4 +12,9 @@ class CustomerAttributeValue extends Model
     {
         return $this->belongsTo(CustomerAttributeTitle::class ,'attribute_id');
     }
+
+    public function customers()
+    {
+        return $this->belongsToMany(Customer::class ,'customer_attributes' ,'value_id');
+    }
 }

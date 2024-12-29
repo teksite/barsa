@@ -36,8 +36,8 @@
                                     </div>
                                     <div class="homepageSlider_image_box self-center order-1 lg:order-2">
                                         @isset($banner['image'])
-                                            <img src="{{$banner['image']}}" alt="{{$banner['title']}}" width="600"
-                                                 height="333" fetchpriority="high" decoding="async" loading="lazy"
+                                            <img src="{{$banner['image']}}" alt="{{$banner['title']}}" width="900"
+                                                 height="500" fetchpriority="high" decoding="async" loading="lazy"
                                                  class="homepageSlider_image mx-auto">
                                         @endisset
                                     </div>
@@ -216,7 +216,7 @@
                 برسا با افتخار، بزرگترین و معتبرترین سازمان‌ها و شرکت‌های ایران را در فهرست مشتریان خود دارد.
             </b>
             </p>
-            <div class="mt-12">
+            <div class="mt-12 w-11/12 mx-auto">
                 @if(isset($data['homepage_customers']) && count($data['homepage_customers']))
                     <div dir="rtl" class="swiper" id="homepageCustomers">
                         <ul class="swiper-wrapper">

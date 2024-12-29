@@ -14,7 +14,7 @@
                     </div>
                 @endif
                 <div class="border-2 rounded-lg border-slate-200 p-3">
-                    <ul class="p p-3 space-y-3 md:columns-2 lg:columns-4">
+                    <ul class="p p-3 space-y-3 md:columns-2 xl:columns-4">
                         <li class="flex items-center gap-3">
                                 <span class="inline-flex items-center gap-1">
                                     <i class="tkicon fill-none stroke-gray-400 calender" size="20" data-icon="user" ></i>
