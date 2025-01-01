@@ -69,7 +69,7 @@
                                         <li class="py-3">
                                             <figure class="flex flex-col items-center gap-1">
                                                 <img src="{{$lastPost->featured_image}}" alt="{{$lastPost->title}}"
-                                                     width="100" height="50">
+                                                     width="100" height="50" fetchpriority="low" loading="lazy" decoding="async">
                                                 <figcaption class="text-center">
                                                     <a href="{{$lastPost->path()}}" class="link-regular text-sm">
                                                         {{$lastPost->title}}
@@ -112,6 +112,8 @@
                         @endif
                         <x-content-list/>
                         {!! $post->body !!}
+
+                       <x-blog.form :instance="$post->getFile('file')"/>
                     </div>
                 </main>
             </div>

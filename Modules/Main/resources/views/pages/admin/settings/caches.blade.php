@@ -8,10 +8,9 @@
         @foreach($types ?? [] as $type)
             <x-main::box class="flex items-center justify-between mb-6">
                 <h2 class="!mb-0">{{$type}}</h2>
-
                 <div class="flex items-center justify-end">
                     <div class="px-3 py-1">
-                        @if(!in_array($type ,['cache' , 'optimize','response']))
+                        @if(!in_array($type ,['cache' , 'optimize','response' , ]))
                             <form method="POST" action="{{route('admin.settings.caches.store' ,['type'=>$type])}}">
                                 @csrf
                                 <button type="submit" role="button" title="{{__('save')}}">

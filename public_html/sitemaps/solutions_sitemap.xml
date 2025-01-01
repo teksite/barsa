@@ -1,531 +1,531 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
     <url>
-        <loc>https://barsasoft.com/solutions/office-automation-system</loc>
-        <lastmod>2024-12-04T14:20:32+03:30</lastmod>
+        <loc>http://127.0.0.1:8000/solutions/office-automation-system</loc>
+        <lastmod>2024-09-09T05:08:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/automation/automation-system-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/automation/automation-system-cover.jpg</image:loc>
     <image:title>اتوماسیون اداری</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system</loc>
         <lastmod>2024-09-23T03:57:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/hr-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/hr-cover.jpg</image:loc>
     <image:title>مدیریت منابع انسانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/e-government</loc>
+        <loc>http://127.0.0.1:8000/solutions/e-government</loc>
         <lastmod>2024-09-09T08:29:10+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/e-government/smart-government-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/e-government/smart-government-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets</loc>
         <lastmod>2024-08-26T04:56:44+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/logetic-sytstem-coer.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/logetic-sytstem-coer.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/corporate-governance</loc>
+        <loc>http://127.0.0.1:8000/solutions/corporate-governance</loc>
         <lastmod>2024-09-11T07:36:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/holdings/holdings-system-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/holdings/holdings-system-cover.jpg</image:loc>
     <image:title>مدیریت هلدینگ</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/financial-solutions</loc>
+        <loc>http://127.0.0.1:8000/solutions/financial-solutions</loc>
         <lastmod>2024-08-26T05:11:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/finance/financial-system-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/finance/financial-system-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/special-system</loc>
+        <loc>http://127.0.0.1:8000/solutions/special-system</loc>
         <lastmod>2024-08-26T05:36:02+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/other/other-system-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/other/other-system-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/office-automation-system/official-automation</loc>
-        <lastmod>2024-12-04T14:41:53+03:30</lastmod>
+        <loc>http://127.0.0.1:8000/solutions/office-automation-system/official-automation</loc>
+        <lastmod>2024-09-18T03:04:08+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/automation/correspondence-system-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/automation/correspondence-system-cover.jpg</image:loc>
     <image:title>مکاتبات اداری</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/office-automation-system/settingmeeting</loc>
+        <loc>http://127.0.0.1:8000/solutions/office-automation-system/settingmeeting</loc>
         <lastmod>2024-09-18T03:53:19+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/automation/meeting-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/automation/meeting-cover.jpg</image:loc>
     <image:title>نرم افزار مدیریت جلسات</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/office-automation-system/archive-documents</loc>
+        <loc>http://127.0.0.1:8000/solutions/office-automation-system/archive-documents</loc>
         <lastmod>2024-09-18T04:30:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/automation/archive-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/automation/archive-cover.jpg</image:loc>
     <image:title>نرم افزار آرشیو و بایگانی اسناد</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/office-automation-system/task-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/office-automation-system/task-management</loc>
         <lastmod>2024-09-18T03:46:07+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/automation/task-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/automation/task-management-cover.jpg</image:loc>
     <image:title>نرم افزار مدیریت کار</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/office-automation-system/suggestion</loc>
+        <loc>http://127.0.0.1:8000/solutions/office-automation-system/suggestion</loc>
         <lastmod>2024-09-18T05:43:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/automation/suggetion-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/automation/suggetion-cover.jpg</image:loc>
     <image:title>نرم افزار نظام پیشنهادات</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/special-system/help-desk</loc>
+        <loc>http://127.0.0.1:8000/solutions/special-system/help-desk</loc>
         <lastmod>2024-08-26T03:32:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/other/help-desk-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/other/help-desk-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/special-system/strategic-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/special-system/strategic-management</loc>
         <lastmod>2024-08-26T03:34:11+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/other/strategic-managment-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/other/strategic-managment-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/special-system/maintanence-system</loc>
+        <loc>http://127.0.0.1:8000/solutions/special-system/maintanence-system</loc>
         <lastmod>2024-08-26T03:35:04+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/other/maintanence-system-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/other/maintanence-system-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/special-system/energy-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/special-system/energy-management</loc>
         <lastmod>2024-08-26T03:35:44+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/other/energy-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/other/energy-management-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/special-system/inspection-system</loc>
+        <loc>http://127.0.0.1:8000/solutions/special-system/inspection-system</loc>
         <lastmod>2024-08-26T03:36:23+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/other/inspection-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/other/inspection-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/storing</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/storing</loc>
         <lastmod>2024-08-26T03:56:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/warehouse-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/warehouse-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/property-system</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/property-system</loc>
         <lastmod>2024-08-26T03:50:31+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/property-accounting-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/property-accounting-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/supply-chain-and-product-logistics</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/supply-chain-and-product-logistics</loc>
         <lastmod>2024-08-26T03:51:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/supply-chain-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/supply-chain-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/contract-matters</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/contract-matters</loc>
         <lastmod>2024-08-26T03:52:03+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/contracts-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/contracts-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/commerce</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/commerce</loc>
         <lastmod>2024-08-26T03:52:40+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/commerce-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/commerce-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/real-estate-system</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/real-estate-system</loc>
         <lastmod>2024-08-26T03:53:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/property-accounting-icon.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/property-accounting-icon.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/the-vehicle</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/the-vehicle</loc>
         <lastmod>2024-08-26T03:54:00+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/vehicle-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/vehicle-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/logistic-and-assets/crm</loc>
+        <loc>http://127.0.0.1:8000/solutions/logistic-and-assets/crm</loc>
         <lastmod>2024-08-26T03:54:31+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/logestic/crm-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/logestic/crm-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/financial-solutions/financial</loc>
+        <loc>http://127.0.0.1:8000/solutions/financial-solutions/financial</loc>
         <lastmod>2024-08-26T03:08:44+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/finance/accounting-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/finance/accounting-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/financial-solutions/treasury</loc>
+        <loc>http://127.0.0.1:8000/solutions/financial-solutions/treasury</loc>
         <lastmod>2024-08-26T03:13:35+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/finance/treasury-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/finance/treasury-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/financial-solutions/budget</loc>
+        <loc>http://127.0.0.1:8000/solutions/financial-solutions/budget</loc>
         <lastmod>2024-08-26T03:17:35+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/finance/budget-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/finance/budget-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/corporate-governance/funding-performance</loc>
+        <loc>http://127.0.0.1:8000/solutions/corporate-governance/funding-performance</loc>
         <lastmod>2024-09-07T05:47:10+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/holdings/funding-performance-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/holdings/funding-performance-cover.jpg</image:loc>
     <image:title>نرم افزار بودجه و عملکرد هلدینگ</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/corporate-governance/holding-property-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/corporate-governance/holding-property-management</loc>
         <lastmod>2024-09-09T04:25:05+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/holdings/property-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/holdings/property-management-cover.jpg</image:loc>
     <image:title>مدیریت املاک هلدینگ</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/corporate-governance/holding-performance-evaluation</loc>
+        <loc>http://127.0.0.1:8000/solutions/corporate-governance/holding-performance-evaluation</loc>
         <lastmod>2024-09-07T05:40:59+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/holdings/holding-performance-evaluation-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/holdings/holding-performance-evaluation-cover.jpg</image:loc>
     <image:title>ارزیابی عملکرد هلدینگ</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/e-government/e-government-service-window</loc>
+        <loc>http://127.0.0.1:8000/solutions/e-government/e-government-service-window</loc>
         <lastmod>2024-09-09T04:35:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/e-government/service-window-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/e-government/service-window-cover.jpg</image:loc>
     <image:title>پنجره واحد خدمات</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/e-government/service-authorizations-processes</loc>
+        <loc>http://127.0.0.1:8000/solutions/e-government/service-authorizations-processes</loc>
         <lastmod>2024-09-09T04:16:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/e-government/service-authorizations-processes-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/e-government/service-authorizations-processes-cover.jpg</image:loc>
     <image:title>مکانیزاسیون فرایندهای خدمات و مجوزها</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/e-government/integrated-repository-services</loc>
+        <loc>http://127.0.0.1:8000/solutions/e-government/integrated-repository-services</loc>
         <lastmod>2024-09-09T04:15:59+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/e-government/integrated-repository-services-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/e-government/integrated-repository-services-cover.jpg</image:loc>
     <image:title>مخزن یکپارچه سرویس‌های دولت</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/e-government/service-desk</loc>
+        <loc>http://127.0.0.1:8000/solutions/e-government/service-desk</loc>
         <lastmod>2024-09-09T04:15:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/e-government/service-desk-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/e-government/service-desk-cover.jpg</image:loc>
     <image:title>پیشخوان خدمات</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/job-analysis-grading</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/job-analysis-grading</loc>
         <lastmod>2024-09-10T01:37:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/job-analysis-grading-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/job-analysis-grading-cover.jpg</image:loc>
     <image:title>شناسنامه و گریندینگ شغل</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/recruitment</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/recruitment</loc>
         <lastmod>2024-09-09T04:12:11+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/recruitment-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/recruitment-cover.jpg</image:loc>
     <image:title>جذب و استخدام</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/organizational-structure</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/organizational-structure</loc>
         <lastmod>2024-09-18T07:24:05+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/organizational-structure-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/organizational-structure-cover.jpg</image:loc>
     <image:title>پرسنلی و ساختار سازمانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/human-resource-planning</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/human-resource-planning</loc>
         <lastmod>2024-09-18T07:58:46+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/hr-planning-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/hr-planning-cover.jpg</image:loc>
     <image:title>برنامه ریزی منابع انسانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/loan-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/loan-management</loc>
         <lastmod>2024-09-22T03:48:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/loan-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/loan-management-cover.jpg</image:loc>
     <image:title>مدیریت وام و تسهیلات</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/rulings-and-contracts</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/rulings-and-contracts</loc>
         <lastmod>2024-09-22T03:18:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/rulings-and-contracts-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/rulings-and-contracts-cover.jpg</image:loc>
     <image:title>صدور احکام و قرارداد</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/comprehensive-employee-health</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/comprehensive-employee-health</loc>
         <lastmod>2024-09-22T04:38:04+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/employee-health-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/employee-health-cover.jpg</image:loc>
     <image:title>سلامت کارکنان</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/payroll</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/payroll</loc>
         <lastmod>2024-09-18T08:27:47+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/payroll-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/payroll-cover.jpg</image:loc>
     <image:title>حقوق و دستمزد</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/attendance-tracking</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/attendance-tracking</loc>
         <lastmod>2024-09-22T01:38:12+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/attendance-tracking-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/attendance-tracking-cover.jpg</image:loc>
     <image:title>حضور و غیاب</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/feeding-automation</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/feeding-automation</loc>
         <lastmod>2024-09-22T04:18:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/feeding-automation-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/feeding-automation-cover.jpg</image:loc>
     <image:title>اتوماسیون تغذیه</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/hotel-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/hotel-management</loc>
         <lastmod>2024-09-09T04:01:46+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/hotel-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/hotel-management-cover.jpg</image:loc>
     <image:title>مدیریت اقامتگاه‌های سازمانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/sport-events-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/sport-events-management</loc>
         <lastmod>2024-09-09T04:01:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/sport-events-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/sport-events-cover.jpg</image:loc>
     <image:title>مدیریت رویدادهای ورزشی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/travel-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/travel-management</loc>
         <lastmod>2024-09-22T05:25:19+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/travel-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/travel-management-cover.jpg</image:loc>
     <image:title>مدیریت سفر</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/training-and-learning</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/training-and-learning</loc>
         <lastmod>2024-09-09T03:55:35+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/training-learning-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/training-learning-cover.jpg</image:loc>
     <image:title>آموزش سازمانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/analysis-development-of-competencies</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/analysis-development-of-competencies</loc>
         <lastmod>2024-09-09T03:53:50+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/analysis-development-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/analysis-development-cover.jpg</image:loc>
     <image:title>تحلیل و توسعه شایستگی‌ها</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/job-rotation-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/job-rotation-management</loc>
         <lastmod>2024-09-09T03:53:02+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/job-rotation-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/job-rotation-cover.jpg</image:loc>
     <image:title>مدیریت گردش شغلی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/performance-appraisal</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/performance-appraisal</loc>
         <lastmod>2024-09-09T03:51:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/performance-appraisal-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/performance-appraisal-cover.jpg</image:loc>
     <image:title>ارزیابی عملکرد</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/personal-grading-horizontal-career</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/personal-grading-horizontal-career</loc>
         <lastmod>2024-09-09T03:51:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/grading-horizontal-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/grading-horizontal-cover.jpg</image:loc>
     <image:title>گریدینگ شخصی و ارتقاء افقی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/talent-succession-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/talent-succession-management</loc>
         <lastmod>2024-09-09T03:50:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/talent-succession-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/talent-succession-cover.jpg</image:loc>
     <image:title>مدیریت استعداد و جانشین پروری</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/performance-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/performance-management</loc>
         <lastmod>2024-09-09T03:49:51+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/performance-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/performance-management-cover.jpg</image:loc>
     <image:title>مدیریت عملکرد</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/knowledge-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/knowledge-management</loc>
         <lastmod>2024-09-09T03:32:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/knowledge-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/knowledge-management-cover.jpg</image:loc>
     <image:title>مدیریت دانش</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/disciplinary-committee-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/disciplinary-committee-management</loc>
         <lastmod>2024-09-09T03:31:50+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/disciplinary-committee-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/disciplinary-committee-cover.jpg</image:loc>
     <image:title>مدیریت کمیته انضباطی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/work-teams-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/work-teams-management</loc>
         <lastmod>2024-09-09T03:31:01+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/teams-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/teams-management-cover.jpg</image:loc>
     <image:title>مدیریت تیم های کاری</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/hr-excellence-model-assessment</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/hr-excellence-model-assessment</loc>
         <lastmod>2024-09-09T03:30:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/model-assessment-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/model-assessment-cover.jpg</image:loc>
     <image:title>ارزیابی مدل تعالی منابع انسانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/hr-reports-analysis</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/hr-reports-analysis</loc>
         <lastmod>2024-09-09T03:29:01+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/reports-analysis-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/reports-analysis-cover.jpg</image:loc>
     <image:title>گزارشات و تحلیل های منابع انسانی</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/solutions/human-resource-system/exit-management</loc>
+        <loc>http://127.0.0.1:8000/solutions/human-resource-system/exit-management</loc>
         <lastmod>2024-09-09T03:28:01+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/hr/exit-management-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/hr/exit-management-cover.jpg</image:loc>
     <image:title>مدیریت خاتمه همکاری</image:title>
 </image:image>
         </url>

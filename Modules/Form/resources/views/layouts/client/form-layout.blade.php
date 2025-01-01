@@ -14,7 +14,7 @@
 @endphp
 @if($form)
     <div class="form-box">
-        <form id="{{$uuid}}" action="{{route('forms.submit')}}" class="form {{$classes}} {{$ajaxMode ? 'collect-data-form' :''}}" method="POST" {{$form->has_file ?"enctype=multipart/form-data" :''}}>
+        <form id="{{$uuid}}" action="{{route('forms.submit')}}" class="form {{$classes}} {{$ajaxMode ? 'collect-data-form' :''}}" method="POST" {{$attributes->has('data-for') ?'data-for='.$attributes->get('data-for') :''}} {{$form->has_file ?"enctype=multipart/form-data" :''}}>
             @csrf
             <input type="hidden" readonly value="{{$id}}" name="form_id">
             <input type="hidden" class="input hidden" name="formpot">

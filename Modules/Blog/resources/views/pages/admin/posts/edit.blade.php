@@ -20,6 +20,7 @@
     @section('main')
         @include('main::layouts.admin.sections.text',['name'=>'excerpt' ,'column'=>'excerpt' ,'title'=>__('excerpt'),'instance'=>$post])
         @include('main::layouts.admin.sections.text-editor',['name'=>'body' ,'column'=>'body' ,'title'=>__('body'),'instance'=>$post])
+        @include('theme::layouts.admin.sections.extra.file',['open'=>'false' ,'label'=>'file' ,'key'=>'file','file'=>$post->getFile('file')])
         @include('main::layouts.admin.sections.seo',['instance'=>$post])
     @endsection
     @section('aside')
@@ -29,5 +30,4 @@
         @include('main::layouts.admin.sections.tags',['open'=>'false','instance'=>$post])
         @include('main::layouts.admin.sections.publish-status',['open'=>'false','instance'=>$post])
     @endsection
-
 </x-main::admin-editor-layout>

@@ -1,4 +1,4 @@
-@props(['type' =>'image' ,'placeholder'=>'image' ,'name'=>'featured_image' ,'column'=>'featured_image','label'=>null])
+@props(['type' =>'image' ,'placeholder'=>'image' ,'name'=>'featured_image' ,'column'=>'featured_image','label'=>null ,'preview'=>true])
 @once
     @push('footerScripts')
         <script>
@@ -18,7 +18,9 @@
             function fmSetLink($url) {
                 if (inputId !== 'gallery_type') {
                     document.getElementById(`${inputId}-input`).value = $url;
-                    document.getElementById(`${inputId}-preview`).setAttribute('src', $url);
+                    if(document.getElementById(`${inputId}-preview`)){
+                        document.getElementById(`${inputId}-preview`).setAttribute('src', $url);
+                    }
                 } else {
                     let divElement = document.createElement('div')
                     divElement.classList.add('gallery-item')
@@ -55,7 +57,10 @@
                         let uniqueId = imageDeleteBtn.getAttribute('data-for');
                         document.getElementById(`${uniqueId}-input`).value = '';
                         let previewEl = document.getElementById(`${uniqueId}-preview`);
+                        if(previewEl){
                         previewEl.src = previewEl.getAttribute('placeholder');
+
+                        }
                     })
                 })
             }
@@ -100,8 +105,11 @@
                 <x-main::input.label :value="__($label)"/>
             @endif
             <div class="relative">
-                <img width="250" height="140" class="block w-full" id="{{$random}}-preview" alt="" placeholder="{{$placeholderImage}}"
-                     src="{{old($name) ?? $instance->$name ?? $placeholderImage ?? '' }}">
+                @if($preview)
+                    <img width="250" height="140" class="block w-full" id="{{$random}}-preview" alt="" placeholder="{{$placeholderImage}}"
+                         src="{{old($name) ?? $instance->$name ?? $placeholderImage ?? '' }}">
+                @endif
+
 
                 <button type="button" title="{{__('delete featured image')}}" data-for="{{$random}}"
                         class="text-red-700 right-0-0 top-0 absolute image-delete-btn">

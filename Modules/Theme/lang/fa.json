@@ -57,5 +57,8 @@
     "work experiences": "سوابق شغلی",
     "military service situation": "وضعیت نظام وظیفه",
     "military": "سربازی",
-    "university field": "رشته دانشگاهی"
+    "university field": "رشته دانشگاهی",
+    "to download the file click on the below link": "جهت دانلود فایل روی دکمه زیر کلیک کنید",
+    "to download the relative file, fill the below form": "جهت دانلود فایل مرتبط، فرم زیر را پر کنید",
+    "title and url are both required, if one of theme is missed, the whole data will be deleted from the database or not saved": "عنوان و آدرس اینترنتی هر دو لازم هستند، اگر یکی از آنها مقدار نداشته باشد، کل اطلاعات از دیتابیس حذف خواهد شد و یا ذخیره نمی‌شد"
 }

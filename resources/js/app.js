@@ -144,8 +144,14 @@ async function submitForm(e, form, submitBtn, primaryBtnText) {
 
         if (formBoxParent) {
             successFormSchema(formBoxParent);
-            // form.remove();
 
+
+        }
+        if(form.classList.contains('fromDownloadRequest')){
+            const successEvent = new CustomEvent("formDownloadRequestSucceed" ,{
+                detail: { form }
+            });
+            window.dispatchEvent(successEvent);
         }
 
 
@@ -153,6 +159,8 @@ async function submitForm(e, form, submitBtn, primaryBtnText) {
         if (error.response?.status === 422) {
             handleError(form, responseEl, error.response.data.messages);
             await showAlert('موارد مورد نیاز را به درستی وارد کنید', "warning");
+
+
         } else {
             await showAlert('در فرآیند ثبت درخواست شما مشکلی به‌وجود آمده‌است، لطفا بعدا تلاش کنید', "error");
         }
@@ -161,6 +169,22 @@ async function submitForm(e, form, submitBtn, primaryBtnText) {
         await changeRecaptcha(recaptchaImgEl);
     }
 }
+const handleFormDownloadRequestSucceed = function (event){
+        const form =event.detail.form;
+        if (form.hasAttribute('data-for')){
+            const boxData= document.getElementById(form.getAttribute('data-for'));
+            if (boxData){
+                const base64Encoded= boxData.getAttribute('data-target')
+                if (base64Encoded){
+                    const fileURL=atob(base64Encoded);
+                    boxData.innerHTML=`<a class="primary-solid text-center block w-full mt-6" download href="${fileURL}">دانلود فایل</a>`
+
+                }
+            }
+        }
+        window.removeEventListener('formDownloadRequestSucceed' , handleFormDownloadRequestSucceed);
+}
+window.addEventListener("formDownloadRequestSucceed", handleFormDownloadRequestSucceed);
 
 // Attach event listeners to forms
 forms.forEach(form => {

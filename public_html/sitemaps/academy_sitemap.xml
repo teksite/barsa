@@ -1,2323 +1,2283 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
     <url>
-        <loc>https://barsasoft.com/courses</loc>
+        <loc>http://127.0.0.1:8000/courses</loc>
     
             </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/basic-information-1</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/basic-information-1</loc>
         <lastmod>2023-01-31T04:15:49+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/basic-information-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/basic-information-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/basic-information-2</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/basic-information-2</loc>
         <lastmod>2023-01-31T04:18:44+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/basic-information-2.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/basic-information-2.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/product-group-introduction</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/product-group-introduction</loc>
         <lastmod>2023-01-31T04:21:11+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/product-group-introduction.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/product-group-introduction.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/process-of-introducing-a-new-product-or-service</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/process-of-introducing-a-new-product-or-service</loc>
         <lastmod>2023-01-31T04:28:21+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/process-of-introducing-a-new-product-or-service.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/process-of-introducing-a-new-product-or-service.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/draft-goods-request</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/draft-goods-request</loc>
         <lastmod>2023-01-31T04:28:52+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/draft-goods-request.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/draft-goods-request.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/aggregate-goods-request</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/aggregate-goods-request</loc>
         <lastmod>2023-01-31T04:27:36+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/aggregate-goods-request.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/aggregate-goods-request.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/product-request-process</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/product-request-process</loc>
         <lastmod>2023-01-31T04:31:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/product-request-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/product-request-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/product-expertise-process</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/product-expertise-process</loc>
         <lastmod>2023-01-31T04:33:47+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/product-expertise-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/product-expertise-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/execution-of-goods-request</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/execution-of-goods-request</loc>
         <lastmod>2023-01-31T04:35:22+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/execution-of-goods-request.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/execution-of-goods-request.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/cancellation-of-goods-request</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/cancellation-of-goods-request</loc>
         <lastmod>2023-01-31T04:38:23+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/cancellation-of-goods-request.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/cancellation-of-goods-request.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/generate-property-and-serial-number</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/generate-property-and-serial-number</loc>
         <lastmod>2023-01-31T04:40:18+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/generate-property-and-serial-number.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/generate-property-and-serial-number.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/warehouse-receipt</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/warehouse-receipt</loc>
         <lastmod>2023-01-31T04:41:23+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/warehouse-receipt.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/warehouse-receipt.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/warehouse-transfer</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/warehouse-transfer</loc>
         <lastmod>2023-01-31T04:43:31+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/warehouse-transfer.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/warehouse-transfer.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/movement-of-goods-between-warehouses</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/movement-of-goods-between-warehouses</loc>
         <lastmod>2023-01-31T04:44:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/movement-of-goods-between-warehouses.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/movement-of-goods-between-warehouses.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/warehousing-process</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/warehousing-process</loc>
         <lastmod>2023-01-31T04:45:18+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/warehousing-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/warehousing-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/warehouse-management-implementation</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/warehouse-management-implementation</loc>
         <lastmod>2023-01-31T04:50:40+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/warehouse-management-implementation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/warehouse-management-implementation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/request-goods</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/request-goods</loc>
         <lastmod>2023-01-31T04:51:42+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/request-goods.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/request-goods.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/track-order</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/track-order</loc>
         <lastmod>2023-01-31T04:53:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/track-order.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/track-order.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/license-issuance-and-revocation-processes</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/license-issuance-and-revocation-processes</loc>
         <lastmod>2023-01-31T05:03:49+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/license-issuance-and-revocation-processes.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/license-issuance-and-revocation-processes.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/issuance-of-purchase-authorization</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/issuance-of-purchase-authorization</loc>
         <lastmod>2023-01-31T05:06:18+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/issuance-of-purchase-authorization.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/issuance-of-purchase-authorization.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/tender-offer</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/tender-offer</loc>
         <lastmod>2023-01-31T05:08:52+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/tender-offer.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/tender-offer.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/delivery-of-goods-from-purchase</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/delivery-of-goods-from-purchase</loc>
         <lastmod>2023-01-31T05:09:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/delivery-of-goods-from-purchase.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/delivery-of-goods-from-purchase.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/goods-supply-chain/the-process-of-delivery-of-goods-from-purchase</loc>
+        <loc>http://127.0.0.1:8000/courses/goods-supply-chain/the-process-of-delivery-of-goods-from-purchase</loc>
         <lastmod>2023-01-31T05:11:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/good-ssupply-chain-cover/the-process-of-delivery-of-goods-from-purchase.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/good-ssupply-chain-cover/the-process-of-delivery-of-goods-from-purchase.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/basic-concepts</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/basic-concepts</loc>
         <lastmod>2023-01-31T21:54:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/basic-concepts.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/basic-concepts.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/depreciation</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/depreciation</loc>
         <lastmod>2023-01-31T21:57:41+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/depreciation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/depreciation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/basic-information-definition</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/basic-information-definition</loc>
         <lastmod>2023-01-31T22:00:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/basic-information-definition.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/basic-information-definition.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/plate-marking-methods</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/plate-marking-methods</loc>
         <lastmod>2023-01-31T22:42:46+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/plate-marking-methods .jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/plate-marking-methods .jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/settings</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/settings</loc>
         <lastmod>2023-01-31T22:43:45+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/fixed-asset-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/fixed-asset-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/property-acquisition</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/property-acquisition</loc>
         <lastmod>2023-01-31T22:45:55+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/property-acquisition.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/property-acquisition.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/calculation-of-direct-depreciation</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/calculation-of-direct-depreciation</loc>
         <lastmod>2023-01-31T22:47:40+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/calculation-of-direct-depreciation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/calculation-of-direct-depreciation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/calculation-of-declining-depreciation</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/calculation-of-declining-depreciation</loc>
         <lastmod>2023-01-31T22:48:51+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/calculation-of-declining-depreciation .jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/calculation-of-declining-depreciation .jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/expenses-after-education</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/expenses-after-education</loc>
         <lastmod>2023-01-31T22:49:56+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/expenses-after-education.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/expenses-after-education.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/depreciation-expenses-after-education</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/depreciation-expenses-after-education</loc>
         <lastmod>2023-01-31T22:52:03+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/expenses-after-education-2.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/expenses-after-education-2.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/asset-transfer</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/asset-transfer</loc>
         <lastmod>2023-01-31T22:53:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/asset-transfer.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/asset-transfer.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/abandonment-disuse-reuse-removal-property</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/abandonment-disuse-reuse-removal-property</loc>
         <lastmod>2023-01-31T22:54:51+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/abandonment-disuse-reuse-removal-property.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/abandonment-disuse-reuse-removal-property.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/temporary-exit-return-of-assets</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/temporary-exit-return-of-assets</loc>
         <lastmod>2023-01-31T22:56:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/temporary-exit-return-of-assets.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/temporary-exit-return-of-assets.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/asset-withdrawal-operations</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/asset-withdrawal-operations</loc>
         <lastmod>2023-01-31T22:57:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/asset-withdrawal-operations.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/asset-withdrawal-operations.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/calculation-depreciation-all-operations</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/calculation-depreciation-all-operations</loc>
         <lastmod>2023-01-31T22:59:09+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/calculation-depreciation-all-operations.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/calculation-depreciation-all-operations.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/re-numbering</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/re-numbering</loc>
         <lastmod>2023-01-31T23:00:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/re-numbering.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/re-numbering.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/depreciation-of-assets</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/depreciation-of-assets</loc>
         <lastmod>2023-01-31T23:14:36+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/depreciation-of-assets.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/depreciation-of-assets.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/rate-change-operation-and-method</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/rate-change-operation-and-method</loc>
         <lastmod>2023-01-31T23:16:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/rate-change-operation-and-method.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/rate-change-operation-and-method.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/price-adjustment-and-permanent-price-reduction</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/price-adjustment-and-permanent-price-reduction</loc>
         <lastmod>2023-01-31T23:18:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/price-adjustment-and-permanent-price-reduction.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/price-adjustment-and-permanent-price-reduction.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/fixed-asset/operation-of-asset-deployment-calculate-depreciation</loc>
+        <loc>http://127.0.0.1:8000/courses/fixed-asset/operation-of-asset-deployment-calculate-depreciation</loc>
         <lastmod>2023-01-31T23:19:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/fixed-asset/operation-of-asset-deployment-calculate-depreciation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/fixed-asset/operation-of-asset-deployment-calculate-depreciation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-first-session-the-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-first-session-the-first-part</loc>
         <lastmod>2023-02-06T00:03:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-first-session-the-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-first-session-the-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-first-session-the-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-first-session-the-second-part</loc>
         <lastmod>2023-02-06T00:04:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-first-session-the-second-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-first-session-the-second-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-second-session-the-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-second-session-the-first-part</loc>
         <lastmod>2023-02-06T00:05:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-second-session-the-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-second-session-the-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-second-session-the-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-second-session-the-second-part</loc>
         <lastmod>2023-02-06T00:06:01+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-second-session-the-second-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-second-session-the-second-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-second-session-the-third-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-second-session-the-third-part</loc>
         <lastmod>2023-02-06T00:06:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-second-session-the-third-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-second-session-the-third-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-third-session-the-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-third-session-the-first-part</loc>
         <lastmod>2023-02-06T00:07:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-third-session-the-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-third-session-the-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-third-session-the-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-third-session-the-second-part</loc>
         <lastmod>2023-02-06T00:08:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-third-session-the-second-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-third-session-the-second-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-fourth-session-the-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-fourth-session-the-first-part</loc>
         <lastmod>2023-02-06T00:08:49+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-fourth-session-the-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-fourth-session-the-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-fourth-session-the-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-fourth-session-the-second-part</loc>
         <lastmod>2023-02-06T00:10:02+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-fourth-session-the-second-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-fourth-session-the-second-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-fourth-session-the-third-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-fourth-session-the-third-part</loc>
         <lastmod>2023-02-06T00:11:40+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-fourth-session-the-third-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-fourth-session-the-third-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-fifth-session-the-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-fifth-session-the-first-part</loc>
         <lastmod>2023-02-06T00:21:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-fifth-session-the-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-fifth-session-the-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-fifth-session-the-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-fifth-session-the-second-part</loc>
         <lastmod>2023-02-06T00:22:41+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-fifth-session-the-second-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-fifth-session-the-second-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-fifth-session-the-third-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-fifth-session-the-third-part</loc>
         <lastmod>2023-02-06T00:23:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-fifth-session-the-third-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-fifth-session-the-third-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-sixth-session-the-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-sixth-session-the-first-part</loc>
         <lastmod>2023-02-06T00:38:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-sixth-session-the-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-sixth-session-the-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-sixth-session-the-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-sixth-session-the-second-part</loc>
         <lastmod>2023-02-06T00:39:13+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-sixth-session-the-second-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-sixth-session-the-second-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-armanideh/the-sixth-session-the-third-part</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-armanideh/the-sixth-session-the-third-part</loc>
         <lastmod>2023-02-06T00:39:42+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-armanideh/the-sixth-session-the-third-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-armanideh/the-sixth-session-the-third-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/first-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/first-session</loc>
         <lastmod>2023-02-06T01:07:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/first-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/first-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/second-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/second-session</loc>
         <lastmod>2023-02-06T01:08:35+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/second-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/second-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/third-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/third-session</loc>
         <lastmod>2023-02-06T01:08:57+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/third-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/third-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/fourth-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/fourth-session</loc>
         <lastmod>2023-02-06T01:09:23+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/fourth-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/fourth-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/fifth-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/fifth-session</loc>
         <lastmod>2023-02-06T01:09:52+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/fifth-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/fifth-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/sixth-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/sixth-session</loc>
         <lastmod>2023-02-06T01:10:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/sixth-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/sixth-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/coding-training-sadegh/seventh-session</loc>
+        <loc>http://127.0.0.1:8000/courses/coding-training-sadegh/seventh-session</loc>
         <lastmod>2023-02-06T01:10:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/coding-training-sadegh/seventh-session.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/coding-training-sadegh/seventh-session.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/web-coding-training-abdulahi/episode-first</loc>
+        <loc>http://127.0.0.1:8000/courses/web-coding-training-abdulahi/episode-first</loc>
         <lastmod>2023-02-06T01:04:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/web-coding-training-abdulahi/episode-first.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/web-coding-training-abdulahi/episode-first.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/web-coding-training-abdulahi/episode-second</loc>
+        <loc>http://127.0.0.1:8000/courses/web-coding-training-abdulahi/episode-second</loc>
         <lastmod>2023-02-06T01:04:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/web-coding-training-abdulahi/episode-second .jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/web-coding-training-abdulahi/episode-second .jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-first</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-first</loc>
         <lastmod>2023-02-06T01:14:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-first.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-first.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-second</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-second</loc>
         <lastmod>2023-02-06T01:14:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-second.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-second.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-third</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-third</loc>
         <lastmod>2023-02-06T01:15:02+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-third.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-third.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-fourth</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-fourth</loc>
         <lastmod>2023-02-06T01:16:50+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-fourth.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-fourth.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-fifth</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-fifth</loc>
         <lastmod>2023-02-06T01:17:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-fifth.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-fifth.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-sixth</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-sixth</loc>
         <lastmod>2023-02-06T01:17:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-sixth.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-sixth.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-alipour/ep-seventh</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-alipour/ep-seventh</loc>
         <lastmod>2023-02-06T01:18:02+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-alipour/ep-seventh.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-alipour/ep-seventh.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-1</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-1</loc>
         <lastmod>2023-02-06T00:45:22+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-2</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-2</loc>
         <lastmod>2023-02-06T00:45:51+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-2.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-2.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-3</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-3</loc>
         <lastmod>2023-02-06T00:59:51+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-3.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-3.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-4</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-4</loc>
         <lastmod>2023-02-06T01:00:11+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-4.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-4.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-5</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-5</loc>
         <lastmod>2023-02-06T01:00:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-5.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-5.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-6</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-6</loc>
         <lastmod>2023-02-06T01:00:49+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-6.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-6.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-7</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-7</loc>
         <lastmod>2023-02-06T01:01:07+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-7.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-7.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-builder-training-sadegh/ep-8</loc>
+        <loc>http://127.0.0.1:8000/courses/system-builder-training-sadegh/ep-8</loc>
         <lastmod>2023-02-06T01:01:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-builder-training-sadegh/ep-8.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-builder-training-sadegh/ep-8.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/introduction-to-modeler</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/introduction-to-modeler</loc>
         <lastmod>2023-02-05T23:04:19+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/introduction-to-modeler.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/introduction-to-modeler.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/activity-types</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/activity-types</loc>
         <lastmod>2023-02-05T23:04:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/activity-types.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/activity-types.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/start-event</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/start-event</loc>
         <lastmod>2023-02-05T23:05:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/start-event.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/start-event.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/intermediate-events-with-transfering-messages</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/intermediate-events-with-transfering-messages</loc>
         <lastmod>2023-02-05T23:06:05+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/intermediate-events-transfering-messages.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/intermediate-events-transfering-messages.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/intermediate-events-with-send-and-wait-event</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/intermediate-events-with-send-and-wait-event</loc>
         <lastmod>2023-02-05T23:06:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/intermediate-events-send-wait-event.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/intermediate-events-send-wait-event.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/border-events</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/border-events</loc>
         <lastmod>2023-02-05T23:07:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/border-events.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/border-events.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/gateway-types</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/gateway-types</loc>
         <lastmod>2023-02-05T23:07:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/gateway-types.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/gateway-types.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/introduction-to-subprocess</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/introduction-to-subprocess</loc>
         <lastmod>2023-02-05T23:07:50+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/introduction-to-subprocess.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/introduction-to-subprocess.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/task-types</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/task-types</loc>
         <lastmod>2023-02-05T23:08:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/task-types.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/task-types.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/relations</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/relations</loc>
         <lastmod>2023-02-05T23:08:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/relations.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/relations.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/run-process</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/run-process</loc>
         <lastmod>2023-02-05T23:10:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/run-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/run-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/bpmn2/obtain-approvals</loc>
+        <loc>http://127.0.0.1:8000/courses/bpmn2/obtain-approvals</loc>
         <lastmod>2023-02-05T23:10:49+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/bpmn2/obtain-approvals.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/bpmn2/obtain-approvals.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/tabular-report</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/tabular-report</loc>
         <lastmod>2023-02-05T22:35:00+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/tabular-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/tabular-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/create-calculation-field</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/create-calculation-field</loc>
         <lastmod>2023-02-05T22:35:24+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/create-calculation-field.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/create-calculation-field.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/diagram</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/diagram</loc>
         <lastmod>2023-02-05T22:35:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/diagram.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/diagram.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/pivot</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/pivot</loc>
         <lastmod>2023-02-05T22:36:13+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/pivot.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/pivot.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/drilldown</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/drilldown</loc>
         <lastmod>2023-02-05T22:36:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/drilldown.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/drilldown.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/filtering</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/filtering</loc>
         <lastmod>2023-02-05T22:37:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/filtering.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/filtering.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/dot-chart</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/dot-chart</loc>
         <lastmod>2023-02-05T22:37:39+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/dot-chart.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/dot-chart.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/pie-and-tree-diagram</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/pie-and-tree-diagram</loc>
         <lastmod>2023-02-05T22:38:09+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/pie-and-tree-diagram.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/pie-and-tree-diagram.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/coroplet-map</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/coroplet-map</loc>
         <lastmod>2023-02-05T22:38:39+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/coroplet-map.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/coroplet-map.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/geographic-point</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/geographic-point</loc>
         <lastmod>2023-02-05T22:39:03+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/geographic-point.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/geographic-point.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/interval-filter-and-other-filters</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/interval-filter-and-other-filters</loc>
         <lastmod>2023-02-05T22:42:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/interval-filter-and-other-filters.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/interval-filter-and-other-filters.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/other-controls</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/other-controls</loc>
         <lastmod>2023-02-05T22:41:42+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/other-controls.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/other-controls.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/text-box</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/text-box</loc>
         <lastmod>2023-02-05T22:41:22+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/text-box.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/text-box.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/parameters</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/parameters</loc>
         <lastmod>2023-02-05T22:40:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/parameters.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/parameters.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/degree</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/degree</loc>
         <lastmod>2023-02-05T22:40:18+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/degree.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/degree.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/dashboard/column-type</loc>
+        <loc>http://127.0.0.1:8000/courses/dashboard/column-type</loc>
         <lastmod>2023-02-05T22:39:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/dashboard/column-type.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/dashboard/column-type.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/reports-report-specification-header</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/reports-report-specification-header</loc>
         <lastmod>2023-02-05T06:16:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/report-specification-header.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/report-specification-header.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/reports-column-selection-header</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/reports-column-selection-header</loc>
         <lastmod>2023-02-05T06:17:00+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/column-selection-header.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/column-selection-header.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/query-behind-reports</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/query-behind-reports</loc>
         <lastmod>2023-02-05T06:17:30+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/query-behind-reports.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/query-behind-reports.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/condition-maker</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/condition-maker</loc>
         <lastmod>2023-02-05T06:18:03+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/condition-maker.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/condition-maker.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/parameter-list</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/parameter-list</loc>
         <lastmod>2023-02-05T06:18:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/parameter-list.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/parameter-list.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/parameter-entity</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/parameter-entity</loc>
         <lastmod>2023-02-05T06:18:56+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/parameter-entity.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/parameter-entity.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/betting-with-csharp-code</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/betting-with-csharp-code</loc>
         <lastmod>2023-02-05T06:19:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/condition-with-csharp-code.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/condition-with-csharp-code.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/aggregate-condition</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/aggregate-condition</loc>
         <lastmod>2023-02-05T06:20:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/aggregate-condition.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/aggregate-condition.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/sql-condition</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/sql-condition</loc>
         <lastmod>2023-02-05T06:20:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/sql-condition.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/sql-condition.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/reports-how-to-display-header-first-part</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/reports-how-to-display-header-first-part</loc>
         <lastmod>2023-02-05T06:21:47+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/reports-display-header-first-part.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/reports-display-header-first-part.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/reports-how-to-display-header-second-part</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/reports-how-to-display-header-second-part</loc>
         <lastmod>2023-02-05T06:23:00+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/reports-display-header-second-part.jpg.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/reports-display-header-second-part.jpg.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/other-settings-tab-commands-section</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/other-settings-tab-commands-section</loc>
         <lastmod>2023-02-05T06:23:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/other-settings-tab-commands-section.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/other-settings-tab-commands-section.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/other-settings-tab-limit-the-result</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/other-settings-tab-limit-the-result</loc>
         <lastmod>2023-02-05T06:24:55+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/other-settings-tab-limit-the-result.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/other-settings-tab-limit-the-result.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/other-settings-tab-result-navigation</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/other-settings-tab-result-navigation</loc>
         <lastmod>2023-02-05T06:25:45+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/other-settings-tab-result-navigation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/other-settings-tab-result-navigation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/settings-tab-edit-view-the-alternative-form</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/settings-tab-edit-view-the-alternative-form</loc>
         <lastmod>2023-02-05T06:26:22+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/settings-tab-edit-view-the-alternative-form.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/settings-tab-edit-view-the-alternative-form.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/reports-from-a-database-perspective</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/reports-from-a-database-perspective</loc>
         <lastmod>2023-02-05T06:27:00+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/reports-from-a-database-perspective.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/reports-from-a-database-perspective.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/reports-other-settings-tab-other-section</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/reports-other-settings-tab-other-section</loc>
         <lastmod>2023-02-05T06:27:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/reports-other-settings-tab-other-section.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/reports-other-settings-tab-other-section.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/statistical-reports</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/statistical-reports</loc>
         <lastmod>2023-02-05T06:27:59+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/statistical-reports.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/statistical-reports.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/printed-report</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/printed-report</loc>
         <lastmod>2023-02-05T06:28:23+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/printed-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/printed-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/hierarchical-reporting</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/hierarchical-reporting</loc>
         <lastmod>2023-02-05T06:28:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/hierarchical-reporting.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/hierarchical-reporting.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/heterogeneous-tree</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/heterogeneous-tree</loc>
         <lastmod>2023-02-05T06:29:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/heterogeneous-tree.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/heterogeneous-tree.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/graph-report</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/graph-report</loc>
         <lastmod>2023-02-05T06:29:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/graph-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/graph-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/matrix-report</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/matrix-report</loc>
         <lastmod>2023-02-05T06:29:57+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/matrix-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/matrix-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/report-builder/calendar-report</loc>
+        <loc>http://127.0.0.1:8000/courses/report-builder/calendar-report</loc>
         <lastmod>2023-02-05T06:30:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/report-builder/calendar-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/report-builder/calendar-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/simple-fields-text-common-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/simple-fields-text-common-settings</loc>
         <lastmod>2023-02-05T05:29:21+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/simple-fields-text-common-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/simple-fields-text-common-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/calculation-fields</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/calculation-fields</loc>
         <lastmod>2023-02-05T05:29:42+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/calculation-fields.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/calculation-fields.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/specification-of-text-fields</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/specification-of-text-fields</loc>
         <lastmod>2023-02-05T05:30:24+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/specification-of-text-fields.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/specification-of-text-fields.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/specification-of-numeric-and-amount-fields</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/specification-of-numeric-and-amount-fields</loc>
         <lastmod>2023-02-05T05:31:17+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/specification-of-numeric-and-amount-fields.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/specification-of-numeric-and-amount-fields.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/date-and-time-fields</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/date-and-time-fields</loc>
         <lastmod>2023-02-05T05:31:42+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/date-and-time-fields.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/date-and-time-fields.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/multivalue-fields</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/multivalue-fields</loc>
         <lastmod>2023-02-05T05:32:39+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/multivalue-fields.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/multivalue-fields.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/user-selection</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/user-selection</loc>
         <lastmod>2023-02-05T05:33:03+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/user-selection.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/user-selection.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/advanced-field</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/advanced-field</loc>
         <lastmod>2023-02-05T05:33:40+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/advanced-field.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/advanced-field.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/list-of-images</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/list-of-images</loc>
         <lastmod>2023-02-05T05:34:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/list-of-images.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/list-of-images.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/still-image-image-file-and-file</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/still-image-image-file-and-file</loc>
         <lastmod>2023-02-05T05:34:41+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/still-image-image-file-and-file.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/still-image-image-file-and-file.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/word-file-field</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/word-file-field</loc>
         <lastmod>2023-02-05T05:35:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/word-file-field.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/word-file-field.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/single-relation-1</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/single-relation-1</loc>
         <lastmod>2023-02-05T05:36:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/single-relation-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/single-relation-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/single-relationship-2</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/single-relationship-2</loc>
         <lastmod>2023-02-05T05:36:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/single-relationship-2.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/single-relationship-2.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/single-relationship-database-view</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/single-relationship-database-view</loc>
         <lastmod>2023-02-05T05:41:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/single-relationship-database--view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/single-relationship-database--view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/single-list-counter-relationship</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/single-list-counter-relationship</loc>
         <lastmod>2023-02-05T05:43:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/single-list-counter-relationship.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/single-list-counter-relationship.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/single-list-counter-relationship-database-view</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/single-list-counter-relationship-database-view</loc>
         <lastmod>2023-02-05T05:44:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/single-list-counter-relationship-database-view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/single-list-counter-relationship-database-view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/list-relation</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/list-relation</loc>
         <lastmod>2023-02-05T05:45:03+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/list-relation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/list-relation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/list-relationship-database</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/list-relationship-database</loc>
         <lastmod>2023-02-05T05:45:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/list-relationship-database.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/list-relationship-database.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/one-by-one-counter</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/one-by-one-counter</loc>
         <lastmod>2023-02-05T05:46:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/one-by-one-counter.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/one-by-one-counter.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/single-counter-database-view</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/single-counter-database-view</loc>
         <lastmod>2023-02-05T05:46:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/single-counter-database-view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/single-counter-database-view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/hierarchical-relationship</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/hierarchical-relationship</loc>
         <lastmod>2023-02-05T05:47:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/hierarchical-relationship.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/hierarchical-relationship.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/related-report</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/related-report</loc>
         <lastmod>2023-02-05T05:48:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/related-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/related-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/inheritance-relationship</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/inheritance-relationship</loc>
         <lastmod>2023-02-05T05:48:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/inheritance-relationship.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/inheritance-relationship.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/other-features-and-rewrites</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/other-features-and-rewrites</loc>
         <lastmod>2023-02-05T05:49:05+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/other-features-and-rewrites.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/other-features-and-rewrites.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/inheritance-relationship-database-perspective</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/inheritance-relationship-database-perspective</loc>
         <lastmod>2023-02-05T05:49:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/inheritance-relationship-database-perspective.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/inheritance-relationship-database-perspective.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/familiarity-with-work-rules</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/familiarity-with-work-rules</loc>
         <lastmod>2023-02-05T04:51:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/familiarity-with-work-rules.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/familiarity-with-work-rules.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/create-work-rules</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/create-work-rules</loc>
         <lastmod>2023-02-05T04:50:52+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/create-work-rules.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/create-work-rules.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/checking-the-performance-of-work-rules</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/checking-the-performance-of-work-rules</loc>
         <lastmod>2023-02-05T04:50:30+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/checking-the-performance-of-work-rules.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/checking-the-performance-of-work-rules.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/control-groups-and-pages-using-work-rules</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/control-groups-and-pages-using-work-rules</loc>
         <lastmod>2023-02-05T04:49:57+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/control-groups-pages-using-work-rules.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/control-groups-pages-using-work-rules.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/apply-view-using-work-rules</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/apply-view-using-work-rules</loc>
         <lastmod>2023-02-05T04:49:18+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/apply-view-using-work-rules.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/apply-view-using-work-rules.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/adding-message-display-operations</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/adding-message-display-operations</loc>
         <lastmod>2023-02-05T04:48:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/adding-message-display-operations.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/adding-message-display-operations.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/work-rules/restore-changes-display-message-code</loc>
+        <loc>http://127.0.0.1:8000/courses/work-rules/restore-changes-display-message-code</loc>
         <lastmod>2023-02-05T04:48:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/work-rules/restore-changes-display-message-code.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/work-rules/restore-changes-display-message-code.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/field-access-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/field-access-settings</loc>
         <lastmod>2023-02-05T05:49:59+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/field-access-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/field-access-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/system-fields-and-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/system-fields-and-settings</loc>
         <lastmod>2023-02-05T04:01:30+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/system-fields-and-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/system-fields-and-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/change-history-database-view</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/change-history-database-view</loc>
         <lastmod>2023-02-05T04:02:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/change-history-database-view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/change-history-database-view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/default-behaviors-section-other-options</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/default-behaviors-section-other-options</loc>
         <lastmod>2023-02-05T04:03:10+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/default-behaviors-section-other-options.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/default-behaviors-section-other-options.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/display-section-default-title-field</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/display-section-default-title-field</loc>
         <lastmod>2023-02-05T04:04:12+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/display-section-default-title-field.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/display-section-default-title-field.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/display-section-entity-icon</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/display-section-entity-icon</loc>
         <lastmod>2023-02-05T04:05:04+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/display-section-entity-icon.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/display-section-entity-icon.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/default-view-default-report</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/default-view-default-report</loc>
         <lastmod>2023-02-05T04:06:07+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/default-view-default-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/default-view-default-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/infrastructure-availability-section</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/infrastructure-availability-section</loc>
         <lastmod>2023-02-05T04:07:00+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/infrastructure-availability-section.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/infrastructure-availability-section.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/security-header</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/security-header</loc>
         <lastmod>2023-02-05T04:07:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/security-header.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/security-header.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/check-the-entity-edit-window-ribbon</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/check-the-entity-edit-window-ribbon</loc>
         <lastmod>2023-02-05T04:08:08+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/check-the-entity-edit-window-ribbon.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/check-the-entity-edit-window-ribbon.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/dependent-calculation</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/dependent-calculation</loc>
         <lastmod>2023-02-05T04:08:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/dependent-calculation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/dependent-calculation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-entity-settings/checking-the-facilities-of-different-entity-headers</loc>
+        <loc>http://127.0.0.1:8000/courses/general-entity-settings/checking-the-facilities-of-different-entity-headers</loc>
         <lastmod>2023-02-05T04:09:18+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-entity-settings/checking-facilities-entity-headers.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-entity-settings/checking-facilities-entity-headers.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-orders/list-of-commands-1</loc>
+        <loc>http://127.0.0.1:8000/courses/general-orders/list-of-commands-1</loc>
         <lastmod>2023-02-05T03:30:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-orders/list-of-commands-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-orders/list-of-commands-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-orders/list-of-commands-2</loc>
+        <loc>http://127.0.0.1:8000/courses/general-orders/list-of-commands-2</loc>
         <lastmod>2023-02-05T03:30:56+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-orders/list-of-commands-2.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-orders/list-of-commands-2.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/general-orders/dynamic-commands</loc>
+        <loc>http://127.0.0.1:8000/courses/general-orders/dynamic-commands</loc>
         <lastmod>2023-02-05T03:31:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/general-orders/dynamic-commands.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/general-orders/dynamic-commands.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/export-import-system/export-part-1</loc>
+        <loc>http://127.0.0.1:8000/courses/export-import-system/export-part-1</loc>
         <lastmod>2023-02-05T02:54:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/export-import-system/export-part-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/export-import-system/export-part-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/export-import-system/id-in-the-system-builder</loc>
+        <loc>http://127.0.0.1:8000/courses/export-import-system/id-in-the-system-builder</loc>
         <lastmod>2023-02-05T02:54:24+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/export-import-system/id-in-the-system-builder.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/export-import-system/id-in-the-system-builder.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/export-import-system/export-part-2</loc>
+        <loc>http://127.0.0.1:8000/courses/export-import-system/export-part-2</loc>
         <lastmod>2023-02-05T02:53:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/export-import-system/export-part-2.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/export-import-system/export-part-2.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/export-import-system/login-information-systems</loc>
+        <loc>http://127.0.0.1:8000/courses/export-import-system/login-information-systems</loc>
         <lastmod>2023-02-05T02:52:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/export-import-system/login-information-systems.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/export-import-system/login-information-systems.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/export-import-system/synchronization-of-development</loc>
+        <loc>http://127.0.0.1:8000/courses/export-import-system/synchronization-of-development</loc>
         <lastmod>2023-02-05T02:52:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/export-import-system/synchronization-of-development.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/export-import-system/synchronization-of-development.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-familiarity-system-builder/sign-in-to-the-builder</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-familiarity-system-builder/sign-in-to-the-builder</loc>
         <lastmod>2023-02-05T02:45:52+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-familiarity-system-builder/sign-in-to-the-builder.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-familiarity-system-builder/sign-in-to-the-builder.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-familiarity-system-builder/system-builder-interface</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-familiarity-system-builder/system-builder-interface</loc>
         <lastmod>2023-02-05T02:46:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-familiarity-system-builder/system-builder-interface.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-familiarity-system-builder/system-builder-interface.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-familiarity-system-builder/how-to-display-the-navigation-panel</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-familiarity-system-builder/how-to-display-the-navigation-panel</loc>
         <lastmod>2023-02-05T02:47:09+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-familiarity-system-builder/display-the-navigation-panel.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-familiarity-system-builder/display-the-navigation-panel.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-familiarity-system-builder/enable-design</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-familiarity-system-builder/enable-design</loc>
         <lastmod>2023-07-25T06:25:41+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-familiarity-system-builder/enable-design.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-familiarity-system-builder/enable-design.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/web-service-design-training/web-service-design</loc>
+        <loc>http://127.0.0.1:8000/courses/web-service-design-training/web-service-design</loc>
         <lastmod>2023-02-05T02:41:21+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/web-service-design/web-service-design-training.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/web-service-design/web-service-design-training.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/install-word-addin/install-word-add-in</loc>
+        <loc>http://127.0.0.1:8000/courses/install-word-addin/install-word-add-in</loc>
         <lastmod>2023-02-05T06:07:04+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/install-word-add-in/install-word-addin.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/install-word-add-in/install-word-addin.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/automatic-test-training/automatic-test-training</loc>
+        <loc>http://127.0.0.1:8000/courses/automatic-test-training/automatic-test-training</loc>
         <lastmod>2023-02-05T01:44:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/automatic-test-training/automatic-test-training.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/automatic-test-training/automatic-test-training.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/customization-new-user-interface-fury/customization-new-user-interface-fury</loc>
+        <loc>http://127.0.0.1:8000/courses/customization-new-user-interface-fury/customization-new-user-interface-fury</loc>
         <lastmod>2023-02-05T02:27:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/customization-new-user-interface/customization-new-user-interface.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/customization-new-user-interface/customization-new-user-interface.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/deployment-tool/deployment-tool</loc>
+        <loc>http://127.0.0.1:8000/courses/deployment-tool/deployment-tool</loc>
         <lastmod>2023-02-05T01:20:42+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/deployment-tool/deployment-tool-ep1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/deployment-tool/deployment-tool-ep1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/cartable-position/cartable-side-axis</loc>
+        <loc>http://127.0.0.1:8000/courses/cartable-position/cartable-side-axis</loc>
         <lastmod>2023-02-05T02:06:50+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/cartable-position/cartable-position.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/cartable-position/cartable-position.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/online-payment-gateway/online-payment-gateway</loc>
+        <loc>http://127.0.0.1:8000/courses/online-payment-gateway/online-payment-gateway</loc>
         <lastmod>2023-02-05T02:30:35+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/online-payment-gateway/online-payment-gateway.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/online-payment-gateway/online-payment-gateway.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process-role-delegation/process-role-delegation</loc>
+        <loc>http://127.0.0.1:8000/courses/process-role-delegation/process-role-delegation</loc>
         <lastmod>2023-02-05T02:39:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process-role-delegation/process-role-delegation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process-role-delegation/process-role-delegation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/single-sign-on/sso</loc>
+        <loc>http://127.0.0.1:8000/courses/single-sign-on/sso</loc>
         <lastmod>2023-02-05T01:16:24+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/sso/sso-ep1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/sso/sso-ep1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/create-modules/create-modules</loc>
+        <loc>http://127.0.0.1:8000/courses/create-modules/create-modules</loc>
         <lastmod>2023-02-05T01:57:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/create-modules/create-modules.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/create-modules/create-modules.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process-test-debug/debug</loc>
+        <loc>http://127.0.0.1:8000/courses/process-test-debug/debug</loc>
         <lastmod>2023-02-05T02:03:47+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/debug/debug.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/debug/debug.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/installing-web-scanner/installing-a-web-scanner</loc>
+        <loc>http://127.0.0.1:8000/courses/installing-web-scanner/installing-a-web-scanner</loc>
         <lastmod>2023-02-05T02:10:23+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/installing-web-scanner/installing-web-scanner.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/installing-web-scanner/installing-web-scanner.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence-old/electronic-correspondence</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence-old/electronic-correspondence</loc>
         <lastmod>2023-02-05T01:47:02+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/teaching-electronic-correspondence/electronic-correspondence.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/teaching-electronic-correspondence/electronic-correspondence.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/electronic-desktop-training/electronic-desktop</loc>
+        <loc>http://127.0.0.1:8000/courses/electronic-desktop-training/electronic-desktop</loc>
         <lastmod>2023-02-05T01:49:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/electronic-desktop-training/electronic-desktop-training.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/electronic-desktop-training/electronic-desktop-training.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-registration-request-ticketing/ticketing</loc>
+        <loc>http://127.0.0.1:8000/courses/system-registration-request-ticketing/ticketing</loc>
         <lastmod>2023-02-05T04:52:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/ticketing/ticketing-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/ticketing/ticketing-cover.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-information-system-management/system-management-basic-information</loc>
-        <lastmod>2024-11-17T09:54:54+03:30</lastmod>
+        <loc>http://127.0.0.1:8000/courses/basic-information-system-management/system-management-basic-information</loc>
+        <lastmod>2023-02-05T23:14:08+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-information-system-management/system-management-basic-information.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-information-system-management/system-management-basic-information.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-information-system-management/security-group</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-information-system-management/security-group</loc>
         <lastmod>2023-02-05T23:14:32+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-information-system-management/security-group.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-information-system-management/security-group.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-information-system-management/system-builder-section-creating-system</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-information-system-management/system-builder-section-creating-system</loc>
         <lastmod>2023-02-05T23:15:30+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-information-system-management/section-creating-system.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-information-system-management/section-creating-system.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-information-system-management/second-part-settings-of-the-system-builder</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-information-system-management/second-part-settings-of-the-system-builder</loc>
         <lastmod>2023-02-05T23:15:59+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-information-system-management/second-part-settings-of-the-system-builder.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-information-system-management/second-part-settings-of-the-system-builder.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/basic-information-system-management/system-administration-settings-page</loc>
+        <loc>http://127.0.0.1:8000/courses/basic-information-system-management/system-administration-settings-page</loc>
         <lastmod>2023-02-05T23:16:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/basic-information-system-management/system-administration-settings-page.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/basic-information-system-management/system-administration-settings-page.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/starteing-system-builder/getting-to-know-the-system-builder-environment</loc>
+        <loc>http://127.0.0.1:8000/courses/starteing-system-builder/getting-to-know-the-system-builder-environment</loc>
         <lastmod>2023-04-10T23:30:30+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/starting-system-builder/getting-to-know-the-system-builder-environment.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/starting-system-builder/getting-to-know-the-system-builder-environment.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/starteing-system-builder/define-user-and-security-group</loc>
+        <loc>http://127.0.0.1:8000/courses/starteing-system-builder/define-user-and-security-group</loc>
         <lastmod>2023-04-10T23:11:06+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/starting-system-builder/define-user-and-security-group.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/starting-system-builder/define-user-and-security-group.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/starteing-system-builder/set-access-to-subsystems</loc>
+        <loc>http://127.0.0.1:8000/courses/starteing-system-builder/set-access-to-subsystems</loc>
         <lastmod>2023-04-10T05:19:31+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/starting-system-builder/set-access-to-subsystems.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/starting-system-builder/set-access-to-subsystems.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/starteing-system-builder/primary-enable-design</loc>
+        <loc>http://127.0.0.1:8000/courses/starteing-system-builder/primary-enable-design</loc>
         <lastmod>2023-04-10T05:19:36+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/starting-system-builder/primary-enable-design.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/starting-system-builder/primary-enable-design.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/entities/familiarity-with-the-entity</loc>
+        <loc>http://127.0.0.1:8000/courses/entities/familiarity-with-the-entity</loc>
         <lastmod>2023-04-10T05:20:40+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/create-system-entity-report/familiarity-with-the-entity.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/create-system-entity-report/familiarity-with-the-entity.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/entities/create-a-new-entity</loc>
+        <loc>http://127.0.0.1:8000/courses/entities/create-a-new-entity</loc>
         <lastmod>2023-04-10T05:20:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/create-system-entity-report/create-a-new-entity.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/create-system-entity-report/create-a-new-entity.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/entities/create-a-report-of-the-entity</loc>
+        <loc>http://127.0.0.1:8000/courses/entities/create-a-report-of-the-entity</loc>
         <lastmod>2023-04-10T05:22:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/create-system-entity-report/create-a-report-of-the-entity.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/create-system-entity-report/create-a-report-of-the-entity.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/entities/set-access-reports</loc>
+        <loc>http://127.0.0.1:8000/courses/entities/set-access-reports</loc>
         <lastmod>2023-04-10T05:22:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/create-system-entity-report/set-access-reports.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/create-system-entity-report/set-access-reports.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/entities/entity-structure-in-the-database</loc>
+        <loc>http://127.0.0.1:8000/courses/entities/entity-structure-in-the-database</loc>
         <lastmod>2023-04-10T05:22:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/create-system-entity-report/entity-structure-in-the-database.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/create-system-entity-report/entity-structure-in-the-database.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/views/create-a-new-view</loc>
+        <loc>http://127.0.0.1:8000/courses/views/create-a-new-view</loc>
         <lastmod>2023-04-08T05:32:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/views/create-a-new-view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/views/create-a-new-view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/views/controllable-properties-in-views</loc>
+        <loc>http://127.0.0.1:8000/courses/views/controllable-properties-in-views</loc>
         <lastmod>2023-04-08T05:33:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/views/controllable-properties-in-views.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/views/controllable-properties-in-views.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/views/parent-view-and-additional-notes-about-views</loc>
+        <loc>http://127.0.0.1:8000/courses/views/parent-view-and-additional-notes-about-views</loc>
         <lastmod>2023-04-08T05:33:46+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/views/parent-view-and-additional-notes-about-views.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/views/parent-view-and-additional-notes-about-views.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-data-fields/text-field</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-data-fields/text-field</loc>
         <lastmod>2023-04-09T04:12:19+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-data-fields/text-field.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-data-fields/text-field.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-data-fields/numeric-boolean-time-multivalued-fields</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-data-fields/numeric-boolean-time-multivalued-fields</loc>
         <lastmod>2023-04-09T04:14:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-data-fields/numeric-boolean-time-multivalued-fields.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-data-fields/numeric-boolean-time-multivalued-fields.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-data-fields/file-field</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-data-fields/file-field</loc>
         <lastmod>2023-04-10T23:21:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-data-fields/file-field.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-data-fields/file-field.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/primary-work-rules/definition-of-work-rules-and-their-use</loc>
+        <loc>http://127.0.0.1:8000/courses/primary-work-rules/definition-of-work-rules-and-their-use</loc>
         <lastmod>2023-04-08T23:02:04+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/primary-work-rules/definition-of-work-rules-and-their-use.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/primary-work-rules/definition-of-work-rules-and-their-use.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/primary-work-rules/work-rules-adding-field-change-operations</loc>
+        <loc>http://127.0.0.1:8000/courses/primary-work-rules/work-rules-adding-field-change-operations</loc>
         <lastmod>2023-04-08T23:02:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/primary-work-rules/work-rules-adding-field-change-operations.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/primary-work-rules/work-rules-adding-field-change-operations.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/primary-work-rules/working-rules-adding-the-operation-of-applying-the-view</loc>
+        <loc>http://127.0.0.1:8000/courses/primary-work-rules/working-rules-adding-the-operation-of-applying-the-view</loc>
         <lastmod>2023-04-29T03:57:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/primary-work-rules/working-rules-adding-the-operation-of-applying-the-view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/primary-work-rules/working-rules-adding-the-operation-of-applying-the-view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/some-report-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/some-report-settings</loc>
         <lastmod>2023-04-08T23:06:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/some-report-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/some-report-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/reports-condition-selection-header</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/reports-condition-selection-header</loc>
         <lastmod>2023-04-08T23:07:08+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/condition-selection-header.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/condition-selection-header.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/parametric-reports-on-request</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/parametric-reports-on-request</loc>
         <lastmod>2023-04-08T23:07:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/parametric-reports-on-request.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/parametric-reports-on-request.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/reports-how-to-display-header</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/reports-how-to-display-header</loc>
         <lastmod>2023-04-08T23:07:56+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/how-to-display-header.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/how-to-display-header.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/reports-other-settings-tab</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/reports-other-settings-tab</loc>
         <lastmod>2023-04-08T23:08:24+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/other-settings-tab.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/other-settings-tab.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/c-and-sql-aggregate-conditions</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/c-and-sql-aggregate-conditions</loc>
         <lastmod>2023-04-08T23:08:51+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/c-and-sql-aggregate-conditions.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/c-and-sql-aggregate-conditions.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/primary-printed-report</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/primary-printed-report</loc>
         <lastmod>2023-04-08T23:09:12+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/primary-printed-report.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/primary-printed-report.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/reports/list-of-parameters</loc>
+        <loc>http://127.0.0.1:8000/courses/reports/list-of-parameters</loc>
         <lastmod>2023-04-08T23:09:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/reports/list-of-parameters.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/reports/list-of-parameters.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/import-export/enter-and-exit-systems</loc>
+        <loc>http://127.0.0.1:8000/courses/import-export/enter-and-exit-systems</loc>
         <lastmod>2023-04-09T04:58:57+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/import-export/enter-and-exit-systems.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/import-export/enter-and-exit-systems.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/types-of-relationship</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/types-of-relationship</loc>
         <lastmod>2023-04-10T22:51:13+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/types-of-relationshiptypes-of-relationships.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/types-of-relationshiptypes-of-relationships.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/implementation-of-relationships</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/implementation-of-relationships</loc>
         <lastmod>2023-04-10T00:16:57+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/implementation-of-relationships.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/implementation-of-relationships.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/single-relation-implementation</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/single-relation-implementation</loc>
         <lastmod>2023-04-09T04:36:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/single-relation-implementation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/single-relation-implementation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/single-relationship-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/single-relationship-settings</loc>
         <lastmod>2023-04-09T04:36:48+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/single-relationship-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/single-relationship-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/application-of-default-title-field-in-single-relation</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/application-of-default-title-field-in-single-relation</loc>
         <lastmod>2023-04-09T04:37:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/application-of-default-title-field-in-single-relation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/application-of-default-title-field-in-single-relation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/single-relationship-one-to-one-option</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/single-relationship-one-to-one-option</loc>
         <lastmod>2023-04-09T04:37:54+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/single-relationship-one-to-one-option.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/single-relationship-one-to-one-option.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/filter-records-in-a-single-relation</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/filter-records-in-a-single-relation</loc>
         <lastmod>2023-04-09T04:38:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/filter-records-in-a-single-relation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/filter-records-in-a-single-relation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/single-photo-relationship-single-and-list</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/single-photo-relationship-single-and-list</loc>
         <lastmod>2023-04-09T04:38:56+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/single-photo-relationship-single-and-list.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/single-photo-relationship-single-and-list.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/list-relation-1</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/list-relation-1</loc>
         <lastmod>2023-04-09T04:40:26+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/list-relation-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/list-relation-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/related-report-1</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/related-report-1</loc>
         <lastmod>2023-04-09T04:40:45+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/related-report-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/related-report-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/hierarchical-relationship-1</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/hierarchical-relationship-1</loc>
         <lastmod>2023-04-09T04:48:08+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/hierarchical-relationship-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/hierarchical-relationship-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/types-of-relationship/inheritance-relationship-1</loc>
+        <loc>http://127.0.0.1:8000/courses/types-of-relationship/inheritance-relationship-1</loc>
         <lastmod>2023-04-09T04:41:36+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/types-of-relationship/inheritance-relationship-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/types-of-relationship/inheritance-relationship-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/basics-of-the-process</loc>
+        <loc>http://127.0.0.1:8000/courses/process/basics-of-the-process</loc>
         <lastmod>2023-04-09T06:13:14+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/basics-of-the-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/basics-of-the-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/modeling-the-leave-request-process</loc>
+        <loc>http://127.0.0.1:8000/courses/process/modeling-the-leave-request-process</loc>
         <lastmod>2023-04-09T06:13:36+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/modeling-the-leave-request-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/modeling-the-leave-request-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/completion-of-process-implementation</loc>
+        <loc>http://127.0.0.1:8000/courses/process/completion-of-process-implementation</loc>
         <lastmod>2023-04-09T06:14:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/completion-of-process-implementation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/completion-of-process-implementation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/process-implementation</loc>
+        <loc>http://127.0.0.1:8000/courses/process/process-implementation</loc>
         <lastmod>2023-04-09T06:14:56+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/process-implementation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/process-implementation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/another-model-for-implementing-the-leave-request-process</loc>
+        <loc>http://127.0.0.1:8000/courses/process/another-model-for-implementing-the-leave-request-process</loc>
         <lastmod>2023-04-09T06:15:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/another-model-for-implementing-the-leave-request-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/another-model-for-implementing-the-leave-request-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/use-views-in-the-process</loc>
+        <loc>http://127.0.0.1:8000/courses/process/use-views-in-the-process</loc>
         <lastmod>2023-04-09T06:16:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/use-views-in-the-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/use-views-in-the-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/activity-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/process/activity-settings</loc>
         <lastmod>2023-04-09T06:16:44+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/activity-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/activity-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/time-delay-in-processes</loc>
+        <loc>http://127.0.0.1:8000/courses/process/time-delay-in-processes</loc>
         <lastmod>2023-04-09T06:17:13+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/time-delay-in-processes.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/time-delay-in-processes.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/gate-types</loc>
+        <loc>http://127.0.0.1:8000/courses/process/gate-types</loc>
         <lastmod>2023-04-09T06:17:38+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/gate-types.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/gate-types.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/code-execution-activity</loc>
+        <loc>http://127.0.0.1:8000/courses/process/code-execution-activity</loc>
         <lastmod>2023-04-09T06:18:16+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/code-execution-activity.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/code-execution-activity.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/subprocess-activity</loc>
+        <loc>http://127.0.0.1:8000/courses/process/subprocess-activity</loc>
         <lastmod>2023-04-09T06:18:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/subprocess-activity.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/subprocess-activity.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/additional-tips-for-implementing-the-process</loc>
+        <loc>http://127.0.0.1:8000/courses/process/additional-tips-for-implementing-the-process</loc>
         <lastmod>2023-04-10T23:23:15+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/additional-tips-for-implementing-the-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/additional-tips-for-implementing-the-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/process-history</loc>
+        <loc>http://127.0.0.1:8000/courses/process/process-history</loc>
         <lastmod>2023-04-09T06:20:05+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/process-history.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/process-history.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/process/determining-role-in-the-process</loc>
+        <loc>http://127.0.0.1:8000/courses/process/determining-role-in-the-process</loc>
         <lastmod>2023-04-09T06:20:37+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/process/determining-role-in-the-process.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/process/determining-role-in-the-process.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/information-fields/hierarchical-relationship-details-and-database-view</loc>
+        <loc>http://127.0.0.1:8000/courses/information-fields/hierarchical-relationship-details-and-database-view</loc>
         <lastmod>2023-04-09T05:59:46+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/information-fields/hierarchical-relationship-details-and-database-view.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/information-fields/hierarchical-relationship-details-and-database-view.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/entities/general-entities-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/entities/general-entities-settings</loc>
         <lastmod>2024-05-06T22:21:12+03:30</lastmod>
 
             </url>
     <url>
-        <loc>https://barsasoft.com/courses/starteing-system-builder/how-to-create-a-new-subsystem-1</loc>
+        <loc>http://127.0.0.1:8000/courses/starteing-system-builder/how-to-create-a-new-subsystem-1</loc>
         <lastmod>2023-04-10T22:53:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/starting-system-builder/how-to-create-a-new-subsystem-1.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/starting-system-builder/how-to-create-a-new-subsystem-1.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/learning-web-service/familiarity-with-web-service</loc>
+        <loc>http://127.0.0.1:8000/courses/learning-web-service/familiarity-with-web-service</loc>
         <lastmod>2023-06-26T06:07:20+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/learning-web-service/familiarity-with-web-service.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/learning-web-service/familiarity-with-web-service.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/learning-web-service/call-the-web-service</loc>
+        <loc>http://127.0.0.1:8000/courses/learning-web-service/call-the-web-service</loc>
         <lastmod>2023-06-24T03:47:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/learning-web-service/call-the-web-service.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/learning-web-service/call-the-web-service.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/learning-web-service/providing-web-service</loc>
+        <loc>http://127.0.0.1:8000/courses/learning-web-service/providing-web-service</loc>
         <lastmod>2023-06-24T03:48:32+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/learning-web-service/providing-web-service.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/learning-web-service/providing-web-service.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/numbering-offices</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/numbering-offices</loc>
         <lastmod>2024-04-20T04:45:22+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/electronic-desktop-training/numbering-offices.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/electronic-desktop-training/numbering-offices.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/secretariat</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/secretariat</loc>
         <lastmod>2024-04-20T04:46:29+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/electronic-desktop-training/secretariat.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/electronic-desktop-training/secretariat.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/access-control</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/access-control</loc>
         <lastmod>2024-04-20T04:47:45+03:30</lastmod>
 
             </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/access-control-automation</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/access-control-automation</loc>
         <lastmod>2024-04-20T04:49:04+03:30</lastmod>
 
             </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/registration-received</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/registration-received</loc>
         <lastmod>2024-04-20T04:49:47+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/electronic-desktop-training/registration-received.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/electronic-desktop-training/registration-received.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/search-automation</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/search-automation</loc>
         <lastmod>2024-04-20T04:50:12+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/electronic-desktop-training/search-automation.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/electronic-desktop-training/search-automation.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/teaching-electronic-correspondence/registration-issued</loc>
+        <loc>http://127.0.0.1:8000/courses/teaching-electronic-correspondence/registration-issued</loc>
         <lastmod>2024-04-20T04:51:09+03:30</lastmod>
 
             </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/familiarity-new-user-interface</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/familiarity-new-user-interface</loc>
         <lastmod>2024-06-15T04:54:22+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/new-user-interface.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/new-user-interface.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/home-login-settings</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/home-login-settings</loc>
         <lastmod>2024-06-15T05:01:33+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/home-login-settings.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/home-login-settings.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/app-group-tile</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/app-group-tile</loc>
         <lastmod>2024-06-15T05:03:43+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/app-group-tile.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/app-group-tile.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/create-a-new-tile-simple</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/create-a-new-tile-simple</loc>
         <lastmod>2024-06-15T05:23:25+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/new-tile.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/new-tile.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/numeric-tile</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/numeric-tile</loc>
         <lastmod>2024-06-15T05:06:08+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/numeric-tile.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/numeric-tile.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/simple-tile-and-use-patterns</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/simple-tile-and-use-patterns</loc>
         <lastmod>2024-06-15T05:07:58+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/simple-tile-and-use-patterns.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/simple-tile-and-use-patterns.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/form-header-design</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/form-header-design</loc>
         <lastmod>2024-06-15T05:09:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/form-header-design.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/form-header-design.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/system-design/ui-header-functionality-in-fields-and-reports</loc>
+        <loc>http://127.0.0.1:8000/courses/system-design/ui-header-functionality-in-fields-and-reports</loc>
         <lastmod>2024-06-15T05:11:45+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/system-design/ui-header-functionality-in-fields-and-reports.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/system-design/ui-header-functionality-in-fields-and-reports.jpg</image:loc>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/courses/application-services/application-services</loc>
+        <loc>http://127.0.0.1:8000/courses/application-services/application-services</loc>
         <lastmod>2024-06-15T06:02:27+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/application-services/application-services.jpg</image:loc>
-</image:image>
-        </url>
-    <url>
-        <loc>https://barsasoft.com/courses/freeze-database/freeze-db</loc>
-        <lastmod>2024-11-17T10:02:02+03:30</lastmod>
-
-    <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/freeze-database/freeze-database-cover.jpg</image:loc>
-</image:image>
-        </url>
-    <url>
-        <loc>https://barsasoft.com/courses/advanced-security/enabling</loc>
-        <lastmod>2024-11-18T08:40:04+03:30</lastmod>
-
-    <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/advanced-security/enabling.jpg</image:loc>
-</image:image>
-        </url>
-    <url>
-        <loc>https://barsasoft.com/courses/advanced-security/password</loc>
-        <lastmod>2024-11-18T08:41:29+03:30</lastmod>
-
-    <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/advanced-security/password.jpg</image:loc>
-</image:image>
-        </url>
-    <url>
-        <loc>https://barsasoft.com/courses/advanced-security/2fa</loc>
-        <lastmod>2024-11-18T08:42:25+03:30</lastmod>
-
-    <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/advanced-security/2fa.jpg</image:loc>
-</image:image>
-        </url>
-    <url>
-        <loc>https://barsasoft.com/courses/advanced-security/authorizing</loc>
-        <lastmod>2024-11-18T08:43:34+03:30</lastmod>
-
-    <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/courses/advanced-security/authorizing.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/courses/application-services/application-services.jpg</image:loc>
 </image:image>
         </url>
 </urlset>

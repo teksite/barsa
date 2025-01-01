@@ -1,78 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder</loc>
     
             </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/trial-download</loc>
-        <lastmod>2024-11-17T09:24:32+03:30</lastmod>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/trial-download</loc>
+        <lastmod>2024-11-03T01:22:31+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/trial-version-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/trial-version-cover.jpg</image:loc>
     <image:title>نسخه آموزشی سیستم ساز برسا</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/plugins</loc>
-        <lastmod>2024-12-07T10:51:07+03:30</lastmod>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/plugins</loc>
+        <lastmod>2024-09-09T14:33:53+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/plugins-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/plugins-cover.jpg</image:loc>
     <image:title>افزونه های سیستم ساز</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/what-is-system-maker</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/what-is-system-maker</loc>
         <lastmod>2024-11-09T09:13:19+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/overview-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/overview-cover.jpg</image:loc>
     <image:title>سیستم ساز چیست</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/form-maker</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/form-maker</loc>
         <lastmod>2024-11-09T08:55:28+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/form-builder-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/form-builder-cover.jpg</image:loc>
     <image:title>فرم ساز</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/process-management</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/process-management</loc>
         <lastmod>2024-11-02T08:27:34+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/process-builder-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/process-builder-cover.jpg</image:loc>
     <image:title>فرایند ساز</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/report-maker</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/report-maker</loc>
         <lastmod>2024-11-09T09:01:49+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/report-builder-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/report-builder-cover.jpg</image:loc>
     <image:title>گزارش ساز</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/interface</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/interface</loc>
         <lastmod>2024-11-09T09:03:46+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/interface-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/interface-cover.jpg</image:loc>
     <image:title>واسط کاربری</image:title>
 </image:image>
         </url>
     <url>
-        <loc>https://barsasoft.com/barsa-system-builder/security</loc>
+        <loc>http://127.0.0.1:8000/barsa-system-builder/security</loc>
         <lastmod>2024-11-09T09:05:59+03:30</lastmod>
 
     <image:image>
-    <image:loc>https://barsasoft.com/uploads/images/software/platform/security-cover.jpg</image:loc>
+    <image:loc>http://127.0.0.1:8000/uploads/images/software/platform/security-cover.jpg</image:loc>
     <image:title>امنیت نرم افزارهای برسا</image:title>
 </image:image>
         </url>

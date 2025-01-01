@@ -6,7 +6,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Modules\Main\Http\Middleware\ConvertNumberMiddleware;
 use Modules\Main\Http\Middleware\ContentSecurityPolicyMiddleware;
-//use Modules\RestrictIP\Http\Middleware\RestrictIPMiddleware;
+use Modules\RestrictIP\Http\Middleware\RestrictingIPsMiddleware;
 use Spatie\ResponseCache\Middlewares\CacheResponse;
 use Spatie\ResponseCache\Middlewares\DoNotCacheResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -19,14 +19,15 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append:[
-            // RestrictIPMiddleware::class,
             CacheResponse::class,
             ConvertNumberMiddleware::class,
 //            ContentSecurityPolicyMiddleware::class,
+        ],prepend: [
+            RestrictingIPsMiddleware::class,
         ]);
         $middleware->api(append: [
             ConvertNumberMiddleware::class,
-           // RestrictIpMiddleWare::class,
+            RestrictingIPsMiddleware::class,
         ]);
         $middleware->alias([
             'doNotCacheResponse' => DoNotCacheResponse::class,
