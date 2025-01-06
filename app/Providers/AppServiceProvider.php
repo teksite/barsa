@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -26,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->gatesDefinitions();
         $this->trashResource();
-
+        $this->dbExecutionTimeLogging();
     }
     public function gatesDefinitions(): void
     {
@@ -58,7 +60,22 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         });
+    }
 
-
+    public function dbExecutionTimeLogging()
+    {
+        DB::listen(function ($query) {
+            $executionTime = $query->time;
+            if ($executionTime > 1000) {
+                $message = '';
+                Log::channel('db')->warning('Slow Query Detected:', [
+                    'sql' => $query->sql,
+                    'bindings' => $query->bindings,
+                    'time' => $executionTime . ' seconds' .' @'.now()->format('Y-m-d H:i:s'),
+                    'url'=>request()->url(),
+                    'ip'=>request()->ip(),
+                ]);
+            }
+        });
     }
 }

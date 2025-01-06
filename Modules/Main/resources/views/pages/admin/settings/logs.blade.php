@@ -4,9 +4,9 @@
 
     @section('hero-start')
         <form action="" method="get" id="changeLog">
-            <x-main::input.select class="block w-full md:w-1/2"  name="log" onchange="this.form.submit()" aria-label="{{__('logs')}}" >
+            <x-main::input.select class="block w-full"  name="log" onchange="this.form.submit()" aria-label="{{__('logs')}}" >
                 @foreach($files ?? [] as $file)
-                    <option value="{{$file}}" {{$name===$file ? 'selected' : ''}}>{{$file}}</option>
+                    <option value="{{$file}}" {{request()->input('log' ,'laravel')==$file ? 'selected' : ''}}>{{$file}}</option>
                 @endforeach
             </x-main::input.select>
         </form>

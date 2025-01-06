@@ -118,7 +118,7 @@
 
                                 </li>
                                 <li>
-                                    <iframe width="400" height="200" allowfullscreen="" loading="lazy" title="{{__('google map')}}"
+                                    <iframe width="400" height="200" allowfullscreen="" decode="async" fetchPriority="low" loading="lazy" title="{{__('google map')}}"
                                             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3238.0478778032384!2d51.40218834722139!3d35.74962795869563!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e06edbc3f6cf1%3A0xaf62ea30e3aab092!2sBarsa%20Novin%20Ray%20Company!5e0!3m2!1sen!2sus!4v1693654180516!5m2!1sen!2sus"
                                             class="w-full aspect-2/1 rounded-xl" referrerpolicy="no-referrer-when-downgrade"></iframe>
                                 </li>
