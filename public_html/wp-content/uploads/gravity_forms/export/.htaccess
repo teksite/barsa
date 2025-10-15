@@ -1,0 +1,8 @@
+
+# BEGIN Gravity Forms
+# دستورالعمل‌های (خطوط) بین "BEGIN Gravity Forms" و "END Gravity Forms"
+# به طور پویا تولید شده‌اند، و فقط باید به وسیلهٔ صافی‌های وردرپرس ویرایش شوند.
+# هر تغییری در دستورالعمل‌های بین این نشان‌گرها بازنویشی خواهند شد.
+# Disable access to files via Apache web servers.
+deny from all
+# END Gravity Forms

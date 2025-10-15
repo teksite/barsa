@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Skill",
+    "title": "Skill",
+    "alias": "skill",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Skill\\App\\Providers\\SkillServiceProvider"
+}
+

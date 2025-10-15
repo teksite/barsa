@@ -1,0 +1,31 @@
+{
+    "$schema": "https://json.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.1.14",
+        "axios": "^1.12.2",
+        "concurrently": "^9.2.1",
+        "glob": "^11.0.3",
+        "laravel-vite-plugin": "^2.0.1",
+        "tailwindcss": "^4.1.14",
+        "vite": "^7.1.10"
+    },
+    "dependencies": {
+        "@alpinejs/collapse": "^3.15.0",
+        "@majidh1/jalalidatepicker": "^0.9.12",
+        "alpinejs": "^3.15.0",
+        "chart.js": "^4.5.1",
+        "scrollreveal": "^4.0.9",
+        "sortablejs": "^1.15.6",
+        "sweetalert2": "^11.26.2",
+        "swiper": "^11.2.10",
+        "teksluggable": "^1.0.1",
+        "tksimpledebounce": "^1.0.0",
+        "tom-select": "^2.4.3"
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Testimonial",
+    "title": "Testimonial",
+    "alias": "testimonial",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Testimonial\\App\\Providers\\TestimonialServiceProvider"
+}
+

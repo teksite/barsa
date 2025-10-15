@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Service",
+    "title": "Service",
+    "alias": "service",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Service\\App\\Providers\\ServiceServiceProvider"
+}
+

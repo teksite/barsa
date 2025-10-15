@@ -1,0 +1,55 @@
+.main-slider-2 .h1{
+    color: #263e31!important;
+    font-size: 4rem;
+    text-align: center;
+
+}
+.main-slider-2 .homepageSlider_description{
+    color: #263e31!important;
+    line-height: 2.8rem;
+    font-weight: bold;
+    text-align: center;
+}
+.main-slider-2 a{
+    border: 1px solid #fff!important;
+    color: #fff!important;
+
+}
+.main-slider-2 a:hover{
+    border: 1px solid #fff!important;
+    color: #fff!important;
+
+}
+.main-slider-3 .h1{
+    color: #fff!important;
+    font-size: 5rem;
+    display: block;
+    text-align: center;
+
+}
+.main-slider-3 .homepageSlider_description{
+    color: #cfcfcf !important;
+    line-height: 2.8rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+ol.list-inside li > p , ul.list-inside li > p{
+    display: inline;
+}
+ol.list-inside li > h3 , ul.list-inside li > h2{
+    display: inline!important;
+}
+
+@media screen and (max-width: 1024px) {
+    .main-slider-2 .h1{
+        font-size: 3rem;
+        text-shadow: 1px 1px 5px #fff;
+
+    }
+    .main-slider-2 .homepageSlider_description{
+        font-size: 1.25rem;
+        color: #fff!important;
+        text-shadow: 1px 1px 5px #696969;
+    }
+}

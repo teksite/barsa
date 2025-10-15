@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Team",
+    "title": "Team",
+    "alias": "team",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Team\\App\\Providers\\TeamServiceProvider"
+}
+

@@ -1,0 +1,50 @@
+{
+    "name": "teksite/testimonial",
+    "description": "This package is made for lareon (laravel)",
+    "keywords": ["laravel", "laravel" , "Testimonial"],
+
+    "authors": [
+        {
+            "name": "Sina Zangiband",
+            "email": "sina.zangiband@gmail.com",
+            "homepage": "https://teksite.net",
+            "role":"manager"
+        },
+        {
+            "name": "Sina zb",
+            "email": "sina.zangiband@laratek.ir",
+            "homepage": "https://laratek.ir",
+            "role": "developer"
+        }
+    ],
+    "require": {
+
+    },
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Lareon\\Modules\\Testimonial\\": "/",
+            "Lareon\\Modules\\Testimonial\\App\\": "App/",
+            "Lareon\\Modules\\Testimonial\\Database\\Factories\\": "Database/Factories/",
+            "Lareon\\Modules\\Testimonial\\Database\\Seeders\\": "Database/Seeders/"
+        },
+         "files": [
+
+         ]
+    },
+    "require-dev": {
+
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lareon\\Modules\\Testimonial\\Tests\\": "Tests/"
+        }
+    }
+}
