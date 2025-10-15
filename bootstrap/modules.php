@@ -4,16 +4,6 @@
     'active' => true,
     'type' => 'lareon',
   ],
-  'Service' => [
-    'provider' => 'Lareon\\Modules\\Service\\App\\Providers\\ServiceServiceProvider',
-    'active' => true,
-    'type' => 'lareon',
-  ],
-  'Craft' => [
-    'provider' => 'Lareon\\Modules\\Craft\\App\\Providers\\CraftServiceProvider',
-    'active' => true,
-    'type' => 'lareon',
-  ],
   'Tag' => [
     'provider' => 'Lareon\\Modules\\Tag\\App\\Providers\\TagServiceProvider',
     'active' => true,
@@ -49,11 +39,6 @@
     'active' => true,
     'type' => 'lareon',
   ],
-  'Notifier' => [
-    'provider' => 'Lareon\\Modules\\Notifier\\App\\Providers\\NotifierServiceProvider',
-    'active' => true,
-    'type' => 'lareon',
-  ],
   'Gadget' => [
     'provider' => 'Lareon\\Modules\\Gadget\\App\\Providers\\GadgetServiceProvider',
     'active' => true,
@@ -69,23 +54,13 @@
     'active' => true,
     'type' => 'lareon',
   ],
-  'Skill' => [
-    'provider' => 'Lareon\\Modules\\Skill\\App\\Providers\\SkillServiceProvider',
-    'active' => true,
-    'type' => 'lareon',
-  ],
   'Page' => [
     'provider' => 'Lareon\\Modules\\Page\\App\\Providers\\PageServiceProvider',
     'active' => true,
     'type' => 'lareon',
   ],
-  'Team' => [
-    'provider' => 'Lareon\\Modules\\Team\\App\\Providers\\TeamServiceProvider',
-    'active' => true,
-    'type' => 'lareon',
-  ],
-  'Testimonial' => [
-    'provider' => 'Lareon\\Modules\\Testimonial\\App\\Providers\\TestimonialServiceProvider',
+  'Catalog' => [
+    'provider' => 'Lareon\\Modules\\Catalog\\App\\Providers\\CatalogServiceProvider',
     'active' => true,
     'type' => 'lareon',
   ],

@@ -1,0 +1,19 @@
+<?php
+
+namespace Lareon\Modules\Catalog\Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class CatalogDatabaseSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $this->call([
+        //
+        ]);
+    }
+}

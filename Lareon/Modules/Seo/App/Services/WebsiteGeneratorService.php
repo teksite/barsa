@@ -10,7 +10,7 @@ use Spatie\SchemaOrg\GeoCoordinates;
 use Spatie\SchemaOrg\PostalAddress;
 use Spatie\SchemaOrg\Schema;
 use Spatie\SchemaOrg\SearchAction;
-use Spatie\SchemaOrg\WebPage;
+use Spatie\SchemaOrg\WebSite;
 
 class WebsiteGeneratorService
 {
@@ -37,10 +37,10 @@ class WebsiteGeneratorService
         return $scripts;
     }
 
-    public function generateWebSite($data = []): ?WebPage
+    public function generateWebSite($data = []): ?WebSite
     {
         if (!count($data)) return null;
-        $website = (new WebPage())->name($data['title'] ?? config('app.name'))
+        $website = (new WebSite())->name($data['title'] ?? config('app.name'))
             ->description($data['description'] ?? null)
             ->url(config('app.url'))
             ->if(Route::has('search'), function ($qrt) {
@@ -80,7 +80,7 @@ class WebsiteGeneratorService
     {
         if (!count($data)) return null;
         $organization = Schema::{$this->getOrganizationType($data['type'] ?? 'LocalBusiness')}();
-        $organization = Schema::organization();
+        $organization = Schema::$organization();
         $organization->name($data['name'] ?? config('app.name'))
             ->description($data['description'] ?? null)
             ->alternateName($data['alternate_name'] ?? null)

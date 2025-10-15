@@ -19,14 +19,16 @@ class SeoGeneratorLogic
     {
         return app(ServiceWrapper::class)(function () use ($manualData, $model) {
             $meta =(new MetaTagsGeneratorService($model , $manualData))->generate();
+            $metaScript=implode("", $meta);
+
             $schema =(new SchemaGeneratorService($model , $manualData))->generate();
             $site =(new WebsiteGeneratorService())->generate();
-            $metaScript=implode("", $meta);
+
             $graph=(new Graph());
             foreach ([...$schema , ...$site] as $item){
                 $graph->set($item);
-            };
-            return $metaScript ."\n".$graph->toScript() ."\n\n" .'<!-- SINA ZANGIBAND 09126037279 -->'."\n\n";
+            }
+            return $metaScript ."\n".$graph->toScript() .'<!-- SINA ZANGIBAND 09126037279 -->'."\n\n";
 
        }, hasTransaction: false);
     }

@@ -1,0 +1,50 @@
+{
+    "name": "teksite/catalog",
+    "description": "This package is made for lareon (laravel)",
+    "keywords": ["laravel", "laravel" , "Catalog"],
+
+    "authors": [
+        {
+            "name": "Sina Zangiband",
+            "email": "sina.zangiband@gmail.com",
+            "homepage": "https://teksite.net",
+            "role":"manager"
+        },
+        {
+            "name": "Sina zb",
+            "email": "sina.zangiband@laratek.ir",
+            "homepage": "https://laratek.ir",
+            "role": "developer"
+        }
+    ],
+    "require": {
+
+    },
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Lareon\\Modules\\Catalog\\": "/",
+            "Lareon\\Modules\\Catalog\\App\\": "App/",
+            "Lareon\\Modules\\Catalog\\Database\\Factories\\": "Database/Factories/",
+            "Lareon\\Modules\\Catalog\\Database\\Seeders\\": "Database/Seeders/"
+        },
+         "files": [
+
+         ]
+    },
+    "require-dev": {
+
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lareon\\Modules\\Catalog\\Tests\\": "Tests/"
+        }
+    }
+}

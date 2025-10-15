@@ -7,15 +7,17 @@
     @endsection
     @section('list')
         <x-lareon::box>
-            <x-lareon::table :headers="['id'=>'#',__('image'),'title'=>__('title'),'publish_status'=>__('publish status'),'published_at'=>__('published at'),]">
+            <x-lareon::table :headers="['id'=>'#',__('image'),'title'=>__('title'),'publish_status'=>__('publish status'),'published_at'=>__('published at'),'created_at'=>__('created at'),__('category'),]">
                 @if(count($posts))
                 @foreach($posts as $key=>$post)
                     <tr>
                         <td class="p-3">{{$posts->firstItem() + $key}}</td>
                         <td class="p-3"><img src="{{$post->featured_image}}" alt="{{$post->title}}" width="90" height="60" loading="lazy" decoding="async" fetchpriority="low"></td>
                         <td>{{$post->title}}</td>
-                        <td>{{$post->publish_status}}</td>
-                        <td>{{$post->published_at ?? $post->created_at}}</td>
+                        <td>{{__(\Lareon\CMS\App\Enums\PublishStatusEnum::from($page->publish_status ?? 1)->getName())}}</td>
+                        <td>{{$post->published_at ? dateAdapter($post->published_at) : '-'}}</td>
+                        <td>{{dateAdapter($post->created_at)}}</td>
+                        <td>{{$post->categories?->first()?->title ?? '-'}}</td>
                         <td>
                             <div class="action">
                                 <x-lareon::link.show :href="$post->path()"/>

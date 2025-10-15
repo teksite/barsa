@@ -52,7 +52,7 @@ class SchemaGeneratorService
         }
     }
 
-    public function generate()
+    public function generate(): array
     {
         $method = isset($this->schema['seo_type']) && self::SCHEMA_TYPES[$this->schema['seo_type']] ?  self::SCHEMA_TYPES[$this->schema['seo_type']] : null ;
         if (!$method || !method_exists($this, $method)) return [$this->generateWebPage()];
@@ -62,7 +62,6 @@ class SchemaGeneratorService
     private function generateWebPage(): WebPage
     {
         $published_at = $this->instance['published_at'] ?? $this->instance['created_at'] ?? null;
-
         return Schema::webPage()
             ->name($this->schema['name'] ?? $this->schema['title'] ?? $this->meta['title'] ?? $this->instance['name'] ?? $this->instance['title'])
             ->url($this->instance['path'] ?? url()->current())

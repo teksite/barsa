@@ -7,7 +7,7 @@ use Illuminate\Validation\Rule;
 
 class SeoSitemap extends Model
 {
-    protected $fillable = ["model_id", "model_type", "group", "url", "priority", "changefreq", "lastmod", "image", "active",    ];
+    protected $fillable = ["model_id", "model_type", "group", "url", "priority", "changefreq", "lastmod", "image","video", "active",    ];
 
     protected $casts=[
         "lastmod"=>"datetime",

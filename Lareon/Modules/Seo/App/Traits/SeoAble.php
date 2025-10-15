@@ -13,7 +13,7 @@ trait SeoAble
 
     public function getSeo(array $types = ['meta', 'schema', 'sitemap']): array
     {
-        $types = ['meta', 'schema', 'sitemap'];
+
         $data = [];
         if (in_array('meta', $types) || in_array('schema', $types)) {
             $meta = $this->seo?->toArray() ?? [];

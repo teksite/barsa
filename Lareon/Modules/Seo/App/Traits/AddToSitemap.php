@@ -58,7 +58,8 @@ trait AddToSitemap
                 'priority' => $data['priority'] ?? '0.5',
                 'changefreq' => $data['changefreq'] ?? 'yearly',
                 'lastmod' => $this->published_at ?? $this->updated_at ?? $this->created_at ?? now(),
-                'image' => $data['image'] ?? [],
+                'image' => $data['images'] ?? [],
+                'video' => $data['videos'] ?? [],
                 'active' => $active,
             ]
         );

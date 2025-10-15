@@ -278,5 +278,9 @@
     "services": "خدمات",
     "admin panel": "پنل مدیریت",
     "user panel": "پنل کاربری",
-    "quick access": "دسترسی سریع"
+    "quick access": "دسترسی سریع",
+    "published": "منتشر شده",
+    "drafted": "پیش‌نویس",
+    "postponed": "به تعویق افتاده",
+    "redirected": "هدایت‌شده"
 }

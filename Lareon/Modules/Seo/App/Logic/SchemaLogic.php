@@ -15,7 +15,6 @@ class SchemaLogic
     {
         return app(ServiceWrapper::class)(function () use ($inputs) {
             $type = $inputs['seoType'];
-
             $seoData = isset($inputs['instance'], $inputs['id'])
                 ? SeoModel::query()->where('model_type', $inputs['instance'])->where('model_id', $inputs['id'])->first()->toArray()
                 : collect([])->toArray();

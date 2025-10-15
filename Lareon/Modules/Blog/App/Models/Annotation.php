@@ -27,4 +27,11 @@ class Annotation extends Model
             'body' => 'nullable|string',
         ];
     }
+
+    public static function rolesForModels(): array
+    {
+        return [
+            'annotation_id' => 'nullable|exists:blog_annotations,id',
+        ];
+    }
 }

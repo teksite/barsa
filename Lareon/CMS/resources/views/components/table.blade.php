@@ -1,6 +1,6 @@
 @props(['headers'=>[]])
 <div class="overflow-hidden">
-    <table {!! $attributes->merge(['class' => 'min-w-full border border-zinc-300 overflow-x-scroll divide-y divide-zinc-300 rounded-lg tableData']) !!}>
+    <table {!! $attributes->merge(['class' => 'text-sm min-w-full border border-zinc-300 overflow-x-scroll divide-y divide-zinc-300 rounded-lg tableData']) !!}>
         <thead class="rounded border border-zinc-300">
         <tr>
             @php

@@ -19,6 +19,11 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
         });
+
+        Schema::create('blog_annotations_models', function (Blueprint $table) {
+            $table->foreignId('annotation_id')->constrained('blog_annotations')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->morphs('model');
+        });
     }
 
     /**
@@ -26,6 +31,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('blog_annotations_models');
         Schema::dropIfExists('blog_annotations');
     }
 };

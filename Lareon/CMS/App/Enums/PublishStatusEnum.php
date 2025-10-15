@@ -13,9 +13,9 @@ enum PublishStatusEnum: int
     {
         return match ($this) {
             self::PUBLISHED => 'published',
-            self::DRAFT => 'draft',
-            self::POSTPONE => 'postpone',
-            self::REDIRECT => 'redirect',
+            self::DRAFT => 'drafted',
+            self::POSTPONE => 'postponed',
+            self::REDIRECT => 'redirected',
         };
     }
 
