@@ -19,11 +19,12 @@ class Page extends Model implements HasSeo
 {
     use SoftDeletes, Taggable, SeoAble ,Commentable ;
 
-    protected $fillable = ['parent_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'template', 'publish_status', 'published_at'];
+    protected $fillable = ['parent_id', 'title', 'slug', 'body', 'excerpt', 'featured_image' ,'banner', 'template', 'publish_status', 'published_at'];
 
     protected $casts = [
         'slug' => SlugCast::class,
         'featured_image' => ImageCast::class,
+        'banner' => ImageCast::class,
         'publish_status' => PublishStatusEnum::class,
         'published_at' => 'datetime',
     ];
@@ -36,6 +37,7 @@ class Page extends Model implements HasSeo
             'excerpt' => 'nullable|string',
             'body' => 'nullable|string',
             'featured_image' => 'nullable|string|max:255',
+            'banner' => 'nullable|string|max:255',
             'publish_status' => ['required', 'string', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
             'published_at' => 'nullable|date',
             'template' => 'nullable|string',

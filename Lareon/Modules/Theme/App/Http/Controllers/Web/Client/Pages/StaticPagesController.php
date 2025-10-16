@@ -20,19 +20,10 @@ class StaticPagesController extends Controller
 
     public function home()
     {
-        $page = Page::where('label', 'home page')->first() ?? null;
+        $page = Page::where('label', 'home-page')->first() ?? null;
 
         $seo = $page ? $this?->seo?->generate($page)->result : null;
-        $portfolios = Portfolio::query()->inRandomOrder()
-            ->whereNot('type', 'video')
-            ->select(['id', 'title', 'featured_image', 'group_id', 'user_id'])
-            ->limit(9)
-            ->get();
-        $testimonials = Testimonial::query()->inRandomOrder()
-            ->select(['id', 'name', 'featured_image', 'position', 'description'])
-            ->limit(9)
-            ->get();
-        return view('pages.home', compact('seo', 'page', 'portfolios', 'testimonials'));
+        return view('pages.home', compact('seo', 'page'));
     }
 
     public function search(Request $request)

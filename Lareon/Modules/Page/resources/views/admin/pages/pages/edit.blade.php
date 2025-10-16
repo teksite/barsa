@@ -24,6 +24,7 @@
     @endsection
     @section('aside')
         <x-lareon::sections.image value="{{old('featured_image') ?? $page->featured_image}}" :title="__('featured image')" name="featured_image" />
+        <x-lareon::sections.image value="{{old('banner') ?? $page->banner}}" :title="__('banner')" name="banner" />
         <x-lareon::sections.template :value="old('template') ?? $page->template" :accordion="true" path="pages/pages/templates"/>
         <x-tag::sections.tag :value=" old('tags') ?? $page->tags->pluck('title')->toArray()"/>
         <x-lareon::sections.publish-status name="publish_status" :value="[$page->publish_status , $page->published_at]"/>

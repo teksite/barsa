@@ -18,6 +18,7 @@ class ImageCast implements CastsAttributes
               return  str_starts_with($value , config('app.url')) ? $value : url($value);
           }
       }
+      //TODO change for banner
       return url('/storage/admin/no-image-black.jpg');
     }
 

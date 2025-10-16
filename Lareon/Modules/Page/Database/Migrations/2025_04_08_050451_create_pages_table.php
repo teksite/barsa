@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('body')->nullable();
             $table->text('excerpt')->nullable();
             $table->string('featured_image' ,200)->nullable();
+            $table->string('banner' ,200)->nullable();
             $table->string('template')->nullable();
             $table->tinyInteger('publish_status')->default(1);
             $table->timestamp('published_at')->nullable();
