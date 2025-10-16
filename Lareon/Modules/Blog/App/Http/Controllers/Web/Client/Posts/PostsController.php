@@ -18,7 +18,7 @@ class PostsController extends Controller
 
     public function index()
     {
-        $page=Page::where('label','blog index')->first() ?? null;
+        $page=Page::where('label','blog-index')->first() ?? null;
         $seo = $page ? $this->seo->generate($page)->result : null;
         $posts=Post::query()->with('categories',function ( $query){
           $query->select('title')->first();
