@@ -15,7 +15,7 @@ class PermissionsSeeder extends Seeder
     {
         Permission::query()->insert([
 
-            /* categories */
+            /* Certificates */
             [
                 'title'=>'admin.certificate.read',
                 'description'=>'have access to read one or all certificates (in the admin panel)',
@@ -32,49 +32,10 @@ class PermissionsSeeder extends Seeder
                 'title'=>'admin.certificate.delete',
                 'description'=>'have access to delete certificates (in the admin panel)',
             ],
-            /* Posts */
             [
-                'title'=>'admin.blog.post.read',
-                'description'=>'have access to read one or all blog posts (in the admin panel)',
+                'title'=>'admin.certificate.trash',
+                'description'=>'have access to delete certificates from database (in the admin panel)',
             ],
-            [
-                'title'=>'admin.blog.post.create',
-                'description'=>'have access to create a new blog post (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.post.edit',
-                'description'=>'have access to edit blog posts (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.post.delete',
-                'description'=>'have access to delete blog posts (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.post.trash',
-                'description'=>'have access to delete blog posts from database (in the admin panel)',
-            ],
-            /* Annotation */
-            [
-                'title'=>'admin.blog.annotation.read',
-                'description'=>'have access to read one or all blog annotations (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.annotation.create',
-                'description'=>'have access to create a new blog annotation (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.annotation.edit',
-                'description'=>'have access to edit blog annotations (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.annotation.delete',
-                'description'=>'have access to delete blog annotations (in the admin panel)',
-            ],
-            [
-                'title'=>'admin.blog.annotation.trash',
-                'description'=>'have access to delete blog annotations from database (in the admin panel)',
-            ],
-
         ]);
     }
 }

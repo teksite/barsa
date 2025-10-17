@@ -1,9 +1,14 @@
 {
+    "this section is used to categorize certification": "این بخش جهت دسته‌بندی محوز‌ها استفاده می شود",
+    "certificates demonstrate the platform's credibility and help the user assess its quality and compliance with standards": "گواهینامه‌ها اعتبار مجموعه را نشان می‌دهند و به کاربر در ارزیابی کیفیت و استانداردهای رعایت‌شده کمک می‌کنند",
     "certificate": "مجوز‌",
     "certificates": "مجوز‌ها",
     "certificate groups": "گروه‌های گواهینامه",
     "certificates groups": "گروه‌های گواهینامه‌ها",
-    "list of catalogs": "لیست مجوز‌‌ها",
-    "new catalog": "مجوز‌ جدید",
-    "create a new catalog": "ایجاد مجوز‌ جدید"
+    "list of certificates": "لیست مجوز‌‌ها",
+    "new certificate": "مجوز‌ جدید",
+    "create a new certificate": "ایجاد مجوز‌ جدید",
+    "list of groups": "لیست گروه‌‌ها",
+    "new group": "گروه‌ جدید",
+    "create a new group": "ایجاد گروه‌ جدید"
 }

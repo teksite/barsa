@@ -7,7 +7,7 @@ use Lareon\Modules\Certificate\App\Http\Controllers\Web\Admin\Groups\Certificate
 
 
 
-Route::prefix('/certificates')->name('certificates.')->group(function (){
+Route::prefix('certificates')->name('certificates.')->group(function (){
     Route::resource('groups', CertificateGroupsController::class);
 });
 

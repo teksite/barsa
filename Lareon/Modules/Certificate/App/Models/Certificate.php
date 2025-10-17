@@ -17,12 +17,13 @@ class Certificate extends Model
         'featured_image' => ImageCast::class,
     ];
 
-    public static function rules()
+    public static function rules(): array
     {
         return [
             'title' => 'required|unique:certificates,title',
             'body' => 'nullable|string',
             'featured_image' => 'nullable|string',
+            'group_id' => 'nullable|exists:certificate_groups,id'
         ];
 
     }

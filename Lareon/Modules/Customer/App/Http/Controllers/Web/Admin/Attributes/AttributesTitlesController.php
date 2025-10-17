@@ -42,7 +42,7 @@ class AttributesTitlesController extends Controller implements HasMiddleware
      */
     public function create()
     {
-        return action('Lareon\Modules\Customer\App\Http\Controllers\Web\Admin\Attributes\AttributesTitlesController@create');
+        return action('Lareon\Modules\Customer\App\Http\Controllers\Web\Admin\Attributes\AttributesTitlesController@index');
     }
 
     /**

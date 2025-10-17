@@ -45,7 +45,7 @@ class AttributesValuesController extends Controller implements HasMiddleware
      */
     public function create(CustomerAttributeTitle $attribute)
     {
-        return action('Lareon\Modules\Customer\App\Http\Controllers\Web\Admin\Attributes\AttributesValuesController@create');
+        return action('Lareon\Modules\Customer\App\Http\Controllers\Web\Admin\Attributes\AttributesValuesController@index');
     }
 
     /**
