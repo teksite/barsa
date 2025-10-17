@@ -7,14 +7,14 @@ return [
         'active' => 'admin.customers.*',
         'children' => [
             [
-                'title' => 'customers',
-                'route' => 'admin.blog.posts.index',
+                'title' => 'list of customers',
+                'route' => 'admin.customers.index',
             ], [
-                'title' => 'annotations',
-                'route' => 'admin.blog.annotations.index',
+                'title' => 'create a new customer',
+                'route' => 'admin.customers.create',
             ], [
-                'title' => 'categories',
-                'route' => 'admin.blog.categories.index',
+                'title' => 'list of attributes',
+                'route' => 'admin.customers.attributes.index',
             ]
         ],
     ],

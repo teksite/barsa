@@ -18,7 +18,7 @@ class CustomersController extends Controller
     public function index(Request $request)
     {
         $validated=Validator::make($request->all() ,['title'=>'required|string'])->validate();
-        $result = $this->logic->find($validated);
+        $result = $this->logic->get($validated);
         return JsonResponse::response()->byResult($result)->reply();
     }
 }

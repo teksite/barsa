@@ -1,9 +1,10 @@
 <?php
 
+namespace Lareon\Modules\Customer\App\Logic;
 
 use Illuminate\Support\Arr;
 use Lareon\CMS\App\Enums\ActionTypesEnum;
-use Modules\Customer\Models\Customer;
+use Lareon\Modules\Customer\App\Models\Customer;
 use Teksite\Extralaravel\Traits\TrashMethods;
 use Teksite\Handler\Actions\ServiceWrapper;
 use Teksite\Handler\Services\FetchDataService;
@@ -18,6 +19,7 @@ class CustomerLogic
             return app(FetchDataService::class)(Customer::class, ['title'], ...$fetchData);
         });
     }
+
     public function find(array $data = [])
     {
         return app(ServiceWrapper::class)(function () use ($data) {
@@ -28,9 +30,9 @@ class CustomerLogic
     public function register(array $inputs)
     {
         return app(ServiceWrapper::class)(function () use ($inputs) {
-            $inputs['active'] =isset($inputs['active']);
+            $inputs['active'] = isset($inputs['active']);
             $customer = Customer::query()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
-            if (isset($inputs['attributes']))  $this->saveAttributes($inputs['attributes'], $customer);
+            if (isset($inputs['attributes'])) $this->saveAttributes($inputs['attributes'], $customer);
 
             $customer->saveSeo($inputs['seo'] ?? []);
             $customer->assignTags($inputs['tags'] ?? null);
@@ -43,11 +45,11 @@ class CustomerLogic
     {
 
         return app(ServiceWrapper::class)(function () use ($inputs, $customer) {
-            $inputs['active'] =isset($inputs['active']);
+            $inputs['active'] = isset($inputs['active']);
             $customer->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
 
 
-            if (isset($inputs['attributes']))  $this->saveAttributes($inputs['attributes'], $customer ,true);
+            if (isset($inputs['attributes'])) $this->saveAttributes($inputs['attributes'], $customer, true);
 
             $customer->saveSeo($inputs['seo'] ?? []);
             $customer->assignTags($inputs['tags'] ?? null);
@@ -64,7 +66,7 @@ class CustomerLogic
         });
     }
 
-    function saveAttributes($attributes, Customer $customer , bool $detach = false): void
+    function saveAttributes($attributes, Customer $customer, bool $detach = false): void
     {
         if ($detach) $customer->attributesDetails()->detach();
 

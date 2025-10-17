@@ -1,12 +1,20 @@
 <?php
 
-namespace Modules\Customer\Models;
+namespace Lareon\Modules\Customer\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class CustomerAttributeValue extends Model
 {
+    protected $table = 'customer_attribute_values';
     protected $fillable = ['attribute_id','value'];
+
+    public static function rules()
+    {
+        return [
+            'value'=>'required|string'
+        ];
+    }
 
     public function attribute()
     {

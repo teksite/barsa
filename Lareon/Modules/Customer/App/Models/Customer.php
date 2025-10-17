@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Customer\Models;
+namespace Lareon\Modules\Customer\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -14,9 +14,9 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Customer extends Model
 {
-    use Taggable, SeoAble ,Commentable;
+    use Taggable, SeoAble ,Commentable ,SoftDeletes;
 
-    protected $fillable = ['title', 'slug', 'featured_image', 'video', 'body','excerpt', 'quote','active','icon',];
+    protected $fillable = ['title', 'slug', 'featured_image', 'video', 'body','excerpt', 'quote','active','icon'];
 
     protected $casts = [
         'slug' => SlugCast::class,
@@ -24,9 +24,21 @@ class Customer extends Model
         'icon' => ImageCast::class,
     ];
 
-    public static function rules()
+    public static function rules(): array
     {
-        
+        return [
+            'title' => 'required|string|unique:customers,title',
+            'slug' => 'required|string|unique:customers,slug',
+            'excerpt' => 'nullable|string',
+            'body' => 'nullable|string',
+            'quote' => 'nullable|string',
+            'featured_image' => 'nullable|string',
+            'icon' => 'nullable|string',
+            'video' => 'nullable|string',
+            'active' => 'boolean',
+            'attributes' => 'nullable|array',
+
+        ];
     }
     public function path(): ?string
     {

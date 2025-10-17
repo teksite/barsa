@@ -7,7 +7,7 @@ return [
 
         'children' => [
             [
-                'title' => 'List of pages',
+                'title' => 'list of pages',
                 'route' => 'admin.pages.index',
             ], [
                 'title' => 'create a new page',

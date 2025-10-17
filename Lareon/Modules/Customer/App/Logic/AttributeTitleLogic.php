@@ -1,9 +1,10 @@
 <?php
 
+namespace Lareon\Modules\Customer\App\Logic;
 
 use Illuminate\Support\Arr;
 use Lareon\CMS\App\Enums\ActionTypesEnum;
-use Modules\Customer\Models\CustomerAttributeTitle;
+use Lareon\Modules\Customer\App\Models\CustomerAttributeTitle;
 use Teksite\Extralaravel\Traits\TrashMethods;
 use Teksite\Handler\Actions\ServiceWrapper;
 use Teksite\Handler\Services\FetchDataService;

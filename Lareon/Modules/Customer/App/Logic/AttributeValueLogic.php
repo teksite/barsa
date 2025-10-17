@@ -1,9 +1,11 @@
 <?php
+namespace Lareon\Modules\Customer\App\Logic;
 
 
 use Illuminate\Support\Arr;
 use Lareon\CMS\App\Enums\ActionTypesEnum;
-use Modules\Customer\Models\CustomerAttributeValue;
+use Lareon\Modules\Customer\App\Models\CustomerAttributeTitle;
+use Lareon\Modules\Customer\App\Models\CustomerAttributeValue;
 use Teksite\Extralaravel\Traits\TrashMethods;
 use Teksite\Handler\Actions\ServiceWrapper;
 use Teksite\Handler\Services\FetchDataService;
@@ -17,6 +19,13 @@ class AttributeValueLogic
         });
     }
 
+    public function getByAttribute(CustomerAttributeTitle $attribute , mixed $fetchData = [])
+    {
+        return app(ServiceWrapper::class)(function () use ($attribute , $fetchData) {
+            return app(FetchDataService::class)($attribute->values(), ['value'], ...$fetchData);
+        });
+    }
+
     public function find(array $data = [])
     {
         return app(ServiceWrapper::class)(function () use ($data) {
@@ -24,10 +33,10 @@ class AttributeValueLogic
         });
     }
 
-    public function register(array $inputs)
+    public function register(CustomerAttributeTitle $attribute , array $inputs)
     {
-        return app(ServiceWrapper::class)(function () use ($inputs) {
-            return CustomerAttributeValue::query()->create($inputs);
+        return app(ServiceWrapper::class)(function () use ($attribute, $inputs) {
+            return $attribute->values()->create($inputs);
         });
     }
 

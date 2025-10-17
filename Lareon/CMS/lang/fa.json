@@ -205,6 +205,10 @@
     "role": "نقش",
     "caches": "کش‌ها",
     "cache": "کش",
+    "attribute": "ویژگی",
+    "attributes": "ویژگی‌ها",
+    "value": "مقدار",
+    "values": "مقدار‌ها",
     "permissions": "اجازه دسترسی‌ها",
     "permission": "اجازه دسترسی",
     "social media": "شبکه‌های اجتماعی",
@@ -284,5 +288,11 @@
     "published": "منتشر شده",
     "drafted": "پیش‌نویس",
     "postponed": "به تعویق افتاده",
-    "redirected": "هدایت‌شده"
+    "redirected": "هدایت‌شده",
+    "list of attributes": "لیست ویژگی‌ها",
+    "new attribute": "ویژگی جدید",
+    "create a new attribute": "ایجاد ویژگی جدید",
+    "list of values": "لیست مقدار‌ها",
+    "new value": "مقدار جدید",
+    "create a new value": "ایجاد مقدار جدید"
 }
