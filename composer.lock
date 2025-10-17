@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eee385b71834391224ac954c305f024b",
+    "content-hash": "e102f892ec9ddf6aba809fd84edb4b4f",
     "packages": [
         {
             "name": "alexusmai/laravel-file-manager",

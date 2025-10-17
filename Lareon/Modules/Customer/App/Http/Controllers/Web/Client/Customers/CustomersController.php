@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\Customer\Http\Controllers\Web\Client\Customers;
+namespace Lareon\Modules\Customer\App\Http\Controllers\Web\Client\Customers;
 
-use App\Http\Controllers\Controller;
+use Lareon\Modules\Customer\App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Lareon\Modules\Customer\App\Logic\CustomerLogic;
 use Lareon\Modules\Customer\App\Models\Customer;
 use Lareon\Modules\Customer\App\Models\CustomerAttributeTitle;
 use Lareon\Modules\Page\App\Models\Page;

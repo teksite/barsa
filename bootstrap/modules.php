@@ -69,4 +69,9 @@
     'active' => true,
     'type' => 'lareon',
   ],
+  'Certificate' => [
+    'provider' => 'Lareon\\Modules\\Certificate\\App\\Providers\\CertificateServiceProvider',
+    'active' => true,
+    'type' => 'self',
+  ],
 ];

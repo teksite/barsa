@@ -7,17 +7,17 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10.1",
-        "teksite/lareon": "^2.0",
         "alexusmai/laravel-file-manager": "^3.3",
         "intervention/image": "^3.11",
         "laravel/fortify": "^1.25",
+        "laravel/framework": "^12.0",
         "laravel/socialite": "^5.20",
-        "maatwebsite/excel": "^3.1",
+        "laravel/tinker": "^2.10.1",
+        "maatwebsite/excel": "*",
         "spatie/laravel-sitemap": "^7.3",
         "spatie/schema-org": "^3.23",
         "staudenmeir/laravel-adjacency-list": "^1.24",
+        "teksite/lareon": "^2.0",
         "wikimedia/composer-merge-plugin": "^2.1"
     },
     "require-dev": {

@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Certificate",
+    "title": "Certificate",
+    "alias": "certificate",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Certificate\\App\\Providers\\CertificateServiceProvider"
+}
+
