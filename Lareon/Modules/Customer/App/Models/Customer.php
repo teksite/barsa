@@ -42,7 +42,7 @@ class Customer extends Model
     }
     public function path(): ?string
     {
-        return $this->active && Route::has('customers.show') ? route('customers.show', $this) : null;
+        return $this->active == 1 && Route::has('customers.show') ? route('customers.show', $this) : null;
     }
 
 

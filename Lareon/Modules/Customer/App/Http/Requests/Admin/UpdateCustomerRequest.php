@@ -4,10 +4,10 @@ namespace Lareon\Modules\Customer\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Lareon\Modules\Customer\App\Models\Customer;
 use Lareon\Modules\Seo\App\Models\SeoModel;
 use Lareon\Modules\Seo\App\Models\SeoSitemap;
 use Lareon\Modules\Tag\App\Models\Tag;
-use Modules\Customer\Models\Customer;
 
 class UpdateCustomerRequest extends FormRequest
 {

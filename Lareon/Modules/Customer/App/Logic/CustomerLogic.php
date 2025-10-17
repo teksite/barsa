@@ -45,7 +45,7 @@ class CustomerLogic
     {
 
         return app(ServiceWrapper::class)(function () use ($inputs, $customer) {
-            $inputs['active'] = isset($inputs['active']);
+            $inputs['active'] = isset($inputs['active']) && $inputs['active'] == 1;
             $customer->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
 
 

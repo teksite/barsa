@@ -1,14 +1,16 @@
 <?php
+namespace Lareon\Modules\Customer\App\Http\Controllers\Web\Admin\Customers;
 
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Route;
-use Lareon\Modules\Blog\App\Http\Controllers\Controller;
+use Lareon\Modules\Customer\App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Lareon\Modules\Customer\App\Http\Requests\Admin\NewCustomerRequest;
 use Lareon\Modules\Customer\App\Http\Requests\Admin\UpdateCustomerRequest;
-use Modules\Customer\Models\Customer;
+use Lareon\Modules\Customer\App\Logic\CustomerLogic;
+use Lareon\Modules\Customer\App\Models\Customer;
 use Teksite\Lareon\Facade\WebResponse;
 
 class CustomersController extends Controller implements HasMiddleware
@@ -33,7 +35,9 @@ class CustomersController extends Controller implements HasMiddleware
     public function index()
     {
         $customers = $this->logic->get()->result;
-        return view('customer::admin.pages.customers.index', compact('customers'));
+        $count = $this->logic->trashCount()->result;
+
+        return view('customer::admin.pages.customers.index', compact('customers','count'));
     }
 
     /**
@@ -50,7 +54,7 @@ class CustomersController extends Controller implements HasMiddleware
     public function store(NewCustomerRequest $request)
     {
         $res = $this->logic->register($request->validated());
-        return WebResponse::byResult($res, route('admin.blog.customers.edit', $res->result))->go();
+        return WebResponse::byResult($res, route('admin.customers.edit', $res->result))->go();
     }
 
     /**
@@ -80,7 +84,7 @@ class CustomersController extends Controller implements HasMiddleware
     public function update(UpdateCustomerRequest $request, Customer $customer)
     {
         $res = $this->logic->change($request->validated(), $customer);
-        return WebResponse::byResult($res, route('admin.blog.customers.edit', $customer))->go();
+        return WebResponse::byResult($res, route('admin.customers.edit', $customer))->go();
     }
 
     /**
@@ -89,6 +93,6 @@ class CustomersController extends Controller implements HasMiddleware
     public function destroy(Customer $customer)
     {
         $res = $this->logic->delete($customer);
-        return WebResponse::byResult($res, route('admin.blog.customers.index'))->go();
+        return WebResponse::byResult($res, route('admin.customers.index'))->go();
     }
 }
