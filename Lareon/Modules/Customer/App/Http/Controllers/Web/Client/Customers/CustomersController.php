@@ -4,10 +4,13 @@ namespace Modules\Customer\Http\Controllers\Web\Client\Customers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Lareon\Modules\Customer\App\Logic\CustomerLogic;
+use Lareon\Modules\Customer\App\Models\Customer;
+use Lareon\Modules\Customer\App\Models\CustomerAttributeTitle;
 use Lareon\Modules\Page\App\Models\Page;
 use Lareon\Modules\Seo\App\Logic\SeoGeneratorLogic;
-use Modules\Customer\Models\Customer;
-use Modules\Customer\Models\CustomerAttributeTitle;
+
 
 class CustomersController extends Controller
 {
@@ -18,11 +21,12 @@ class CustomersController extends Controller
 
     public function index()
     {
-        $page=Page::where('label','customer-index')->first() ?? null;
+        $page = Page::where('label', 'customer-index')->first() ?? null;
         $seo = $page ? $this->seo->generate($page)->result : null;
 
-        $attributes = CustomerAttributeTitle::all();
+
         $customers = Customer::all();
+        $attributes =$this->attributes();
 
         return view('pages.customers.index', compact('customers', 'attributes', 'seo'));
     }
@@ -32,7 +36,19 @@ class CustomersController extends Controller
     {
         if (!$customer->active) abort(404);
 
-        $seo =$this->seo->generate($customer)->result;
-        return view('pages.customers.show', compact('customer' ,'seo'));
+        $seo = $this->seo->generate($customer)->result;
+        return view('pages.customers.show', compact('customer', 'seo'));
     }
+
+    private function attributes(bool $detach = false)
+    {
+
+        if ($detach) Cache::forget('allCustomersAttributes');
+
+        if (Cache::has('allCustomersAttributes')) {
+            Cache::put('allCustomersAttributes' ,CustomerAttributeTitle::query()->with('values')->get(), now()->addMonths(6));
+        }
+        return Cache::get('allCustomersAttributes');
+    }
+
 }

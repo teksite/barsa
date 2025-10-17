@@ -1,7 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Customer\Http\Controllers\Web\Client\Customers\CustomersController;
 
-Route::get('/', function () {
-    return view('customer::master');
+
+Route::prefix('customers')->name('customers.')->group(function (){
+    Route::get('/',[CustomersController::class,'index'])->name('index');
+    Route::get('/{customer:slug}',[CustomersController::class,'show'])->name('show');
 });
