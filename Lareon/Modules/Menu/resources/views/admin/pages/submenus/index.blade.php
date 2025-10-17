@@ -22,7 +22,6 @@
                     {{__('items')}}
                 </legend>
                 @csrf
-
                 <div id="nestedMenus" class="list-group nested-sortable">
                     <x-menu::sections.menu-item :items="$items"/>
                     <div class="list-group-item h-1" >

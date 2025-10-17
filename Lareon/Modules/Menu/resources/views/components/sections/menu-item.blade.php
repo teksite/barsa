@@ -8,7 +8,7 @@
                         :class="open ? 'rounded-t' : 'rounded'"
                         @click="open=!open">
                     <span class="handle self-stretch px-2 py-1 bg-gray-400 cursor-all-scroll">✢</span>
-                    <span class="text-sm">{{__($item->title)}}</span>
+                    <span class="text-sm">{{$item->title}}</span>
                     <i :class="{'!-rotate-90':open}" class="tkicon ease-in-out transition-all icon-accordion" size="9"
                        data-icon="angle-left"></i>
                 </button>
@@ -17,7 +17,7 @@
                         <div class="visible_fields">
                             <div class="grid md:grid-cols-2 gap-3">
                                 <div class="mb-3">
-                                    <x-lareon::input.label for="title-{{$item->id}}" :title="__('title')"/>
+                                    <x-lareon::input.label class="text-xs" for="title-{{$item->id}}" :title="__('title')"/>
                                     <x-lareon::input.text class="w-full block" name="items[{{$item->id}}][title]"
                                                         :value='old("items.$item->id.title") ?? $item->title'
                                                         id="title-{{$item->id}}"/>
@@ -25,7 +25,7 @@
 
                                 </div>
                                 <div class="mb-3">
-                                    <x-lareon::input.label for="url-{{$item->id}}" :title="__('url')"/>
+                                    <x-lareon::input.label class="text-xs" for="url-{{$item->id}}" :title="__('url')"/>
                                     <x-lareon::input.text class="w-full block" name="items[{{$item->id}}][url]" dir="ltr"
                                                         :value='old("items.$item->id.url") ?? $item->url ?? "" '
                                                         id="url-{{$item->id}}"/>
@@ -33,7 +33,7 @@
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <x-lareon::input.label for="subtitle-{{$item->id}}" :title="__('subtitle')"/>
+                                <x-lareon::input.label class="text-xs" for="subtitle-{{$item->id}}" :title="__('subtitle')"/>
                                 <x-lareon::input.text id="subtitle-{{$item->id}}" class="w-full block"
                                                     name="items[{{$item->id}}][subtitle]"
                                                     :value='old("items.$item->id.subtitle") ?? $item->subtitle ?? "" '/>
@@ -41,7 +41,7 @@
 
                             </div>
                             <div class="mb-3">
-                                <x-lareon::input.label for="classes-{{$item->id}}" :title="__('classes')"/>
+                                <x-lareon::input.label class="text-xs" for="classes-{{$item->id}}" :title="__('classes')"/>
                                 <x-lareon::input.text id="classes-{{$item->id}}" class="w-full block"
                                                     name="items[{{$item->id}}][classes]" dir="ltr"
                                                     :value='old("items.$item->id.classes") ?? $item->classes ?? "" '/>
@@ -50,7 +50,7 @@
                             </div>
                             <div class="grid gap-3 md:grid-cols-2 mb-3">
                                 <div class="">
-                                    <x-lareon::input.label for="preicon-{{$item->id}}" :title="__('pre icon')"/>
+                                    <x-lareon::input.label class="text-xs" for="preicon-{{$item->id}}" :title="__('pre icon')"/>
                                     <x-lareon::input.text id="preicon-{{$item->id}}" class="w-full block"
                                                         name="items[{{$item->id}}][pre_icon]" dir="ltr"
                                                         :value='old("items.$item->id.pre_icon") ?? $item->pre_icon ?? "" '/>
@@ -58,7 +58,7 @@
 
                                 </div>
                                 <div class="">
-                                    <x-lareon::input.label for="nexticon-{{$item->id}}" :title="__('next icon')"/>
+                                    <x-lareon::input.label class="text-xs" for="nexticon-{{$item->id}}" :title="__('next icon')"/>
                                     <x-lareon::input.text id="nexticon-{{$item->id}}" class="w-full block"
                                                         name="items[{{$item->id}}][next_icon]" dir="ltr"
                                                         :value='old("items.$item->id.next_icon") ?? $item->next_icon ?? "" '/>
@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <x-lareon::input.label for="image-{{$item->id}}" :title="__('image')"/>
+                                <x-lareon::input.label class="text-xs" for="image-{{$item->id}}" :title="__('image')"/>
                                 <x-lareon::input.text id="image-{{$item->id}}" class="w-full block"
                                                     name="items[{{$item->id}}][image]" dir="ltr"
                                                     :value='old("items.$item->id.image") ?? $item->image ?? "" '/>

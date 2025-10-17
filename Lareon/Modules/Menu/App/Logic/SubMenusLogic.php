@@ -19,7 +19,6 @@ class SubMenusLogic
                 $tree = $items->toTree();
                 return $tree;
             }
-
             );
         } ,hasTransaction:false);
     }
