@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Employment",
+    "title": "Employment",
+    "alias": "employment",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Employment\\App\\Providers\\EmploymentServiceProvider"
+}
+
