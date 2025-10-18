@@ -32,6 +32,10 @@ class PermissionsSeeder extends Seeder
                 'title' => 'admin.vacancy.delete',
                 'description' => 'have access to delete vacancies (in the admin panel)',
             ],
+            [
+                'title'=>'admin.vacancy.trash',
+                'description'=>'have access to delete vacancies from database (in the admin panel)',
+            ],
 
             /* Job Applications */
             [
@@ -49,6 +53,10 @@ class PermissionsSeeder extends Seeder
             [
                 'title' => 'admin.vacancy.application.delete',
                 'description' => 'have access to delete job applications (in the admin panel)',
+            ],
+            [
+                'title'=>'admin.vacancy.application.trash',
+                'description'=>'have access to delete vacancy application from database (in the admin panel)',
             ],
 
         ]);

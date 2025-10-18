@@ -10,7 +10,6 @@
             <x-lareon::link.delete :href="route('admin.employments.applications.destroy', $application)" can="admin.vacancy.application.delete"/>
     @endsection
     @section('form')
-
         <table class="table-auto w-full">
             <tr>
                 <th class="text-start p-3 border border-zinc-300">{{__('name')}}</th>

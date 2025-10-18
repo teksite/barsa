@@ -33,6 +33,10 @@ class PermissionsSeeder extends Seeder
                 'title'=>'admin.customer.delete',
                 'description'=>'have access to delete customers (in the admin panel)',
             ],
+            [
+                'title'=>'admin.customer.trash',
+                'description'=>'have access to delete customers from database (in the admin panel)',
+            ],
 
             /*Attributes*/
             [
@@ -51,6 +55,7 @@ class PermissionsSeeder extends Seeder
                 'title'=>'admin.customer.attribute.delete',
                 'description'=>'have access to delete customer attributes (in the admin panel)',
             ],
+
         ]);
     }
 }

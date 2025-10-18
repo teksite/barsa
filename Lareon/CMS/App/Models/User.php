@@ -20,7 +20,8 @@ use Teksite\Authorize\Traits\HasAuthorization;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, TwoFactorAuthenticatable , HasAuthorization ,UserHasMeta , SeoAble ;
+    use HasFactory, Notifiable, TwoFactorAuthenticatable, HasAuthorization, SeoAble /*,UserHasMeta*/
+        ;
 
     protected static function newFactory(): UserFactory|Factory
     {
@@ -32,7 +33,11 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = ['parent_id', 'slug', 'name', 'nick_name', 'email', 'phone', 'telegram_id', 'featured_image', 'email_verified_at', 'phone_verified_at', 'password',];
+    protected $fillable = ['parent_id', 'name', 'email', 'phone', 'email_verified_at', 'phone_verified_at', 'password',
+       'nick_name'
+//          'username'
+//        'slug', 'nick_name', 'telegram_id', 'featured_image',
+    ];
 
 
     /**
@@ -41,16 +46,17 @@ class User extends Authenticatable
     static function rules(): array
     {
         return [
-            'parent_id'=>'nullable|int',
-            'name'=>'required|string|max:255',
-            'nick_name'=>'nullable|string|max:255',
-            'email'=>'required|string|email|max:255|unique:users',
-            'phone'=>'required|string|max:11',
-            'telegram_id'=>'nullable|string|max:255',
-            'featured_image'=>'nullable|string|max:255',
-            'password'=>'required|string|min:8',
+            'parent_id' => 'nullable|int',
+            'name' => 'required|string|max:255',
+//            'nick_name'=>'nullable|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'phone' => 'required|string|max:11',
+//            'telegram_id'=>'nullable|string|max:255',
+//            'featured_image'=>'nullable|string|max:255',
+            'password' => 'required|string|min:8',
         ];
     }
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -60,7 +66,7 @@ class User extends Authenticatable
         'password',
         'remember_token',
         'api_token',
-        'telegram_id',
+//        'telegram_id',
         'parent_id',
         'id'
     ];
@@ -76,7 +82,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
             'password' => 'hashed',
-            'featured_image' =>AvatarCast::class,
+//            'featured_image' =>AvatarCast::class,
         ];
     }
 
@@ -93,27 +99,30 @@ class User extends Authenticatable
     /**
      * @return BelongsTo|null
      */
-    public function parent(): ? BelongsTo
+    public function parent(): ?BelongsTo
     {
-       return $this->parent_id ? $this->belongsTo(self::class, 'parent_id') : null;
+        return $this->parent_id ? $this->belongsTo(self::class, 'parent_id') : null;
     }
+    /*
+        public function path()
+        {
+            return Route::has('users.show') ?  route('users.show' , $this) : null;
+        }
+    */
 
-    public function path()
-    {
-        return Route::has('users.show') ?  route('users.show' , $this) : null;
-    }
+    /*
+        public function sitemapGroup(): string
+        {
+            return 'users';
+        }
+    */
+    /*
+        public function breadcrumb(): array
+        {
+            $breadcrumb = [];
+            $breadcrumb[$this->attributes['name']] = $this->path();
 
-
-    public function sitemapGroup(): string
-    {
-        return 'users';
-    }
-
-    public function breadcrumb(): array
-    {
-        $breadcrumb = [];
-        $breadcrumb[$this->attributes['name']] = $this->path();
-
-        return $breadcrumb;
-    }
+            return $breadcrumb;
+        }
+        */
 }

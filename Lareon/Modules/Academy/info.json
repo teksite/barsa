@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Academy",
+    "title": "Academy",
+    "alias": "academy",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Academy\\App\\Providers\\AcademyServiceProvider"
+}
+
