@@ -28,7 +28,7 @@
                     <div class="dynamicGroup" x-bind:id="`dynamicGroup_${index + lngth + 1}`">
                         <div class="my-3 flex justify-between items-center gap-6">
                             <div class="w-full">
-                                <label x-text:="`{{__('link')}} #${index + lngth + 1}`" x-bind:for="`dynamic_new_item_sameas-${index + lngth + 1}`" class="block font-medium text-xs text-gray-600  mb-2">{{__('new :title',['title'=>__('link')])}}</label>
+                                <label x-text:="`{{__('item')}} #${index + lngth + 1}`" x-bind:for="`dynamic_new_item_sameas-${index + lngth + 1}`" class="block font-medium text-xs text-gray-600  mb-2">{{__('new :title',['title'=>__('link')])}}</label>
                                 <x-lareon::input.text  x-bind:id="`dynamic_new_item-${index + lngth + 1}`"
                                                       class="block w-full" x-model="field.txt1"
                                                       x-bind:name="`{{$name}}[${index + lngth + 1}]`"/>

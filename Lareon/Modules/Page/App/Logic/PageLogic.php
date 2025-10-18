@@ -13,7 +13,6 @@ use Teksite\Handler\Services\FetchDataService;
 class PageLogic
 {
     use TrashMethods;
-
     public function get(mixed $fetchData = [])
     {
         return app(ServiceWrapper::class)(function () use ($fetchData) {

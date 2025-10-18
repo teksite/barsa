@@ -66,6 +66,18 @@
     .bg-theme-4{
         background-image: url("/public_html/storage/admin/theme-4.jpeg");
     }
+    .badge-red{
+        @apply bg-red-300 text-red-600 text-xs font-semibold px-3 py-1 rounded-xl
+    }
+    .badge-green{
+        @apply bg-green-300 text-green-600 text-xs font-semibold px-3 py-1 rounded-xl
+    }
+    .badge-yellow{
+        @apply bg-yellow-300 text-yellow-600 text-xs font-semibold px-3 py-1 rounded-xl
+    }
+    .badge-blue{
+        @apply bg-cyan-300 text-cyan-600 text-xs font-semibold px-3 py-1 rounded-xl
+    }
 
 }
 .ts-wrapper.multi .ts-control > div{

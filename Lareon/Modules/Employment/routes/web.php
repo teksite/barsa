@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Lareon\Modules\Employment\App\Http\Controllers\Web\Client\Applications\ApplicationsController;
 
-Route::get('/', function () {
-    return view('employment::master');
-});
+Route::post('/occupation/store', [ApplicationsController::class, 'store'])->name('occupations.demand.store')->middleware(['throttle:3,1']);
