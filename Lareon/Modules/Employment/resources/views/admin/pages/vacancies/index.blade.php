@@ -3,7 +3,7 @@
     @section('description', __('the vacancy section displays available job positions and enables professionals to join the team'))
     @section('header.start')
         <x-lareon::link.btn-outline :href="route('admin.employments.vacancies.create')" :title="__('create a new one')" color="create" can="admin.vacancy.create"/>
-{{--        <x-lareon::link.trash :count="$count" :href="route('admin.employments.vacancies.trash.index')" :title="__('trash :title',['title'=>__('vacancies')])" color="create" can="admin.vacancy.create"/>--}}
+        <x-lareon::link.trash :count="$count" :href="route('admin.employments.vacancies.trash.index')" :title="__('trash :title',['title'=>__('vacancies')])" color="create" can="admin.vacancy.create"/>
     @endsection
     @section('list')
         <x-lareon::box>
@@ -13,7 +13,7 @@
                         <tr>
                             <td class="p-3">{{$vacancies->firstItem() + $key}}</td>
                             <td class="p-3"><img src="{{$vacancy->featured_image}}" alt="{{$vacancy->title}}" width="90" height="60" loading="lazy" decoding="async" fetchpriority="low"></td>
-                            <td>{{$vacancy->title}}{!! $vacancy->label ? '<span class="text-xs text-teal-600">('.$vacancy->label.')</span>' : ''!!}</td>
+                            <td>{{$vacancy->title}}</td>
                             <td>
                                 <span class="{{ match($vacancy->status->value) {1 => 'badge-green',2 => 'badge-yellow',default => 'badge-red',} }}">
                                     {{__($vacancy->status->getName())}}

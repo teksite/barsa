@@ -21,10 +21,10 @@ class VacanciesController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware('can:admin.page.read'),
-            new Middleware('can:admin.page.create', only: ['create', 'store']),
-            new Middleware('can:admin.page.edit', only: ['edit', 'update']),
-            new Middleware('can:admin.page.delete', only: ['destroy']),
+            new Middleware('can:admin.vacancy.read'),
+            new Middleware('can:admin.vacancy.create', only: ['create', 'store']),
+            new Middleware('can:admin.vacancy.edit', only: ['edit', 'update']),
+            new Middleware('can:admin.vacancy.delete', only: ['destroy']),
         ];
     }
 

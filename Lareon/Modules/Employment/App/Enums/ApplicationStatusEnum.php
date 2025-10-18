@@ -7,7 +7,7 @@ enum ApplicationStatusEnum: int
     case PENDING = 1;
     case REJECTED = 2;
     case ACCEPTED = 3;
-    case CONSIDERATION =4;
+    case CONSIDERED = 4;
 
     public function getName(): string
     {
@@ -15,7 +15,14 @@ enum ApplicationStatusEnum: int
             self::PENDING => 'pending',
             self::REJECTED => 'rejected',
             self::ACCEPTED => 'accepted',
-            self::CONSIDERATION => 'consideration',
+            self::CONSIDERED => 'considered',
         };
+    }
+
+    public static function getValues(): array
+    {
+        return [
+            1, 2, 3, 4
+        ];
     }
 }

@@ -4,7 +4,7 @@ return [
         'title' => 'opportunities',
         'icon' => 'briefcase',
         'can' => 'admin.vacancy.*',
-        'active' => 'admin.vacancy.*',
+        'active' => 'admin.employments.*',
         'children' => [
             [
                 'title' => 'list of vacancies',

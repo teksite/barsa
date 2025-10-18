@@ -2,6 +2,8 @@
 namespace Lareon\Modules\Employment\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Lareon\Modules\Employment\App\Enums\ApplicationStatusEnum;
 
 class UpdateApplicationRequest extends FormRequest
 {
@@ -10,7 +12,7 @@ class UpdateApplicationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return auth()->check() && auth()->user()->can('admin.vacancy.application.edit');
     }
 
     /**
@@ -21,7 +23,8 @@ class UpdateApplicationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'note'=>'nullable|string',
+            'result' => Rule::in(ApplicationStatusEnum::getValues())
         ];
     }
 }

@@ -11,12 +11,20 @@ class VacancyApplication extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['vacancy_id','name','email','phone','file','vacancy_title','result','note','read_at','ip_address'];
+    protected $fillable = ['vacancy_id', 'name', 'email', 'phone', 'file', 'vacancy_title', 'result', 'note', 'read_at', 'ip_address'];
 
-    protected $casts = [
-        'read_at'=>'timestamp',
-        'result'=>ApplicationStatusEnum::class
-    ];
+    protected function casts(): array
+    {
+        return [
+            'read_at' => 'timestamp',
+            'result' => ApplicationStatusEnum::class
+        ];
+    }
+
+    public function showFile(): ?string
+    {
+        return isset($this?->attributes['file']) ? $this->attributes['file'] : null;
+    }
 
     public function vacancy(): BelongsTo
     {
