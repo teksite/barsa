@@ -17,7 +17,7 @@ class AuthorizeLogic
 
     public function __construct()
     {
-        $this->downloadPermission = Permission::query()->where('title', 'client-episode-download')->first(['title', 'id']);
+        $this->downloadPermission = Permission::query()->where('title', 'client-episode-download')->select(['id' ,'title'])->first();
 
     }
 
@@ -36,18 +36,18 @@ class AuthorizeLogic
         });
     }
 
-    public function chaneUserAccess(UserCourse $user, array $input = [])
+    public function chaneUserAccess(User $user, array $input = [])
     {
         return app(ServiceWrapper::class)(function () use ($user, $input) {
             isset($input['relative_courses']) ?
                 $user->courses()->sync($input['relative_courses']) :
                 $user->courses()->detach();
-
+dd($this->downloadPermission);
             isset($input['canDownload']) ?
                 $user->permissions()->detach($this->downloadPermission->id) :
                 $user->permissions()->attach($this->downloadPermission->id);
 
-        });
+        },withHandler: false);
     }
 
     public function chaneRoleAccess(Role $role, array $input = [])

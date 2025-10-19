@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,8 @@ use Lareon\CMS\App\Cast\AvatarCast;
 use Lareon\CMS\App\Traits\UserHasMeta;
 use Lareon\CMS\Database\Factories\UserFactory;
 
+use Lareon\Modules\Academy\App\Models\Course;
+use Lareon\Modules\Academy\App\Models\CourseGroup;
 use Lareon\Modules\Seo\App\Traits\SeoAble;
 use Teksite\Authorize\Traits\HasAuthorization;
 
@@ -130,5 +133,33 @@ class User extends Authenticatable
         }
         */
 
+
+    public function courses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class , 'academy_course_user');
+    }
+
+    public function hasCourse(Course $course): bool
+    {
+        return in_array($course->id, $this->courses->pluck('id')->toArray()) || $this->roleHasCourse($course) || $this->roleHasCourseGroup($course->group);
+    }
+    public function roleHasCourse(Course $course): bool
+    {
+        $res = false;
+        foreach ($this->roles as $role) {
+            $res = in_array($course->id, $role->courses->pluck('id')->toArray());
+            if ($res) break;
+        }
+        return $res;
+    }
+    public function roleHasCourseGroup(CourseGroup $group): bool
+    {
+        $res = false;
+        foreach ($this->roles as $role) {
+            $res = in_array($group->id, $role->courseGroups->pluck('id')->toArray());
+            if ($res) break;
+        }
+        return $res;
+    }
 
 }

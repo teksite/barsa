@@ -13,6 +13,7 @@ use Lareon\CMS\App\Logic\UserLogic;
 use Lareon\CMS\App\Logic\UserMetaLogic;
 use Lareon\CMS\App\Models\User;
 use Lareon\Modules\Academy\App\Http\Controllers\Controller;
+use Lareon\Modules\Academy\App\Http\Requests\Admin\CourseUserRequest;
 use Lareon\Modules\Academy\App\Logic\AuthorizeLogic;
 use Teksite\Handler\Actions\ServiceResult;
 use Teksite\Lareon\Facade\WebResponse;
@@ -78,7 +79,7 @@ class UsersController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserRequest $request, User $user)
+    public function update(CourseUserRequest $request, User $user)
     {
         $res = $this->logic->chaneUserAccess($user , $request->validated());
         return WebResponse::byResult($res, route('admin.academy.users.edit', $user))->go();
