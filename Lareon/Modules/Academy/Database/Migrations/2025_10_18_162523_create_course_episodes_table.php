@@ -24,7 +24,7 @@ return new class extends Migration
             $table->text('m3u8')->nullable();
             $table->text('mp4')->nullable();;
             $table->text('file')->nullable();
-            $table->json('clip')->nullable();
+            $table->json('clips')->nullable();
             $table->string('duration')->default(0);
             $table->tinyInteger('type')->default(1);
             $table->tinyInteger('publish_status')->default(1);

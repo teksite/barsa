@@ -29,13 +29,15 @@ class Post extends Model implements HasSeo
 
     protected $fillable = ['user_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'publish_status', 'published_at', 'template',];
 
-    protected $casts = [
-        'slug' => SlugCast::class,
-        'featured_image' => ImageCast::class,
-        'publish_status' => PublishStatusEnum::class,
-        'published_at' => 'datetime',
-    ];
-
+    protected function casts(): array
+    {
+        return [
+            'slug' => SlugCast::class,
+            'featured_image' => ImageCast::class,
+            'publish_status' => PublishStatusEnum::class,
+            'published_at' => 'datetime',
+        ];
+    }
     public static function rules(): array
     {
         return [

@@ -3,9 +3,90 @@
 namespace Lareon\Modules\Academy\App\Http\Controllers\Web\Admin\Episodes;
 
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Lareon\Modules\Academy\App\Http\Controllers\Controller;
+use Lareon\Modules\Academy\App\Http\Requests\Admin\NewEpisodeRequest;
+use Lareon\Modules\Academy\App\Http\Requests\Admin\UpdateEpisodeRequest;
+use Lareon\Modules\Academy\App\Logic\EpisodeLogic;
+use Lareon\Modules\Academy\App\Models\Course;
+use Lareon\Modules\Academy\App\Models\Episode;
+use Teksite\Lareon\Facade\WebResponse;
 
-class EpisodesController extends Controller
+class EpisodesController extends Controller implements HasMiddleware
 {
-    //
+    public function __construct(public EpisodeLogic $logic)
+    {
+    }
+
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('can:admin.course.read'),
+            new Middleware('can:admin.course.create', only: ['create', 'store']),
+            new Middleware('can:admin.course.edit', only: ['edit', 'update']),
+            new Middleware('can:admin.course.delete', only: ['destroy']),
+        ];
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $episodes = $this->logic->get()->result;
+        $count = $this->logic->trashCount()->result;
+        return view('academy::admin.pages.episodes.index', compact('episodes', 'count'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('academy::admin.pages.episodes.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(NewEpisodeRequest $request,)
+    {
+        $res = $this->logic->registerByCourse($request->validated());
+        return WebResponse::byResult($res, route('admin.academy.courses.episodes.edit', $res->result))->go();
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Episode $episode)
+    {
+        return redirect($episode->path());
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Episode $episode)
+    {
+        return view('academy::admin.pages.episodes.edit', compact( 'episode'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateEpisodeRequest $request, Episode $episode)
+    {
+        $res = $this->logic->change($request->validated(), $episode);
+        return WebResponse::byResult($res, route('admin.academy.courses.episodes.edit', $episode))->go();
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Episode $episode)
+    {
+        $res = $this->logic->delete($episode);
+        return WebResponse::byResult($res, route('admin.academy.courses.episodes.index'))->go();
+    }
 }

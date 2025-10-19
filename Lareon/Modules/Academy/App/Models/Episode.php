@@ -5,6 +5,7 @@ namespace Lareon\Modules\Academy\App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\Rule;
 use Lareon\CMS\App\Cast\ImageCast;
 use Lareon\CMS\App\Enums\PublishStatusEnum;
 use Lareon\CMS\App\Models\Scopes\PublishStatusScope;
@@ -35,6 +36,33 @@ class Episode extends Model
             'publish_status' => PublishStatusEnum::class,
             'published_at' => 'datetime',
             'clips' => 'json',
+        ];
+    }
+
+    public static function rulesForCourse()
+    {
+        return [
+            'chapter_id' => 'required|exists:academy_course_chapters,id',
+            'order' => 'required|numeric|min:1',
+            'title' => 'required|string',
+            'slug' => 'required|string|unique:academy_episodes,slug',
+            'body' => 'nullable',
+            'excerpt' => 'nullable',
+            'featured_image' => 'nullable|string',
+
+            'publish_status'=>['required', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
+            'type'=>['required', Rule::in(array_column(TypeEnum::cases(), 'value'))],
+
+            'relative_courses'=>'sometimes|array',
+            'relative_courses.*'=>'exists:academy_courses,id',
+            'relative_episodes'=>'sometimes','array',
+            'relative_episodes.*'=>'exists:academy_episodes,id',
+
+            'mp4' =>'nullable|string',
+            'm3u8' =>'nullable|string',
+            'file' => 'nullable|string',
+            'clips' => 'nullable|array',
+
         ];
     }
 

@@ -21,6 +21,7 @@
                             <td>
                                 <div class="action">
                                     <x-lareon::link.show :href="$course->path()"/>
+                                    <x-lareon::link.sub :href="route('admin.academy.courses.episodes.index' , $course)" can="admin.course.read"/>
                                     <x-lareon::link.edit :href="route('admin.academy.courses.edit' , $course)" can="admin.course.edit"/>
                                     <x-lareon::link.delete :href="route('admin.academy.courses.destroy' , $course)" can="admin.course.delete"/>
                                 </div>

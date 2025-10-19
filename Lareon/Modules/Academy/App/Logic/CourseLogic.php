@@ -69,22 +69,29 @@ class CourseLogic
     protected function syncChapters(Course $course, array $chapters): void
     {
         $existingIds = $course->chapters()->pluck('id')->toArray();
-        $incomingIds = collect($chapters)->pluck('id')->filter()->toArray();
+        $incomingIds = array_keys($chapters['ids'] ?? []);
+
 
         $idsToDelete = array_diff($existingIds, $incomingIds);
+
         if (!empty($idsToDelete)) {
             Chapter::query()->whereIn('id', $idsToDelete)->delete();
         }
 
-        foreach ($chapters as $chapter) {
-            $title = trim($chapter ?? '');
 
-            if ($title == '') continue;
-
-            if (empty($chapter['id'])) {
+        if (count($chapters['ids'] ?? []) == 0 || count($chapters['new']?? []) == 0) {
+            $chapters['new'][] = __('chapter 1');
+        }
+        foreach ($chapters['ids'] ?? [] as $id => $title) {
+            $title = trim($title);
+            if ($title != '') {
+                $course->chapters()->where('id', $id)->update(['title' => $title]);
+            }
+        }
+        foreach ($chapters['new'] ?? [] as $key => $title) {
+            $title = trim($title);
+            if ($title != '') {
                 $course->chapters()->create(['title' => $title]);
-            } else {
-                $course->chapters()->where('id', $chapter['id'])->update(['title' => $title]);
             }
         }
     }

@@ -26,9 +26,8 @@ class UpdateEpisodeRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Episode::rules(), Tag::rulesForModels()  ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels(), [
+        return array_merge(Episode::rulesForCourse(), Tag::rulesForModels()  ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels(), [
             'slug' => ['required','string','max:255',Rule::unique('academy_episodes' ,'slug')->ignore($this->episode->id)],
-
         ]);
     }
 }

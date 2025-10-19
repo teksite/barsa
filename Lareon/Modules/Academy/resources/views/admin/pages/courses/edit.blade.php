@@ -5,6 +5,7 @@
     @section('formRoute', route('admin.academy.courses.update', $course))
     @section('header.start')
         <x-lareon::link.btn-outline :href="route('admin.academy.courses.index')" :title="__('all :title',['title'=>__('courses')])" color="index"/>
+        <x-lareon::link.btn-outline :href="route('admin.academy.courses.episodes.index',$course)" :title="__('all :title',['title'=>__('episodes')])" color="index"/>
         <x-lareon::link.btn-outline :href="route('admin.academy.courses.create')" :title="__('new :title',['title'=>__('courses')])" color="create" can="admin.course.create"/>
     @endsection
     @section('header.end')
@@ -24,8 +25,7 @@
             <x-academy::sections.mentor :value="old('mentor',$course->mentor ??'برسا نوین رای')"/>
         </div>
         <x-lareon::box>
-
-            <x-lareon::dynamic.single :title="__('chapters')" name="chapters" :value="old('chapters' ,$course->chapters?->pluck('title')->toArray() ?? [])" :required="false" :accordion="true"  :open="true" />
+            <x-academy::sections.chapter :title="__('chapters')" :value="old('chapters' ,$course->chapters?->pluck('title' ,'id')->toArray() ?? [])" :required="false" :accordion="true"  :open="true" />
         </x-lareon::box>
 
         <x-seo::sections.instance-editor :instance="$course" :value="old('seo') ?? $course->getSeo()"/>
@@ -36,7 +36,7 @@
         <x-lareon::sections.image :value="old('featured_image' ,$course->featured_image)" :title="__('featured image')" name="featured_image" />
         <x-lareon::sections.video :value="old('video' ,$course->video)" :title="__('video')" name="video" />
         <x-academy::sections.complete :value="old('is_completed' ,$course->is_completed)"/>
-        <x-tag::sections.tag :value=" old('tags') ?? $course->tags->pluck('title')->toArray()"/>
+        <x-tag::sections.tag :value=" old('tags') ?? $course->tags->pluck('title')->toArray() ?? ['فضل 1']"/>
         <x-lareon::sections.publish-status name="publish_status" :value="[$course->publish_status , $course->published_at]"/>
     @endsection
 </x-lareon::admin-editor-layout>

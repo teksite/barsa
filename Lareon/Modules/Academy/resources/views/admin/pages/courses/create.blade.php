@@ -18,7 +18,7 @@
             <x-academy::sections.mentor :value="old('mentor' ,'برسا نوین رای')"/>
         </div>
         <x-lareon::box>
-            <x-lareon::dynamic.single :title="__('chapters')" name="chapters" :value="old('chapters' ,$vacancy->chapters ?? [])" :required="false" :accordion="true"  :open="true" />
+            <x-academy::sections.chapter  :value="old('chapters' ,$vacancy->chapters ?? ['فضل 1'])" :required="false" :accordion="true"  :open="true" />
         </x-lareon::box>
 
         <x-seo::sections.instance-editor :value="old('seo')"/>

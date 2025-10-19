@@ -24,7 +24,7 @@ class NewEpisodeRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Episode::rules(), Tag::rulesForModels()  ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels());
+        return array_merge(Episode::rulesForCourse(), Tag::rulesForModels()  ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels());
 
     }
 }

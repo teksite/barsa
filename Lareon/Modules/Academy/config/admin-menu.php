@@ -10,10 +10,10 @@ return [
                 'title' => 'list of courses',
                 'route' => 'admin.academy.courses.index',
             ],
-//            [
-//                'title' => 'list of episodes',
-//                'route' => 'admin.academy.episodes.index',
-//            ],
+            [
+                'title' => 'list of episodes',
+                'route' => 'admin.academy.episodes.index',
+            ],
             [
                 'title' => 'list of groups',
                 'route' => 'admin.academy.groups.index',

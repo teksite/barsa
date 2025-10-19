@@ -34,17 +34,16 @@ trait AddToSitemap
         $hasPublishedAt = array_key_exists('published_at', $this->getAttributes());
         $hasPublishStatus = array_key_exists('publish_status', $this->getAttributes());
         $active = now();
-
         if ($hasPublishStatus && $hasPublishedAt) {
-            if ($this->publish_status === PublishStatusEnum::PUBLISHED->value) {
+            if ($this->publish_status->value === PublishStatusEnum::PUBLISHED->value) {
                 $active = now();
-            } elseif ($this->publish_status === PublishStatusEnum::POSTPONE->value) {
+            } elseif ($this->publish_status->value === PublishStatusEnum::POSTPONE->value) {
                 $active = $this->published_at;
             } else {
                 $active = null;
             }
-        } elseif ($hasPublishStatus) {
-            if ($this->publish_status === PublishStatusEnum::PUBLISHED->value) {
+        } elseif ($hasPublishStatus && !$hasPublishedAt) {
+            if ($this->publish_status->value === PublishStatusEnum::PUBLISHED->value) {
                 $active = now();
             } else {
                 $active = null;
@@ -54,7 +53,6 @@ trait AddToSitemap
         } else {
             $active = now();
         }
-
         try {
             SeoSitemap::query()->updateOrCreate(
                 [
