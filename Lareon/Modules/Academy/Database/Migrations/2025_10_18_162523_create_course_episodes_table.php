@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('course_episodes', function (Blueprint $table) {
+        Schema::create('academy_episodes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('course_id')->nullable()->constrained()->nullOnDelete()->cascadeOnUpdate();
-            $table->foreignId('chapter_id')->nullable()->constrained('course_chapters')->nullOnDelete()->cascadeOnUpdate();
+            $table->foreignId('course_id')->nullable()->constrained('academy_courses')->nullOnDelete()->cascadeOnUpdate();
+            $table->foreignId('chapter_id')->nullable()->constrained('academy_course_chapters')->nullOnDelete()->cascadeOnUpdate();
             $table->integer('order')->default('1');
             $table->string('title');
             $table->string('slug')->unique();
@@ -24,9 +24,10 @@ return new class extends Migration
             $table->text('m3u8')->nullable();
             $table->text('mp4')->nullable();;
             $table->text('file')->nullable();
+            $table->json('clip')->nullable();
             $table->string('duration')->default(0);
-            $table->string('type');
-            $table->string('status')->default('published');
+            $table->tinyInteger('type')->default(1);
+            $table->tinyInteger('publish_status')->default(1);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
@@ -38,6 +39,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('course_episodes');
+        Schema::dropIfExists('academy_episodes');
     }
 };

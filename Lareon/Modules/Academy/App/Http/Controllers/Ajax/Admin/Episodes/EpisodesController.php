@@ -1,0 +1,11 @@
+<?php
+
+namespace Lareon\Modules\Academy\App\Http\Controllers\Ajax\Admin\Episodes;
+
+use Illuminate\Http\Request;
+use Lareon\Modules\Academy\App\Http\Controllers\Controller;
+
+class EpisodesController extends Controller
+{
+    //
+}

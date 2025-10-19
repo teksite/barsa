@@ -35,8 +35,8 @@ class SitemapLogic
     {
         return app(ServiceWrapper::class)(function () {
             $this->removeSitemaps();
-            $crawlMode = config('lareon.cms.sitemap.crawl');
-            $fileMode = config('lareon.cms.sitemap.file');
+            $crawlMode = config('lareon.cms.sitemap.crawl' ,'database');
+            $fileMode = config('lareon.cms.sitemap.file','index');
 
             return match ($crawlMode) {
                 'database' => $this->generateFromDatabase($fileMode),
@@ -146,6 +146,7 @@ class SitemapLogic
     private function getUniqueGroups(): array
     {
         return $this->getQuery()
+            ->whereNotNull('url')
             ->distinct('group')
             ->pluck('group')
             ->all();

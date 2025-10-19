@@ -20,7 +20,7 @@ use Teksite\Authorize\Traits\HasAuthorization;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, TwoFactorAuthenticatable, HasAuthorization, SeoAble /*,UserHasMeta*/
+    use HasFactory, Notifiable, TwoFactorAuthenticatable, HasAuthorization /*, SeoAble ,UserHasMeta*/
         ;
 
     protected static function newFactory(): UserFactory|Factory
@@ -48,11 +48,11 @@ class User extends Authenticatable
         return [
             'parent_id' => 'nullable|int',
             'name' => 'required|string|max:255',
-//            'nick_name'=>'nullable|string|max:255',
+//          'nick_name'=>'nullable|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'phone' => 'required|string|max:11',
-//            'telegram_id'=>'nullable|string|max:255',
-//            'featured_image'=>'nullable|string|max:255',
+//          'telegram_id'=>'nullable|string|max:255',
+//          'featured_image'=>'nullable|string|max:255',
             'password' => 'required|string|min:8',
         ];
     }
@@ -66,7 +66,7 @@ class User extends Authenticatable
         'password',
         'remember_token',
         'api_token',
-//        'telegram_id',
+//      'telegram_id',
         'parent_id',
         'id'
     ];
@@ -103,6 +103,7 @@ class User extends Authenticatable
     {
         return $this->parent_id ? $this->belongsTo(self::class, 'parent_id') : null;
     }
+
     /*
         public function path()
         {
@@ -116,6 +117,7 @@ class User extends Authenticatable
             return 'users';
         }
     */
+
     /*
         public function breadcrumb(): array
         {

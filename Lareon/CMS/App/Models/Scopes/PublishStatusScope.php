@@ -15,7 +15,6 @@ class PublishStatusScope implements Scope
      */
     public function apply(Builder $builder, Model $model): void
     {
-        // کاربران admin مسیر admin.* بدون محدودیت رکوردها را ببینند
         if ($this->canSeeAllRecords()) {
             return;
         }

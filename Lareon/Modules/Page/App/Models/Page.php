@@ -17,17 +17,20 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Page extends Model implements HasSeo
 {
-    use SoftDeletes, Taggable, SeoAble ,Commentable ;
+    use SoftDeletes, Taggable, SeoAble, Commentable;
 
-    protected $fillable = ['parent_id', 'title', 'slug', 'body', 'excerpt', 'featured_image' ,'banner', 'template', 'publish_status', 'published_at'];
+    protected $fillable = ['parent_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'banner', 'template', 'publish_status', 'published_at'];
 
-    protected $casts = [
-        'slug' => SlugCast::class,
-        'featured_image' => ImageCast::class,
-        'banner' => ImageCast::class,
-        'publish_status' => PublishStatusEnum::class,
-        'published_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'slug' => SlugCast::class,
+            'featured_image' => ImageCast::class,
+            'banner' => ImageCast::class,
+            'publish_status' => PublishStatusEnum::class,
+            'published_at' => 'datetime',
+        ];
+    }
 
     public static function rules(): array
     {

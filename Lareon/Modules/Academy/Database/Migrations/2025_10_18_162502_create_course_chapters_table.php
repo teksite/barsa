@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('course_chapters', function (Blueprint $table) {
+        Schema::create('academy_course_chapters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('course_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('course_id')->constrained('academy_courses')->cascadeOnDelete()->cascadeOnUpdate();
             $table->integer('order')->default(1);
             $table->string('title');
             $table->timestamps();
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('course_chapters');
+        Schema::dropIfExists('academy_course_chapters');
     }
 };

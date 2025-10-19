@@ -9,7 +9,7 @@
                         <td>{{$page->title}}</td>
                         <td>
                             <div class="action">
-                                <x-lareon::link.restore :href="route('admin.pages.trash.reinstate' , $page->id)" can="admin.page.edit"/>
+                                <x-lareon::link.restore :href="route('admin.pages.trash.reinstate' , $page->id)" can="admin.page.delete"/>
                                 <x-lareon::link.delete :href="route('admin.pages.trash.prune' , $page->id)" can="admin.page.trash"/>
                             </div>
                         </td>

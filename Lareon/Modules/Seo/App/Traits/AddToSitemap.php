@@ -20,10 +20,10 @@ trait AddToSitemap
 
     public function addToSitemap(array $data, string $group = 'general'): void
     {
-        $sitemap =SeoSitemap::query()->where('model_type',get_class($this))->where( 'model_id' ,$this->id)->first();
+        $sitemap = SeoSitemap::query()->where('model_type', get_class($this))->where('model_id', $this->id)->first();
 
         if (!method_exists($this, 'path') || !$this->path()) {
-            if ($sitemap){
+            if ($sitemap) {
                 $sitemap->update([
                     'active' => null,
                 ]);
@@ -56,7 +56,7 @@ trait AddToSitemap
         }
 
         try {
-         SeoSitemap::query()->updateOrCreate(
+            SeoSitemap::query()->updateOrCreate(
                 [
                     'model_type' => get_class($this),
                     'model_id' => $this->id
@@ -71,7 +71,7 @@ trait AddToSitemap
                     'active' => $active,
                 ]
             );
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             Log::error($exception->getMessage());
             return;
         }
@@ -84,15 +84,15 @@ trait AddToSitemap
 
     public function deactivateInSitemap(): void
     {
-        SeoSitemap::query()->updateOrCreate(
-            [
-                'model_type' => get_class($this),
-                'model_id' => $this->id
-            ], [
-
+        $sitemap = SeoSitemap::query()
+            ->where('model_type', get_class($this))
+            ->where('model_id', $this->id)
+            ->first();
+        if ($sitemap) {
+            $sitemap->update([
                 'active' => null,
-            ]
-        );
+            ]);
+        }
 
     }
 

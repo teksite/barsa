@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('course_episode_relatives', function (Blueprint $table) {
-            $table->foreignId('episode_id')->constrained('course_episodes')->cascadeOnUpdate()->cascadeOnDelete();
+        Schema::create('academy_episode_relatives', function (Blueprint $table) {
+            $table->foreignId('episode_id')->constrained('academy_episodes')->cascadeOnUpdate()->cascadeOnDelete();
             $table->morphs('model');
             $table->unique(['episode_id','model_type','model_id']);
         });
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('course_episode_relatives');
+        Schema::dropIfExists('academy_episode_relatives');
     }
 };

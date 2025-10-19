@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('course_groups', function (Blueprint $table) {
+        Schema::create('academy_groups', function (Blueprint $table) {
             $table->id();
             $table->string('title')->unique();
             $table->text('body')->nullable();
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('course_groups');
+        Schema::dropIfExists('academy_groups');
     }
 };

@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->foreignId('parent_id')->nullable()->constrained('users')->nullOnDelete()->cascadeOnUpdate();
 //            $table->char('slug', 30)->unique();
             $table->string('name');
-//            $table->string('nick_name')->nullable();
+            $table->string('nick_name')->nullable();
             $table->string('email')->unique();
             $table->string('phone', 15)->nullable()->unique();
 //            $table->unsignedBigInteger('telegram_id')->nullable();

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->morphs('model');
             $table->string('group', 50)->default('pages');
-            $table->string('url');
+            $table->string('url')->nullable();
             $table->decimal('priority', 3, 1)->default(0.5);
             $table->enum('changefreq', ['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'])->default('monthly');
             $table->timestamp('lastmod')->nullable();

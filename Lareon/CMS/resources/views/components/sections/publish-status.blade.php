@@ -1,4 +1,4 @@
-@props(['value'=>[], 'placeholder'=>null, 'required'=>false , 'type'=>'text' ,'open'=>false ,'accordion'=>true] )
+@props(['value'=>[], 'placeholder'=>null, 'required'=>false , 'type'=>'text' ,'open'=>false ,'accordion'=>true ,'published_at'=>true] )
 @php
     $random='publush__'.strtolower(\Illuminate\Support\Str::random(4)).rand(1000 ,9999);
     $requiredMark=$required ? ' <span class="text-red-600">*</spam> ' : '';
@@ -17,10 +17,13 @@
         @endforeach
     </x-lareon::input.select>
     <x-lareon::input.error :messages="$errors->get('published_status')" class="mt-2"/>
-    <br>
-    <x-lareon::input.label for="publishAtInput_{{$random}}" :title="__('publish status') . $requiredMark"/>
-    <x-lareon::input.time id="publishAtInput_{{$random}}" type="datetime-local" name="published_at"
-                          :value="old('published_at', $value[1] ?? '')" class="block w-full"/>
-    <x-lareon::input.error :messages="$errors->get('published_at')" class="mt-2"/>
+  @if($published_at)
+        <div>
+            <br>
+            <x-lareon::input.label for="publishAtInput_{{$random}}" :title="__('publish date') . $requiredMark"/>
+            <x-lareon::input.time id="publishAtInput_{{$random}}" type="datetime-local" name="published_at" :value="old('published_at', $value[1] ?? '')" class="block w-full"/>
+            <x-lareon::input.error :messages="$errors->get('published_at')" class="mt-2"/>
+        </div>
+  @endif
 
 </x-lareon::accordion.box>

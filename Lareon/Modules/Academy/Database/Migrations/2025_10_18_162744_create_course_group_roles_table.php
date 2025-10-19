@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('course_group_role', function (Blueprint $table) {
-            $table->foreignId('role_id')->constrained('roles')->cascadeOnUpdate()->cascadeOnDelete();
-            $table->foreignId('group_id')->constrained('course_groups')->cascadeOnUpdate()->cascadeOnDelete();
+        Schema::create('academy_group_role', function (Blueprint $table) {
+            $table->foreignId('role_id')->constrained('auth_roles')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignId('group_id')->constrained('academy_groups')->cascadeOnUpdate()->cascadeOnDelete();
             $table->unique(['role_id','group_id']);
         });
     }
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('course_group_role');
+        Schema::dropIfExists('academy_group_role');
     }
 };
