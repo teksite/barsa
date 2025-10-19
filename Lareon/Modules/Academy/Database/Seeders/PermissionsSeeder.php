@@ -36,6 +36,27 @@ class PermissionsSeeder extends Seeder
                 'description'=>'have access to delete course from database (in the admin panel)',
             ],
 
+            /* Authorization */
+            [
+                'title' => 'admin.course.access.read',
+                'description' => 'have access to read one or all courses (in the admin panel)',
+            ],
+            [
+                'title' => 'admin.course.access.create',
+                'description' => 'have access to create a new course (in the admin panel)',
+            ],
+            [
+                'title' => 'admin.course.access.edit',
+                'description' => 'have access to edit courses (in the admin panel)',
+            ],
+            [
+                'title' => 'admin.course.access.delete',
+                'description' => 'have access to delete courses (in the admin panel)',
+            ],
+            [
+                'title'=>'admin.course.access.trash',
+                'description'=>'have access to delete course from database (in the admin panel)',
+            ],
             /* Panel */
             [
                 'title' => 'panel.course.read',

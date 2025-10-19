@@ -11,7 +11,7 @@
                 @foreach($users as $key=>$user)
                     <tr>
                         <td class="p-3">{{$users->firstItem() + $key}}</td>
-                        <td><img src="{{$user->featured_image}}" alt="" width="75" height="75" fetchpriority="low" decoding="async" loading="lazy"></td>
+                        <td><img src="/storage/admin/avatar-default.jpg" alt="{{$user->name}}" width="45" height="45" fetchpriority="low" decoding="async" loading="lazy"></td>
                         <td>{{$user->name}}</td>
                         <td>{{$user->phone}}</td>
                         <td>{{$user->email}}</td>
@@ -19,9 +19,9 @@
                         <td>{{$user->parent()?->name ?? '-'}}</td>
                         <td>
                             <div class="action">
-                                @if($user->path())
-                                     <x-lareon::link.show :href="route('users.show' , $user)"/>
-                                @endif
+{{--                                @if($user->path())--}}
+{{--                                     <x-lareon::link.show :href="route('users.show' , $user)"/>--}}
+{{--                                @endif--}}
                                 <x-lareon::link.edit :href="route('admin.users.edit' , $user)" can="admin.user.edit"/>
                                 <x-lareon::link.delete :href="route('admin.users.destroy' , $user)" can="admin.user.delete"/>
                             </div>

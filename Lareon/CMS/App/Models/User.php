@@ -104,6 +104,8 @@ class User extends Authenticatable
         return $this->parent_id ? $this->belongsTo(self::class, 'parent_id') : null;
     }
 
+
+
     /*
         public function path()
         {
@@ -127,4 +129,6 @@ class User extends Authenticatable
             return $breadcrumb;
         }
         */
+
+
 }

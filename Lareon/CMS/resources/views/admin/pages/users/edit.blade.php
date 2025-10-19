@@ -4,14 +4,11 @@
 
     @section('formRoute', route('admin.users.update', $user))
     @section('header.start')
-        <x-lareon::link.btn-outline :href="route('admin.users.index')" :title="__('all :title',['title'=>__('users')])"
-                                    color="index"/>
-        <x-lareon::link.btn-outline :href="route('admin.users.create')" :title="__('new :title',['title'=>__('user')])"
-                                    color="create" can="admin.user.create"/>
-        @if(\Illuminate\Support\Facades\Route::has('users.show'))
-            <x-lareon::link.btn-outline :href="$user->path()" :title="__('profile')" color="yellow"
-                                        can="admin.user.read"/>
-        @endif
+        <x-lareon::link.btn-outline :href="route('admin.users.index')" :title="__('all :title',['title'=>__('users')])" color="index"/>
+        <x-lareon::link.btn-outline :href="route('admin.users.create')" :title="__('new :title',['title'=>__('user')])" color="create" can="admin.user.create"/>
+{{--        @if(\Illuminate\Support\Facades\Route::has('users.show'))--}}
+{{--            <x-lareon::link.btn-outline :href="$user->path()" :title="__('profile')" color="yellow" can="admin.user.read"/>--}}
+{{--        @endif--}}
     @endsection
     @section('header.end')
         @parent
@@ -51,16 +48,10 @@
                 <x-lareon::sections.password value="" :title="__('new :title' ,['title'=>__('password')])"
                                              name="password" :placeholder="__('leave it empty to not change')"/>
             </div>
-            <x-lareon::sections.image :value="old('featured_image') ?? $user->featured_image" type="avatar" size="400*400" :title="__('avatar')" name="featured_image"/>
+            <img src="/storage/admin/avatar-default.jpg" alt="{{$user->name}}" width="400" height="400" fetchpriority="low" decoding="async" loading="lazy">
         </x-lareon::box>
     @endsection
-    @section('form.before.end')
-        <x-lareon::sections.segment.user-general :data="$meta['general']"/>
-        <x-lareon::sections.segment.user-social :data="$meta['social']"/>
-        <x-lareon::sections.segment.user-images :data="$meta['images']"/>
-        <x-seo::sections.instance-editor :instance="$user" :value="old('seo') ?? $user->getSeo()"/>
 
-    @endsection
     @section('aside')
         <x-lareon::box class="text-xs">
             <div>
@@ -72,7 +63,6 @@
             <x-lareon::sections.roles :instance="$user"/>
             <x-lareon::sections.permissions :instance="$user"/>
         @endif
-        <x-skill::sections.skills :value="old('skills', $user->skills()->pluck('id')->toArray())"/>
 
     @endsection
 </x-lareon::admin-editor-layout>

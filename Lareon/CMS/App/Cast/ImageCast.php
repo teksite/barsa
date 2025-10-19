@@ -20,7 +20,7 @@ class ImageCast implements CastsAttributes
         }
         //TODO change for banner
         if ($key == 'avatar') {
-            return url('/storage/admin/image-placeholder.jpg');
+            return url('/storage/admin/avatar-default.jpg');
         } elseif ($key == 'banner') {
             return url('/storage/admin/banner-placeholder.jpg');
 

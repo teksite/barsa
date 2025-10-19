@@ -17,6 +17,10 @@ return [
             [
                 'title' => 'list of groups',
                 'route' => 'admin.academy.groups.index',
+            ],
+            [
+                'title' => 'authorization',
+                'route' => 'admin.academy.users.index',
             ]
         ],
     ],
