@@ -31,7 +31,7 @@
                 </tr>
                 <tr class="border border-zinc-300">
                     <th class="p-3">{{__('read by')}}</th>
-                    <td class="p-3">{{$inbox->user->name}}</td>
+                    <td class="p-3">{{$inbox->readBy->name}}</td>
                 </tr>
             </table>
         </x-lareon::box>

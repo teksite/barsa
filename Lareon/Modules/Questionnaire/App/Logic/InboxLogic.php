@@ -71,7 +71,7 @@ class InboxLogic
     {
         if (is_null($inbox->read_at) && is_null($inbox->user_id)) {
             $inbox->read_at = now();
-            $inbox->user_id = auth()->id();
+            $inbox->reader_id = auth()->id();
             $inbox->save();
         }
     }
