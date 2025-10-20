@@ -10,7 +10,7 @@ class CourserRoleRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return auth()->check() && auth()->user()->can('admin.course.access.edit');
     }
 
     /**
@@ -21,7 +21,10 @@ class CourserRoleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'related_courses'=>'nullable|array',
+            'related_courses.*'=>'nullable|exists:academy_courses,id',
+            'related_groups'=>'nullable|array',
+            'related_groups.*'=>'nullable|exists:academy_groups,id',
         ];
     }
 }

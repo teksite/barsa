@@ -1,23 +1,19 @@
 <x-lareon::admin-list-layout>
     @section('title', __(':title list',['title'=>__('roles')]))
-    @section('description', __('by roles, user can be categorized and have access to different parts of the app'))
+    @section('description', __('in this section, you can change access of roles to courses'))
     @section('header.start')
-        <x-lareon::link.btn-outline :href="route('admin.authorize.roles.create')" :title="__('create a new one')" color="create" can="admin.role.create"/>
     @endsection
     @section('list')
         <x-lareon::box>
-            <x-lareon::table :headers="['id'=>'#','title'=>__('title'),'hierarchy'=>__('hierarchy') , __('description') ,]">
+            <x-lareon::table :headers="['id'=>'#','title'=>__('title'),]">
                 @if(count($roles))
                 @foreach($roles as $key=>$role)
                     <tr>
                         <td class="p-3">{{$roles->firstItem() + $key}}</td>
                         <td>{{$role->title}}</td>
-                        <td>{{$role->hierarchy}}</td>
-                        <td>{{$role->description}}</td>
                         <td>
                             <div class="action">
-                                <x-lareon::link.edit :href="route('admin.authorize.roles.edit' , $role)" can="admin.role.edit"/>
-                                <x-lareon::link.delete :href="route('admin.authorize.roles.destroy' , $role)" can="admin.role.delete"/>
+                                <x-lareon::link.edit :href="route('admin.academy.roles.edit' , $role)" can="admin.course.access.edit"/>
                             </div>
                         </td>
                     </tr>

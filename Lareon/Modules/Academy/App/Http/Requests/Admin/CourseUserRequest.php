@@ -22,8 +22,8 @@ class CourseUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-           'relative_courses'=>'nullable|array',
-            'relative_courses.*'=>'nullable|exists:academy_courses,id',
+           'related_courses'=>'nullable|array',
+            'related_courses.*'=>'nullable|exists:academy_courses,id',
         ];
     }
 }

@@ -5,10 +5,9 @@ namespace Lareon\Modules\Academy\App\Http\Controllers\Web\Admin\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Lareon\CMS\App\Http\Requests\Admin\NewUserRequest;
-use Lareon\CMS\App\Http\Requests\Admin\UpdateUserRequest;
-use Lareon\CMS\App\Models\User;
 use Lareon\Modules\Academy\App\Http\Controllers\Controller;
+use Lareon\Modules\Academy\App\Http\Requests\Admin\CourserRoleRequest;
+use Lareon\Modules\Academy\App\Http\Requests\Admin\GroupRoleRequest;
 use Lareon\Modules\Academy\App\Logic\AuthorizeLogic;
 use Teksite\Authorize\Models\Role;
 use Teksite\Lareon\Facade\WebResponse;
@@ -35,8 +34,8 @@ class RolesController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $users=$this->logic->getUsers()->result;
-        return view('academy::admin.pages.roles.index', compact('users'));
+        $roles=$this->logic->getRoles()->result;
+        return view('academy::admin.pages.roles.index', compact('roles'));
     }
 
     /**
@@ -74,7 +73,7 @@ class RolesController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserRequest $request, Role $role)
+    public function update(CourserRoleRequest $request, Role $role)
     {
         $res = $this->logic->chaneRoleAccess($role , $request->validated());
         return WebResponse::byResult($res, route('admin.academy.roles.edit', $role))->go();
@@ -83,7 +82,7 @@ class RolesController extends Controller implements HasMiddleware
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(Role $role)
     {
         abort(404);
     }

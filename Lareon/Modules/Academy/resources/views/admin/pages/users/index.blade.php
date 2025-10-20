@@ -1,6 +1,10 @@
 <x-lareon::admin-list-layout>
     @section('title', __(':title list',['title'=>__('users')]))
-    @section('description', __('in this section you can manage all users of the app'))
+    @section('description', __('in this section, you can grant users access to courses and enable downloads'))
+    @section('header.start')
+        <x-lareon::link.btn-outline :href="route('admin.academy.users.index')" :title="__('users')"/>
+        <x-lareon::link.btn-outline :href="route('admin.academy.roles.index')" :title="__('roles')"/>
+    @endsection
     @section('list')
         <x-lareon::box>
             <x-lareon::table :headers="['id'=>'#',__('featured image') ,'name'=>__('name'),'phone'=>__('phone'),'email'=>__('email'),]">

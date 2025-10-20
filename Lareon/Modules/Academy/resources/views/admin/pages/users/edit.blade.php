@@ -1,6 +1,6 @@
 <x-lareon::admin-editor-layout type="update" :instance="$user">
     @section('title', __('edit the access of :title',['title'=>__('user'). " ($user->name)"]))
-    @section('description', __('in this window you can edit the :title' ,['title'=>__('user') . " ($user->name)"]))
+    @section('description', __('in this section, you can manage users access to courses'))
 
     @section('formRoute', route('admin.academy.users.update', $user))
     @section('header.start')
@@ -8,10 +8,9 @@
     @endsection
 
     @section('form')
-        <x-lareon::box class="grid xl:grid-cols-2 gap-6 mb-6">
             <x-lareon::sections.select-ajax :accordion="false"
-                name="relative_courses[]"
-                title="realative courses"
+                name="related_courses[]"
+                title="related courses"
                 :required="true"
                 :multiple="true"
                 :model="\Lareon\Modules\Academy\App\Models\Course::class"
@@ -19,15 +18,22 @@
                 dataLabel="title"
                 dataSearch="title"
                 :url="route('admin.ajax.academy.courses.get')"
-                :selected="old('relative_courses',$user->courses->pluck('id')->toArray() ?? [])"
+                :selected="old('related_courses',$user->courses->pluck('id')->toArray() ?? [])"
             />
+        <x-lareon::box>
+            <x-lareon::sections.checkbox
+                :title="__(':name have permission to download videos' ,['name'=>$user->name])"
+                name="canDownload" value="1"
+                :checked="$user->hasPermission('client-episode-download')"/>
         </x-lareon::box>
     @endsection
     @section('aside')
         <x-lareon::box class="text-xs">
             <div>
-                <span>{{__('roles')}}:</span> <span
-                    class="font-bold">{{$user->roles->pluck('title')->implode(', ')}}</span>
+                <span>{{__('roles')}}:</span>
+                <span class="font-bold">
+                    {{$user->roles->pluck('title')->implode(', ')}}
+                </span>
             </div>
         </x-lareon::box>
     @endsection
