@@ -10,9 +10,12 @@ class FormRule extends Model
 
     protected $fillable = ['form_id', 'rules'];
 
-    protected $casts = [
-        'rules' => 'json',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'rules' => 'json',
+        ];
+    }
 
     public static function rulesForModels(): array
     {
@@ -24,6 +27,6 @@ class FormRule extends Model
 
     public function form()
     {
-        return $this->belongsTo(Form::class ,'form_id');
+        return $this->belongsTo(Form::class, 'form_id');
     }
 }

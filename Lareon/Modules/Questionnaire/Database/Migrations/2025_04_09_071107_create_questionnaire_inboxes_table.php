@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('questionnaire_inboxes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('form_id')->nullable()->constrained('questionnaire_forms')->nullOnDelete()->cascadeOnUpdate();
-            $table->json('data');
             $table->string('url')->nullable();
+            $table->json('data');
             $table->json('note')->nullable();
+            $table->string('title')->nullable();
             $table->ipAddress();
+            $table->foreignId('reader_id')->nullable()->constrained('users')->nullOnDelete()->cascadeOnUpdate();
             $table->timestamp('read_at')->nullable();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete()->cascadeOnUpdate();
             $table->timestamps();
             $table->softDeletes();
         });

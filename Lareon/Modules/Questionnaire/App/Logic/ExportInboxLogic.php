@@ -17,17 +17,16 @@ class ExportInboxLogic
         return app(ServiceWrapper::class)(function () use ($input) {
             $filename = sprintf('receives-%s.xlsx', Carbon::now()->format('Y_m_d_H_i_s'));
             $query = $this->buildQuery($input);
-
-            return Excel::download(new FormInboxesExport($query), $filename);
+            return Excel::download(new FormInboxesExport($query), $filename ,\Maatwebsite\Excel\Excel::XLSX);
         }, hasTransaction: false);
     }
 
     private function buildQuery(array $input): Builder
     {
         return Inbox::query()
-            ->when($input['form'] ?? null, fn($query, $form) => $query->where('form_id', $form))
-            ->when($input['date']['start'] ?? null, fn($query, $start) => $query->whereDate('created_at', '>=', $start))
-            ->when($input['date']['end'] ?? null, fn($query, $end) => $query->whereDate('created_at', '<=', $end));
+            ->when( isset($input['form']), fn($query) => $query->where('form_id', $input['form']))
+            ->when(isset($input['date']['start']), fn($query, $start) => $query->whereDate('created_at', '>=', $input['date']['start']))
+            ->when(isset($input['date']['end']) , fn($query, $end) => $query->whereDate('created_at', '<=', $input['date']['end']));
     }
 }
 

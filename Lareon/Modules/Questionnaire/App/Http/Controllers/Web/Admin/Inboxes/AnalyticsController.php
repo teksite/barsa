@@ -25,7 +25,7 @@ class AnalyticsController extends Controller implements HasMiddleware
 
     public function show(Request $request)
     {
-        $res=$this->logic->generate($request->get('fromDate'), $request->get('toDate'), $request->get('range'))->result;
+        $res=$this->logic->generate($request->get('fromDate'), $request->get('toDate'), $request->get('range' ,'day'))->result;
         return view('questionnaire::admin.pages.analytics.show' ,['chartData'=>$res['chart']]);
     }
 

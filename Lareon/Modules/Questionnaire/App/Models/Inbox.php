@@ -12,13 +12,16 @@ class Inbox extends Model
 
     protected $table = 'questionnaire_inboxes';
 
-    protected $fillable = ['form_id', 'data', 'url', 'note', 'user_id', 'ip_address', 'read_at'];
+    protected $fillable = ['form_id' ,'title', 'data', 'url', 'note', 'reader_id', 'ip_address', 'read_at'];
 
-    protected $casts = [
-        'data' => 'json',
-        'read_at' => 'datetime',
-        'note' => 'json',
-    ];
+    protected function casts(): array
+    {
+        return [
+                'data' => 'json',
+                'read_at' => 'datetime',
+                'note' => 'json',
+        ];
+    }
 
     public static function rules(): array
     {
@@ -44,9 +47,9 @@ class Inbox extends Model
     }
 
 
-    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function readBy(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'reader_id');
     }
 
     public function form(): \Illuminate\Database\Eloquent\Relations\BelongsTo

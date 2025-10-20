@@ -27,6 +27,4 @@
             {{__('no item has been found')}}.
         </p>
     @endif
-
-
 </x-lareon::panel-layout>

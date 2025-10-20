@@ -1,7 +1,9 @@
 <x-lareon::admin-list-layout>
     @section('title', __(':title list',['title'=>__('roles')]))
-    @section('description', __('in this section, you can change access of roles to courses'))
+    @section('description', __('in this section, you can manage roles access to courses'))
     @section('header.start')
+        <x-lareon::link.btn-outline :href="route('admin.academy.users.index')" :title="__('users')"/>
+        <x-lareon::link.btn-outline :href="route('admin.academy.roles.index')" :title="__('roles')"/>
     @endsection
     @section('list')
         <x-lareon::box>

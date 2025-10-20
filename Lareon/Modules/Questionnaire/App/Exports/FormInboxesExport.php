@@ -10,7 +10,7 @@ use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class FormInboxesExport implements ShouldAutoSize, fromQuery, WithMapping, WithHeadings
+class FormInboxesExport implements  FromQuery, WithMapping/*, WithHeadings , ShouldAutoSize,*/
 {
     use Exportable;
 
@@ -18,23 +18,36 @@ class FormInboxesExport implements ShouldAutoSize, fromQuery, WithMapping, WithH
     {
     }
 
-
+    public function query()
+    {
+        return $this->query;
+    }
     public function map($row): array
     {
         $dataForm = $row->data;
-        return collect($dataForm)->map(function ($item) {
-            return is_array($item) ? implode(",", $item) : $item;
-        })->merge(['form title' => $row->form->title, 'url' => $row->url, 'created at' => $row->created_at, 'ip' => $row->ip_address])
+        $data = collect($dataForm)->map(function ($item) {
+            return is_array($item) ? implode(", ", $item) : $item;
+        })->merge([
+           $row->title ?? $row->form->title,
+           $row->url ?? config('app.url'),
+           $row->created_at instanceof \Carbon\Carbon ? $row->created_at->format('Y-m-d H:i:s') : $row->created_at,
+           $row->ip_address
+        ])
             ->toArray();
+        return $data;
     }
 
     public function headings(): array
     {
-        return $this->query->count() ? $this->query->first()->data->keys()->toArray() : [];
+
+        $baseHeadings = $this->query->count() ? array_keys($this->query->first()->data) : [];
+
+        return array_merge($baseHeadings, [
+            'form title',
+            'address',
+            'created at',
+            'ip',
+        ]);
     }
 
-    public function query(): Builder
-    {
-        return $this->query;
-    }
 }
