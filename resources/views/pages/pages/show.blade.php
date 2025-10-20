@@ -1,3 +1,5 @@
 <x-client-layout :seo="$seo">
-    {!! $page->body !!}
+    <main>
+        {!! $page->body !!}
+    </main>
 </x-client-layout>

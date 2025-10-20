@@ -20,6 +20,15 @@
     "advantage title": "عنوان برتری",
     "software of :title": "نرم افزار‌های :title",
 
-    "systemsaz": "سیستم ساز"
+    "systemsaz": "سیستم ساز",
+    "motto": "شعار",
+    "advantages": "برتری‌ها",
+    "features": "برتری‌ها",
+    "properties":"ویزگی‌ها",
+    "benefits": "مزایا‌ها",
+
+    "the solution section includes software tools designed to manage and optimize various organizational processes": "بخش راهکارها شامل نرم‌افزارهای ارائه‌شده برای مدیریت و بهینه‌سازی فرایندهای مختلف سازمانی است",
+    "each software is designed to address a specific need and can be applied across various scenario": "هر نرم‌افزار با هدف رفع یک نیاز مشخص طراحی شده و قابلیت به‌کارگیری در سناریوهای مختلف را دارد",
+    "each group organizes related software into a defined category, helping the user identify the appropriate solution more efficiently": "هر گروه مجموعه‌ای از نرم‌افزارهای مرتبط را در یک دسته مشخص قرار می‌دهد تا کاربر بتواند راهکار مناسب را سریع‌تر شناسایی کند"
 
 }

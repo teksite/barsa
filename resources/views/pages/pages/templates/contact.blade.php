@@ -1,108 +1,143 @@
 <x-client-layout :seo="$seo">
-    <x-slot name="editAddressPage">{{ route('admin.pages.edit', $page) }}</x-slot>
-
-    <main id="page-content" class="contact-page" role="main" aria-labelledby="contact-heading">
-        <section id="contact-heading" class="my-12 items-center inner-container grid lg:grid-cols-2 gap-12">
-            <div class="bg-no-repeat bg-cover h-full bg-theme-1 p-6">
-                <h1>{{ __('stay in touch') }}</h1>
-                <p>
-                    {{ __('feel free to reach out to :site and its different departments using the contact methods listed on this page', ['site'=>config('app.name')]) }}
-                    {{ __('we welcome your feedback, suggestions, and comments.', ['site'=>config('app.name')]) }}
-                </p>
-
-                <!-- Contact Methods -->
-                <h2 class="mt-6">{{ __('contact methods') }}</h2>
-                <nav aria-label="{{ __('contact methods') }}">
-                    <ul class="space-y-12 mt-6" role="list">
-                        <!-- Address -->
-                        <li role="listitem">
-                            <div class="flex gap-3 text-white p-1 items-center">
-                                <span>
-                                    <i class="tkicon fill-main_color stroke-zinc-900" stroke-width="2" data-icon="marker-location" aria-hidden="true"></i>
-                                </span>
-                                <div class="flex flex-col gap-1">
-                                    <span class="text-xl font-bold">{{ __('address') }}</span>
-                                    <address>
-                                        <a href="{{ getStaticData('app.Data.theme.general.map', '#') }}" target="_blank"
-                                           rel="noopener" title="{{ __('Address of :site', ['site'=>config('app.name')]) }}"
-                                           class="text-base regular leading-8">
-                                            {{ getStaticData('app.Data.theme.general.address', '') }}
-                                        </a>
-                                    </address>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Phone -->
-                        <li role="listitem">
-                            <div class="flex gap-3 text-white p-1 items-center">
-                                <span>
-                                    <i class="tkicon fill-main_color stroke-zinc-900" data-icon="phone" aria-hidden="true"></i>
-                                </span>
-                                <div class="flex flex-col gap-1">
-                                    <span class="text-xl font-bold">{{ __('phone') }}</span>
-                                    <a href="tel:{{ getStaticData('app.Data.theme.general.phone', '(+98)9126037279') }}"
-                                       title="{{ __('phone') }} {{ getStaticData('app.Data.theme.general.phone', '(+98)9126037279') }}"
-                                       class="text-base regular" dir="ltr">
-                                        {{ getStaticData('app.Data.theme.general.phone', '(+98)9126037279') }}
-                                    </a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Email -->
-                        <li role="listitem">
-                            <div class="flex gap-3 text-white p-1 items-center">
-                                <span>
-                                    <i class="tkicon fill-main_color stroke-zinc-900" data-icon="mail" aria-hidden="true"></i>
-                                </span>
-                                <div class="flex flex-col gap-1">
-                                    <span class="text-xl font-bold">{{ __('email') }}</span>
-                                    <div class="flex items-center gap-3">
-                                        <a href="mailto:{{ getStaticData('app.Data.theme.general.email', 'info@teksite.net') }}"
-                                           target="_blank"
-                                           title="{{ __('email :site', ['site'=>config('app.name')]) }}"
-                                           class="text-base regular"
-                                           aria-label="{{ __('Email :site', ['site'=>config('app.name')]) }}">
-                                            {{ getStaticData('app.Data.theme.general.email', 'info@teksite.net') }}
-                                        </a>
+    <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
+    <main id="page-content" class="contact-page">
+        <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
+        <section class="mt-12 mb-24 inner-container">
+           @if($page->body)
+              <div class="mb-12">
+                  {!! $page->body !!}
+              </div>
+           @endif
+                <div class="w-full grid lg:grid-cols-2 gap-6 mt-12">
+                    <div class="bg-zinc-900  p-6 rounded-2xl border border-transparent">
+                        <div class="bg-no-repeat bg-cover h-full bg-theme-1">
+                            <h2 class="text-white">
+                                راه‌های ارتباطی ما و شما
+                            </h2>
+                            <ul class="space-y-6">
+                                <li>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-blue-600 stroke-zinc-900 p-1" data-icon="marker-location"  size="34"></i>
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-xl font-bold">آدرس</span>
+                                            <address>
+                                            <a href="https://goo.gl/maps/NBZUyzbHLsb9h5Zd9" target="_blank"
+                                               rel="noopener" title="آدرس برسا"
+                                               class="hover:text-secondary-700 text-base leading-8">
+                                                تهران – خیابان شیراز جنوبی – کوچه آقاعلیخانی شرقی
+                                                <br>
+                                                پلاک 5 واحد 2 – کد‌پستي: 1436955142
+                                            </a>
+                                            </address>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </nav>
-
-                <!-- Social Links -->
-                <div class="mt-12">
-                    <h3>{{ __('follow us') }}</h3>
-                    <p>{{ __('follow us on social network') }}</p>
-                    <nav aria-label="{{ __('social media links') }}">
-                        <ul class="flex gap-6 text-white p-1 items-center" role="list">
-                            @foreach(getStaticData('app.Data.theme.social', []) as $item)
-                                <li role="listitem">
-                                    <a href="{{ $item['url'] }}" rel="external"
-                                       class="rounded border border-gray-400 hover:bg-main_alt_color p-2 flex items-center hover:bg-main_color"
-                                       title="{{ __($item['title']) }} {{ config('app.name') }}"
-                                       aria-label="{{ __('Follow us on :title', ['title'=>$item['title']]) }}">
-                                        <i class="tkicon stroke-gray-50 fill-none" data-icon="{{ $item['icon'] }}" stroke-width="2" size="20" aria-hidden="true"></i>
-                                    </a>
                                 </li>
-                            @endforeach
-                        </ul>
-                    </nav>
+                                <li>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-blue-600 stroke-zinc-900 p-1" size="34" data-icon="phone"></i>
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-xl font-bold">تلفن تماس</span>
+                                            <div class="flex flex-col gap-1">
+                                                <a href="tel:00982143000090" title="تلفن 43000090"
+                                                   class="hover:text-secondary-700 text-base" dir="ltr">
+                                                    (021) 43000090
+                                                </a>
+                                                <a href="tel:00982191304846" title="تلفن 00982191304846"
+                                                   class="hover:text-secondary-700 text-base" dir="ltr">
+                                                    (021) 91304846
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-blue-600 stroke-zinc-900 p-1" size="34" data-icon="mail"></i>
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-xl font-bold">ایمیل</span>
+                                            <div class="flex items-center gap-3">
+                                                <span>مدیریت</span>
+                                                <a href="mailto:info@barsasoft.com" target="_blank"
+                                                   title="ایمیل برسا" class="hover:text-secondary-700 text-base">
+                                                    info@barsasoft.com
+                                                </a>
+
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <span>فروش</span>
+                                                <a href="mailto:sales@barsasoft.com" target="_blank"
+                                                   title="ایمیل برسا" class="hover:text-secondary-700 text-base">
+                                                    sales@barsasoft.com
+                                                </a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="flex gap-3 text-gray-200 p-1">
+                                        <i class="tkicon fill-none stroke-blue-600 p-1" size="34" data-icon="world"></i>
+                                        <div
+                                            class="flex flex-col md:flex-row md:items-center lg:items-start xl:items-center lg:flex-col xl:flex-row justify-between w-full gap-3">
+                                            <span class="text-xl font-bold">شبکه‌های اجتماعی</span>
+                                            <nav>
+                                                <ul class="flex gap-6 text-gray-200 p-1 items-center">
+                                                    <li>
+                                                        <a href="https://instagram.com/barsanesh"
+                                                           title="اینستاگرام برسا نوین رای">
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="instagram"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://t.me/barsanesh"
+                                                           title="تلگرام برسا نوین رای">
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="telegram"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://my.linkedin.com/company/barsanesh"
+                                                           title="لینکدین برسا نوین رای">
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="linkedin"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://chat.whatsapp.com/DLsAej8Sm0PH0p8fTQvYbq"
+                                                           title="واتساپ برسا نوین رای">
+                                                            <i class="tkicon fill-none stroke-blue-600"
+                                                               size="24" data-icon="whatsapp"></i>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </nav>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <iframe width="400" height="200" allowfullscreen="" decode="async" fetchPriority="low" loading="lazy" title="{{__('google map')}}" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3238.0478778032384!2d51.40218834722139!3d35.74962795869563!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e06edbc3f6cf1%3A0xaf62ea30e3aab092!2sBarsa%20Novin%20Ray%20Company!5e0!3m2!1sen!2sus!4v1693654180516!5m2!1sen!2sus" class="w-full aspect-2/1 rounded-xl" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <x-box id="contact-form" class="h-full">
+                            <h2>
+                                فرم تماس با ما
+                            </h2>
+                            <p>
+                                با استفاده از راه‌های ارتباطی گفته شده در این صفحه می‌توانید با واحد‌های مختلف شرکت
+                                برسا نوین رای در تماس باشید و نقطه نظرات و پیشنهادات خود را با ما در میان بگذارید.
+                            </p>
+                            <x-form::layout id="1" />
+                        </x-box>
+                        <i class="tkicon fill-gray-200 absolute hidden md:block -z-10 -start-8 -bottom-8"
+                          data-icon="circle-texture" size="67"></i>
+                        <i class="tkicon fill-gray-200 absolute hidden md:block -z-10 -end-8 -top-6"
+                         data-icon="circle-texture" size="67"></i>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Right column: Contact Form -->
-            <div class="relative">
-                <x-box.border-glow class="h-full bg-gradient-radial from-zinc-900 to-zinc-950 border border-zinc-600 shadow-inner shadow-zinc-600 p-6">
-                    <h2 class="text-center">{{ __('contact form') }}</h2>
-                    <hr class="my-6 border-zinc-600">
-                    <x-questionnaire::form-layout form="1"/>
-                </x-box.border-glow>
-            </div>
-
         </section>
     </main>
 </x-client-layout>

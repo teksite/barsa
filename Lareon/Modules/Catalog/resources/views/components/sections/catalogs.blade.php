@@ -5,6 +5,8 @@
     }
     $catalogs=\Illuminate\Support\Facades\Cache::get('allCatalogs');
     $value = is_array($value) ? $value : [$value];
+    $random=random_int(10,900);
+    $stringifiedName=arrayToDot($name)
 @endphp
 
 
@@ -14,8 +16,7 @@
             {{__('none')}}
         </option>
         @foreach($catalogs as $cat)
-            <option value="{{$cat->id}}"
-                    class="text-sm {{$cat->parent_id =='0' ? 'font-bold' :''}}" {{in_array($cat->id , $value) ? 'selected' :''}}>
+            <option value="{{$cat->id}}" {{in_array($cat->id , $value) ? 'selected' :''}}>
                 {{$cat->title}}
             </option>
         @endforeach

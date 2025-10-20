@@ -11,12 +11,11 @@
 
         <x-lareon::sections.textarea :title="__('excerpt')" name="excerpt" :placeholder="__('write a :title' ,['title'=>__('excerpt')])" :required="false" :open="false">{{old('excerpt')}}</x-lareon::sections.textarea>
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body')}}</x-lareon::sections.editor>
-
         <x-seo::sections.instance-editor :value="old('seo')"/>
     @endsection
     @section('aside')
-        <x-lareon::sections.image value="{{old('featured_image')}}" :title="__('featured image')" name="featured_image" />
-        <x-lareon::sections.image value="{{old('banner')}}" :title="__('banner')" name="banner" />
+        <x-lareon::sections.image :value="old('featured_image')" :title="__('featured image')" name="featured_image" />
+        <x-lareon::sections.image :value="old('banner')" :title="__('banner')" name="banner" />
         <x-lareon::sections.template :value="old('template')" :accordion="true" path="pages/pages/templates"/>
         <x-tag::sections.tag :value="old('tags')"/>
         <x-lareon::sections.publish-status name="publish_status" />

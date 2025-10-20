@@ -23,7 +23,7 @@ class SolutionLogic
     {
         return app(ServiceWrapper::class)(function () use ($inputs) {
             $solution = Solution::query()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
-            $solution->customers()->sync($inputs['customers']);
+            $solution->customers()->sync($inputs['customers'] ?? []);
             $solution->assignTags($inputs['tags'] ?? null);
             $solution->saveSeo($inputs['seo'] ?? []);
 
@@ -33,10 +33,9 @@ class SolutionLogic
 
     public function change(array $inputs, Solution $solution)
     {
-
         return app(ServiceWrapper::class)(function () use ($inputs, $solution) {
             $solution->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
-            $solution->customers()->sync($inputs['customers']);
+            $solution->customers()->sync($inputs['customers'] ?? []);
             $solution->assignTags($inputs['tags'] ?? null);
             $solution->saveSeo($inputs['seo'] ?? []);
 

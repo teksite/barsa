@@ -7,7 +7,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Lareon\Modules\System\App\Http\Controllers\Controller;
 use Lareon\Modules\System\App\Http\Requests\Admin\NewSolutionRequest;
-use Lareon\Modules\System\App\Http\Requests\Admin\UpdateSoftwareRequest;
+use Lareon\Modules\System\App\Http\Requests\Admin\UpdateSolutionRequest;
 use Lareon\Modules\System\App\Logic\SolutionLogic;
 use Lareon\Modules\System\App\Models\Solution;
 use Teksite\Lareon\Facade\WebResponse;
@@ -69,14 +69,28 @@ class SolutionsController extends Controller implements HasMiddleware
      */
     public function edit(Solution $solution)
     {
+
+        $properties = $solution->properties;
+
+        if (isset($properties['items']) && is_array($properties['items'])) {
+            // فقط زمانی اصلاح کن که شکل قدیمی باشه (آرایه از آرایه)
+            if (isset($properties['items'][0]) && is_array($properties['items'][0])) {
+                $properties['items'] = array_column($properties['items'], 'title');
+                $solution->properties = $properties;
+                $solution->save();
+            }
+        }
+
+
         return view('system::admin.pages.solutions.edit', compact('solution'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateSoftwareRequest $request,Solution $solution)
+    public function update(UpdateSolutionRequest $request,Solution $solution)
     {
+
         $res = $this->logic->change($request->validated(), $solution);
         return WebResponse::byResult($res, route('admin.system.solutions.edit', $solution))->go();
     }

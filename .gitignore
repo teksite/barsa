@@ -18,9 +18,9 @@
 /public/storage
 /public_html/build
 /public_html/hot
-/public_html/storage
-/public_html/uploads
-/public_html/wp-admin
+/public_html/storage/
+/public_html/uploads/
+/public_html/wp-admin/
 /storage/*.key
 /storage/pail
 /vendor

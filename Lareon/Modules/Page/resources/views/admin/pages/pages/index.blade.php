@@ -14,8 +14,8 @@
                             <td class="p-3">{{$pages->firstItem() + $key}}</td>
                             <td class="p-3"><img src="{{$page->featured_image}}" alt="{{$page->title}}" width="90" height="60" loading="lazy" decoding="async" fetchpriority="low"></td>
                             <td>{{$page->title}}{!! $page->label ? '<span class="text-xs text-teal-600">('.$page->label.')</span>' : ''!!}</td>
-                            <td>{{$page->publish_status}}</td>
-                            <td>{{$page->published_at ?? $page->created_at}}</td>
+                            <td>{{__($page->publish_status->getName())}}</td>
+                            <td>{{dateAdapter($page->published_at ?? $page->created_at)}}</td>
                             <td>
                                 <div class="action">
                                     <x-lareon::link.show :href="$page->path()"/>

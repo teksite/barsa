@@ -22,7 +22,7 @@
     @endif
 
     <div dir="ltr" class="max-h-[350px] h-[350px] border border-zinc-600 rounded-lg p-3 overflow-auto gallery_box flex flex-wrap gap-2" id="{{ $idInput }}-box">
-        @foreach($value as $index => $item)
+        @foreach($value ?? [] as $index => $item)
             <div class="relative gallery_item w-[100px] h-[75px]">
                 <img src="{{ $item }}" alt="item-{{ $index }}" class="w-full h-full object-cover rounded" decoding="async" loading="lazy" fetchpriority="low">
                 <input type="hidden" name="{{ $name }}" value="{{ $item }}">

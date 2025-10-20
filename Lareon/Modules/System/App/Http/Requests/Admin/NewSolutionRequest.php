@@ -2,6 +2,11 @@
 namespace Lareon\Modules\System\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Lareon\Modules\Page\App\Models\Page;
+use Lareon\Modules\Seo\App\Models\SeoModel;
+use Lareon\Modules\Seo\App\Models\SeoSitemap;
+use Lareon\Modules\System\App\Models\Solution;
+use Lareon\Modules\Tag\App\Models\Tag;
 
 class NewSolutionRequest extends FormRequest
 {
@@ -10,7 +15,7 @@ class NewSolutionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return auth()->check() && auth()->user()->can('admin.page.create');
     }
 
     /**
@@ -20,8 +25,7 @@ class NewSolutionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return array_merge(Solution::rules(), Tag::rulesForModels()  ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels());
+
     }
 }

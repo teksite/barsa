@@ -3,14 +3,14 @@
     $random='select_dynamic__'.strtolower(\Illuminate\Support\Str::random(4)).rand(1000 ,9999);
     $stringifiedName=arrayToDot($name);
     $requiredMark=$required ? ' <span class="text-red-600">*</spam> ' : '';
-    $data=old($stringifiedName) ??  $selected ?? [];
+    $data=is_array($selected) ? $selected : [$selected] ?? [];
     $items=(new $model)->query()->whereIn('id',$data)->select([$dataValue ,$dataSearch])->get();
 
 @endphp
 
 <div>
     <x-lareon::accordion.box :title="__($title)" :open="$open" :accordion="$accordion">
-    <x-lareon::input.select
+    <x-lareon::input.select class="p-0 border-none"
         data-value-field="{{$dataValue}}" data-label-field="{{$dataLabel}}" data-search-field="{{$dataSearch}}" data-url="{{$url}}"
         :name="$name" id="{{$random}}" :required="$required" {{$attributes->merge(['class'=>'ajax_select'])}} :multiple="$multiple">
         @foreach($items as $item)

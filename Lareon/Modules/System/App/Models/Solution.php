@@ -24,31 +24,62 @@ class Solution extends Model
 
     protected $table = 'system_solutions';
 
-    protected $fillable = ['title','slug','excerpt','introduction','body','motto','video','featured_image','gallery','icon','catalog_id','category_id','annotation_id','features','benefits','properties','faq','template','publish_status','published_at',];
+    protected $fillable = ['title', 'slug', 'excerpt', 'introduction', 'body', 'motto', 'video', 'featured_image', 'gallery', 'icon', 'catalog_id', 'category_id', 'annotation_id', 'features', 'benefits', 'properties', 'faq', 'template', 'publish_status', 'published_at',];
 
     protected function casts(): array
     {
         return [
-            'slug'=>SlugCast::class,
-            'featured_image'=>ImageCast::class,
-            'gallery'=>'json',
-            'faq'=>'json',
-            'features' =>'json',
-            'benefits' =>'json',
+            'slug' => SlugCast::class,
+            'featured_image' => ImageCast::class,
+            'gallery' => 'json',
+            'faq' => 'json',
+            'features' => 'json',
+            'benefits' => 'json',
             'properties' => 'json',
-            'icon'=>ImageCast::class,
+            'icon' => ImageCast::class,
             'publish_status' => PublishStatusEnum::class,
             'published_at' => 'datetime',
         ];
     }
 
+    public static function rules(): array
+    {
+        return [
+            'title'=>'required|string',
+            'slug'=>'required|string|unique:system_solutions,slug',
+            'excerpt'=>'nullable|string',
+            'introduction'=>'nullable|string',
+            'body'=>'nullable|string',
+            'motto'=>'nullable|string',
+            'video'=>'nullable|string',
+            'featured_image'=>'nullable|string',
+            'icon'=>'nullable|string',
+            'gallery'=>'nullable|array',
+            'gallery.*'=>'nullable|string',
+            'category_id'=>'nullable|sometimes|exists:blog_categories,id',
+            'annotation_id'=>'nullable|sometimes|exists:blog_annotations,id',
+            'catalog_id'=>'nullable|sometimes|exists:catalogs,id',
+            'customers'=>'nullable|array',
+            'customers.*'=>'sometimes|exists:customers,id',
 
+            'features'=>'nullable|array',
+            'benefits'=>'nullable|array',
+            'properties'=>'nullable|array',
+            'faq' => 'nullable|array',
+
+            'template'=>'nullable|string',
+
+            'publish_status' => ['required', 'string', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
+            'published_at' => 'nullable|date',
+        ];
+    }
 
     protected static function boot(): void
     {
         parent::boot();
         static::addGlobalScope(new PublishStatusScope);
     }
+
     public function breadcrumb(): array
     {
         $breadcrumb = [];
@@ -60,11 +91,12 @@ class Solution extends Model
 
     public function path()
     {
-        return route('solutions.show',$this);
+        return route('solutions.show', $this);
     }
 
 
-    public function groups(){
+    public function groups()
+    {
         return $this->hasMany(SoftwareGroup::class);
     }
 
@@ -79,20 +111,21 @@ class Solution extends Model
     {
         return $this->belongsTo(Catalog::class);
     }
+
     public function postCategory()
     {
-        return $this->belongsTo(Category::class ,'category_id')->select('id','title','slug');
+        return $this->belongsTo(Category::class, 'category_id')->select('id', 'title', 'slug');
     }
 
     public function annotation()
     {
-        return $this->belongsTo(Annotation::class)->select(['id','title']);
+        return $this->belongsTo(Annotation::class)->select(['id', 'title']);
     }
 
 
     public function customers()
     {
-        return $this->morphToMany(Customer::class, 'model', 'customer_models', 'model_id', 'customer_id')->select('id','title','slug');
+        return $this->morphToMany(Customer::class, 'model', 'customer_models', 'model_id', 'customer_id')->select('id', 'title', 'slug');
     }
 
     public function sitemapGroup(): string
