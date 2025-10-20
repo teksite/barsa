@@ -21,9 +21,9 @@ class EpisodeLogic
         });
     }
 
-    public function getByCourse(Course $course ,mixed $fetchData = [])
+    public function getByCourse(Course $course, mixed $fetchData = [])
     {
-        return app(ServiceWrapper::class)(function () use ($fetchData ,$course) {
+        return app(ServiceWrapper::class)(function () use ($fetchData, $course) {
             return app(FetchDataService::class)($course->episodes(), ['title'], ...$fetchData);
         });
     }
@@ -40,11 +40,13 @@ class EpisodeLogic
         });
     }
 
-    public function registerByCourse(array $inputs ,Course $course)
+    public function registerByCourse(array $inputs, Course $course)
     {
-        return app(ServiceWrapper::class)(function () use ($inputs ,$course) {
+        return app(ServiceWrapper::class)(function () use ($inputs, $course) {
             $inputs['order'] = $inputs['order'] ?? $course->episodes()->max('order') + 1;
             $episode = $course->episodes()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
+            $episode->relatedCourses()->sync($inputs['related_courses'] ?? []);
+            $episode->relatedEpisodes()->sync($inputs['related_episodes'] ?? []);
             $episode->assignTags($inputs['tags'] ?? null);
             $episode->saveSeo($inputs['seo'] ?? []);
 
@@ -56,6 +58,8 @@ class EpisodeLogic
     {
         return app(ServiceWrapper::class)(function () use ($inputs, $episode) {
             $episode->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
+            $episode->relatedCourses()->sync($inputs['related_courses'] ?? []);
+            $episode->relatedEpisodes()->sync($inputs['related_episodes'] ?? []);
             $episode->assignTags($inputs['tags'] ?? null);
             $episode->saveSeo($inputs['seo'] ?? []);
 

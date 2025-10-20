@@ -20,6 +20,35 @@
 
         <x-academy::sections.video-file :mp4="old('mp4')" :m3u8="old('m3u8')" :file="old('file')"/>
 
+        <div class="grid gap-6 md:grid-cols-2">
+            <x-lareon::sections.select-ajax :accordion="false"
+                                            name="related_courses[]"
+                                            title="related courses"
+                                            :required="true"
+                                            :multiple="true"
+                                            :model="\Lareon\Modules\Academy\App\Models\Course::class"
+                                            dataValue="id"
+                                            dataLabel="title"
+                                            dataSearch="title"
+                                            :url="route('admin.ajax.academy.courses.get')"
+                                            :selected="old('related_courses', [])"
+            />
+
+            <x-lareon::sections.select-ajax :accordion="false"
+                                            name="related_episodes[]"
+                                            title="related episodes"
+                                            :required="true"
+                                            :multiple="true"
+                                            :model="\Lareon\Modules\Academy\App\Models\Episode::class"
+                                            dataValue="id"
+                                            dataLabel="title"
+                                            dataSearch="title"
+                                            :url="route('admin.ajax.academy.episodes.get')"
+                                            :selected="old('related_episodes', [])"
+            />
+        </div>
+
+
 
         <x-seo::sections.instance-editor :value="old('seo')"/>
     @endsection

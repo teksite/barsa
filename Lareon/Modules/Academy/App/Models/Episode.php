@@ -53,10 +53,10 @@ class Episode extends Model
             'publish_status'=>['required', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
             'type'=>['required', Rule::in(array_column(TypeEnum::cases(), 'value'))],
 
-            'relative_courses'=>'sometimes|array',
-            'relative_courses.*'=>'exists:academy_courses,id',
-            'relative_episodes'=>'sometimes','array',
-            'relative_episodes.*'=>'exists:academy_episodes,id',
+            'related_courses'=>'sometimes|array',
+            'related_courses.*'=>'exists:academy_courses,id',
+            'related_episodes'=>'sometimes','array',
+            'related_episodes.*'=>'exists:academy_episodes,id',
 
             'mp4' =>'nullable|string',
             'm3u8' =>'nullable|string',
@@ -85,12 +85,12 @@ class Episode extends Model
 
     public function relatedEpisodes()
     {
-        return $this->morphedByMany(Episode::class, 'model', 'academy_episode_relatives', 'episode_id');
+        return $this->morphedByMany(Episode::class, 'model', 'academy_episode_related', 'episode_id');
     }
 
     public function relatedCourses()
     {
-        return $this->morphToMany(Course::class, 'model', 'academy_course_relatives');
+        return $this->morphToMany(Course::class, 'model', 'academy_course_related');
     }
 
     public function sitemapGroup(): string
