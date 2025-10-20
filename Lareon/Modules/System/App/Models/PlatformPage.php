@@ -8,6 +8,7 @@ use Illuminate\Validation\Rule;
 use Lareon\CMS\App\Cast\ImageCast;
 use Lareon\CMS\App\Enums\PublishStatusEnum;
 use Lareon\CMS\App\Models\Scopes\PublishStatusScope;
+use Lareon\CMS\App\Traits\HasMetaModel;
 use Lareon\Modules\Comment\App\Traits\Commentable;
 use Lareon\Modules\Seo\App\Traits\SeoAble;
 use Lareon\Modules\Tag\App\Traits\Taggable;
@@ -16,7 +17,7 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class PlatformPage extends Model
 {
-    use SoftDeletes, Taggable, SeoAble, Commentable;
+    use SoftDeletes, Taggable, SeoAble, Commentable , HasMetaModel;
 
     protected $table = 'system_platform_pages';
 

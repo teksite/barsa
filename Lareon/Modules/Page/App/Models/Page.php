@@ -9,6 +9,7 @@ use Illuminate\Validation\Rule;
 use Lareon\CMS\App\Cast\ImageCast;
 use Lareon\CMS\App\Enums\PublishStatusEnum;
 use Lareon\CMS\App\Models\Scopes\PublishStatusScope;
+use Lareon\CMS\App\Traits\HasMetaModel;
 use Lareon\Modules\Comment\App\Traits\Commentable;
 use Lareon\Modules\Seo\App\Interfaces\HasSeo;
 use Lareon\Modules\Seo\App\Traits\SeoAble;
@@ -17,7 +18,7 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Page extends Model implements HasSeo
 {
-    use SoftDeletes, Taggable, SeoAble, Commentable ;
+    use SoftDeletes, Taggable, SeoAble, Commentable , HasMetaModel;
 
     protected $fillable = ['parent_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'banner', 'template', 'publish_status', 'published_at'];
 
