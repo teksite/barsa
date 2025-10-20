@@ -55,7 +55,6 @@ class AcademyServiceProvider extends ServiceProvider
         });
         Role::resolveRelationUsing('courseGroups', function (Role $role) {
             return $role->belongsToMany(CourseGroup::class ,'academy_group_role' , relatedPivotKey:'group_id');
-
         });
 
 

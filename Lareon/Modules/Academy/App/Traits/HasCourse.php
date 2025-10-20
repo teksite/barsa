@@ -5,6 +5,7 @@ namespace Lareon\Modules\Academy\App\Traits;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Lareon\Modules\Academy\App\Models\Course;
 use Lareon\Modules\Academy\App\Models\CourseGroup;
+use Teksite\Authorize\Models\Role;
 
 trait HasCourse
 {
@@ -14,26 +15,32 @@ trait HasCourse
         return $this->belongsToMany(Course::class , 'academy_course_user');
     }
 
-    public function hasCourse(Course $course): bool
+
+    public function ownedCourses()
     {
-        return in_array($course->id, $this->courses->pluck('id')->toArray()) || $this->roleHasCourse($course) || $this->roleHasCourseGroup($course->group);
-    }
-    public function roleHasCourse(Course $course): bool
-    {
-        $res = false;
-        foreach ($this->roles as $role) {
-            $res = in_array($course->id, $role->courses->pluck('id')->toArray());
-            if ($res) break;
-        }
-        return $res;
-    }
-    public function roleHasCourseGroup(CourseGroup $group): bool
-    {
-        $res = false;
-        foreach ($this->roles as $role) {
-            $res = in_array($group->id, $role->courseGroups->pluck('id')->toArray());
-            if ($res) break;
-        }
-        return $res;
+        $direct = $this->courses()->pluck('id');
+
+        $viaRoleCourse = $this->roles()
+            ->with('courses:id')
+            ->get()
+            ->pluck('courses')
+            ->flatten()
+            ->pluck('id');
+
+        $viaRoleGroupCourse = $this->roles()
+            ->with('courseGroups.courses:id,group_id')
+            ->get()
+            ->pluck('courseGroups')
+            ->flatten()
+            ->pluck('courses')
+            ->flatten()
+            ->pluck('id');
+
+        $allCourseIds = $direct
+            ->merge($viaRoleCourse)
+            ->merge($viaRoleGroupCourse)
+            ->unique();
+        return Course::whereIn('id', $allCourseIds)->get();
+
     }
 }

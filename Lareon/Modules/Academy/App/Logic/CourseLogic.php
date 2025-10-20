@@ -3,6 +3,7 @@
 namespace Lareon\Modules\Academy\App\Logic;
 
 use Illuminate\Support\Arr;
+use Lareon\CMS\App\Models\User;
 use Lareon\Modules\Academy\App\Models\Chapter;
 use Lareon\Modules\Academy\App\Models\Course;
 use Teksite\Extralaravel\Traits\TrashMethods;
@@ -17,6 +18,14 @@ class CourseLogic
     {
         return app(ServiceWrapper::class)(function () use ($fetchData) {
             return app(FetchDataService::class)(Course::class, ['title'], ...$fetchData);
+        });
+    }
+
+    public function ownedByUser(User|null $user = null ,mixed $fetchData = [])
+    {
+        return app(ServiceWrapper::class)(function () use ($user ,$fetchData) {
+            $user ??= auth()->user();
+            return auth()->user()->ownedCourses();
         });
     }
 

@@ -64,9 +64,20 @@ class Course extends Model
         return Route::has('courses.show') ? route('courses.show',$this) : null;
     }
 
+    public function firstEpisodePath(): ?string
+    {
+        return $this->episodes()->first()->path();
+    }
+
+
     public function group()
     {
         return $this->belongsTo(CourseGroup::class ,'group_id');
+    }
+
+    public function ownedUser()
+    {
+        return $this->belongsToMany(Course::class ,'academy_course_user');
     }
     public function chapters()
     {
