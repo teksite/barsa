@@ -17,7 +17,7 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Page extends Model implements HasSeo
 {
-    use SoftDeletes, Taggable, SeoAble, Commentable;
+    use SoftDeletes, Taggable, SeoAble, Commentable ;
 
     protected $fillable = ['parent_id', 'title', 'slug', 'body', 'excerpt', 'featured_image', 'banner', 'template', 'publish_status', 'published_at'];
 

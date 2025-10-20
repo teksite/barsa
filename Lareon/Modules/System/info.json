@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "System",
+    "title": "System",
+    "alias": "system",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\System\\App\\Providers\\SystemServiceProvider"
+}
+

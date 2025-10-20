@@ -1,0 +1,95 @@
+<?php
+
+namespace Lareon\Modules\System\App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Validation\Rule;
+use Lareon\CMS\App\Cast\ImageCast;
+use Lareon\CMS\App\Enums\PublishStatusEnum;
+use Lareon\CMS\App\Models\Scopes\PublishStatusScope;
+use Lareon\Modules\Blog\App\Models\Annotation;
+use Lareon\Modules\Blog\App\Models\Category;
+use Lareon\Modules\Comment\App\Traits\Commentable;
+use Lareon\Modules\Customer\App\Models\Customer;
+use Lareon\Modules\Seo\App\Traits\SeoAble;
+use Lareon\Modules\Tag\App\Traits\Taggable;
+use Teksite\Extralaravel\Casts\SlugCast;
+
+class Software extends Model
+{
+    use SoftDeletes, Taggable, SeoAble, Commentable;
+
+    protected $table = 'system_software';
+
+    protected $fillable = ['solution_id', 'title', 'slug', 'motto', 'excerpt', 'introduction', 'body', 'features', 'benefits', 'properties', 'video', 'banner', 'featured_image', 'icon', 'category_id', 'article_id','group_id', 'faq','template','publish_status','published_at',];
+
+    protected function casts(): array
+    {
+        return [
+            'slug' => SlugCast::class,
+            'faq' => 'json',
+            'features' => 'json',
+            'benefits' => 'json',
+            'properties' => 'json',
+            'featured_image' => ImageCast::class,
+            'banner' => ImageCast::class,
+            'icon' => ImageCast::class,
+            'publish_status' => PublishStatusEnum::class,
+            'published_at' => 'datetime',
+        ];
+    }
+
+
+    protected static function boot(): void
+    {
+        parent::boot();
+        static::addGlobalScope(new PublishStatusScope);
+    }
+    public function breadcrumb(): array
+    {
+        $breadcrumb = [];
+        $breadcrumb[$this->solution->title] = $this->solution->path();
+        $breadcrumb[$this->attributes['title']] = $this->path();
+
+        return $breadcrumb;
+    }
+
+    public function path(): string
+    {
+        return route('solutions.software.show', [$this->solution, $this]);
+    }
+
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(SoftwareGroup::class);
+    }
+
+    public function solution(): BelongsTo
+    {
+        return $this->belongsTo(Solution::class);
+    }
+
+    public function postCategory(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    public function annotation(): BelongsTo
+    {
+        return $this->belongsTo(Annotation::class);
+    }
+
+    public function customers(): MorphToMany
+    {
+        return $this->morphToMany(Customer::class, 'model', 'customer_models', 'model_id', 'customer_id');
+    }
+
+
+    public function sitemapGroup(): string
+    {
+       return 'software';
+    }
+}
