@@ -2,6 +2,7 @@
 namespace Lareon\Modules\System\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Lareon\Modules\System\App\Models\SoftwareGroup;
 
 class NewGroupRequest extends FormRequest
 {
@@ -20,8 +21,6 @@ class NewGroupRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return SoftwareGroup::rulesForModel();
     }
 }

@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Lareon\Modules\System\App\Http\Controllers\Controller;
+use Lareon\Modules\System\App\Http\Requests\Admin\NewGroupRequest;
 use Lareon\Modules\System\App\Http\Requests\Admin\NewSoftwareRequest;
+use Lareon\Modules\System\App\Http\Requests\Admin\UpdateGroupRequest;
 use Lareon\Modules\System\App\Http\Requests\Admin\UpdateSoftwareRequest;
 use Lareon\Modules\System\App\Logic\GroupLogic;
 use Lareon\Modules\System\App\Logic\SoftwareLogic;
@@ -52,7 +54,7 @@ class SoftwareGroupsController extends Controller implements HasMiddleware
     /**
      * Store a newly created resource in storage.
      */
-    public function store(NewSoftwareRequest $request, Solution $solution)
+    public function store(NewGroupRequest $request, Solution $solution)
 {
     $res = $this->logic->registerBySolution($request->validated() , $solution);
     return WebResponse::byResult($res, route('admin.system.solutions.groups.index', $solution))->go();
@@ -78,7 +80,7 @@ class SoftwareGroupsController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateSoftwareRequest $request, Solution $solution, SoftwareGroup $group)
+    public function update(UpdateGroupRequest $request, Solution $solution, SoftwareGroup $group)
 {
     $res = $this->logic->change($request->validated(), $group);
     return WebResponse::byResult($res, route('admin.system.solutions.groups.edit', [$solution, $group]))->go();
@@ -89,7 +91,7 @@ class SoftwareGroupsController extends Controller implements HasMiddleware
      */
     public function destroy(Solution $solution,SoftwareGroup $group)
 {
-    $res = $this->logic->delete($solution);
+    $res = $this->logic->delete($group);
     return WebResponse::byResult($res, route('admin.system.solutions.groups.index',$solution))->go();
 }
 }

@@ -2,6 +2,8 @@
 namespace Lareon\Modules\System\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Lareon\Modules\System\App\Models\SoftwareGroup;
 
 class UpdateGroupRequest extends FormRequest
 {
@@ -20,8 +22,9 @@ class UpdateGroupRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return array_merge( SoftwareGroup::rulesForModel(),[
+        'title'=>['required','string','max:200' ,Rule::unique('system_software_groups','title')->ignore($this->group->id)],
+
+        ]);
     }
 }

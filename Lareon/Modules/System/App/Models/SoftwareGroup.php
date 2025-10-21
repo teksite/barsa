@@ -18,8 +18,19 @@ class SoftwareGroup extends Model
     protected function casts(): array
     {
         return [
-            'featured_image'=>ImageCast::class,
-            'icon'=>ImageCast::class,
+            'featured_image' => ImageCast::class,
+            'icon' => ImageCast::class,
+        ];
+    }
+
+    public static function rulesForModel()
+    {
+        return [
+            'title'=>'required|string|max:200|unique:system_software_groups,title',
+            'excerpt'=>'nullable|string',
+            'body'=>'nullable|string',
+            'featured_image'=>'nullable|string|max:200',
+            'icon'=>'nullable|string|max:200',
         ];
     }
 
@@ -30,6 +41,6 @@ class SoftwareGroup extends Model
 
     public function software()
     {
-        return $this->hasMany(Software::class , 'group_id');
+        return $this->hasMany(Software::class, 'group_id');
     }
 }

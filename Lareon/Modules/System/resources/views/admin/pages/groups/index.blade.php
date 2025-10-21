@@ -2,7 +2,11 @@
     @section('title', __(':title list',['title'=>__('groups')]) ." ($solution->title)")
     @section('formRoute', route('admin.system.solutions.groups.store',$solution))
     @section('description', __('each group organizes related software into a defined category, helping the user identify the appropriate solution more efficiently'))
-    @can('admin.group.create')
+    @section('header.start')
+        <x-lareon::link.btn-outline :href="route('admin.system.solutions.index')" :title="__('all :title',['title'=>__('solutions')])" color="index"/>
+        @parent
+    @endsection
+    @can('admin.software.create')
         @section('form')
             <x-lareon::sections.text :title="__('title')" name="title" :placeholder="__('write a unique :title' ,['title'=>__('title')])" :required="true"/>
         @endsection
