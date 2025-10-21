@@ -10,8 +10,8 @@
 
 <div>
     <x-lareon::accordion.box :title="__($title)" :open="$open" :accordion="$accordion">
-    <div class="flex gap-1 items-stretch">
-        <i class="w-fit min-w-fit tkicon fill-none stroke-current border border-zinc-300" size="16" data-icon="cloud"></i>
+    <div class="flex gap-1 items-stretch ">
+        <i class="w-fit min-w-fit tkicon fill-none stroke-current border border-zinc-300 h-full" data-icon="cloud"></i>
        <div class="w-full">
            <x-lareon::input.select class="p-0 border-none"
                                    data-value-field="{{$dataValue}}" data-label-field="{{$dataLabel}}" data-search-field="{{$dataSearch}}" data-url="{{$url}}"

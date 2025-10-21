@@ -77,17 +77,16 @@
         </div>
 
         <x-lareon::sections.faq :value="old('faq' ,$software->faq ?? [])" :open="false" />
-
         <x-seo::sections.instance-editor :instance="$software" :value="old('seo') ?? $software->getSeo()"/>
     @endsection
     @section('aside')
         <x-lareon::sections.image :value="old('featured_image' ,$software->featured_image ?? '')" :title="__('featured image')" name="featured_image" size="600*400"/>
+        <x-lareon::sections.image :value="old('banner',$software->banner ?? '')" :title="__('featured image')" name="banner" size="1920*700"/>
         <x-lareon::sections.image :value="old('icon' ,$software->icon ?? '')" :title="__('icon')" name="icon" size="400*400"/>
-        <x-lareon::sections.gallery :value="old('gallery' ,$software->gallery ?? [])" :title="__('gallery')" name="gallery[]" />
         <x-lareon::sections.video :value="old('video' ,$software->video ?? '')" :title="__('video')" name="video" />
         <x-system::sections.software-group :value="old('group_id' ,$software->group_id)" :items="$solution->groups?->pluck('title' ,'id')->toArray()"/>
 
-        <x-lareon::sections.template :value="old('template' ,$software->template ?? '')" :accordion="true" path="pages/system/solutions/templates"/>
+        <x-lareon::sections.template :value="old('template' ,$software->template ?? '')" :accordion="true" path="pages/system/software/templates"/>
 
         <x-tag::sections.tag :value=" old('tags') ?? $software->tags->pluck('title')->toArray()"/>
         <x-lareon::sections.publish-status name="publish_status" :value="[$software->publish_status , $software->published_at]"/>

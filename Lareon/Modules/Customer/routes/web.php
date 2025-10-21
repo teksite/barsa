@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Customer\Http\Controllers\Web\Client\Customers\CustomersController;
+use Lareon\Modules\Customer\App\Http\Controllers\Web\Client\Customers\CustomersController;
 
 
 Route::prefix('customers')->name('customers.')->group(function (){

@@ -34,6 +34,7 @@ class SoftwareController extends Controller implements HasMiddleware
      */
     public function index(Solution $solution)
     {
+
         $software = $this->logic->getBySolution($solution)->result;
         $count = $this->logic->trashCount()->result;
 

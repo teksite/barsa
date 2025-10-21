@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('introduction')->nullable();
             $table->text('body')->nullable();
 
-            $table->json('banner')->nullable();
+            $table->string('banner')->nullable();
             $table->string('featured_image')->nullable();
 
             $table->json('faq')->nullable();

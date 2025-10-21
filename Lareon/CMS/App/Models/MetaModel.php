@@ -24,7 +24,6 @@ class MetaModel extends Model
     {
         return [
             'extra'=>'nullable|array',
-
         ];
     }
 }

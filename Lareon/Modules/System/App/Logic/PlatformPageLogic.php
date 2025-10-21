@@ -23,7 +23,6 @@ class PlatformPageLogic
     {
         return app(ServiceWrapper::class)(function () use ($inputs) {
             $page = PlatformPage::query()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
-            $page->customers()->sync($inputs['customers']);
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 
@@ -36,7 +35,7 @@ class PlatformPageLogic
 
         return app(ServiceWrapper::class)(function () use ($inputs, $page) {
             $page->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
-            $page->customers()->sync($inputs['customers']);
+            $page->setMeta($inputs['extra'] ?? []);
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 

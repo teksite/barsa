@@ -35,6 +35,24 @@ class PlatformPage extends Model
         ];
     }
 
+    public static function rules()
+    {
+        return [
+            'title' => 'required|string',
+            'motto' => 'nullable|string',
+            'slug' => 'required|string|unique:system_platform_pages,slug',
+            'introduction' => 'nullable|string',
+            'body' => 'nullable|string',
+            'excerpt' => 'nullable|string',
+            'featured_image' => 'nullable|string',
+            'banner' => 'nullable|string',
+            'template' => 'nullable|string',
+            'faq' => 'nullable|array',
+            'publish_status' => ['required', 'string', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
+            'published_at' => 'nullable|date',
+            ];
+    }
+
 
     protected static function boot(): void
     {
@@ -45,7 +63,7 @@ class PlatformPage extends Model
     public function breadcrumb(): array
     {
         $breadcrumb = [];
-        $breadcrumb[__('systemsaz')] = route('platforms.pages.index');
+        $breadcrumb[__('systemsaz')] = route('platform.pages.index');
         $breadcrumb[$this->attributes['title']] = $this->path();
 
         return $breadcrumb;
@@ -53,11 +71,11 @@ class PlatformPage extends Model
 
     public function path(): string
     {
-        return route('platforms.pages.show', $this);
+        return route('platform.pages.show', $this);
     }
 
     public function sitemapGroup(): string
     {
-        return 'software';
+        return 'platform';
     }
 }

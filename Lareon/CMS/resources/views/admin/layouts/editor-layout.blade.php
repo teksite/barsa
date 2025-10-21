@@ -31,12 +31,12 @@
                 </div>
             </div>
                <div class="xl:col-span-2 w-full">
-                   <div class="flex flex-col gap-6 sticky top-3">
+                   <div class="flex flex-col gap-6 h-full">
                        @yield('aside')
                        @if($instance)
                            <x-lareon::sections.publish-data :instance="$instance"/>
                        @endif
-                       <div class="mt-3">
+                       <div class="mt-3  sticky top-3">
                            <x-lareon::button.solid type="submit" role="submit" class="block w-full" :color="$type ==='update' || $type=='put' ? 'blue' : ($type=='delete' ? __('red') : __('green'))">
                                {{$type=='update' || $type=='put' ? __('update') : ($type=='delete' ? __('delete') : __('create'))}}
                            </x-lareon::button.solid>
