@@ -35,6 +35,7 @@ class PageLogic
     {
 
         return app(ServiceWrapper::class)(function () use ($inputs, $page) {
+
             $page->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
             $page->setMeta($inputs['extra'] ?? []);
             $page->assignTags($inputs['tags'] ?? null);

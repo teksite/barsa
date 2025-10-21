@@ -20,25 +20,24 @@ trait HasMetaModel
      * @param mixed|null $default
      * @return mixed
      */
-    public function getMeta(?string $key, array|string $column = 'value', mixed $default = null)
+    public function getMeta(?string $key = null, array|string $columns = 'value', mixed $default = null)
     {
-        $query = $this->meta();
 
-        if ($key !== null) {
-            $record = $query->firstWhere('key', $key);
-        } else {
-            $record = $query;
+        $cols = (array)$columns;
+
+        if (!in_array('key', $cols, true)) $cols[] = 'key';
+
+        $query = $this->meta()->select($cols);
+
+        if ($key) {
+            $record = $query->where('key', $key)->first();
+            return $record ?
+                (is_array($columns) ? $record->toArray() : $record->$columns)
+                : $default;
         }
-
-        if (!$record) {
-            return $default;
-        }
-
-        if (is_array($column)) {
-            return $record->select($column)->first();
-        }
-
-        return $record->$column ?? $default;
+        return is_array($columns) ?
+            $query->get()->keyBy('key')->toArray() :
+            $query->get()->keyBy('key')->pluck($columns, 'key')->toArray();
     }
 
     /**

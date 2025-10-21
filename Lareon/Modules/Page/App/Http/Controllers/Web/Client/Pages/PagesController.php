@@ -14,6 +14,9 @@ class PagesController extends Controller
     public function show(Page $page)
     {
         $seo = (new SeoGeneratorLogic())->generate($page)->result;
-        return View::first(["pages.pages.templates.$page->template", 'pages.pages.show'], compact('page'  ,'seo'));
+        $extra=$page->meta?->keyBy('key')->map(function ($item) {
+            return $item->value;
+        })->toArray();
+        return View::first(["pages.pages.templates.$page->template", 'pages.pages.show'], compact('page','extra'  ,'seo'));
     }
 }

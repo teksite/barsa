@@ -1,34 +1,45 @@
 <?php
 
 return [
-  /*
+/*
+
+ content
+radio *********
+dynamic-table
+dynamic-content
+get-models
+faq
+ */
     'page' => [
-        [
             'about' => [
                 [
-                    'template' => 'content',
+                    'template' => 'static.content',
                     'key' => 'team',
                     'label' => 'team',
-                ], [
-                    'template' => 'content',
+                ],
+                [
+                    'template' => 'static.content',
                     'key' => 'goal',
                     'label' => 'goal',
                 ]
             ],
-            'university-interact' => [
+/*            'university-interact' => [
                 [
                     'template' => 'content',
                     'key' => 'student',
                     'label' => 'student',
-                ], [
+                ],
+                [
                     'template' => 'content',
                     'key' => 'course',
                     'label' => 'course',
-                ], [
+                ],
+                [
                     'template' => 'content',
                     'key' => 'project',
                     'label' => 'project',
-                ], [
+                ],
+                [
                     'template' => 'content',
                     'key' => 'finance',
                     'label' => 'finance',
@@ -86,10 +97,9 @@ return [
                     'key' => 'items',
                     'label' => 'items',
                 ],
-            ],
-        ]
+            ],*/
     ],
-    */
+   /*
     'platform'=>[
         'overview' => [
             [
@@ -240,4 +250,5 @@ return [
             ]
         ],
     ]
+    */
 ];

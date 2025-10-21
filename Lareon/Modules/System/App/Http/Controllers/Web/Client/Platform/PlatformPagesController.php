@@ -27,7 +27,10 @@ class PlatformPagesController extends Controller
 
     public function show(PlatformPage $page)
     {
-        $seo =$this->seo->generate($post)->result;
-        return View::first(["pages.systems.platform.templates.$page->template", 'pages.pages.show'] ,compact('page' , 'seo'));
+        $seo =$this->seo->generate($page)->result;
+        $extra=$page->meta?->keyBy('key')->map(function ($item) {
+            return $item->value;
+        })->toArray();
+        return View::first(["pages.systems.platform.templates.$page->template", 'pages.pages.show'] ,compact('page' ,'extra' , 'seo'));
     }
 }
