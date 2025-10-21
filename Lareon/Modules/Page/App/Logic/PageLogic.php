@@ -27,7 +27,6 @@ class PageLogic
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 
-
             return $page;
         });
     }

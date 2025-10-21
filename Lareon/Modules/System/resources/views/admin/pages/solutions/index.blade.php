@@ -19,7 +19,8 @@
                             <td>
                                 <div class="action">
                                     <x-lareon::link.show :href="$solution->path()"/>
-                                    <x-lareon::link.sub :href="route('admin.system.solutions.edit' , $solution)" can="admin.software.edit"/>
+                                    <x-lareon::link.sub :href="route('admin.system.solutions.software.index' , $solution)" can="admin.software.read"/>
+                                    <x-lareon::link.branch :href="route('admin.system.solutions.groups.index' , $solution)" can="admin.software.read"/>
                                     <x-lareon::link.edit :href="route('admin.system.solutions.edit' , $solution)" can="admin.software.edit"/>
                                     <x-lareon::link.delete :href="route('admin.system.solutions.destroy' , $solution)" can="admin.software.delete"/>
                                 </div>

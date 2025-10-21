@@ -1,8 +1,10 @@
 <?php
+
 namespace Lareon\Modules\Page\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Lareon\CMS\App\Models\MetaModel;
 use Lareon\Modules\Page\App\Models\Page;
 use Lareon\Modules\Seo\App\Models\SeoModel;
 use Lareon\Modules\Seo\App\Models\SeoSitemap;
@@ -25,8 +27,8 @@ class UpdatePageRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Page::rules(), Tag::rulesForModels() , SeoSitemap::rulesForModels() , SeoModel::rulesForModels(),
-            ['slug' => ['required','string','max:255',Rule::unique('pages' ,'slug')->ignore($this->page->id)]],
-        );
+        return array_merge(Page::rules(), Tag::rulesForModels(), SeoSitemap::rulesForModels(), SeoModel::rulesForModels(), MetaModel::rulesForModels(), [
+            'slug' => ['required', 'string', 'max:255', Rule::unique('pages', 'slug')->ignore($this->page->id)]
+        ]);
     }
 }

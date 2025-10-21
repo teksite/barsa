@@ -84,7 +84,7 @@
     @section('aside')
         <x-lareon::sections.image :value="old('featured_image' ,$solution->featured_image ?? '')" :title="__('featured image')" name="featured_image" size="600*400"/>
         <x-lareon::sections.image :value="old('icon' ,$solution->icon ?? '')" :title="__('icon')" name="icon" size="400*400"/>
-        <x-lareon::sections.gallery :value="old('gallery' ,$solution->gallery ?? [])" :title="__('gallery')" name="gallery" />
+        <x-lareon::sections.gallery :value="old('gallery' ,$solution->gallery ?? [])" :title="__('gallery')" name="gallery[]" />
         <x-lareon::sections.video :value="old('video' ,$solution->video ?? '')" :title="__('video')" name="video" />
         <x-lareon::sections.template :value="old('template' ,$solution->template ?? '')" :accordion="true" path="pages/system/solutions/templates"/>
 

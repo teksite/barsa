@@ -69,19 +69,6 @@ class SolutionsController extends Controller implements HasMiddleware
      */
     public function edit(Solution $solution)
     {
-
-        $properties = $solution->properties;
-
-        if (isset($properties['items']) && is_array($properties['items'])) {
-            // فقط زمانی اصلاح کن که شکل قدیمی باشه (آرایه از آرایه)
-            if (isset($properties['items'][0]) && is_array($properties['items'][0])) {
-                $properties['items'] = array_column($properties['items'], 'title');
-                $solution->properties = $properties;
-                $solution->save();
-            }
-        }
-
-
         return view('system::admin.pages.solutions.edit', compact('solution'));
     }
 
@@ -90,7 +77,6 @@ class SolutionsController extends Controller implements HasMiddleware
      */
     public function update(UpdateSolutionRequest $request,Solution $solution)
     {
-
         $res = $this->logic->change($request->validated(), $solution);
         return WebResponse::byResult($res, route('admin.system.solutions.edit', $solution))->go();
     }

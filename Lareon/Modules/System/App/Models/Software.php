@@ -24,7 +24,7 @@ class Software extends Model
 
     protected $table = 'system_software';
 
-    protected $fillable = ['solution_id', 'title', 'slug', 'motto', 'excerpt', 'introduction', 'body', 'features', 'benefits', 'properties', 'video', 'banner', 'featured_image', 'icon', 'category_id', 'article_id','group_id', 'faq','template','publish_status','published_at',];
+    protected $fillable = ['solution_id', 'title', 'slug', 'motto', 'excerpt', 'introduction', 'body', 'features', 'benefits', 'properties', 'video', 'banner', 'featured_image', 'icon', 'category_id', 'article_id' ,'catalog_id', 'group_id', 'faq', 'template', 'publish_status', 'published_at',];
 
     protected function casts(): array
     {
@@ -42,12 +42,45 @@ class Software extends Model
         ];
     }
 
+    public static function rules(): array
+    {
+        return [
+            'title'=>'required|string',
+            'slug'=>'required|string|unique:system_solutions,slug',
+            'excerpt'=>'nullable|string',
+            'introduction'=>'nullable|string',
+            'body'=>'nullable|string',
+            'motto'=>'nullable|string',
+            'video'=>'nullable|string',
+            'featured_image'=>'nullable|string',
+            'icon'=>'nullable|string',
+            'banner'=>'nullable|array',
+            'category_id'=>'nullable|sometimes|exists:blog_categories,id',
+            'annotation_id'=>'nullable|sometimes|exists:blog_annotations,id',
+            'catalog_id'=>'nullable|sometimes|exists:catalogs,id',
+            'group_id'=>'nullable|exists:system_software_groups,id',
+            'customers'=>'nullable|array',
+            'customers.*'=>'sometimes|exists:customers,id',
+
+            'features'=>'nullable|array',
+            'benefits'=>'nullable|array',
+            'properties'=>'nullable|array',
+            'faq' => 'nullable|array',
+
+            'template'=>'nullable|string',
+
+            'publish_status' => ['required', 'string', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
+            'published_at' => 'nullable|date',
+        ];
+    }
+
 
     protected static function boot(): void
     {
         parent::boot();
         static::addGlobalScope(new PublishStatusScope);
     }
+
     public function breadcrumb(): array
     {
         $breadcrumb = [];
@@ -90,6 +123,6 @@ class Software extends Model
 
     public function sitemapGroup(): string
     {
-       return 'software';
+        return 'software';
     }
 }

@@ -15,7 +15,7 @@ class NewSolutionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->can('admin.page.create');
+        return auth()->check() && auth()->user()->can('admin.software.create');
     }
 
     /**
@@ -26,6 +26,5 @@ class NewSolutionRequest extends FormRequest
     public function rules(): array
     {
         return array_merge(Solution::rules(), Tag::rulesForModels()  ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels());
-
     }
 }

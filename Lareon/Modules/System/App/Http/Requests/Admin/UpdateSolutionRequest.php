@@ -15,7 +15,7 @@ class UpdateSolutionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->can('admin.page.edit');
+        return auth()->check() && auth()->user()->can('admin.software.edit');
     }
 
     /**

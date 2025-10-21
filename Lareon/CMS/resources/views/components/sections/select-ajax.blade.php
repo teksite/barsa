@@ -10,13 +10,18 @@
 
 <div>
     <x-lareon::accordion.box :title="__($title)" :open="$open" :accordion="$accordion">
-    <x-lareon::input.select class="p-0 border-none"
-        data-value-field="{{$dataValue}}" data-label-field="{{$dataLabel}}" data-search-field="{{$dataSearch}}" data-url="{{$url}}"
-        :name="$name" id="{{$random}}" :required="$required" {{$attributes->merge(['class'=>'ajax_select'])}} :multiple="$multiple">
-        @foreach($items as $item)
-            <option value="{{$item->$dataValue ?? $item[$dataValue]}}" selected>{{$item->$dataSearch ?? $item[$dataSearch]}}</option>
-        @endforeach
-    </x-lareon::input.select>
+    <div class="flex gap-1 items-stretch">
+        <i class="w-fit min-w-fit tkicon fill-none stroke-current border border-zinc-300" size="16" data-icon="cloud"></i>
+       <div class="w-full">
+           <x-lareon::input.select class="p-0 border-none"
+                                   data-value-field="{{$dataValue}}" data-label-field="{{$dataLabel}}" data-search-field="{{$dataSearch}}" data-url="{{$url}}"
+                                   :name="$name" id="{{$random}}" :required="$required" {{$attributes->merge(['class'=>'ajax_select'])}} :multiple="$multiple">
+               @foreach($items as $item)
+                   <option value="{{$item->$dataValue ?? $item[$dataValue]}}" selected>{{$item->$dataSearch ?? $item[$dataSearch]}}</option>
+               @endforeach
+           </x-lareon::input.select>
+       </div>
+    </div>
     </x-lareon::accordion.box>
     <x-lareon::input.error :messages="$errors->get($stringifiedName)"/>
 

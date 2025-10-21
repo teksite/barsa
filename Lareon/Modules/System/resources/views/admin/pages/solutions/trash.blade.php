@@ -1,16 +1,16 @@
-<x-lareon::admin-trash-layout :trash="route('admin.pages.trash.index')" :index="route('admin.pages.index')" title="{{__('pages')}}">
+<x-lareon::admin-trash-layout :trash="route('admin.system.solutions.trash.index')" :index="route('admin.system.solutions.index')" title="{{__('solutions')}}">
     @section('list')
         <x-lareon::box>
             <x-lareon::table :headers="['id'=>'#','title'=>__('title'),]">
-                @if(count($pages))
-                @foreach($pages as $key=>$page)
+                @if(count($solutions))
+                @foreach($solutions as $key=>$solution)
                     <tr>
-                        <td class="p-3">{{$pages->firstItem() + $key}}</td>
-                        <td>{{$page->title}}</td>
+                        <td class="p-3">{{$solutions->firstItem() + $key}}</td>
+                        <td>{{$solution->title}}</td>
                         <td>
                             <div class="action">
-                                <x-lareon::link.restore :href="route('admin.pages.trash.reinstate' , $page->id)" can="admin.page.delete"/>
-                                <x-lareon::link.delete :href="route('admin.pages.trash.prune' , $page->id)" can="admin.page.trash"/>
+                                <x-lareon::link.restore :href="route('admin.system.solutions.trash.reinstate' , $solution->id)" can="admin.software.delete"/>
+                                <x-lareon::link.delete :href="route('admin.system.solutions.trash.prune' , $solution->id)" can="admin.software.trash"/>
                             </div>
                         </td>
                     </tr>
@@ -25,7 +25,7 @@
                     </tr>
                 @endif
             </x-lareon::table>
-            {{$pages->appends($_GET)->links()}}
+            {{$solutions->appends($_GET)->links()}}
         </x-lareon::box>
     @endsection
 
