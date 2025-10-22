@@ -23,6 +23,13 @@ faq
                     'label' => 'goal',
                 ]
             ],
+            'employment' => [
+                [
+                    'template' => 'dynamic.content-content',
+                    'key' => 'benefits',
+                    'label' => 'benefits',
+                ],
+        ],
 /*            'university-interact' => [
                 [
                     'template' => 'content',
@@ -79,13 +86,7 @@ faq
 //                    'model'=>\Modules\Blog\Models\Post::class
 //                ],
             ],
-            'employment' => [
-                [
-                    'template' => 'dynamic-content',
-                    'key' => 'items',
-                    'label' => 'items',
-                ],
-            ],
+
             'partnership' => [
                 [
                     'template' => 'content',

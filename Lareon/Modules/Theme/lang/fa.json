@@ -1,8 +1,8 @@
 {
     "ststemsaz": "سیستم ساز",
     "barsa novin ray": "برسا نوین رای",
-    "close menu":"بستن منو",
-    "open menu":"باز کردن منو",
+    "close menu": "بستن منو",
+    "open menu": "باز کردن منو",
     "request demo": "درخواست دمو",
     "demo": "دمو",
     "request demo form": "فرم درخواست دمو",
@@ -12,7 +12,11 @@
     "colleagues": "همکاران",
     "colleague": "همکار",
     "contact ways": "راه‌های ارتباطی",
-    "download :title": "دانلود :title"
-
-
+    "download :title": "دانلود :title",
+    "these skills are required": "این مهار‌ها الزامی هستند",
+    "these skills are consider as advantages": "این مهارت‌ها مزیت محسوب می‌شوند",
+    "requirements": "نیازمندی‌ها",
+    "only PDF files smaller than 3MB are accepted": "فقط فرمت PDF با حجم کمتر 3MB قابل قبول است",
+    "send": "ارسال",
+    "click or or drag your file here": "کلیک کنید یا فایلتان را به اینجا بکشید"
 }
