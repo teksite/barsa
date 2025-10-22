@@ -44,10 +44,12 @@ trait HasMetaModel
      * Set or update meta data
      *
      * @param array $data
+     * @param bool $forget
      * @return void
      */
-    public function setMeta(array $data = [])
+    public function setMeta(array $data = [] , bool $forget =false)
     {
+
         foreach ($data as $key => $value) {
             $this->meta()->updateOrCreate(['key' => $key], ['value' => $value]);
         }

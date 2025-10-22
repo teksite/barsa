@@ -114,14 +114,15 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                     </div>
                 </div>
                 <div class="self-center order-1 md:order-2 ">
+
                     @isset($extra['team'])
                         @isset($extra['team']['title'])
                             <h2>{{$extra['team']['title']}}</h2>
                         @endisset
                         {!! $extra['team']['content'] ?? '' !!}
-                        @isset($extra['team']['link_title'] , $extra['team']['link_address'] )
+                        @isset($extra['team']['link_title'] , $extra['team']['link_url'] )
                             <div class="flex items-center justify-end mt-6">
-                                <x-link.outline href="{{$extra['team']['link_address']}}">
+                                <x-link.outline href="{{$extra['team']['link_url']}}" size="md">
                                     {{$extra['team']['link_title']}}
                                 </x-link.outline>
                             </div>
@@ -139,9 +140,9 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                             <h2>{{$extra['goal']['title']}}</h2>
                         @endisset
                         {!! $extra['goal']['content'] ?? '' !!}
-                        @isset($extra['goal']['link_title'] , $extra['goal']['link_address'] )
+                        @isset($extra['goal']['link_title'] , $extra['goal']['link_url'] )
                             <div class="flex items-center justify-end mt-6">
-                                <x-link.outline href="{{$extra['goal']['link_address']}}">
+                                <x-link.outline href="{{$extra['goal']['link_url']}}" size="md">
                                     {{$extra['goal']['link_title']}}
                                 </x-link.outline>
                             </div>

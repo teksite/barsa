@@ -23,7 +23,7 @@
         'sm' => 'text-sm px-2 py-1 rounded-md',
         'lg' => 'text-lg px-5 py-3 rounded-xl',
         'xl' => 'text-xl px-6 py-4 rounded-2xl font-semibold',
-        default => 'text-base px-3 py-2 rounded-lg',
+        default => 'text-sm px-3 py-2 rounded-lg',
     };
 @endphp
 
