@@ -1,31 +1,13 @@
-<nav>
-    <ul class="space-y-6">
-        <li>
-            <div class="flex gap-3 items-center">
-                <i class="tkicon stroke-zinc-300 fill-none" data-icon="mail"></i>
-                <span class="h3 !mb-0">{{__('email')}}</span>
-            </div>
-            <a href="mailto:{{getStaticData('app.Data.theme.general.email' ,'')}}" class="light-link">
-                {{getStaticData('app.Data.theme.general.email' ,'')}}
-            </a>
-        </li>
-        <li>
-            <div class="flex gap-3 items-center mb-6">
-                <i class="tkicon stroke-zinc-300 fill-none"  data-icon="share"></i>
-                <span class="h3 !mb-0">{{__('social network')}}</span>
-            </div>
-            <ul class="flex gap-6 items-center">
-                @foreach(getStaticData('app.Data.theme.social' ,[]) as $item)
-                    <li>
-                        <a href="{{$item['url'] ?? '#'}}" rel="external" class="light-link"
-                           title="{{$item['title'] ?? ''}} {{config('app.name')}}">
-                            <i class="tkicon fill-none" data-icon="{{$item['icon'] ?? 'world'}}"></i>
-                        </a>
-                    </li>
-                @endforeach
-
-            </ul>
-        </li>
-
-    </ul>
-</nav>
+<section id="footer-col-1" class=" self-center footer-col mx-auto w-full">
+    <figure class="mb-6">
+        <img src="/uploads/logo/logo-white-100x75.png" alt="{{__('logo')}} {{__(config('app.name'))}}" width="100" height="75" class="mx-auto mb-3">
+        <figcaption class="text-gray-200 text-center">
+           <span class="text-zinc-50 mb-1 block ">
+                {{__(config('app.name'))}}
+           </span>
+           <span class="text-zinc-200 text-sm block ">
+                {{__('a new generation of smart management systems')}}
+           </span>
+        </figcaption>
+    </figure>
+</section>

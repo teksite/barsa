@@ -1,19 +1,34 @@
-@props(['href'=>null , 'color'=>null , 'value'=>null ])
-@php
+@props([
+    'href' => null,
+    'color' => null,
+    'value' => null,
+    'size' => 'xs',
+])
 
-    $classGroup=match (true){
-        in_array($color ,['red','danger'])=>'border-red-600 text-red-600',
-        in_array($color ,['create','green'])=>'border-green-600 text-green-600',
-        in_array($color ,['update','blue'])=>'border-blue-600 text-blue-600',
-        in_array($color ,['yellow','warning'])=>'border-yellow-600  text-yellow-600',
-        in_array($color ,['teal','index'])=>'border-teal-600 text-teal-600',
-        in_array($color ,['secondary','index'])=>'border-secondary_color text-secondary_color',
-         default=> 'border-main_color text-main_color'
+@php
+    // رنگ‌ها
+    $classGroup = match (true) {
+        in_array($color, ['red', 'danger']) => 'border-red-600 text-red-600 hover:bg-red-600 hover:text-zinc-50',
+        in_array($color, ['green', 'create']) => 'border-green-600 text-green-600 hover:bg-green-600 hover:text-zinc-50',
+        in_array($color, ['blue', 'update']) => 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-zinc-50',
+        in_array($color, ['yellow', 'warning']) => 'border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-zinc-50',
+        in_array($color, ['teal', 'index']) => 'border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-zinc-50',
+        in_array($color, ['secondary']) => 'border-secondary_color text-secondary_color hover:bg-secondary_color hover:text-zinc-50',
+        default => 'border-main_color text-main_color hover:bg-main_color hover:text-zinc-50',
+    };
+
+    // سایزها
+    $sizeClass = match ($size) {
+        'xs' => 'text-xs px-2 py-1 rounded-md',
+        'sm' => 'text-sm px-2 py-1 rounded-md',
+        'lg' => 'text-lg px-5 py-3 rounded-xl',
+        'xl' => 'text-xl px-6 py-4 rounded-2xl font-semibold',
+        default => 'text-base px-3 py-2 rounded-lg',
     };
 @endphp
-@props(['href'])
-<a  href="{{$href}}" {{$attributes->merge(['class'=>"outline_link border rounded-lg px-3 py-2 transition-all duration-300 $classGroup"])}}>
+
+<a href="{{ $href }}"
+    {{ $attributes->merge(['class' => "outline_link border transition-all duration-300 font-medium inline-flex items-center justify-center $classGroup $sizeClass"]) }}
+>
     {!! $value ?? $slot ?? '' !!}
 </a>
-
-

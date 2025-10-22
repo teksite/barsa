@@ -16,7 +16,7 @@ trait HasMetaModel
      * Get meta-value or full record
      *
      * @param string|null $key
-     * @param string|array $column
+     * @param array|string $columns
      * @param mixed|null $default
      * @return mixed
      */

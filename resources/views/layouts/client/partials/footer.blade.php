@@ -1,5 +1,5 @@
-<footer id="site-footer" class="pt-6 bg-theme-8 bg-cover bg-no-repeat bg-left-top">
-    @include('layouts.client.partials.footer-divider')
+<footer id="site-footer">
+    @include('layouts.client.partials.footer-divider-2')
     @include('layouts.client.partials.footer-content')
     @include('layouts.client.partials.footer-copyright')
 </footer>

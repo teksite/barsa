@@ -10,7 +10,7 @@
 @foreach($componentsArray as $temp)
     @php($name= $temp['key'])
     <x-dynamic-component :component="'lareon::' . $temp['template']"
-                         :value="$value[$name]"
+                         :value="$value[$name] ?? null"
                          :title="$temp['label']"
                          name="extra[{{$name}}]"
                          :accordion="$accordion ??true" :open="$open ?? false"/>

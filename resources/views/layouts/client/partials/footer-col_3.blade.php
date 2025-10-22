@@ -1,17 +1,13 @@
-<span class="h3  block">
-    {{__('services')}}
-</span>
-<nav>
-    <ul class="space-y-3">
-        <li class="">
-            <a href="{{url('/services/graphic-design')}}" class="light-link">
-                {{__('graphic design')}}
-            </a>
-        </li>
-        <li class="">
-            <a href="{{url('/services/web-design')}}" class="light-link">
-                {{__('web design')}}
-            </a>
-        </li>
+<section id="footer-col-3" class="footer-col mx-auto w-full">
+    <h3 class="!mb-0 text-gray-200">{{__('last posts')}}</h3>
+    <hr class="my-3 border-main_color">
+    <ul class="space-y-6 text-zinc-50 list-disc list-inside  text-sm">
+        @foreach(\Lareon\Modules\Blog\App\Models\Post::query()->latest()->limit(3)->get() as $post)
+            <li class="">
+                <a href="{{$post->path()}}" class="regular-white">
+                    {{$post->title}}
+                </a>
+            </li>
+        @endforeach
     </ul>
-</nav>
+</section>

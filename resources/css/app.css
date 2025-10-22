@@ -7,113 +7,184 @@
 @source "../**/*.vue";
 
 @theme {
-    --color-main_color: #ff4c28;
-    --color-main_color_alt: #88220f;
-    --color-second_color: #51a2ff;
-    --color-second_color_alt: #0d3b71;
-    --animate-fade-out: fadeOut 3s linear infinite;
-    @keyframes fadeOut {
-       0%,10%,
-        90%,100% {
-            opacity: 1;
-        }
-        50% {
-            opacity: 0.2;
-        }
-    }
+    --color-main_color: #17469e;
+    --color-main_color_alt: #2871f8;
+    --color-main_color_darker: #09204a;
+    --color-second_color: #ea580c;
+    --color-second_color_alt: #ff7c37;
+    --color-second_color_darker: #8c3609;
+
+    /*    */
+    --background-image-admin-1: url('/public_html/admin/images/admin-1.jpg');
+    --background-image-back-1: url('/public_html/admin/images/background-1.jpg');
+    --background-image-panel-header: url('/public_html/admin/images/background-1.jpg');
+    --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+    --background-image-no-access-video: url('/public_html/admin/images/digital-wave.jpg');
+
+    --background-image-theme-1: url('/public_html/uploads/images/site/background-1.png');
+    --background-image-theme-2: url('/public_html/uploads/images/site/background-2.png');
+    --background-image-theme-3: url('/public_html/uploads/images/site/background-3.png');
+    --background-image-theme-4: url('/public_html/uploads/images/site/background-4.svg');
+    --background-image-theme-5: url('/public_html/uploads/images/site/grid-background.png');
+    --background-image-theme-6: url('/public_html/uploads/images/site/background-6.jpg');
+    --background-image-theme-7: url('/public_html/uploads/images/site/background-7.jpg');
+    --background-image-theme-8: url('/public_html/uploads/images/site/grid-background-2.png');
+    --background-image-theme-process: url('/public_html/uploads/images/pages/bg-process-flow.png');
+
+    /* 📐 نسبت‌ها */
+    --aspect-ratio-4\/1: 4 / 1;
+    --aspect-ratio-2\/1: 2 / 1;
+    --aspect-ratio-1\/4: 1 / 4;
+    --aspect-ratio-3\/1: 3 / 1;
+    --aspect-ratio-3\/2: 3 / 2;
+    --aspect-ratio-2\/3: 2 / 3;
+    --aspect-ratio-1\/3: 1 / 3;
+
+    /* 📏 حداقل ارتفاع‌ها */
+    --min-height-1\/2: 50%;
+    --min-height-screen-1\/4: 20vh;
+    --min-height-screen-1\/3: 33vh;
+    --min-height-screen-1\/2: 50vh;
+    --min-height-screen-2\/3: 66vh;
+    --min-height-screen-3\/4: 75vh;
+
+    /* 📏 ارتفاع‌ها */
+    --height-1\/2: 50%;
+    --height-screen-1\/4: 20vh;
+    --height-screen-1\/3: 33vh;
+    --height-screen-1\/2: 50vh;
+    --height-screen-2\/3: 66vh;
+    --height-screen-3\/4: 75vh;
 }
 
 @layer components {
     h1, .h1 {
-        @apply text-3xl font-bold mb-6 text-zinc-50
+        @apply text-3xl font-bold mb-6
     }
-
     h2, .h2 {
-        @apply text-2xl font-bold mb-6 text-zinc-100
+        @apply text-2xl font-bold mb-6
     }
-
     h3, .h3 {
-        @apply text-lg font-bold mb-6 text-zinc-100
+        @apply text-lg font-bold mb-6
     }
-
     h4, .h4 {
-        @apply font-bold mb-1 text-zinc-100
+        @apply font-bold mb-1
     }
-
     h5, .h5 {
-        @apply text-sm font-bold mb-1 text-zinc-100
+        @apply text-sm font-bold mb-1
     }
-
     h6, .h6 {
-        @apply text-sm font-bold mb-1 text-zinc-100
+        @apply text-sm font-bold mb-1
     }
 
-    p, .text, .p {
-        @apply text-zinc-200
+    p, .p ,.paragraph , .text {
+       @apply text-justify;
     }
-
-    p, .p {
+    p, .p ,.paragraph {
         @apply mb-3
     }
+     p > a {
+         @apply text-second_color hover:text-second_color_alt
+     }
 
     .x-box {
-        @apply p-6 rounded-2xl shadow-xl bg-zinc-900
+        @apply p-3 rounded-2xl shadow bg-white
     }
-
     .tkicon {
         @apply fill-none stroke-current
     }
-
     .tkicon.active {
         @apply stroke-main_color
     }
-
     .btn-stroke {
-        @apply px-3 py-2 border border-gray-300 rounded-lg shadow
+        @apply px-3 py-2 border border-gray-600 rounded-lg shadow
     }
-
     .input {
-        @apply border border-zinc-600 px-3 py-1 rounded focus:outline-2 focus:outline-main_color bg-transparent block w-full text-zinc-300
+        @apply border border-zinc-300 px-3 py-1 rounded focus:outline-2 focus:outline-main_color bg-transparent block w-full text-zinc-900
     }
-
     .inner-container {
         @apply w-11/12 md:w-3/4 max-w-7xl mx-auto
     }
-
-    .light-link {
-        @apply text-zinc-200 hover:text-main_color
+    .bordering{
+        @apply border border-zinc-300
+    }
+    a.regular, .link-regular {
+        @apply text-main_color hover:text-main_color_darker
+    }
+    a.regular-white, .link-regular-white {
+        @apply text-zinc-50 hover:text-second_color
     }
 
-    .bg-theme-1 {
-        background-image: url("/public_html/storage/uploads/theme/background-1.png");
-    }
+}
 
-    .bg-theme-2 {
-        background-image: url("/public_html/storage/uploads/theme/background-2.png");
-    }
+.text-last-center {
+    text-align-last: center;
+}
 
-    .bg-theme-3 {
-        background-image: url("/public_html/storage/uploads/theme/background-3.png");
-    }
-
-    .bg-theme-4 {
-        background-image: url("/public_html/storage/uploads/theme/background-4.svg");
-    }
+[x-cloak] {
+    display: none !important;
+}
 
 
-    .bg-theme-6 {
-        background-image: url("/public_html/storage/uploads/theme/background-6.jpg");
-    }
+/*    Admin    */
+.floating_menu {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 99999;
+}
 
-    .bg-theme-7 {
-        background-image: url("/public_html/storage/uploads/theme/background-7.jpg");
-    }
+.floating_menu .floating_menu-button {
+    background-color: #1a202c;
+    color: #fff;
+    border-radius: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    aspect-ratio: 1 / 1;
+    padding: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
 
-    .bg-theme-8 {
-        background-image: url("/public_html/storage/uploads/theme/background-8.png");
-    }
+.floating_menu .floating_menu-item {
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    background-color: #1e293b;
+    padding: 1rem;
+    border-radius: 100%;
+    width: 8px;
+    height: 8px;
+    overflow: hidden;
+    line-height: 0;
+    aspect-ratio: 1 / 1;
+    color: #fff;
+    font-weight: bold;
+    top: calc(50% - 1.3rem);
+    right: calc(50% - 1.3rem);
+    z-index: -1;
+    transition: all 0.1s linear;
 
-    .bg-theme-9 {
-        background-image: url("/public_html/storage/uploads/theme/background-9.png");
-    }
+}
+
+.floating_menu.active .floating_menu-item {
+    display: inline-flex;
+    border: 1px solid #e2e8f0;
+}
+
+.floating_menu.active .floating_menu-item:nth-child(1) {
+    transform: translate3d(-6rem, 0, 0);
+}
+
+.floating_menu.active .floating_menu-item:nth-child(2) {
+    transform: translate3d(-2.4rem, -4.7rem, 0);
+}
+
+.floating_menu.active .floating_menu-item:nth-child(3) {
+    transform: translate3d(-4.7rem, -2.4rem, 0);
+}
+
+.floating_menu.active .floating_menu-item:nth-child(4) {
+    transform: translate3d(0, -6rem, 0);
 }

@@ -1,11 +1,11 @@
-<div class="inner-container flex items-center gap-6 py-3 border-b border-main_color mb-12 pb-6">
-    <div>
-        <figure class="flex items-center">
-            <img src="{{asset('/storage/logo/logo-50.png')}}" alt="{{__(config('app.name'))}}" width="50" height="50" loading="lazy" fetchpriority="low" decoding="async">
-            <figcaption class="mt-3">
-                <a class="uppercase font-artin font-bold text-3xl text-gray-200 hover:text-main_alt_color" href="{{url('/')}}">LARATEK</a>
-            </figcaption>
-        </figure>
+<div class="my-3 relative">
+    <hr class="absolute border-y h-3 top-8 border-gray-200 -z-10 inset-x-0">
+    <div class="w-11/12 mx-auto">
+        <div class="z-10 flex justify-between items-center">
+            <div class="bg-slate-200 bg-transparent">
+                <x-project-logo class="w-20 md:mx-auto inline-block"/>
+            </div>
+        </div>
     </div>
-
 </div>
+
