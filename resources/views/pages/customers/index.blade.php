@@ -1,21 +1,11 @@
 <x-client-layout :seo="$seo">
-    <x-slot name="editAddressPage">{{route('admin.customers.index')}}</x-slot>
+    <x-slot name="editAddressPage">{{route('admin.pages.edit' ,$page)}}</x-slot>
 
     <main id="page-content" class="customers-all">
         <x-banner.big :title="__('customers')" image="{{'/uploads/images/pages/customers-banner.jpg'}}"
                       :breadcrumb="[__('customers')=>'']"/>
         <div class="my-24 inner-container">
-            <p>
-                {{__('over the years of its activity, Barsa Novin Ray has been able to gain the satisfaction of its customers in various fields by providing services and carrying out numerous projects')}}.
-
-            </p>
-            <p>
-                {{__("Barsa's customers are active in various fields such as industries, petrochemicals, finance and banking, some of which are listed in the table below")}}.
-            </p>
-            <p class="text-red-600">
-                *{{__('in the list below, security and military institutions have been removed due to some considerations')}}
-                .
-            </p>
+           {!! $page->body !!}
         </div>
         <div class="w-11/12 mx-auto my-24">
             <span class="leading-6 font-bold text-2xl md:text-3xl mb-6 text-center block text-primary-900">
@@ -24,7 +14,7 @@
             <div class="grid gap-6 lg:grid-cols-3 xl:grid-cols-4" x-data="customerFilter()">
                 <aside>
                     <div class="sticky top-12">
-                        @foreach(\Modules\Customer\Models\CustomerAttributeTitle::all() as $title)
+                        @foreach($attributes ?? [] as $title)
                             <div class="mb-6 border border-slate-200 rounded-lg p-3">
                             <span class="">
                                 {{$title->title}}

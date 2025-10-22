@@ -25,9 +25,9 @@ class CustomersController extends Controller
 
 
         $customers = Customer::all();
-        $attributes =$this->attributes();
+        $attributes =CustomerAttributeTitle::query()->with('values')->get();
 
-        return view('pages.customers.index', compact('customers', 'attributes', 'seo'));
+        return view('pages.customers.index', compact('customers', 'attributes', 'seo' ,'page'));
     }
 
 
