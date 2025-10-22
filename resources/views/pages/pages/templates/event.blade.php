@@ -15,7 +15,7 @@
                    <div class="p-6 rounded-lg border border-slate-200">
                        <h3>فرم ثبت نام</h3>
                       @if(isset($extra['active'][0]) && $extra['active'][0]==='activate')
-                           <x-form::layout id="11" />
+                           <x-questionnaire::form-layout form="11" />
                        @else
                            <img src="/uploads/images/site/expired-event.jpg" height="600" width="500" class="w-full h-auto" alt="زمان ثبت نام به اتمام رسیده‌است" loading="lazy" decoding="sync" fetchpriority="high">
                       @endif
