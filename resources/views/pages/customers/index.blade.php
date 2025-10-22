@@ -2,20 +2,19 @@
     <x-slot name="editAddressPage">{{route('admin.pages.edit' ,$page)}}</x-slot>
 
     <main id="page-content" class="customers-all">
-        <x-banner.big :title="__('customers')" image="{{'/uploads/images/pages/customers-banner.jpg'}}"
-                      :breadcrumb="[__('customers')=>'']"/>
+        <x-banner.big :title="__('customers')" image="{{'/uploads/images/pages/customers-banner.jpg'}}" :breadcrumb="[__('customers')=>'']"/>
         <div class="my-24 inner-container">
            {!! $page->body !!}
         </div>
         <div class="w-11/12 mx-auto my-24">
-            <span class="leading-6 font-bold text-2xl md:text-3xl mb-6 text-center block text-primary-900">
+            <span class="leading-6 font-bold text-2xl md:text-3xl mb-6 text-center block text-main_color_darker">
                 {{__(':title list',['title'=>__('customers')])}}
             </span>
             <div class="grid gap-6 lg:grid-cols-3 xl:grid-cols-4" x-data="customerFilter()">
                 <aside>
                     <div class="sticky top-12">
                         @foreach($attributes ?? [] as $title)
-                            <div class="mb-6 border border-slate-200 rounded-lg p-3">
+                            <div class="mb-6 x-box">
                             <span class="">
                                 {{$title->title}}
                             </span>
@@ -24,11 +23,8 @@
                                     @foreach($title->values as $value)
                                         <li>
                                             <div class="flex items-center gap-3">
-                                                <x-input.checkbox id="item-{{$value->id}}" :value="$value->value"
-                                                                  name="filter[{{$title->title}}]"
-                                                                  @change="toggleFilter('{{$title->title}}', '{{$value->value}}')"/>
-                                                <x-input.label :value="$value->value" for="item-{{$value->id}}"
-                                                               class="!mb-0 filterCustomerInput"/>
+                                                <x-input.checkbox id="item-{{$value->id}}" :value="$value->value" name="filter[{{$title->title}}]" @change="toggleFilter('{{$title->title}}', '{{$value->value}}')"/>
+                                                <x-input.label :title="$value->value" for="item-{{$value->id}}" class="!mb-0 filterCustomerInput"/>
                                             </div>
                                         </li>
                                     @endforeach
@@ -37,7 +33,7 @@
                             </div>
 
                         @endforeach
-                        <button class="text-sm w-full block border border-gray-700 pxp-6 py-1 rounded" type="button"
+                        <button class="text-sm w-full block bordering pxp-6 py-1 rounded" type="button"
                                 role="button" title=" {{__('remove filters of :title' ,['title'=>$title->title])}}"
                                 @click="resetFilters()">
                             {{__('remove filters')}}
@@ -45,7 +41,7 @@
                     </div>
                 </aside>
                 <div class="lg:col-span-2 xl:col-span-3 overflow-x-auto">
-                    <table class="border-collapse table-auto w-full text-sm p border border-slate-200 overflow-x-auto">
+                    <table class="border-collapse table-auto w-full text-sm p bordering overflow-x-auto">
                         <thead>
                         <tr>
                             <th class="border-b font-medium p-3 ">{{__('logo')}}</th>
@@ -58,22 +54,22 @@
                         @foreach($customers as $customer)
                             <tr
                                 data-filter='{{ json_encode($customer->properties() , JSON_UNESCAPED_UNICODE)}}'
-                                class="customerRow hover:bg-gray-50"
+                                class="customerRow hover:bg-white"
                                 x-show="isVisible({{ json_encode($customer->properties(), JSON_UNESCAPED_UNICODE) }})">
-                                <td class="border-b font-medium p-3">
+                                <td class="border-b border-zinc-300 font-medium p-3">
                                     <img src="{{$customer->icon ?? $customer->featured_image}}"
                                          alt="{{__('logo') .' ' .$customer->title}}" width="50" height="50"
                                          loading="lazy" decoding="async" fetchPriority="low">
                                 </td>
-                                <td class="border-b font-medium p-3">
+                                <td class="border-b border-zinc-300 font-medium p-3">
                                     {{$customer->title}}
                                 </td>
                                 @foreach($attributes as $attribute)
-                                    <td class="border-b font-medium p-3 text-xs">
+                                    <td class="border-b border-zinc-300 font-medium p-3 text-xs">
                                         {{isset($customer->properties()[$attribute->title]) ? implode(' , ' , $customer->properties()[$attribute->title]) : '-'}}
                                     </td>
                                 @endforeach
-                                <td class="border-b font-medium p-3">
+                                <td class="border-b border-zinc-300 font-medium p-3">
                                     @if($customer->active)
                                         <a href="{{$customer->path()}}" class="regular">
                                             <i class="tkicon fill-none stroke-current" size="18" data-icon="eye"></i>

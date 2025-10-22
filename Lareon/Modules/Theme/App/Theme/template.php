@@ -29,6 +29,19 @@ faq
                     'key' => 'benefits',
                     'label' => 'benefits',
                 ],
+
+        ],
+            'partnership' => [
+            [
+                'template' => 'static.content',
+                'key' => 'explanation',
+                'label' => 'explanation',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'companies',
+                'label' => 'companies',
+            ],
         ],
 /*            'university-interact' => [
                 [
@@ -87,18 +100,7 @@ faq
 //                ],
             ],
 
-            'partnership' => [
-                [
-                    'template' => 'content',
-                    'key' => 'content',
-                    'label' => 'content',
-                ],
-                [
-                    'template' => 'dynamic-content',
-                    'key' => 'items',
-                    'label' => 'items',
-                ],
-            ],*/
+            */
     ],
    /*
     'platform'=>[

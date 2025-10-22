@@ -18,5 +18,11 @@
     "requirements": "نیازمندی‌ها",
     "only PDF files smaller than 3MB are accepted": "فقط فرمت PDF با حجم کمتر 3MB قابل قبول است",
     "send": "ارسال",
-    "click or or drag your file here": "کلیک کنید یا فایلتان را به اینجا بکشید"
+    "click or or drag your file here": "کلیک کنید یا فایلتان را به اینجا بکشید",
+    "remove filters": "حذف فیلتر‌ها",
+    "remove filters of :title": "حذف فیلتر‌های :title",
+    "name and lastname": "نام و نام خانوادگی",
+    "how to cooperate": "نحوه همکاری",
+    "company": "شرکت",
+    "companies": "شرکت‌ها"
 }

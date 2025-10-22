@@ -9,32 +9,31 @@
                    {!! $page->body !!}
                </div>
                 <div>
-                    <img src="{{$page->featured_image}}" alt="همکاری تجاری با برسا" width="450" height="300" loading="lazy"
-                         decoding="async" fetchpriority="low" class="mx-auto">
+                    <img src="{{$page->featured_image}}" alt="{{$page->title}}" width="450" height="300" loading="lazy" decoding="async" fetchpriority="low" class="mx-auto">
                 </div>
             </div>
-            @if(isset($extra['content']))
-                @if(isset($extra['content']['title']))
-                    <h3>{{$extra['content']['title']}}</h3>
+            @if(isset($extra['explanation']))
+                @if(isset($extra['explanation']['title']))
+                    <h3>{{$extra['explanation']['title']}}</h3>
                 @endif
-                @if(isset($extra['content']['body']))
-                    {!! $extra['content']['body'] !!}
+                @if(isset($extra['explanation']['content']))
+                    {!! $extra['explanation']['content'] !!}
                 @endif
             @endif
         </section>
-        @if(isset($extra['items']))
-            <div class="my-24 inner-container ">
-                @if($extra['items']['title'])
+        @if(isset($extra['companies']))
+            <div class="mt-24 mb-24 inner-container ">
+                @if($extra['companies']['title'])
                     <h3 class="text-center">
-                        {{$extra['items']['title']}}
+                        {{$extra['companies']['title']}}
                     </h3>
                 @endif
-                @if($extra['items']['description'])
-                        {!! $extra['items']['description'] !!}
+                @if($extra['companies']['content'])
+                    {!! $extra['companies']['content'] !!}
                 @endif
-                @if(isset($extra['items']['items']) && count($extra['items']['items']))
+                @if(isset($extra['companies']['items']) && count($extra['companies']['items']))
                     <ul class="mt-12">
-                        @foreach($extra['items']['items'] as $item )
+                        @foreach($extra['companies']['items'] as $item )
                             <li class="mb-12">
                                 <section class="grid lg:grid-cols-2 gap-6 items-center" >
                                     <div class="{{$loop->even ?: 'order-1 lg:order-2'}}">
@@ -45,18 +44,17 @@
                                         @endif
                                         @if(isset($item['title']))
                                             <p>
-                                                {!! $item['description'] !!}
+                                                {!! $item['content'] !!}
                                             </p>
                                         @endif
-                                        @if(isset($item['url']['address']))
-                                            <a href="{{$item['url']['address']}}" target="_blank" rel="nofollow" class="link-regular">
-                                                مشاهده وب سایت
-                                            </a>
+                                        @if(isset($item['url']['link_url']))
+                                            <a href="{{$item['url']['link_url']}}" target="_blank" rel="nofollow" class="link-regular">
+                                                {{$item['url']['link_title'] ?? __('visit :title' ,['title'=>__('website')])}}
                                         @endif
                                     </div>
                                     <div class="{{$loop->even ?: 'order-2 lg:order-1'}}">
                                         <img src="{{$item['image']}}" alt="{{$item['title'] ?? $page->title}}" width="400" height="400" loading="lazy"
-                                             decoding="async" fetchpriority="low" class="mx-auto ">
+                                             decoding="async" fetchpriority="low" class="mx-auto mix-blend-multiply">
                                     </div>
                                 </section>
 
@@ -66,14 +64,13 @@
                 @endif
             </div>
         @endif
-
-        <div class="inner-container p-6 rounded-2xl shadow-xl bg-gray-50">
+        <div class="inner-container x-box !p-6">
             <h2 class="text-center">درخواست همکاری</h2>
             <p class="text-center">
                 جهت درخواست همکاری تجاری با شرکت برسا نوین فرم زیر را تکمیل نمایید.
             </p>
             <hr class="my-6">
-            <x-form::layout id="13" />
+            <x-questionnaire::form-layout form="13" />
 
         </div>
     </main>
