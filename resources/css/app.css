@@ -61,56 +61,72 @@
     h1, .h1 {
         @apply text-3xl font-bold mb-6
     }
+
     h2, .h2 {
         @apply text-2xl font-bold mb-6
     }
+
     h3, .h3 {
         @apply text-lg font-bold mb-6
     }
+
     h4, .h4 {
         @apply font-bold mb-1
     }
+
     h5, .h5 {
         @apply text-sm font-bold mb-1
     }
+
     h6, .h6 {
         @apply text-sm font-bold mb-1
     }
 
-    p, .p ,.paragraph , .text {
-       @apply text-justify;
+    p, .p, .paragraph, .text {
+        @apply text-justify;
     }
-    p, .p ,.paragraph {
+
+    p, .p, .paragraph {
         @apply mb-3
     }
-     p > a {
-         @apply text-second_color hover:text-second_color_alt
-     }
+
+    p > a , .link-secondary {
+        @apply text-second_color hover:text-second_color_alt
+    }
+
 
     .x-box {
         @apply p-3 rounded-2xl shadow bg-white
     }
+
     .tkicon {
         @apply fill-none stroke-current
     }
+
     .tkicon.active {
         @apply stroke-main_color
     }
+
     .btn-stroke {
         @apply px-3 py-2 border border-gray-600 rounded-lg shadow
     }
+
     .input {
         @apply border border-zinc-300 px-3 py-1 rounded focus:outline-2 focus:outline-main_color bg-transparent block w-full text-zinc-900
     }
+
     .inner-container {
         @apply w-11/12 md:w-3/4 max-w-7xl mx-auto
     }
-    .bordering{
+
+    .bordering {
         @apply border border-zinc-300
     }
+
     a.regular, .link-regular {
         @apply text-main_color hover:text-main_color_darker
     }
+
     a.regular-white, .link-regular-white {
         @apply text-zinc-50 hover:text-second_color
     }

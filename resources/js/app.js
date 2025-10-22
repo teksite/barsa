@@ -405,7 +405,71 @@ class GadgetLoader {
  loader.cleanup();
 
 
-//
+//Filter Tab
+let sampleItemEls = document.querySelectorAll('.sample-item')
+if (sampleItemEls.length) {
+    let titleEl = document.getElementById('modal-title');
+
+    let imagesBox = document.getElementById('modal-body');
+
+    sampleItemEls.forEach(sampleItemEl => {
+        sampleItemEl.addEventListener('click', event => {
+            event.preventDefault();
+
+            let imgSrc = sampleItemEl.querySelector('img').getAttribute('src');
+
+            let title = sampleItemEl.querySelector('.title').innerText;
+
+            imagesBox.innerHTML = `<img alt="${title}" src="${imgSrc}" class="w-full h-auto" width="400" height="900">`;
+
+            titleEl.innerText = title;
+        });
+    })
+
+}
+// Certification //
+let filterDataEls = document.querySelectorAll('.filter-data'),
+    filterItemEls = document.querySelectorAll('.filter-item');
+if (filterDataEls.length && filterItemEls.length) {
+    filterDataEls.forEach(filterDataEl => {
+        filterDataEl.addEventListener('click', e => {
+            e.preventDefault();
+
+            filterDataEls.forEach(filterData => {
+                filterData.classList.remove('active', 'bg-main_color_alt', 'text-zinc-50');
+
+            });
+            filterDataEl.classList.add('active', 'bg-main_color_alt', 'text-zinc-50');
+
+
+            let dataSet = filterDataEl.getAttribute('data-value');
+
+            if (dataSet === 'all') {
+                filterItemEls.forEach(filterItemEl => {
+                    filterItemEl.style.opacity = 1;
+                    setTimeout(() => {
+                        filterItemEl.classList.remove('hidden')
+                    }, 500);
+                });
+            } else if (dataSet !== 'all') {
+                filterItemEls.forEach(filterItemEl => {
+                    if (filterItemEl.getAttribute('data-for') !== dataSet) {
+                        filterItemEl.style.opacity = 0;
+                        setTimeout(() => {
+                            filterItemEl.classList.add('hidden')
+                        }, 500);
+                    } else {
+                        filterItemEl.style.opacity = 1;
+                        setTimeout(() => {
+                            filterItemEl.classList.remove('hidden')
+                        }, 500);
+                    }
+                })
+            }
+
+        });
+    });
+}
 
 
 document.addEventListener("DOMContentLoaded", function (event) {

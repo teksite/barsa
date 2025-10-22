@@ -1,17 +1,17 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
-    <main id="page-content" class="about-page">
+    <main id="page-content" class="catalog-page">
         <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
         <div class="inner-container">
             @if($page->body)
-                <div class="mt-6">
+                <div class="mt-12">
                     {!! $page->body !!}
                 </div>
             @endif
             <x-box class="!p-0 my-24 relative">
-                <table class="border-collapse table-auto w-full text-sm p">
-                    <thead class="border-b border-slate-200">
-                    <tr>
+                <table class="border-collapse table-auto w-full text-sm">
+                    <thead class="border-b border-zinc-300">
+                    <tr class="text-xs">
                         <th class="p-3">
                             #
                         </th>
@@ -24,15 +24,14 @@
                     </tr>
                     </thead>
                     <tbody class="p">
-                    @foreach(\Modules\Catalog\Models\Catalog::all() as $catalog)
-                        <tr class="transition-all hover:bg-gray-200 hover:shadow-lg">
+                    @foreach(\Lareon\Modules\Catalog\App\Models\Catalog::all() as $catalog)
+                        <tr class="transition-all hover:bg-zinc-100 hover:shadow-lg">
                             <td class="p-3">
                                 {{$loop->iteration}}
                             </td>
                             <td class="p-3">
                                 {{$catalog->title}}
                             </td>
-
                             <td class="p-3">
                                 <div
                                     class="action-col">
