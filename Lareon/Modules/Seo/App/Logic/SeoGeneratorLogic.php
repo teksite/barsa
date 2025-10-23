@@ -20,7 +20,6 @@ class SeoGeneratorLogic
         return app(ServiceWrapper::class)(function () use ($manualData, $model) {
             $meta =(new MetaTagsGeneratorService($model , $manualData))->generate();
             $metaScript=implode("", $meta);
-
             $schema =(new SchemaGeneratorService($model , $manualData))->generate();
             $site =(new WebsiteGeneratorService())->generate();
 

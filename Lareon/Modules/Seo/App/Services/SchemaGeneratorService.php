@@ -22,6 +22,7 @@ class SchemaGeneratorService
         'Person' => 'generatePerson',
         'Product' => 'generateProduct',
         'VideoObject' => 'generateVideo',
+        'SoftwareApplication' => 'generateSoftwareApplication',
     ];
 
     public function __construct(public ?Model $model = null, public array $manualData = [])
@@ -38,7 +39,7 @@ class SchemaGeneratorService
                     'breadcrumb' => $this->model?->breadcrumb() ?? null,
                 ]
             );
-        } elseif(count($manualData)) {
+        } elseif (count($manualData)) {
             $this->schema = $manualData['schema'] ?? [];
             $this->meta = $manualData['meta'] ?? [];
             $this->instance = array_merge(
@@ -54,7 +55,7 @@ class SchemaGeneratorService
 
     public function generate(): array
     {
-        $method = isset($this->schema['seo_type']) && self::SCHEMA_TYPES[$this->schema['seo_type']] ?  self::SCHEMA_TYPES[$this->schema['seo_type']] : null ;
+        $method = isset($this->schema['seo_type']) && self::SCHEMA_TYPES[$this->schema['seo_type']] ? self::SCHEMA_TYPES[$this->schema['seo_type']] : null;
         if (!$method || !method_exists($this, $method)) return [$this->generateWebPage()];
         return [$this->$method(), $this->generateWebPage()];
     }
@@ -62,13 +63,39 @@ class SchemaGeneratorService
     private function generateWebPage(): WebPage
     {
         $published_at = $this->instance['published_at'] ?? $this->instance['created_at'] ?? null;
-        return Schema::webPage()
-            ->name($this->schema['name'] ?? $this->schema['title'] ?? $this->meta['title'] ?? $this->instance['name'] ?? $this->instance['title'])
+        $updated_at = $this->instance['updated_at'] ?? $this->instance['created_at'];
+
+        $published_at = $published_at ? Carbon::parse($published_at) : null;
+        $updated_at = $updated_at ? Carbon::parse($updated_at) : now();
+
+        $description = $this->schema['description']
+            ?? $this->meta['description']
+            ?? ($this->instance['excerpt'] ?? null)
+            ?? null;
+
+        $name = $this->schema['name']
+            ?? $this->schema['title']
+            ?? $this->meta['title']
+            ?? $this->instance['name']
+            ?? $this->instance['title']
+            ?? null;
+      if (method_exists($this->model, 'breadcrumb')) {
+          $breadcrumb = $this->createBreadcrumb($this->model->breadcrumb() ?? []);
+      }
+
+        $webPage = Schema::webPage()
+            ->name($name)
             ->url($this->instance['path'] ?? url()->current())
-            ->description($this->schema['description'] ?? $this->meta['description'] ?? $this->instance['excerpt'])
+            ->description($description)
             ->datePublished($published_at)
-            ->dateModified(max($published_at, $this->instance['updated_at'] ?? now()))
-            ->breadcrumb($this->createBreadcrumb($this->instance['breadcrumb'] ?? $this->model?->breadcrumb() ?? []));
+            ->dateModified($updated_at->greaterThan($published_at ?? $updated_at) ? $updated_at : $published_at)
+            ->breadcrumb($breadcrumb);
+
+        if (!empty($this->instance['featured_image'])) {
+            $webPage->image($this->instance['featured_image']);
+        }
+
+        return $webPage;
     }
 
     private function generateArticle()
@@ -77,14 +104,15 @@ class SchemaGeneratorService
         $article = Schema::{$this->getArticleType($type)}();
 
         $published_at = $this->instance['published_at'] ?? $this->instance['created_at'] ?? null;
+        $updated_at = $this->instance['updated_at'] ?? $this->instance['created_at'] ?? now();
 
         return $article
-            ->mainEntityOfPage((new WebPage)->identifier(url()->current()))
+            ->mainEntityOfPage( Schema::webPage()->identifier(url()->current()) )
             ->headline($this->getTitle())
             ->description($this->getDescription())
-            ->datePublished($published_at)
-            ->dateModified(max($published_at, $this->instance['updated_at'] ?? now()))
-            ->author($this->createPersonOrOrganization($this->schema['author'] ?? []))
+            ->datePublished($this->formatDate($published_at))
+            ->dateModified($this->formatDate(max($published_at, $updated_at)))
+            ->author($this->createPersonOrOrganization($this->schema['author'] ?? $this->instance['author'] ?? []))
             ->publisher($this->createPersonOrOrganization($this->schema['publisher'] ?? []))
             ->image($this->getImage($this->schema['images'] ?? $this->instance['featured_image'] ?? null));
     }
@@ -131,6 +159,7 @@ class SchemaGeneratorService
 
         return $job;
     }
+
 
     private function generatePerson(): \Spatie\SchemaOrg\Person
     {
@@ -180,6 +209,27 @@ class SchemaGeneratorService
         $this->setVideoDuration($video);
 
         return $video;
+    }
+
+    private function generateSoftwareApplication(): \Spatie\SchemaOrg\SoftwareApplication
+    {
+        $software = Schema::softwareApplication()
+            ->name($this->getTitle())
+            ->description($this->getDescription())
+            ->image($this->getImage($this->schema['image'] ?? $this->instance['featured_image'] ?? null))
+            ->operatingSystem($this->schema['operatingSystem'] ?? null)
+            ->applicationCategory($this->schema['applicationCategory'] ?? null)
+            ->softwareVersion($this->schema['softwareVersion'] ?? null)
+            ->downloadUrl($this->schema['download'] ?? null)
+            ->publisher($this->createPersonOrOrganization($this->schema['publisher'] ?? []))
+            ->offers($this->createOffer($this->schema['offers'] ?? []));
+
+        $rating = $this->attachAggregateRating($this->schema['aggregateRating'] ?? $this->instance['like'] ?? []);
+        if ($rating) {
+            $software->aggregateRating($rating);
+        }
+
+        return $software;
     }
 
     // Helper methods remain unchanged
@@ -346,7 +396,7 @@ class SchemaGeneratorService
         $items[] = Schema::listItem()
             ->position(1)
             ->name('home')
-        ->item(config('app.url'));
+            ->item(config('app.url'));
 
         $position = 2;
 
@@ -370,5 +420,47 @@ class SchemaGeneratorService
         return count($items)
             ? Schema::breadcrumbList()->itemListElement($items)
             : null;
+    }
+
+
+    private function createOffer(array $data): ?\Spatie\SchemaOrg\Offer
+    {
+        if (empty($data)) {
+            return null;
+        }
+
+        return Schema::offer()
+            ->price($data['price'] ?? null)
+            ->priceCurrency($data['priceCurrency'] ?? 'IRR')
+            ->availability($data['availability'] ?? 'https://schema.org/InStock')
+            ->url($data['url'] ?? url()->current());
+    }
+
+    private function attachAggregateRating(array $data): ?\Spatie\SchemaOrg\AggregateRating
+    {
+        if (empty($data)) {
+            return null;
+        }
+
+        $ratingValue  = $data['ratingValue'] ?? null;
+        $ratingCount  = $data['ratingCount'] ?? null;
+        $bestRating   = $data['bestRating'] ?? null;
+        $worstRating  = $data['worstRating'] ?? null;
+
+        if (is_null($ratingValue) && is_null($ratingCount)) {
+            return null;
+        }
+
+        return \Spatie\SchemaOrg\Schema::aggregateRating()
+            ->ratingValue((float) $ratingValue)
+            ->ratingCount((int) $ratingCount)
+            ->bestRating((float) ($bestRating ?? 5))
+            ->worstRating((float) ($worstRating ?? 1));
+    }
+
+    private function formatDate($date): ?string
+    {
+        if (!$date) return null;
+        return \Carbon\Carbon::parse($date)->toAtomString(); // ISO 8601 format
     }
 }

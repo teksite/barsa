@@ -18,9 +18,9 @@
                             برای رزرو مشاوره رایگان و اختصاص یک جلسه تخصصی، همین امروز با ما تماس بگیرید.
                         </p>
                         <x-questionnaire::form-layout form="12"/>
-                        <i class="tkicon !stroke-none !fill-gray-300  absolute -z-10 -start-6 -top-8 hidden md:block"
+                        <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -start-6 -top-8 hidden md:block"
                            data-icon="circle-texture" size="67"></i>
-                        <i class="tkicon !stroke-none !fill-gray-300  absolute -z-10 -end-6 -bottom-8 hidden md:block"
+                        <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -end-6 -bottom-8 hidden md:block"
                            data-icon="circle-texture" size="67"></i>
                     </x-box>
                 </section>

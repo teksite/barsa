@@ -1,23 +1,21 @@
-@props(['title', 'breadcrumb'=>null ,'image'=>null , 'description'=>null])
-<header class="flex items-center justify-center bg-center bg-cover mb-24 {{$image==null ? 'bg-theme-6' :''}}"  @if($image) style="background-image: url('{{$image}}')" @endif >
-    <div class="w-full h-full bg-primary-950/75">
-    <div class="inner-container py-24 ">
-        <div>
-            <h1 class="text-white text-center">
-                {!! $title !!}
-            </h1>
-            @if($description)
-            <span class="block !text-gray-200 text-center">
-                {{$description}}
-            </span>
-            @endif
-            @if($breadcrumb && count($breadcrumb))
-                <nav class="mt-3">
-                    <x-breadcrumb :items="$breadcrumb" class="text-white mx-auto justify-center"/>
-                </nav>
-            @endif
-
+@props(['title'=>null, 'breadcrumb'=>null ,'image'=>null , 'fixed'=>true ,'overlayer'=>true , 'title_class'=>null])
+<header id="primaryImage" class="page-banner" role="banner">
+    <div class="bg-zinc-900 w-full h-72 bg-no-repeat bg-cover bg-center {{$fixed ? 'bg-fixed':''}} {{$image==null ? 'bg-theme-6' :''}}"  @if($image) style="background-image: url('{{$image}}')" @endif >
+        <div class="w-full h-full flex items-center justify-center {{$overlayer ? 'bg-linear-to-tl  from-black/20 to-black/5' :''}}">
+            <div class="grid gap-3 lg:grid-cols-2 inner-container h-full m-auto">
+                <div class="flex items-center px-3">
+                    <div>
+                        @if($title)
+                            <h1 class="text-zinc-50 !text-2xl {{$title_class}}">
+                                {!! $title !!}
+                            </h1>
+                        @endif
+                        @if($breadcrumb && count($breadcrumb))
+                            <x-breadcrumb :items="$breadcrumb" class="text-zinc-200"/>
+                        @endif
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
     </div>
 </header>

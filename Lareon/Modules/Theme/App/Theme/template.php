@@ -2,7 +2,6 @@
 
 return [
     /*
-    dynamic-table
     faq
      */
     'page' => [
@@ -130,132 +129,132 @@ return [
             ],
         ],
     ],
-    /*
+
      'platform'=>[
-         'overview' => [
-             [
-                 'template' => 'content',
-                 'key' => 'bpms',
-                 'label' => 'bpms',
-             ], [
-                 'template' => 'content',
-                 'key' => 'lowcode',
-                 'label' => 'lowcode',
-             ], [
-                 'template' => 'dynamic-content',
-                 'key' => 'quotes',
-                 'label' => 'quotes',
-             ], [
-                 'template' => 'dynamic-content',
-                 'key' => 'parts',
-                 'label' => 'parts',
-             ], [
-                 'template' => 'dynamic-content',
-                 'key' => 'structure',
-                 'label' => 'structure',
-             ], [
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ],
-         ],
-         'trial' => [
-             [
-                 'template' => 'content',
-                 'key' => 'features',
-                 'label' => 'features',
-             ], [
-                 'template' => 'dynamic-table',
-                 'key' => 'table',
-                 'label' => 'table',
-             ], [
-                 'template' => 'dynamic-videos',
-                 'key' => 'videos',
-                 'label' => 'videos',
-             ], [
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ],
-         ],
-         'process-builder' => [
-             [
-                 'template' => 'content',
-                 'key' => 'bpms',
-                 'label' => 'bpms',
-             ],  [
-                 'template' => 'dynamic-content',
-                 'key' => 'advantages',
-                 'label' => 'advantages',
-             ],[
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ]
-         ],
-         'form-builder' => [
-             [
-                 'template' => 'content',
-                 'key' => 'dataFields',
-                 'label' => 'fields',
-             ], [
-                 'template' => 'content',
-                 'key' => 'buttonEvent',
-                 'label' => 'events',
-             ], [
-                 'template' => 'content',
-                 'key' => 'security',
-                 'label' => 'security',
-             ], [
-                 'template' => 'content',
-                 'key' => 'ui',
-                 'label' => 'ui',
-             ], [
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ]
-         ],
-         'report-builder' => [
-             [
-                 'template' => 'dynamic-content',
-                 'key' => 'features',
-                 'label' => 'features',
-             ], [
-                 'template' => 'gallery',
-                 'key' => 'reports',
-                 'label' => 'reports',
-             ], [
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ]
-         ],
-         'interface' => [
-             [
-                 'template' => 'dynamic-content',
-                 'key' => 'features',
-                 'label' => 'features',
-             ], [
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ]
-         ],
-         'security' => [
-             [
-                 'template' => 'dynamic-content',
-                 'key' => 'advantages',
-                 'label' => 'advantages',
-             ], [
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
-             ]
-         ],
+//         'overview' => [
+//             [
+//                 'template' => 'content',
+//                 'key' => 'bpms',
+//                 'label' => 'bpms',
+//             ], [
+//                 'template' => 'content',
+//                 'key' => 'lowcode',
+//                 'label' => 'lowcode',
+//             ], [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'quotes',
+//                 'label' => 'quotes',
+//             ], [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'parts',
+//                 'label' => 'parts',
+//             ], [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'structure',
+//                 'label' => 'structure',
+//             ], [
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ],
+//         ],
+//         'trial' => [
+//             [
+//                 'template' => 'content',
+//                 'key' => 'features',
+//                 'label' => 'features',
+//             ], [
+//                 'template' => 'dynamic-table',
+//                 'key' => 'table',
+//                 'label' => 'table',
+//             ], [
+//                 'template' => 'dynamic-videos',
+//                 'key' => 'videos',
+//                 'label' => 'videos',
+//             ], [
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ],
+//         ],
+//         'process-builder' => [
+//             [
+//                 'template' => 'content',
+//                 'key' => 'bpms',
+//                 'label' => 'bpms',
+//             ],  [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'advantages',
+//                 'label' => 'advantages',
+//             ],[
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ]
+//         ],
+//         'form-builder' => [
+//             [
+//                 'template' => 'content',
+//                 'key' => 'dataFields',
+//                 'label' => 'fields',
+//             ], [
+//                 'template' => 'content',
+//                 'key' => 'buttonEvent',
+//                 'label' => 'events',
+//             ], [
+//                 'template' => 'content',
+//                 'key' => 'security',
+//                 'label' => 'security',
+//             ], [
+//                 'template' => 'content',
+//                 'key' => 'ui',
+//                 'label' => 'ui',
+//             ], [
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ]
+//         ],
+//         'report-builder' => [
+//             [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'features',
+//                 'label' => 'features',
+//             ], [
+//                 'template' => 'gallery',
+//                 'key' => 'reports',
+//                 'label' => 'reports',
+//             ], [
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ]
+//         ],
+//         'interface' => [
+//             [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'features',
+//                 'label' => 'features',
+//             ], [
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ]
+//         ],
+//         'security' => [
+//             [
+//                 'template' => 'dynamic-content',
+//                 'key' => 'advantages',
+//                 'label' => 'advantages',
+//             ], [
+//                 'template' => 'faq',
+//                 'key' => 'faq',
+//                 'label' => 'faq',
+//             ]
+//         ],
          'plugins' => [
              [
-                 'template' => 'dynamic-videos',
+                 'template' => 'dynamic.media-content',
                  'key' => 'plugins',
                  'label' => 'plugins',
              ]
@@ -263,23 +262,19 @@ return [
 
          'ai' => [
              [
-                 'template' => 'dynamic-content',
+                 'template' => 'dynamic.content-content',
                  'key' => 'advantages',
                  'label' => 'advantages',
              ],[
-                 'template' => 'dynamic-list',
+                 'template' => 'dynamic.single-content',
                  'key' => 'features',
                  'label' => 'features',
              ], [
-                 'template' => 'dynamic-content',
+                 'template' => 'dynamic.media-content',
                  'key' => 'projects',
                  'label' => 'projects',
-             ],[
-                 'template' => 'faq',
-                 'key' => 'faq',
-                 'label' => 'faq',
              ]
          ],
      ]
-     */
+
 ];

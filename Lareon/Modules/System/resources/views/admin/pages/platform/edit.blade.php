@@ -21,6 +21,8 @@
         <x-lareon::sections.editor :title="__('introduction')" name="introduction" :placeholder="__('write a :title' ,['title'=>__('introduction')])" :required="false" rows="30" :open="true">{{old('introduction' , $page->introduction)}}</x-lareon::sections.editor>
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body' ,$page->body ?? '')}}</x-lareon::sections.editor>
 
+        <x-lareon::sections.extra-component type="platform" :template="$page->template ?? null" :value="$page->getMeta() ?? null"/>
+
         <x-lareon::sections.faq :value="old('faq' ,$page->faq ?? [])" :open="false" />
 
         <x-seo::sections.instance-editor :instance="$page" :value="old('seo') ?? $page->getSeo()"/>

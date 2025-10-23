@@ -630,7 +630,6 @@ class SoftwareSelector {
 
 // END -- post title loader //
 
-// Content list in Posts pages //
 const bodyArticle = document.querySelector('#bodyArticle');
 if (bodyArticle) {
     const headings = bodyArticle.querySelectorAll('h1, h2, h3');
@@ -667,8 +666,17 @@ if (bodyArticle) {
     }
 }
 
+
 // END -- post title loader //
 
+// START -- Autoplay //
+function autoplayingVideos() {
+    const autoplayVideos = document.querySelectorAll('video[autoplay]');
+    if (autoplayVideos.length) {
+        autoplayVideos.forEach(video => video.play());
+    }
+}
+// END -- Autoplay //
 
 // ------------------------------- start
 document.addEventListener("DOMContentLoaded", function (event) {

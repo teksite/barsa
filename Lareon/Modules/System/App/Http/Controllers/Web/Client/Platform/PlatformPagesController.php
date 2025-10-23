@@ -13,24 +13,22 @@ use Lareon\Modules\System\App\Models\PlatformPage;
 class PlatformPagesController extends Controller
 {
 
-    public function __construct(public SeoGeneratorLogic $seo)
-    {
-    }
 
     public function index()
     {
         $page=Page::where('label','platform-index')->first() ?? null;
-        $seo = $page ? $this->seo->generate($page)->result : null;
+        $seo = $page ? (new SeoGeneratorLogic())->generate($page)->result : null;
 
         return view('pages.systems.platform.index',compact('seo' ,'page'));
     }
 
     public function show(PlatformPage $page)
     {
-        $seo =$this->seo->generate($page)->result;
-        $extra=$page->meta?->keyBy('key')->map(function ($item) {
-            return $item->value;
-        })->toArray();
-        return View::first(["pages.systems.platform.templates.$page->template", 'pages.pages.show'] ,compact('page' ,'extra' , 'seo'));
+        $seo =  (new SeoGeneratorLogic())->generate($page)->result;
+        $extra = $page->getMeta() ?? [];
+        return View::first(
+            ['pages.system.platform.templates.' . $page->template, 'pages.system.platform.show'],
+             compact('page', 'extra', 'seo')
+        );
     }
 }
