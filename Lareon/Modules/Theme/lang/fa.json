@@ -25,10 +25,19 @@
     "how to cooperate": "نحوه همکاری",
     "company": "شرکت",
     "companies": "شرکت‌ها",
+    "student": "دانش‌جو",
+    "students": "دانش‌جو‌ها",
     "speaker": "سخن‌ران",
     "speakers": "سخن‌ران‌ها",
     "is active?": "آیا فعال است؟",
     "registration form": "فرم ثبت نام",
-    "the registration period has expired": "زمان ثبت نام به اتمام رسیده‌است"
+    "the registration period has expired": "زمان ثبت نام به اتمام رسیده‌است",
+    "cooperation ways": "راه‌های همکاری",
+    "cooperation": "همکاری",
+    "finance": "مالی",
+    "send request": "ارسال درخواست",
+    "send your request": "درخواست خود را ارسال کنید",
+    "systems and software": "سیستم ها و نرم افزارها",
+    "choose at least one software or solution from the below list": "حداقل یکی از نرم افزار ها و یا راه کار هار را از لیست زیر انتخاب کنید"
 
 }

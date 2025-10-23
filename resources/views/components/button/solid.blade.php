@@ -1,15 +1,30 @@
-@props(['type'=>'submit' , 'color'=>null])
+@props([
+    'color' => null,
+    'value' => null,
+    'size' => 'xs',
+])
+
 @php
-    $class=match ($color){
-        'red'=>'bg-red-600 hover:bg-red-900 text-gray-50',
-        'yellow'=>'bg-yellow-600 hover:bg-yellow-900',
-        'green'=>'bg-green-600 hover:bg-green-900 text-gray-50',
-        'violet'=>'bg-violet-600 hover:bg-violet-900 text-gray-50',
-        'white'=>'bg-white hover:bg-slate-50 text-blue-600',
-        'main'=> 'bg-main_color hover:bg-main_color_alt text-gray-50',
-        default=> 'bg-blue-600 hover:bg-blue-900 text-gray-50',
+    $classGroup = match (true) {
+        in_array($color, ['red', 'danger']) => 'bg-red-600 text-zinc-50-600 hover:bg-red-900',
+        in_array($color, ['green', 'create']) => 'bg-green-600 text-zinc-50-600 hover:bg-green-900',
+        in_array($color, ['blue', 'update']) => 'bg-blue-600 text-zinc-50-600 hover:bg-blue-900',
+        in_array($color, ['yellow', 'warning']) => 'bg-yellow-500 text-zinc-50-600 hover:bg-yellow-900',
+        in_array($color, ['teal', 'index']) => 'bg-teal-600 text-zinc-50-600 hover:bg-teal-900',
+        in_array($color, ['secondary']) => 'bg-secondary_color text-zinc-50 hover:bg-secondary_color_darker ',
+        default => 'bg-main_color text-zinc-50 hover:bg-main_color hover:text-zinc-50 hover:bg-main_color_darker ',
+    };
+
+    $sizeClass = match ($size) {
+        'xs' => 'text-xs px-2 py-1 rounded-md',
+        'sm' => 'text-sm px-2 py-1 rounded-md',
+        'lg' => 'text-lg px-5 py-3 rounded-xl',
+        'xl' => 'text-xl px-6 py-4 rounded-2xl font-semibold',
+        default => 'text-sm px-3 py-2 rounded-lg',
     };
 @endphp
-<button type="{{$type}}" {{$attributes->merge(['class'=> "rounded text-sm px-3 py-2 shadow font-semibold hover:cursor-pointer select-none $class"])}}>
+
+<button
+    {{ $attributes->merge(['class' => "solid_button outline-none transition-all duration-300 font-medium inline-flex items-center justify-center $classGroup $sizeClass"]) }}>
     {!! $slot !!}
 </button>

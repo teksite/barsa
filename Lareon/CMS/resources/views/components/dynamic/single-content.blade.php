@@ -15,8 +15,8 @@
 
       </div>
       <div>
-          <x-lareon::input.label :title="__('body')" for="dynamic_body-{{$randomItem}}"/>
-          <x-lareon::input.textarea  name="{{$name}}[body]" id="dynamic_body-{{$randomItem}}}" class="block w-full">{{$value['body'] ?? ''}}</x-lareon::input.textarea>
+          <x-lareon::input.label :title="__('content')" for="dynamic_content-{{$randomItem}}"/>
+          <x-lareon::input.textarea  name="{{$name}}[content]" id="dynamic_content-{{$randomItem}}}" class="block w-full">{{$value['content'] ?? ''}}</x-lareon::input.textarea>
       </div>
 
       <div class="grid gap-3 md:grid-cols-2">

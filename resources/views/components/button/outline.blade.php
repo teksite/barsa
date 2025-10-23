@@ -1,19 +1,30 @@
-@props(['type'=>'submit' , 'color'=>null , 'value'=>null])
-@php
+@props([
+    'color' => null,
+    'value' => null,
+    'size' => 'xs',
+])
 
-    $class=match (true){
-        in_array($color ,['red','danger'])=>'border-red-600 hover:bg-red-900 text-red-600',
-        in_array($color ,['create','green'])=>'border-green-600 hover:bg-green-900 text-green-600',
-        in_array($color ,['update','blue'])=>'border-blue-600 hover:bg-blue-900 text-blue-600',
-        in_array($color ,['yellow','warning'])=>'border-yellow-600 hover:bg-yellow-900 text-yellow-600',
-        in_array($color ,['teal','index'])=>'border-teal-600 hover:bg-teal-900 text-teal-600',
-        $color == 'second' =>'border-second_color hover:bg-second_color_alt text-second_color',
-        $color == 'main' =>'border-main_color hover:bg-main_color_alt text-main_color',
-         default=> 'border-gray-600 hover:bg-gray-900 text-gray-600'
+@php
+    $classGroup = match (true) {
+        in_array($color, ['red', 'danger']) => 'border-red-600 text-red-600 hover:bg-red-600 hover:text-zinc-50',
+        in_array($color, ['green', 'create']) => 'border-green-600 text-green-600 hover:bg-green-600 hover:text-zinc-50',
+        in_array($color, ['blue', 'update']) => 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-zinc-50',
+        in_array($color, ['yellow', 'warning']) => 'border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-zinc-50',
+        in_array($color, ['teal', 'index']) => 'border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-zinc-50',
+        in_array($color, ['secondary']) => 'border-secondary_color text-secondary_color hover:bg-secondary_color hover:text-zinc-50',
+        default => 'border-main_color text-main_color hover:bg-main_color hover:text-zinc-50',
+    };
+
+    $sizeClass = match ($size) {
+        'xs' => 'text-xs px-2 py-1 rounded-md',
+        'sm' => 'text-sm px-2 py-1 rounded-md',
+        'lg' => 'text-lg px-5 py-3 rounded-xl',
+        'xl' => 'text-xl px-6 py-4 rounded-2xl font-semibold',
+        default => 'text-sm px-3 py-2 rounded-lg',
     };
 @endphp
-<button
-    type="{{$type}}" {{$attributes->merge(['class'=> "border rounded text-sm px-3 py-2 shadow font-semibold hover:cursor-pointer select-none $class"])}}>
-    {!! $value ?? $slot !!}
-</button>
 
+<button
+    {{ $attributes->merge(['class' => "outline_button outline-none border transition-all duration-300 font-medium inline-flex items-center justify-center $classGroup $sizeClass"]) }}>
+    {!! $slot !!}
+</button>

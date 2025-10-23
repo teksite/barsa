@@ -2,15 +2,48 @@ import './bootstrap';
 import iconSetter from "../../Lareon/CMS/resources/js/icon.js";
 import RecaptchaHandler from '../../Lareon/Modules/Captcha/resources/js/app.js'
 import Swal from "sweetalert2";
+// Global Data
+const CURRENT_URL = window.location.href;
+const CURRENT_PATH = window.location.pathname;
+const baseUrl = `${window.location.protocol}//${window.location.host}`;
+const loaderAnimation = `<svg class="animate-spin h-8 -8 text-blue-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="" cx="12" cy="12" r="10" stroke="#fff" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+
+// START -- offline - online status //
+function updateOnlineStatusToOffline() {
+    const statusDiv = `<div dir="ltr" id="statusLine" style="position: fixed;top: 0;width:100%;z-index: 999999;;text-align: center;font-size: 12px;font-weight: bold;color: white;background-color: red">You are offline. Check your connection.</div>`;
+    document.body.insertAdjacentHTML('afterbegin', statusDiv);
+    window.removeEventListener('offline', updateOnlineStatusToOffline)
+    window.addEventListener('online', updateOnlineStatusToOnline);
+}
+function updateOnlineStatusToOnline() {
+
+    const statusDiv = document.getElementById('statusLine');
+    if (statusDiv) {
+        statusDiv.textContent = 'You are back!';
+        statusDiv.style.backgroundColor = 'green'
+        setTimeout(function () {
+            statusDiv.remove();
+        }, 2500);
+    }
+    window.removeEventListener('online', updateOnlineStatusToOnline)
+    window.addEventListener('offline', updateOnlineStatusToOffline);
+
+}
+
+window.addEventListener('online', updateOnlineStatusToOnline);
+window.addEventListener('offline', updateOnlineStatusToOffline);
+// END -- offline - online status //
 
 
 
-// Success and error alerts using Swal
+// START -- response alerts using Swal //
 async function responseAlert(title, type, timer = 5000) {
     await Swal.fire({title, type, timer});
 }
+// END -- response alerts using Swal //
 
-// comment part //
+
+// START -- comment //
 class CommentReplyHandler {
     static #selectors = {
         commentBtn: '.reply_comment_btn',
@@ -59,8 +92,9 @@ class CommentReplyHandler {
         messageModal.innerHTML = message;
     }
 }
+// END -- comment //
 
-// Form //
+// START -- form //
 const FormHandler = {
     // Constants
     MESSAGES: {
@@ -216,7 +250,10 @@ const FormHandler = {
     }
 };
 
-// Load More //
+// END -- form //
+
+
+// START -- load more //
 class LoadMore {
     buttons;
     offsets;
@@ -294,8 +331,10 @@ class LoadMore {
         }
     }
 }
+// END -- load more //
 
-// recaptcha //
+
+//  START -- gadget //
 class GadgetLoader {
     #cache = new Map();
     #endpoint = '/ajax/client-submitting/gadget';
@@ -403,9 +442,9 @@ class GadgetLoader {
  const loader = new GadgetLoader({ endpoint: '/ajax/client-submitting/gadget', maxRetries: 3 });
  loader.init();
  loader.cleanup();
+//  END -- gadget //
 
-
-//Filter Tab
+//  START -- filter tab (certification page) //
 let sampleItemEls = document.querySelectorAll('.sample-item')
 if (sampleItemEls.length) {
     let titleEl = document.getElementById('modal-title');
@@ -427,7 +466,7 @@ if (sampleItemEls.length) {
     })
 
 }
-// Certification //
+
 let filterDataEls = document.querySelectorAll('.filter-data'),
     filterItemEls = document.querySelectorAll('.filter-item');
 if (filterDataEls.length && filterItemEls.length) {
@@ -470,12 +509,174 @@ if (filterDataEls.length && filterItemEls.length) {
         });
     });
 }
+//  end -- filter tab //
+
+// START -- demo form //
+class SoftwareSelector {
+    constructor(formSelector, selectedBoxSelector) {
+        this.form = document.querySelector(formSelector);
+        this.selectedBox = document.querySelector(selectedBoxSelector);
+        this.softwareList = [];
+
+        if (this.form && this.selectedBox) {
+            this.softwareInputs = this.form.querySelectorAll('.softwareInput');
+            this.addInputListeners();
+        }
+    }
+
+    addInputListeners() {
+        this.softwareInputs.forEach(inputEl => {
+            inputEl.addEventListener('change', () => this.handleInputChange(inputEl));
+        });
+    }
+
+    handleInputChange(inputEl) {
+        this.updateSoftwareList(inputEl);
+        this.handleParentChildRelations(inputEl);
+        this.renderSelectedSoftware();
+    }
+
+    updateSoftwareList(inputEl) {
+        const valName = inputEl.getAttribute('value');
+        if (inputEl.checked) {
+            this.softwareList.push(valName);
+        } else {
+            this.softwareList = this.softwareList.filter(item => item !== valName);
+        }
+    }
+
+    handleParentChildRelations(inputEl) {
+        if (inputEl.hasAttribute('data-parent')) {
+            this.toggleChildInputs(inputEl);
+        } else if (inputEl.hasAttribute('data-parent-id')) {
+            this.uncheckParent(inputEl);
+        }
+    }
+
+    toggleChildInputs(parentInput) {
+        const parentId = parentInput.getAttribute('data-parent');
+        const childInputs = this.form.querySelectorAll(`[data-parent-id="${parentId}"]`);
+
+        childInputs.forEach(childInput => {
+            if (parentInput.checked) {
+                this.uncheckAndDisable(childInput);
+            } else {
+                this.enableInput(childInput);
+            }
+        });
+    }
+
+    uncheckAndDisable(inputEl) {
+        inputEl.checked = false;
+        inputEl.disabled = true;
+        this.updateSoftwareList(inputEl); // Remove child from the software list if unchecked
+    }
+
+    enableInput(inputEl) {
+        inputEl.disabled = false;
+    }
+
+    uncheckParent(childInput) {
+        const parentId = childInput.getAttribute('data-parent-id');
+        const parentInput = this.form.querySelector(`input[data-parent="${parentId}"]`);
+
+        if (parentInput && parentInput.checked) {
+            parentInput.checked = false;
+            this.updateSoftwareList(parentInput);
+            this.toggleChildInputs(parentInput);
+        }
+    }
+
+    renderSelectedSoftware() {
+        this.selectedBox.innerHTML = this.softwareList.map(item =>{
+            console.log(item)
+            return(
+                `<div class="mx-1 text-xs inline-flex gap-1 items-center p-1 rounded-2xl bg-zinc-300 removeSoftwareBtnBox">${item}
+                <button type="button" role="button" class="removeSoftwareBtn border-s border-zinc-600 text-red-600 px-1" data-target="${item}">X</button>
+            </div>`
+
+            );
+        }).join('');
+
+        this.addRemoveButtonListeners();
+    }
+
+    addRemoveButtonListeners() {
+        const removeSoftwareBtns = this.selectedBox.querySelectorAll('.removeSoftwareBtn');
+        removeSoftwareBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => this.handleRemoveSoftware(e, btn));
+        });
+    }
+
+    handleRemoveSoftware(e, btn) {
+        e.preventDefault();
+        const targetName = btn.getAttribute('data-target');
+        const targetInput = this.form.querySelector(`input[value="${targetName}"]`);
+
+        if (targetInput) {
+            targetInput.checked = false;
+            this.updateSoftwareList(targetInput);
+
+            if (targetInput.hasAttribute('data-parent')) {
+                this.toggleChildInputs(targetInput); // Re-enable child inputs when parent is removed
+            }
+        }
+
+        btn.parentElement.remove(); // Remove from the DOM
+    }
+}
+// END -- demo form //
 
 
+// END -- post title loader //
+
+// Content list in Posts pages //
+const bodyArticle = document.querySelector('#bodyArticle');
+if (bodyArticle) {
+    const headings = bodyArticle.querySelectorAll('h1, h2, h3');
+    if (headings.length > 1) {
+        const contentTableEl = bodyArticle.querySelector('#tableContent');
+        const tocList = document.createElement('ul');
+        tocList.classList.add('list-disc', 'list-inside', 'space-y-1', 'text-sm');
+        tocList.setAttribute('aria-label', 'Table of Contents');
+
+
+        let counterPostHeading = 1
+        headings.forEach((heading, index) => {
+            if (!heading.id) {
+                heading.id = `heading-${counterPostHeading}`;
+                counterPostHeading++
+            }
+
+            const listItem = document.createElement('li');
+            const link = document.createElement('a');
+            link.classList.add('hover:text-secondary-600');
+
+            link.textContent = heading.textContent;
+            link.href = `#${heading.id}`;
+            link.setAttribute('aria-label', `Jump to ${heading.textContent}`);
+
+            // Set indentation based on heading level
+            const indentLevel = parseInt(heading.tagName.charAt(1)) - 1;
+
+            listItem.appendChild(link);
+            tocList.appendChild(listItem);
+        });
+
+        contentTableEl.appendChild(tocList);
+    }
+}
+
+// END -- post title loader //
+
+
+// ------------------------------- start
 document.addEventListener("DOMContentLoaded", function (event) {
     CommentReplyHandler.init();
     FormHandler.init();
     new LoadMore();
     new RecaptchaHandler();
+    new SoftwareSelector('#form-demo-software', '#selected_software');
+    updateOnlineStatusToOnline();
     iconSetter();
 });

@@ -6,7 +6,6 @@
 ])
 
 @php
-    // رنگ‌ها
     $classGroup = match (true) {
         in_array($color, ['red', 'danger']) => 'border-red-600 text-red-600 hover:bg-red-600 hover:text-zinc-50',
         in_array($color, ['green', 'create']) => 'border-green-600 text-green-600 hover:bg-green-600 hover:text-zinc-50',
@@ -17,7 +16,6 @@
         default => 'border-main_color text-main_color hover:bg-main_color hover:text-zinc-50',
     };
 
-    // سایزها
     $sizeClass = match ($size) {
         'xs' => 'text-xs px-2 py-1 rounded-md',
         'sm' => 'text-sm px-2 py-1 rounded-md',

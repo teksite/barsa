@@ -47,9 +47,11 @@
                                                 {!! $item['content'] !!}
                                             </p>
                                         @endif
-                                        @if(isset($item['url']['link_url']))
-                                            <a href="{{$item['url']['link_url']}}" target="_blank" rel="nofollow" class="link-regular">
-                                                {{$item['url']['link_title'] ?? __('visit :title' ,['title'=>__('website')])}}
+
+                                        @if(isset($item['link_url']))
+                                            <a href="{{$item['link_url']}}" title="{{__('visit :title' ,['title'=>__('website')])}} {{$item['title'] ?? ''}}" target="_blank" rel="nofollow" class="link-regular">
+                                                {{$item['link_title'] ?? __('visit :title' ,['title'=>__('website')])}}
+                                            </a>
                                         @endif
                                     </div>
                                     <div class="{{$loop->even ?: 'order-2 lg:order-1'}}">

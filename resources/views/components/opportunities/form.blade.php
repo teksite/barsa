@@ -72,7 +72,7 @@
                         </div>
 
                         <div class="flex justify-end">
-                            <x-button.solid type="submit" role="button" title="{{__('submit')}}">
+                            <x-button.solid size="md" type="submit" role="button" title="{{__('submit')}}">
                                 {{__('send')}}
                             </x-button.solid>
 

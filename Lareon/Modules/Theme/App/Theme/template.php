@@ -90,10 +90,10 @@ return [
                 'template' => 'sections.select-ajax',
                 'key' => 'posts',
                 'label' => 'posts',
-                'attributes'=>[
+                'attributes' => [
                     'multiple' => true,
                     'required' => false,
-                    'model' =>\Lareon\Modules\Blog\App\Models\Post::class,
+                    'model' => \Lareon\Modules\Blog\App\Models\Post::class,
                     "dataValue" => 'id',
                     "dataLabel" => 'title',
                     "dataSearch" => 'title',
@@ -102,31 +102,33 @@ return [
 
             ],
         ],
-        /*            'university-interact' => [
-                        [
-                            'template' => 'content',
-                            'key' => 'student',
-                            'label' => 'student',
-                        ],
-                        [
-                            'template' => 'content',
-                            'key' => 'course',
-                            'label' => 'course',
-                        ],
-                        [
-                            'template' => 'content',
-                            'key' => 'project',
-                            'label' => 'project',
-                        ],
-                        [
-                            'template' => 'content',
-                            'key' => 'finance',
-                            'label' => 'finance',
-                        ],
-                    ],
-
-
-                    */
+        'university-interact' => [
+            [
+                'template' => 'dynamic.single-content',
+                'key' => 'cooperation-ways',
+                'label' => 'cooperation ways',
+            ],
+            [
+                'template' => 'static.content',
+                'key' => 'student',
+                'label' => 'student',
+            ],
+            [
+                'template' => 'static.content',
+                'key' => 'course',
+                'label' => 'course',
+            ],
+            [
+                'template' => 'static.content',
+                'key' => 'project',
+                'label' => 'project',
+            ],
+            [
+                'template' => 'static.content',
+                'key' => 'finance',
+                'label' => 'finance',
+            ],
+        ],
     ],
     /*
      'platform'=>[

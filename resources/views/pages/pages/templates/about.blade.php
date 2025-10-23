@@ -80,7 +80,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
 
                 </ul>
                 <div class="mt-6 flex items-start justify-center">
-                    <x-link.solid href="/certificats">
+                    <x-link.solid size="md" href="/certificats">
                         مجوز و تقدیرنامه‌های برسا
                     </x-link.solid>
                 </div>
@@ -122,7 +122,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                         {!! $extra['team']['content'] ?? '' !!}
                         @isset($extra['team']['link_title'] , $extra['team']['link_url'] )
                             <div class="flex items-center justify-end mt-6">
-                                <x-link.outline href="{{$extra['team']['link_url']}}" size="md">
+                                <x-link.outline  size="md" href="{{$extra['team']['link_url']}}" size="md">
                                     {{$extra['team']['link_title']}}
                                 </x-link.outline>
                             </div>
@@ -142,7 +142,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                         {!! $extra['goal']['content'] ?? '' !!}
                         @isset($extra['goal']['link_title'] , $extra['goal']['link_url'] )
                             <div class="flex items-center justify-end mt-6">
-                                <x-link.outline href="{{$extra['goal']['link_url']}}" size="md">
+                                <x-link.outline size="md" href="{{$extra['goal']['link_url']}}" size="md">
                                     {{$extra['goal']['link_title']}}
                                 </x-link.outline>
                             </div>
@@ -274,7 +274,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                 @endforeach
             </ul>
             <div class="text-center mt-6">
-                <x-link.outline :href="route('customers.index')" class="text-center  mx-auto" size="sm">
+                <x-link.outline size="md" :href="route('customers.index')" class="text-center  mx-auto">
                     {{__('all :title',['title'=>__('customers')])}}
                 </x-link.outline>
             </div>
