@@ -1,5 +1,5 @@
 <x-client-layout :seo="$seo">
-    <x-slot name="editAddressPage">{{route('admin.platformPages.edit',$page)}}</x-slot>
+    <x-slot name="editAddressPage">{{route('admin.platform.pages.edit',$page)}}</x-slot>
 
     <!-- header -->
     <header class="min-h-screen-1/2 h-screen-3/4 flex items-center justify-center bg-primary-950 bg-center bg-cover"

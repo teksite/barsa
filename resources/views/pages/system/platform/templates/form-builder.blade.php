@@ -1,5 +1,5 @@
 <x-client-layout :seo="$seo">
-    <x-slot name="editAddressPage">{{route('admin.platformPages.edit',$page)}}</x-slot>
+    <x-slot name="editAddressPage">{{route('admin.platform.pages.edit',$page)}}</x-slot>
 
     <!-- header -->
     <x-banner.small :title="$page->title" :breadcrumb="$page->breadcrumb()" description="{{$page->motto}}"/>

@@ -130,7 +130,7 @@ return [
         ],
     ],
 
-     'platform'=>[
+    'platform' => [
 //         'overview' => [
 //             [
 //                 'template' => 'content',
@@ -158,6 +158,8 @@ return [
 //                 'label' => 'faq',
 //             ],
 //         ],
+
+
 //         'trial' => [
 //             [
 //                 'template' => 'content',
@@ -177,6 +179,8 @@ return [
 //                 'label' => 'faq',
 //             ],
 //         ],
+
+
 //         'process-builder' => [
 //             [
 //                 'template' => 'content',
@@ -192,6 +196,8 @@ return [
 //                 'label' => 'faq',
 //             ]
 //         ],
+
+
 //         'form-builder' => [
 //             [
 //                 'template' => 'content',
@@ -215,6 +221,8 @@ return [
 //                 'label' => 'faq',
 //             ]
 //         ],
+
+
 //         'report-builder' => [
 //             [
 //                 'template' => 'dynamic-content',
@@ -224,57 +232,54 @@ return [
 //                 'template' => 'gallery',
 //                 'key' => 'reports',
 //                 'label' => 'reports',
-//             ], [
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
-//             ]
+//             ],
 //         ],
-//         'interface' => [
-//             [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'features',
-//                 'label' => 'features',
-//             ], [
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
-//             ]
-//         ],
-//         'security' => [
-//             [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'advantages',
-//                 'label' => 'advantages',
-//             ], [
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
-//             ]
-//         ],
-         'plugins' => [
-             [
-                 'template' => 'dynamic.media-content',
-                 'key' => 'plugins',
-                 'label' => 'plugins',
-             ]
-         ],
 
-         'ai' => [
-             [
-                 'template' => 'dynamic.content-content',
-                 'key' => 'advantages',
-                 'label' => 'advantages',
-             ],[
-                 'template' => 'dynamic.single-content',
-                 'key' => 'features',
-                 'label' => 'features',
-             ], [
-                 'template' => 'dynamic.media-content',
-                 'key' => 'projects',
-                 'label' => 'projects',
-             ]
-         ],
-     ]
+
+//         ],
+        'plugins' => [
+            [
+                'template' => 'dynamic.media-content',
+                'key' => 'plugins',
+                'label' => 'plugins',
+            ]
+        ],
+        'ai' => [
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'advantages',
+                'label' => 'advantages',
+            ], [
+                'template' => 'dynamic.single-content',
+                'key' => 'features',
+                'label' => 'features',
+            ], [
+                'template' => 'dynamic.media-content',
+                'key' => 'projects',
+                'label' => 'projects',
+            ],
+
+        ],
+        'interface' => [
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'features',
+                'label' => 'features',
+            ]
+        ],
+        'security' => [
+            [
+                'template' => 'dynamic.single-content',
+                'key' => 'features',
+                'label' => 'features',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'advantages',
+                'label' => 'advantages',
+            ],
+        ],
+
+    ],
 
 ];
