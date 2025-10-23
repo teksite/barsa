@@ -1,7 +1,7 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
 
-    <main id="page-content" class="aim-page">
+    <main id="page-content" class="demo-page">
         <x-banner.big :title="$page->title" :image="$page->banner"  :breadcrumb="[__('request demo')=>'']" />
         <div class="inner-container my-24 gap-12 grid xl:grid-cols-2 ">
             <div class="">

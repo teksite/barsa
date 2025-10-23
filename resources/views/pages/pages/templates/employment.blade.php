@@ -3,7 +3,7 @@
 
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
 
-    <main id="page-content" class="aim-page">
+    <main id="page-content" class="jobOpportunities-page">
         <section class="my-24 inner-container ">
             <div class="grid gap-6 lg:grid-cols-2">
                 <div>

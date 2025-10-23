@@ -2,7 +2,7 @@
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
     <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
 
-    <main id="page-content" class="aim-page">
+    <main id="page-content" class="partnership-page">
         <section class="my-24 inner-container ">
             <div class="grid lg:grid-cols-2 gap-6 items-center mb-12">
                <div>

@@ -2,12 +2,7 @@
 
 return [
     /*
-
-     content
-    radio *********
     dynamic-table
-    dynamic-content
-    get-models
     faq
      */
     'page' => [
@@ -61,38 +56,51 @@ return [
             ],
         ],
         'event' => [
-//            [
-//                'template' => 'radio',
-//                'key' => 'active',
-//                'label' => 'active form',
-//                'options' => ['activate' => 'activate', 'deactivate' => 'deactivate'],
-//            ],
-//            [
-//                'template' => 'dynamic-table',
-//                'key' => 'table',
-//                'label' => 'table',
-//            ],
             [
-                'template' => 'static.content',
+                'template' => 'static.radio',
+                'key' => 'is_active',
+                'label' => __('is active?'),
+                'variants' => [
+                    [
+                        'label' => __('no'),
+                        'value' => 0,
+                    ],
+                    [
+                        'label' => __('yes'),
+                        'value' => 1,
+                    ],
+                ],
+            ],
+            [
+                'template' => 'dynamic.table-content',
+                'key' => 'table',
+                'label' => 'table',
+            ],
+            [
+                'template' => 'dynamic.content-content',
                 'key' => 'items',
                 'label' => 'items',
             ],
             [
                 'template' => 'dynamic.content-content',
-                'key' => 'speacher',
-                'label' => 'speacher',
+                'key' => 'speakers',
+                'label' => 'speakers',
             ],
-   //         [
-//                'template' => 'get-models',
-//                'key' => 'posts',
-//                'label' => 'posts',
-//                'multiple' => true,
-//                "dataValue" => 'id',
-//                "dataLabel" => 'title',
-//                "dataSearch" => 'title',
-//                "url" => '/tkadmin/ajax/blog/posts/get',
-//                'model' => \Modules\Blog\Models\Post::class
-//            ],
+            [
+                'template' => 'sections.select-ajax',
+                'key' => 'posts',
+                'label' => 'posts',
+                'attributes'=>[
+                    'multiple' => true,
+                    'required' => false,
+                    'model' =>\Lareon\Modules\Blog\App\Models\Post::class,
+                    "dataValue" => 'id',
+                    "dataLabel" => 'title',
+                    "dataSearch" => 'title',
+                    "url" => route('admin.ajax.blog.posts.get')
+                ]
+
+            ],
         ],
         /*            'university-interact' => [
                         [

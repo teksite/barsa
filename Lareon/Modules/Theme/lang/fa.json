@@ -26,6 +26,9 @@
     "company": "شرکت",
     "companies": "شرکت‌ها",
     "speaker": "سخن‌ران",
-    "speakers": "سخن‌ران‌ها"
+    "speakers": "سخن‌ران‌ها",
+    "is active?": "آیا فعال است؟",
+    "registration form": "فرم ثبت نام",
+    "the registration period has expired": "زمان ثبت نام به اتمام رسیده‌است"
 
 }

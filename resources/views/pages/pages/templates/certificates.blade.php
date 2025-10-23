@@ -12,7 +12,7 @@
 
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
 
-    <main id="page-content" class="aim-page">
+    <main id="page-content" class="certificates-page">
         <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
         <div class="inner-container mt-24 mb-24">
             <div class="mb-12">

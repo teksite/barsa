@@ -16,11 +16,11 @@ class AnnotationsController extends Controller
 
         $keyword=$request->title;
 
-        $courses=Annotation::query()->where('title','LIKE',"%$keyword%")->get(['title','id'])->toArray();
+        $annotations=Annotation::query()->where('title','LIKE',"%$keyword%")->get(['title','id'])->toArray();
         return response()->json([
             'message'=>null,
             'result'=>'success',
-            'data'=>$courses,
+            'data'=>$annotations,
             'status'=>200
         ])->setStatusCode(200);
     }

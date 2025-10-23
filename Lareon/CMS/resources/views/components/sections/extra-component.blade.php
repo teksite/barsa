@@ -1,19 +1,67 @@
-@props(['type' ,'template'=>null ,'value'=>null ,'accordion'=>true , 'open'=>false])
+@props(['type', 'template' => null, 'value' => null, 'accordion' => true, 'open' => false])
+
 @php
-    $data=require_once(base_path('Lareon/Modules/Theme/App/Theme/template.php')) ?? null;
+    $dataPath = module_path('Theme', '/App/Theme/template.php');
+    $data = file_exists($dataPath) ? require $dataPath : null;
+    $componentsArray = $data[$type][$template] ?? null;
 
-    $componentsArray= ( $type && $template && $data && isset($data[$type][$template])) ? $data[$type][$template] : null;
-    if (is_null($componentsArray)) return;
-
+    if (empty($componentsArray)) return;
 @endphp
 
 @foreach($componentsArray as $temp)
-    @php($name= $temp['key'])
-    <x-dynamic-component :component="'lareon::' . $temp['template']"
-                         :value="$value[$name] ?? null"
-                         :title="$temp['label']"
-                         name="extra[{{$name}}]"
-                         :accordion="$accordion ??true" :open="$open ?? false"/>
+    @php
+        $name = $temp['key'];
+        $isSelectAjax = $temp['template'] === 'sections.select-ajax';
+        $title = $temp['label'] ?? ucfirst($name);
+    @endphp
 
+    @if(!$isSelectAjax)
+        <x-dynamic-component
+            :component="'lareon::' . $temp['template']"
+            :value="$value[$name] ?? null"
+            :title="$title"
+            :variants="$temp['variants'] ?? []"
+            :accordion="$accordion"
+            :open="$open"
+            name="extra[{{ $name }}]"
+        />
+    @else
+        @php
+            $attr = $temp['attributes'] ?? [];
+            [
+                'multiple' => $multiple,
+                'model' => $model,
+                'required' => $required,
+                'dataValue' => $dataValue,
+                'dataLabel' => $dataLabel,
+                'dataSearch' => $dataSearch,
+                'url' => $url,
+            ] = array_merge([
+                'multiple' => true,
+                'required' => false,
+                'dataValue' => 'id',
+                'dataLabel' => 'id',
+                'dataSearch' => 'id',
+                'url' => null,
+            ], $attr);
+
+            $key = $multiple ? "extra[$name][]" : "extra[$name]";
+            $selected = old("extra.$name", $value[$name] ?? null);
+        @endphp
+
+        <x-lareon::sections.select-ajax
+            :accordion="$accordion"
+            :open="$open"
+            :title="$title"
+            name="{{ $key }}"
+            :required="$required"
+            :multiple="$multiple"
+            :model="$model"
+            dataValue="{{ $dataValue }}"
+            dataLabel="{{ $dataLabel }}"
+            dataSearch="{{ $dataSearch }}"
+            :url="$url"
+            :selected="$selected"
+        />
+    @endif
 @endforeach
-

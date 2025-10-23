@@ -1,8 +1,6 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
-
-    <main id="page-content" class="about-page">
-
+    <main id="page-content" class="university-page">
         <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
 
         <section class="inner-container md:mt-24 mb-3 md:mb-24">
@@ -39,7 +37,7 @@
                             </div>
                             <hr class="my-3">
                             <div id="modal-description" class="">
-                                <x-form::layout id="4" />
+                                <x-questionnaire::form-layout form="4" />
                             </div>
                         </div>
                     </x-modal>
@@ -96,7 +94,7 @@
                             </div>
                             <hr class="my-3">
                             <div id="modal-description" class="">
-                                <x-form::layout id="5" />
+                                <x-questionnaire::form-layout form="5" />
                             </div>
                         </div>
                     </x-modal>
@@ -137,7 +135,7 @@
                             </div>
                             <hr class="my-3">
                             <div id="modal-description" class="">
-                                <x-form::layout id="6" />
+                                <x-questionnaire::form-layout form="6" />
                             </div>
                         </div>
                     </x-modal>
