@@ -441,6 +441,9 @@ class SchemaGeneratorService
         if (empty($data)) {
             return null;
         }
+        if (($data['ratingCount'] ?? 0) == 0){
+            return null;
+        }
 
         $ratingValue  = $data['ratingValue'] ?? null;
         $ratingCount  = $data['ratingCount'] ?? null;

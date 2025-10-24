@@ -41,7 +41,7 @@
     "choose at least one software or solution from the below list": "حداقل یکی از نرم افزار ها و یا راه کار هار را از لیست زیر انتخاب کنید",
     "challenge us": "ما را به چالش بکشید",
     "you’re just one step away from a smarter way to manage your organization": "فقط یک گام تا بهینه‌سازی هوشمندانه مدیریت سازمانتان فاصله دارید",
-    "fill out the form beside, and our experts will contact you shortly to offer the best solution": "فرم کنار را تکمیل کنید تا کارشناسان ما در کوتاه‌ترین زمان با شما تماس بگیرند و بهترین راهکار را ارائه دهن",
+    "fill out the form beside, and our experts will contact you shortly to offer the best solution": "فرم کنار را تکمیل کنید تا کارشناسان ما در کوتاه‌ترین زمان با شما تماس بگیرند و بهترین راهکار را ارائه دهند",
     "more items": "موارد بیشتر",
     ":title properties": "ویژگی‌های :title",
     "your frequently question": "سوالات متداول شما",
@@ -55,8 +55,11 @@
     "free version": "نسخه رایگان",
     "reference": "منبع",
     "structure of :title": "ساختار :title",
+    "advantages of": "برتری‌های",
     "need more information about :title?": "به اطلاعات بیشتری درباره :title نیاز دارید؟",
     "need more information": "به اطلاعات بیشتری نیاز دارید؟",
-    "for more information, you can download the brochures on the right or schedule a demo at your convenience": "برای دریافت اطلاعات بیشتر، می‌توانید کاتالوگ‌های مقابل را دانلود کنید یا زمان مناسبی برای دموی محصول رزرو نمایید"
-
+    "for more information, you can download the brochures on the right or schedule a demo at your convenience": "برای دریافت اطلاعات بیشتر، می‌توانید کاتالوگ‌های مقابل را دانلود کنید یا زمان مناسبی برای دموی محصول رزرو نمایید",
+    "need more information?": "به اطلاعات بیشتری نیاز دارید؟",
+    "trusted by :title organizations": "مورد اعتماد :title سازمان",
+    "benefits of :title": "مزایای :title"
 }

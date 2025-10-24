@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body x-data="{sidebar:false ,togglesSidebar() { this.sidebar = !this.sidebar }}" @resize.window="sidebar = false"
-      :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir bg-zinc-50 relative overflow-x-hidden min-h-svh text-sm">
+      :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir bg-zinc-50 relative overflow-x-hidden min-h-svh ">
 @include('layouts.client.partials.header')
 {{$slot ?? ''}}
 @include('layouts.client.partials.footer')

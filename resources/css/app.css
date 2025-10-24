@@ -118,6 +118,9 @@
     .inner-container {
         @apply w-11/12 md:w-3/4 max-w-7xl mx-auto
     }
+    .inner-container-wide {
+        @apply w-11/12 max-w-screen-2xl mx-auto
+    }
 
     .bordering {
         @apply border border-zinc-300
@@ -132,10 +135,18 @@
     }
 
 }
-
-.text-last-center {
-    text-align-last: center;
+@layer utility{
+    .text-last-center {
+        text-align-last: center;
+    }
+    .text-last-right {
+        text-align-last: right;
+    }
+    .text-last-left {
+        text-align-last: left;
+    }
 }
+
 
 [x-cloak] {
     display: none !important;

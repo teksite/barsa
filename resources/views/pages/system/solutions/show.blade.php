@@ -8,10 +8,10 @@
             <div class="bg-no-repeat bg-center bg-cover bg-theme-5">
                 <div class="mx-auto w-11/12">
                     <div class="flex flex-col items-center justify-center h-screen-1/2  min-h-screen-1/2 gap-6">
-                        <h1 class="text-center text-3xl md:text-5xl xl:text-7xl text-bold text-blue-600">
+                        <h1 class="text-center text-3xl md:text-5xl xl:text-7xl text-bold text-main_color">
                             {{$solution->title}}
                         </h1>
-                        <p class="text-gray-600 text-center font-bold">
+                        <p class="text-zinc-600 text-center font-bold">
                             {{$solution->motto}}
                         </p>
                     </div>
@@ -19,39 +19,34 @@
                         @if($solution->video)
                             <video src="{{$solution->video}}" preload="auto" poster="{{$solution->featured_image}}"
                                    controls
-                                   class="mx-auto rounded-xl overflow-hidden border-2 border-slate-200 shadow-md shadow-slate-500">
+                                   class="mx-auto rounded-xl overflow-hidden bordering border-2 shadow-md shadow-slate-600">
                             </video>
                         @else
                             <img src="{{$solution->featured_image}}" alt="{{$solution->title}}" decoding="sync"
-                                 loading="lazy" fetchPriority="high"
-                                 class="mx-auto rounded-3xl overflow-hidden border-2 border-slate-200 shadow-md shadow-slate-500">
+                                 loading="eager" fetchPriority="high"
+                                 class="mx-auto rounded-3xl overflow-hidden bordering border-2  shadow-md shadow-slate-600">
                         @endif
                     </div>
                     @if(count($solution->gallery))
                         <div class="gap-3 grid grid-cols-2 xl:block mt-6 xl:mt-0">
-                            @isset($gallery[0])
-                                <img src="{{$gallery[0]}}" alt="{{$solution->title}}" width="250" height="166"
-                                     decoding="async" loading="lazy" fetchPriority="low"
-                                     class="gallery_1 rounded-lg top-36 lg:start-3 2xl:start-24 border-2 border-slate-200 shadow-md shadow-slate-500 hidden xl:absolute 2xl:block mx-auto">
-                            @endisset
-                            @isset($gallery[1])
-
-                                <img src="{{$gallery[1]}}" alt="{{$solution->title}}" width="250" height="166"
-                                     decoding="async" loading="lazy" fetchPriority="low"
-                                     class="gallery_2 rounded-lg top-36 lg:end-3 2xl:end-24 border-2 border-slate-200 shadow-md shadow-slate-500 hidden xl:absolute 2xl:block mx-auto">
-                            @endisset
-
+                            @foreach($solution->gallery as $item)
+                                @if($item)
+                                    <img src="{{$item}}" alt="{{$solution->title}}" width="250" height="166"
+                                         decoding="async" loading="lazy" fetchPriority="low"
+                                         class="gallery_{{$loop->iteration}} hidden rounded-lg bordering shadow-md shadow-slate-600  xl:absolute 2xl:block mx-auto
+                                          @if($loop->index === 0)
+                                          {{' top-36 lg:start-3 2xl:start-24 xl:absolute 2xl:block '}}
+                                         @elseif($loop->index === 1)
+                                         {{' top-36 lg:end-3 2xl:end-24 xl:absolute 2xl:block '}}
+                                         @elseif($loop->index === 2)
+                                         {{' absolute bottom-36 xl:start-6 2xl:start-3/4 xl:block '}}
+                                         @elseif($loop->index === 3)
+                                         {{' absolute bottom-36 xl:end-6 2xl:end-3/4 xl:block '}}
+                                         @endif
+                                         ">
+                                @endif
+                            @endforeach
                         </div>
-                        @isset($gallery[2])
-                            <img src="{{$gallery[2]}}" alt="{{$solution->title}}" width="250" height="166"
-                                 decoding="async" loading="lazy" fetchPriority="low"
-                                 class="gallery_3 rounded-lg absolute bottom-36 xl:start-6 2xl:start-3/4 border-2 border-slate-200 shadow-md shadow-slate-500 hidden xl:block">
-                        @endisset
-                        @isset($gallery[3])
-                            <img src="{{$gallery[3]}}" alt="{{$solution->title}}" width="250" height="166"
-                                 decoding="async" loading="lazy" fetchPriority="low"
-                                 class="gallery_4 rounded-lg absolute bottom-36 xl:end-6 2xl:end-3/4 border-2 border-slate-200 shadow-md shadow-slate-500 hidden xl:block">
-                        @endisset
                     @endif
                 </div>
             </div>
@@ -59,25 +54,25 @@
         {{--Introduction--}}
         @if($solution->introduction)
             <section class="inner-container my-24">
-                <div class="xl:w-3/4 mx-auto text-justify lg:text-last-center text-lg">
+                <div class="xl:w-3/4 mx-auto  text-last-center">
                     {!!  $solution->introduction !!}
                 </div>
             </section>
         @endif
-
         {{--advantages--}}
         @if($solution->features && isset($solution->features['items']) && count($solution->features['items']))
-            <section class="bg-gray-50">
+            <section class="bg-zinc-100">
                 <div class="bg-no-repeat bg-cover md:bg-theme-4 py-24">
-                    <div class=" w-11/12 max-w-screen-2xl mx-auto ">
+                    <div class="inner-container-wide">
                         <div class="mb-12 relative">
-                            <h2 class="text-center">
+                            <h2 class="text-center relative z-10">
                                 {{__('advantages of')}}
-                                <span class="text-secondary-600">
+                                <span class="text-second_color">
                                     {{$solution->title}}</span>
                                 {{__(config('app.name'))}}
                             </h2>
-                            <span class="text-2xl text-center text-gray-200 opacity-25 block mt-6">
+                            <span
+                                class=" top-1/2 -translate-y-1/2 inset-x-0 z-0 select-none text-center text-2xl  text-zinc-300 absolute hidden md:block mt-6">
                             {!! $solution->features['title'] !!}
                         </span>
                         </div>
@@ -90,8 +85,7 @@
                                             class="advantages-item transition-all duration-300 ease-linear"
                                             :class="{'hidden' : item > 5 && !open}"
                                             role="listitem">
-                                            <div
-                                                class="bg-white border border-slate-200 rounded-2xl p-6 h-full flex flex-col justify-between gap-3 shadow-lg ">
+                                            <x-box class="p-6 h-full flex flex-col justify-between gap-3">
                                                 <div>
                                                     <h3 class="">
                                                         {{$feature['title']}}
@@ -103,23 +97,23 @@
                                                 </div>
                                                 @isset($feature['image'])
                                                     <img src="{{$feature['image']}}" width="500" height="120"
-                                                         alt="{{$feature['title']}}"
-                                                         class="w-full h-auto rounded-xl border border-slate-200">
+                                                         alt="{{$feature['title']}}" loading="lazy" decoding="async"
+                                                         fetchpriority="low"
+                                                         class="w-full h-auto rounded-xl bordering">
                                                 @endisset
-
-                                            </div>
+                                            </x-box>
                                         </li>
                                     @endif
                                 @endforeach
                             </ul>
                             @if(isset($solution->features['items']) && count($solution->features['items']) > 6)
                                 <div class="text-center mt-12">
-                                    <button type="button" role="button" id="reveal-advantages-list"
-                                            aria-controls="advantages-list" @click="open=!open"
-                                            :class="open ? 'hidden' : ''"
-                                            class="text-gray-200 bg-blue-900 hover:bg-blue-700 px-6 pe-6 ps-6 py-1 rounded-lg transition-colors ease-linear shadow-lg font-semibold ring-2 ring-offset-2 ring-blue-900 ring-offset-gray-50">
+                                    <x-button.outline type="button" role="button" id="reveal-advantages-list"
+                                                      aria-controls="advantages-list" @click="open=!open"
+                                                      :class="open ? 'hidden' : ''"
+                                                      size="md" color="white">
                                         {{__('more items')}}
-                                    </button>
+                                    </x-button.outline>
                                 </div>
                             @endif
                         </div>
@@ -127,38 +121,33 @@
                 </div>
             </section>
         @endif
-
         {{--Catalogues--}}
-        @if($solution->catalog_id)
-            <x-catalog.section :catalog="$solution->catalog_id"/>
-        @endif
+        <x-catalog.section :catalog="$solution->catalog_id"/>
 
-        <div class="bg-slate-50 py-24">
+        <div class="bg-zinc-100 py-24">
             <x-software.customers/>
-            <hr class="my-24 w-3/4 mx-auto border-gray-700">
+            <hr class="my-24 w-3/4 mx-auto border-zinc-600">
             <x-software.demo/>
         </div>
-
         {{--Body and Software--}}
         <section class="my-24">
             @if($solution->body)
-                <div class="p mb-12 inner-container">
+                <div class="text mb-12 inner-container">
                     {!! $solution->body !!}
                 </div>
             @endif
 
             @if(count($softwareGroup))
-
                 @foreach($softwareGroup as $group=>$softwareList)
                     <div
-                        class="inner-container px-12 softwareListBox py-3 rounded-lg border border-slate-200 mb-12 shadow-lg">
+                        class="inner-container p-6 softwareListBox rounded-lg bordering mb-12 shadow-lg x-box">
                         <ul class="space-y-6">
-                            <li class="mb-6">
+                            <li>
                                 <div class="">
                                     <h3 class="-mt-9 ">
-                                            <span class="inline-block bg-white px-3 py-1">
-                                                {!! __($group) !!}
-                                            </span>
+                                        <span class="inline-block bg-white bordering px-3 py-2 rounded-lg">
+                                            {!! __($group) !!}
+                                        </span>
                                     </h3>
                                     @isset($softwareList['description'])
                                         <p>
@@ -166,32 +155,29 @@
                                         </p>
                                     @endisset
                                 </div>
-                                <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-center mt-12">
+                                <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-center mt-3">
                                     @foreach($softwareList['software'] as $software)
                                         @php($parent=$loop->parent->index)
                                         <li class="">
                                             <div
-                                                class="p-3 rounded-xl text-center bg-gradient-to-tr to-gray-900 {{$parent==0 ? 'from-blue-950 ':''}} {{$parent==1 ? 'from-red-950 ':''}} {{$parent==2 ? 'from-green-950 ':''}} {{$parent==3 ? 'from-yellow-950 ':''}} {{$parent==4 ? 'from-blue-950 ':''}} {{$parent==5 ? 'from-red-950 ':''}} {{$parent==6 ? 'from-green-950 ':''}}">
-                                                <div class="border border-primary-600 rounded-lg p-3 bg-theme-1">
+                                                class="p-3 rounded text-center bg-gradient-to-tr to-gray-900 {{$parent==0 ? 'from-blue-950 ':''}} {{$parent==1 ? 'from-red-950 ':''}} {{$parent==2 ? 'from-green-950 ':''}} {{$parent==3 ? 'from-yellow-950 ':''}} {{$parent==4 ? 'from-blue-950 ':''}} {{$parent==5 ? 'from-red-950 ':''}} {{$parent==6 ? 'from-green-950 ':''}}">
+                                                <div class="border border-main_color rounded-lg p-3 bg-theme-1">
                                                     <figure class="text-center p-3">
                                                         <img src="{{$software->icon}}" width="80" height="80"
-                                                             loading="lazy"
-                                                             fetchpriority="low" decoding="async"
+                                                             loading="lazy" fetchpriority="low" decoding="async"
                                                              alt="{{$software->title}}" class="mx-auto mb-3">
-                                                        <figcaption class="text-lg font-bold text-gray-200">
+                                                        <figcaption class="text-lg font-bold text-zinc-100">
                                                             <a href="{{$software->path()}}"
                                                                title="{{__('visit :title' ,['title'=>$software->title])}}">
                                                                 {{$software->title}}
                                                             </a>
                                                         </figcaption>
                                                     </figure>
-                                                    <span class="block text-center text-gray-200 text-sm">
-                                                                @if($software->excerpt)
-                                                            <p>
-                                                                        {{$software->excerpt}}
-                                                                    </p>
-                                                        @endif
-                                                            </span>
+                                                    @if($software->excerpt)
+                                                        <p class="block text-center text-zinc-200 text-sm">
+                                                            {{$software->excerpt}}
+                                                        </p>
+                                                    @endif
                                                     <a href="{{$software->path()}}"
                                                        class="inline-block mt-6 bg-yellow-400 hover:bg-yellow-600 px-3 py-1 rounded-lg text-primary-950"
                                                        title="{{__('visit :title' ,['title'=>$software->title])}}">
@@ -206,7 +192,6 @@
                         </ul>
                     </div>
                 @endforeach
-
             @endif
         </section>
 
@@ -218,12 +203,11 @@
                 </h3>
                 <ul class="p gap-6 grid lg:grid-cols-2">
                     @foreach($solution->benefits['items'] as $benefit)
-                        @if(empty($benefit['title']))
-                            @continue
+                        @if($benefit)
+                            <li>
+                                <x-benefit-item :benefit="$benefit"/>
+                            </li>
                         @endif
-                        <li>
-                            <x-benefit-item :benefit="$benefit"/>
-                        </li>
                     @endforeach
                 </ul>
             </section>
