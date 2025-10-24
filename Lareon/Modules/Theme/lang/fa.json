@@ -54,6 +54,9 @@
     "trial version": "نسخه آزمایشی",
     "free version": "نسخه رایگان",
     "reference": "منبع",
-    "structure of :title": "ساختار :title"
+    "structure of :title": "ساختار :title",
+    "need more information about :title?": "به اطلاعات بیشتری درباره :title نیاز دارید؟",
+    "need more information": "به اطلاعات بیشتری نیاز دارید؟",
+    "for more information, you can download the brochures on the right or schedule a demo at your convenience": "برای دریافت اطلاعات بیشتر، می‌توانید کاتالوگ‌های مقابل را دانلود کنید یا زمان مناسبی برای دموی محصول رزرو نمایید"
 
 }

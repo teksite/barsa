@@ -188,32 +188,8 @@
             <x-software.demo/>
         </div>
 
-        <section class="bg-zinc-900 mb-12">
-            <div class="bg-no-repeat bg-cover bg-fixed bg-theme-4 py-24">
-                <div class="grid gap-12 xl:grid-cols-2 items-center w-11/12 mx-auto">
-                    <div>
-                        <span class="text-slate-200  text-xl md:text-3xl font-bold mb-3 block">
-                            به دنبال اطلاعات بیشتری درباره سیستم ساز می گردید؟
-                        </span>
-                        <p class="w-full text-slate-200 !mb-0">
-                            جهت دریافت اطلاعات بیشتر می‌توانیدکاتالوگ‌های روبرو را دانلود کنید و یا یک زمان دمو رزرو
-                            کنید
-                        </p>
-                        <a href="/demo-request"
-                           class="text-white border-slate-200 border-2 rounded-lg px-3 py-1 inline-block my-12 hover:text-zinc-900 hover:bg-slate-200">
-                            درخواست دمو
-                        </a>
+      <x-catalog.section :catalog="$extra['catalog'] ?? null" :title="__('systemsaz')"/>
 
-                    </div>
-                    <div class="lg:col-span-2 xl:col-span-1">
-                        <div class="grid gap-12 md:grid-cols-2">
-                            {{--                            <x-book :catalogue="2"/>--}}
-                            {{--                            <x-book :catalogue="1"/>--}}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
         {{--benefits--}}
         @if(isset($extra['benefits']['items']) && count($extra['benefits']['items']))
             <section class="inner-container my-24">

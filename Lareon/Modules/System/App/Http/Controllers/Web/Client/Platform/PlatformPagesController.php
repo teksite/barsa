@@ -19,7 +19,7 @@ class PlatformPagesController extends Controller
         $page=Page::where('label','platform-index')->first() ?? null;
         $seo = $page ? (new SeoGeneratorLogic())->generate($page)->result : null;
 
-        return view('pages.systems.platform.index',compact('seo' ,'page'));
+        return view('pages.system.platform.index',compact('seo' ,'page'));
     }
 
     public function show(PlatformPage $page)
