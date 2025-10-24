@@ -152,10 +152,6 @@ return [
 //                 'template' => 'dynamic-content',
 //                 'key' => 'structure',
 //                 'label' => 'structure',
-//             ], [
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
 //             ],
 //         ],
 
@@ -173,70 +169,10 @@ return [
 //                 'template' => 'dynamic-videos',
 //                 'key' => 'videos',
 //                 'label' => 'videos',
-//             ], [
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
 //             ],
 //         ],
 
 
-//         'process-builder' => [
-//             [
-//                 'template' => 'content',
-//                 'key' => 'bpms',
-//                 'label' => 'bpms',
-//             ],  [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'advantages',
-//                 'label' => 'advantages',
-//             ],[
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
-//             ]
-//         ],
-
-
-//         'form-builder' => [
-//             [
-//                 'template' => 'content',
-//                 'key' => 'dataFields',
-//                 'label' => 'fields',
-//             ], [
-//                 'template' => 'content',
-//                 'key' => 'buttonEvent',
-//                 'label' => 'events',
-//             ], [
-//                 'template' => 'content',
-//                 'key' => 'security',
-//                 'label' => 'security',
-//             ], [
-//                 'template' => 'content',
-//                 'key' => 'ui',
-//                 'label' => 'ui',
-//             ], [
-//                 'template' => 'faq',
-//                 'key' => 'faq',
-//                 'label' => 'faq',
-//             ]
-//         ],
-
-
-//         'report-builder' => [
-//             [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'features',
-//                 'label' => 'features',
-//             ], [
-//                 'template' => 'gallery',
-//                 'key' => 'reports',
-//                 'label' => 'reports',
-//             ],
-//         ],
-
-
-//         ],
         'plugins' => [
             [
                 'template' => 'dynamic.media-content',
@@ -279,7 +215,55 @@ return [
                 'label' => 'advantages',
             ],
         ],
-
-    ],
+        'report-builder' => [
+            [
+                'template' => 'static.media',
+                'key' => 'visualization',
+                'label' => 'visualization',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'features',
+                'label' => 'features',
+            ],
+            [
+                'template' => 'dynamic.media-content',
+                'key' => 'reports',
+                'label' => 'reports',
+            ],
+        ],
+        'form-builder' => [
+            [
+                'template' => 'static.media',
+                'key' => 'visualization',
+                'label' => 'visualization',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'facilities',
+                'label' => 'facilities',
+            ], [
+                'template' => 'dynamic.content-content',
+                'key' => 'parts',
+                'label' => 'parts',
+            ]
+        ],
+        'process-builder' => [
+            [
+                'template' => 'static.gallert',
+                'key' => 'advantages',
+                'label' => 'advantages',
+            ]
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'advantages',
+                'label' => 'advantages',
+            ], [
+                'template' => 'dynamic.media-content',
+                'key' => 'parts',
+                'label' => 'parts',
+            ]
+        ],
+    ]
 
 ];

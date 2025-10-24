@@ -132,8 +132,8 @@
                      x-init="tabRepositionMarker($refs.tabButtons.firstElementChild);"
                      class="relative w-full mt-24 mb-6 bordering">
 
-                    <x-box x-ref="tabButtons"
-                           class="  w-11/12  mx-auto relative flex flex-col md:flex-row items-stretch justify-center select-none -mt-12 overflow-hidden">
+                    <div x-ref="tabButtons"
+                           class="bg-zinc-50  w-11/12  mx-auto relative flex flex-col md:flex-row items-stretch justify-center select-none -mt-12 overflow-hidden">
                         @foreach($extra['projects']['items'] ?? [] as $project)
                             <button :id="$id(tabId)" @click="tabButtonClicked($el);" type="button"
                                     class="shadow-inner bordering relative z-20 inline-flex flex-col items-center justify-center w-full text-sm font-medium transition-all p-6 cursor-pointer  tab-button rounded-lg">
@@ -145,7 +145,7 @@
                             <div
                                 class="w-full h-full bg-gradient-to-tr to-second_color_alt from-second_color rounded-md shadow-sm"></div>
                         </div>
-                    </x-box>
+                    </div>
                     <div class="relative w-full content p-3">
                         @foreach($extra['projects']['items'] ?? [] as $project)
                             <div :id="$id(tabId + '-content')" x-show="tabContentActive($el)" class="relative">
@@ -178,7 +178,7 @@
             </section>
         @endif
         {{--FAQ--}}
-        <div class="bg-zinc-100 py-24">
+        <div class="bg-zinc-100 py-24 mt-24">
             <x-software.demo/>
         </div>
 

@@ -34,9 +34,8 @@
 
         </div>
         {{--FAQ--}}
-        @if(isset($extra['faq']) && count($extra['faq']))
-            <x-faq.section :faq="$extra['faq']"/>
-        @endif
+        <x-faq.section :faq="$page->faq ?? []"/>
+
 
 
     </main>

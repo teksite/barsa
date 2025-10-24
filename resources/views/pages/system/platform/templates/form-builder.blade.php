@@ -6,139 +6,89 @@
     {{--Intro--}}
     <main id="page-content">
         <section class="inner-container my-24">
-            <div class="grid gap-12 lg:grid-cols-2 mb-12 items-center border border-slate-200 rounded p-6">
+            <div class="grid gap-12 lg:grid-cols-2 mb-12 items-center bordering rounded p-6">
                 <div>
                     {!! $page->introduction !!}
                 </div>
                 <div>
-                    <video src="/uploads/videos/form-builder-intro.mp4" width="900" height="500" loop autoplay poster="/uploads/videos/form-builder-intro.jpg" class="border-2 border-slate-200 rounded-lg shadow-lg"></video>
+                    @isset($extra['visualization']['video'])
+                        <figure class="bg-zinc-100 p-1 rounded-lg  shadow-lg">
+                            <video src="{{$extra['visualization']['video']}}" width="900" height="500" loop autoplay
+                                   poster="{{$extra['visualization']['image'] ?? $page->featured_image}}"
+                                   class="bordering border-2 rounded"></video>
+                            <figcaption class="text-center mt-3">
+                                {{$extra['visualization']['title'] ?? $page->title}}
+                            </figcaption>
+                        </figure>
+                    @endisset
                 </div>
             </div>
             <div class="mb-12">
                 {!! $page->body !!}
             </div>
-            <div class="mb-12 grid lg:grid-cols-3 gap-6">
-                <div class="bg-zinc-800 rounded-lg ">
-                    <div class="bg-theme-1 p-6 flex flex-col justify-between h-full">
-                        <span class="text-3xl text-white block mb-6">
-                        ساخت فرم با چند کلیک ساده
-                        </span>
-                        <p class="text-gray-400">
-                            بدون نیاز به دانش برنامه‌نویسی
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-zinc-800 rounded-lg ">
-                    <div class="bg-theme-1 p-6 flex flex-col justify-between h-full">
-                    <span class="text-3xl text-white block mb-6">
-                        امکان دریافت گزارش از فرم‌ها
-                    </span>
-                        <p class="text-gray-400">
-                            متصل به ماژول گزارش ساز
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-zinc-800 rounded-lg ">
-                    <div class="bg-theme-1 p-6 flex flex-col justify-between h-full">
-                    <span class="text-3xl text-white block mb-6">
-                        اتصال به تمام نرم افزارها
 
-                    </span>
-                        <p class="text-gray-400">
-                            یکپارچگی و جامعیت در سطح سازمان
-                        </p>
-                    </div>
-                </div>
-            </div>
         </section>
 
-
-        <div class="inner-container my-24">
-            {{--Feilds Type--}}
-            @isset($extra['dataFields'])
-            <section class="grid gap-12 lg:grid-cols-2 mb-24">
-                <div>
-                    <h3>
-                        {{$extra['dataFields']['title']}}
-                    </h3>
-                    <div>
-                        {!! $extra['dataFields']['body'] !!}
-                    </div>
-                </div>
-                <div>
-                    @isset($extra['dataFields']['image'])
-                    <img src="{{$extra['dataFields']['image']}}" width="600" height="400" class="sticky top-1" alt="{{$extra['dataFields']['title']}}" decoding="async" fetchpriority="low" loading="lazy">
+        @isset($extra['facilities'])
+            <section class="bg-zinc-100 pb-24 pt-24">
+                <div class="inner-container">
+                    @isset($extra['facilities']['title'])
+                        <h2 class="text-center">
+                            {{$extra['facilities']['title']}}
+                        </h2>
                     @endisset
+                    {!! $extra['facilities']['content'] ?? '' !!}
+                    <div class="mb-12 grid lg:grid-cols-3 gap-6 mt-12">
+                        @foreach($extra['facilities']['items'] as $facility)
+                            <div class="bg-zinc-800 rounded-lg ">
+                                <div class="bg-theme-1 p-6 flex flex-col justify-between h-full">
+                                    @isset($facility['title'])
+                                        <span class="text-xl text-zinc-50 block mb-6">
+                                     {{$facility['title']}}
+                                </span>
+                                    @endisset
+                                    {!! $facility['content'] ?? '' !!}
+                                </div>
+                            </div>
+                        @endforeach
+
+
+                    </div>
                 </div>
             </section>
+        @endisset
+        @isset($extra['parts'])
+            @isset($extra['parts']['title'])
+                <h2 class="text-center">
+                    {{$extra['parts']['title']}}
+                </h2>
             @endisset
-            {{--Buttons Type--}}
-            @isset($extra['buttonEvent'])
-                <section class="grid gap-12 lg:grid-cols-2 mb-24">
-                    <div class="lg:order-1">
-                        <h3>
-                            {{$extra['buttonEvent']['title']}}
-                        </h3>
-                        <div>
-                            {!! $extra['buttonEvent']['body'] !!}
-                        </div>
-                    </div>
-                    <div>
-                        @isset($extra['buttonEvent']['image'])
-                            <img src="{{$extra['buttonEvent']['image']}}" width="600" height="400" class="sticky top-1" alt="{{$extra['buttonEvent']['title']}}" decoding="async" fetchpriority="low" loading="lazy">
-                        @endisset
-                    </div>
-                </section>
-            @endisset
-            {{--Security--}}
-            @isset($extra['security'])
-                <section class="grid gap-12 lg:grid-cols-2 mb-24">
-                    <div>
-                        <h3>
-                            {{$extra['security']['title']}}
-                        </h3>
-                        <div>
-                            {!! $extra['security']['body'] !!}
-                        </div>
-                    </div>
-                    <div>
-                        @isset($extra['security']['image'])
-                            <img src="{{$extra['security']['image']}}" width="600" height="400" class="sticky top-1" alt="{{$extra['security']['title']}}" decoding="async" fetchpriority="low" loading="lazy">
-                        @endisset
-                    </div>
-                </section>
-            @endisset
-            {{--UI--}}
-            @isset($extra['ui'])
-                <section class="grid gap-12 lg:grid-cols-2 mb-24">
-                    <div class="lg:order-1">
-                        <h3>
-                            {{$extra['ui']['title']}}
-                        </h3>
-                        <div>
-                            {!! $extra['ui']['body'] !!}
-                        </div>
-                    </div>
-                    <div>
-                        @isset($extra['ui']['image'])
-                            <img src="{{$extra['ui']['image']}}" width="600" height="400" class="sticky top-1" alt="{{$extra['ui']['title']}}" decoding="async" fetchpriority="low" loading="lazy">
-                        @endisset
-                    </div>
-                </section>
-            @endisset
+            {!! $extra['parts']['content'] ?? '' !!}
+            <div class="inner-container my-24">
+                @foreach($extra['parts']['items'] as $part)
+                        <section class="grid gap-12 lg:grid-cols-2 mb-24">
+                            <div class="{{$loop->iteration % 2 == 0 ? 'order-1 lg:order-2' :'order-2 lg:order-1'}}">
+                                @isset($part['title'])
+                                    <h3>
+                                        {{$part['title']}}
+                                    </h3>
+                                @endisset
+                                {!! $part['content'] !!}
+                            </div>
+                            <div class="{{$loop->iteration % 2 == 0 ? 'order-2 lg:order-1' :'order-1 lg:order-2'}}">
+                                @isset($part['image'])
+                                    <img src="{{$part['image']}}" width="600" height="400" class="sticky top-1" alt="{{$part['title'] ?? $page->title}}" decoding="async" fetchpriority="low" loading="lazy">
+                                @endisset
+                            </div>
+                        </section>
+                @endforeach
+            </div>
+        @endisset
 
-
+        <div class="bg-zinc-100 py-24 mt-24">
+            <x-software.demo/>
         </div>
-
-        <div class="bg-slate-50 py-24">
-            {{--            <x-software.customers />--}}
-            {{--            <hr class="my-24 w-3/4 mx-auto border-gray-700">--}}
-            <x-software.demo />
-        </div>
-        {{--FAQ--}}
-        @if(isset($extra['faq']) && count($extra['faq']))
-            <x-faq.section :faq="$extra['faq']"/>
-        @endif
+        <x-faq.section :faq="$page->faq ?? []"/>
 
 
     </main>

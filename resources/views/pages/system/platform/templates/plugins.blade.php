@@ -93,9 +93,10 @@
                 </div>
             @endisset
         </section>
-        <div class="bg-slate-50 py-24">
+        <div class="bg-zinc-100 py-24 mt-24">
             <x-software.demo/>
         </div>
+        <x-faq.section :faq="$page->faq ?? []"/>
     </main>
     @push('footerScripts')
         <script>

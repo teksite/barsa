@@ -226,7 +226,7 @@
         @endif
 
         {{--FAQ--}}
-        <x-faq.section :faq="$extra['faq'] ?? []"/>
+        <x-faq.section :faq="$page->faq ?? []"/>
 
     </main>
 

@@ -5,21 +5,26 @@
         <x-banner.small :title="$page->title" :breadcrumb="$page->breadcrumb()" description="{{$page->motto}}"/>
 
         {{--Intro--}}
-        <div class="inner-container">
+        <div class="inner-container mt-24">
             <div class="mb-24">
                 {!! $page->introduction !!}
                 {!! $page->body !!}
-                <div class="text-center">
-                    <div class="p-6 rounded-2xl dark:bg-slate-800 inline-flex mt-12 md:w-3/4 bg-slate-700 shadow-lg mx-auto">
+                @isset($extra['visualization'])
+                    <div class="mt-12 px-6 pt-6 pb-3 rounded-lg md:w-3/4 shadow-lg mx-auto bg-zinc-900">
                         <figure>
-                            <video src="/uploads/videos/report-maker-intro.mp4" loop autoplay muted poster="/uploads/videos/report-maker-intro.jpg" class="mx-auto"></video>
-                            <figcaption class="text-center text-white mt-3" >نمای کلی از گزارش ساز</figcaption>
+                            <video src="{{$extra['visualization']['video']}}" loop autoplay muted
+                                   poster="{{$extra['visualization']['image'] ?? $page->featured_image}}"
+                                   class="rounded mx-auto"></video>
+                            <figcaption
+                                class="text-center text-zinc-50 mt-3">{{$extra['visualization']['title'] ?? $page->title}}</figcaption>
                         </figure>
                     </div>
-                </div>
+
+                @endif
+
 
             </div>
-            @if($extra['features'])
+            @isset($extra['features'])
                 <section class="mb-24">
                     @isset( $extra['features']['title'])
                         <h2 class="text-center">
@@ -42,19 +47,21 @@
                           return this.tabSelected == tabContent.id.replace(this.tabId + '-content-', '');
                       }
                  }"
-                         x-init="tabRepositionMarker($refs.tabButtons.firstElementChild);" class="relative w-full mt-24 mb-6 border border-slate-200">
+                         x-init="tabRepositionMarker($refs.tabButtons.firstElementChild);"
+                         class="relative w-full mt-24 mb-6 bordering">
 
                         <div x-ref="tabButtons"
-                             class=" bg-white w-11/12 md:w-2/3 mx-auto relative flex  items-center justify-center text-black select-none -mt-12">
+                             class="bg-zinc-50  w-11/12 md:w-2/3 mx-auto relative flex  items-center justify-center  select-none -mt-12">
                             @foreach($extra['features']['items'] ?? [] as $feature)
                                 <button :id="$id(tabId)" @click="tabButtonClicked($el);" type="button"
-                                        class="shadow-inner border border-slate-200 relative z-20 inline-flex flex-col items-center justify-center w-full text-sm font-medium transition-all p-6 cursor-pointer  tab-button rounded-lg">
+                                        class=" shadow-inner bordering relative z-20 inline-flex flex-col items-center justify-center w-full text-sm font-medium transition-all p-6 cursor-pointer  tab-button rounded-lg">
                                     {{$feature['title']}}
                                 </button>
                             @endforeach
                             <div x-ref="tabMarker" x-cloak
                                  class="absolute left-0 z-10  w-1/2 h-full duration-300 ease-out tab-button-indicator shadow">
-                                <div class="w-full h-full bg-gradient-to-tr to-secondary-300 from-secondary-500 rounded-md shadow-sm"></div>
+                                <div
+                                    class="w-full h-full bg-gradient-to-tr to-second_color_alt from-second_color_darker rounded-md shadow-sm"></div>
                             </div>
                         </div>
                         <div class="relative w-full content p-3">
@@ -62,12 +69,15 @@
                                 <div :id="$id(tabId + '-content')" x-show="tabContentActive($el)" class="relative">
                                     <div class="grid gap-6 lg:grid-cols-3 items-center">
                                         <div class="lg:col-span-2 py-6">
-                                            {!! $feature['description'] !!}
+                                            {!! $feature['content'] ?? '' !!}
                                         </div>
                                         <div>
-                                            @if($feature['image'])
-                                                <img src="{{$feature['image']}}" alt="{{$feature['title']}}" width="400" height="400" fetchpriority="low" decoding="async" class="aspect-square rounded-2xl">
-                                            @endif
+                                            @isset($feature['image'])
+                                                <img src="{{$feature['image']}}"
+                                                     alt="{{$feature['title'] ?? $page->title}}" width="400"
+                                                     height="400" fetchpriority="low" decoding="async"
+                                                     class="aspect-square rounded-2xl">
+                                            @endisset
                                         </div>
                                     </div>
                                 </div>
@@ -76,17 +86,20 @@
                         </div>
                     </div>
                 </section>
-            @endif
-            @if($extra['reports'])
+            @endisset
+            @isset($extra['reports'])
                 <section>
-                    <h2>
-                        انواع مدل‌ها نمایشی در گزارش ساز برسا
-                    </h2>
+                    @isset($extra['reports']['title'])
+                        <h2>
+                            {{$extra['reports']['title']}}
+                        </h2>
+                        {!! $extra['reports']['content'] ?? '' !!}
+                    @endisset
                     @php
-                        $reposts=collect($extra['reports'])->map(function($report){
+                        $reposts=collect($extra['reports']['items'] ?? [])->map(function($report){
                            return [
                                'photo'=>$report['image'],
-                               'thumb'=>$report['thumbnail'],
+                               'thumb'=>$report['icon'],
                                'alt'=>$report['title'],
                                ];
                         })->values()->toArray();
@@ -112,7 +125,8 @@
                 }
         }"
                          @image-gallery-next.window="imageGalleryNext()" @image-gallery-prev.window="imageGalleryPrev()"
-                         @keyup.right.window="imageGalleryNext();" @keyup.left.window="imageGalleryPrev();" class="w-full h-full select-none">
+                         @keyup.right.window="imageGalleryNext();" @keyup.left.window="imageGalleryPrev();"
+                         class="w-full h-full select-none">
                         <div
                             class="max-w-6xl mx-auto duration-1000 delay-300 opacity-0 select-none ease animate-fade-in-view"
                             style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
@@ -121,10 +135,11 @@
                                     <li>
                                         <x-box class="!p-0">
                                             <figure>
-                                                <img x-on:click="imageGalleryOpen" :src="image.thumb" :data-src="image.photo" :alt="image.alt" :data-index="index+1"
+                                                <img x-on:click="imageGalleryOpen" :src="image.thumb"
+                                                     :data-src="image.photo" :alt="image.alt" :data-index="index+1"
                                                      class="object-cover select-none w-full h-auto bg-gray-200 rounded cursor-zoom-in"
                                                      loading="lazy" fetchpriority="low" decoding="async">
-                                                <figcaption class="flex items-center justify-center px-3 py-1" >
+                                                <figcaption class="flex items-center justify-center px-3 py-1">
                                                     <span x-text="image.alt" class="text-sm p">x-text="image.alt"</span>
                                                 </figcaption>
                                             </figure>
@@ -144,10 +159,10 @@
                                 @keydown.window.escape="imageGalleryClose"
                                 x-trap.inert.noscroll="imageGalleryOpened"
                                 x-cloak
-                                class="fixed inset-0 z-[99] flex items-center justify-center bg-black bg-opacity-50 select-none cursor-zoom-out" >
+                                class="bg-zinc-600/50 backdrop-blur fixed inset-0 z-[99] flex items-center justify-center  bg-opacity-50 select-none cursor-zoom-out">
                                 <div class="relative flex items-center justify-center w-11/12 xl:w-4/5 h-11/12">
                                     <div @click="$event.stopPropagation(); $dispatch('image-gallery-prev')"
-                                         class="absolute left-0 flex items-center justify-center text-white translate-x-10 rounded-full cursor-pointer xl:-translate-x-24 2xl:-translate-x-32 bg-white/10 w-14 h-14 hover:bg-white/20">
+                                         class="absolute left-0 flex items-center justify-center text-zinc-600 translate-x-10 rounded-full cursor-pointer xl:-translate-x-24 2xl:-translate-x-32 bg-zinc-300/20 w-14 h-14 hover:bg-zinc-300/50">
                                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                                              viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -163,7 +178,7 @@
                                         class="object-contain object-center w-full h-full select-none cursor-zoom-out"
                                         :src="imageGalleryActiveUrl" alt="" style="display: none;">
                                     <div @click="$event.stopPropagation(); $dispatch('image-gallery-next');"
-                                         class="absolute right-0 flex items-center justify-center text-white -translate-x-10 rounded-full cursor-pointer xl:translate-x-24 2xl:translate-x-32 bg-white/10 w-14 h-14 hover:bg-white/20">
+                                         class="absolute right-0 flex items-center justify-center text-zinc-600 -translate-x-10 rounded-full cursor-pointer xl:translate-x-24 2xl:translate-x-32 bg-zinc-300/20 w-14 h-14 hover:bg-zinc-300/50">
                                         <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none"
                                              viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -176,18 +191,14 @@
                     </div>
 
                 </section>
-            @endif
+            @endisset
         </div>
 
-        <div class="bg-slate-50 py-24 mt-24">
-            {{--            <x-software.customers />--}}
-            {{--            <hr class="my-24 w-3/4 mx-auto border-gray-700">--}}
-            <x-software.demo />
+        <div class="bg-zinc-100 pb-24 pt-24 mt-24">
+            <x-software.demo/>
         </div>
         {{--FAQ--}}
-        @if(isset($extra['faq']) && count($extra['faq']))
-            <x-faq.section :faq="$extra['faq']"/>
-        @endif
+        <x-faq.section :faq="$page->faq"/>
 
 
     </main>
