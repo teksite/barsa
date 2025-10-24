@@ -5,7 +5,7 @@
     <div dir="rtl" class="swiper" id="customersSoftware">
         <ul class="swiper-wrapper">
 
-            @foreach(\Modules\Customer\Models\Customer::query()->select(['title','icon'])->whereNotNull('icon')->inRandomOrder()->limit(8)->get() as $customer)
+            @foreach(\Lareon\Modules\Customer\App\Models\Customer::query()->select(['title','icon'])->whereNotNull('icon')->inRandomOrder()->limit(8)->get() as $customer)
                 <li class="swiper-slide">
                     <figure class="group">
                         <img src="{{$customer->icon}}" alt="{{$customer->title}} مشتری برسا نوین رای" width="50" height="50" class="mx-auto" loading="lazy" fetchpriority="low" decoding="async">
