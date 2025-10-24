@@ -7,6 +7,8 @@
 
 @php
     $classGroup = match (true) {
+        in_array($color, ['zinc']) => 'border-zinc-600 text-zinc-600 hover:bg-zinc-600 hover:text-zinc-50',
+        in_array($color, ['white']) => 'border-white text-white hover:bg-white hover:text-zinc-900',
         in_array($color, ['red', 'danger']) => 'border-red-600 text-red-600 hover:bg-red-600 hover:text-zinc-50',
         in_array($color, ['green', 'create']) => 'border-green-600 text-green-600 hover:bg-green-600 hover:text-zinc-50',
         in_array($color, ['blue', 'update']) => 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-zinc-50',

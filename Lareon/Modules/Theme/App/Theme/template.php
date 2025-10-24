@@ -131,31 +131,6 @@ return [
     ],
 
     'platform' => [
-//         'overview' => [
-//             [
-//                 'template' => 'content',
-//                 'key' => 'bpms',
-//                 'label' => 'bpms',
-//             ], [
-//                 'template' => 'content',
-//                 'key' => 'lowcode',
-//                 'label' => 'lowcode',
-//             ], [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'quotes',
-//                 'label' => 'quotes',
-//             ], [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'parts',
-//                 'label' => 'parts',
-//             ], [
-//                 'template' => 'dynamic-content',
-//                 'key' => 'structure',
-//                 'label' => 'structure',
-//             ],
-//         ],
-
-
         'plugins' => [
             [
                 'template' => 'dynamic.media-content',
@@ -267,6 +242,31 @@ return [
                 'template' => 'dynamic.media-content',
                 'key' => 'training',
                 'label' => 'training',
+            ],
+        ],
+        'overview' => [
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'details',
+                'label' => 'details',
+            ],  [
+                'template' => 'dynamic.content-content',
+                'key' => 'quotes',
+                'label' => 'quotes',
+            ], [
+                'template' => 'dynamic.content-content',
+                'key' => 'parts',
+                'label' => 'parts',
+            ], [
+                'template' => 'dynamic.content-content',
+                'key' => 'structure',
+                'label' => 'structure',
+            ],
+            [
+                'namespace'=>'catalog',
+                'template' => 'sections.catalogs',
+                'key' => 'catalog',
+                'label' => 'catalog',
             ],
         ],
     ]

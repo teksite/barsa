@@ -69,7 +69,7 @@
                                 @foreach($software->features->toArray()['items'] as $feature)
                                     @if($feature['title'] && $feature['content'])
                                         <li x-data="{item:{{$loop->index}}}" class="{{$loop->index > 5 ? 'hidden' : ''}} advantages-item transition-all duration-300 ease-linear" :class="{'hidden' : item > 5 && !open}"
-                                            role="listitem" data-aos="zoom-in" >
+                                            role="listitem">
                                             <div
                                                 class="border border-slate-200 rounded-lg p-6 h-full flex flex-col justify-between gap-3">
                                                 <div>
@@ -129,7 +129,7 @@
                     </div>
                     <div>
                         @if(isset($benefits['image']) && $benefits['image'])
-                            <div class="sticky top-0" data-aos="fade-right"  data-aos-offset="300">
+                            <div class="sticky top-0">
 
                             <img src="{{$benefits['image']}}" alt="{{__('benefits of :title' ,['title'=>$software->title])}}" width="450"
                                  height="450" fetchPriority="low" decoding="async" loading="lazy"
@@ -181,7 +181,7 @@
                     </div>
                     <div class="xl:order-1 mb-24">
                         @if(isset($properties['image']) && $properties['image'])
-                         <div class="sticky top-0" data-aos="fade-left">
+                         <div class="sticky top-0">
                              <img src="{{$properties['image']}}" alt="مزایای کار با {{ $software->title }}" width="450"
                                   height="450" fetchPriority="low" decoding="async" loading="lazy" class="w-full h-auto">
                          </div>

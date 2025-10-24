@@ -13,11 +13,12 @@
         $name = $temp['key'];
         $isSelectAjax = $temp['template'] === 'sections.select-ajax';
         $title = $temp['label'] ?? ucfirst($name);
+        $namespace= ($temp['namespace'] ?? 'lareon' ). '::';
     @endphp
 
     @if(!$isSelectAjax)
         <x-dynamic-component
-            :component="'lareon::' . $temp['template']"
+            :component="$namespace . $temp['template']"
             :value="$value[$name] ?? null"
             :title="$title"
             :variants="$temp['variants'] ?? []"

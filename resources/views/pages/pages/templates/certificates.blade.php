@@ -47,7 +47,7 @@
                     <section aria-labelledby="certification-list">
                         <ul class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-12">
                             @foreach($certifications as $certification)
-                                <li data-aos="zoom-in" data-for="{{$certification->group->title}}" aria-labelledby="cert-{{ $certification->id }}" class="filter-item transition-all duration-300">
+                                <li data-for="{{$certification->group->title}}" aria-labelledby="cert-{{ $certification->id }}" class="filter-item transition-all duration-300">
                                     <x-box x-data="" class="!p-0 sample-item overflow-hidden cursor-pointer h-full"
                                            x-on:click.prevent="$dispatch('open-modal', 'open-certification')"
                                            target="{{$certification->id}}">

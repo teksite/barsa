@@ -2,23 +2,26 @@
     <x-slot name="editAddressPage">{{route('admin.platform.pages.edit',$page)}}</x-slot>
 
     <!-- header -->
-    <header class="min-h-screen-1/2 h-screen-3/4 flex items-center justify-center bg-primary-950 bg-center bg-cover"
-            style="background-image: url('{{$page->banner}}');">
+    <header
+        class="min-h-screen-1/2 h-screen-3/4 flex items-center justify-center bg-main_color_darker bg-center bg-cover"
+        style="background-image: url('{{$page->banner}}');">
         <div class="bg-no-repeat bg-center bg-cover py-24 w-full">
             <div class="inner-container grid gap-12 md:grid-cols-2 items-center">
                 <div>
-                    <h1 class="text-white">
-                        سیستم ساز چیست؟
-
+                    <h1 class="!text-white">
+                        {{$page->title}}
                     </h1>
                     <p class="!text-gray-200">
                         {{$page->motto}}"
                     </p>
                     <div class="flex items-center justify-start gap-6">
-                        <x-link.solid :text="__('request demo')" href="/demo-request" title="درخواست جلسه حضوری"
-                                      color="white"/>
-                        <x-link.hollow text="نسخه آموزشی" href="/barsa-system-builder/trial-download"
-                                       title="دانولد نسخه آموزشی" color="white"/>
+                        <x-link.solid :text="__('request demo')" href="/demo-request" color="green" size="md">
+                            {{__('request demo')}}
+                        </x-link.solid>
+                        <x-link.outline text="{{__('free version')}}" href="/barsa-system-builder/trial-download"
+                                        color="white" size="md">
+                            {{__('download :title' ,['title'=>__('free version')])}}
+                        </x-link.outline>
                     </div>
                 </div>
                 <div>
@@ -36,66 +39,79 @@
             <div class="">
                 {!! $page->introduction !!}
             </div>
-            <hr class="my-12">
-            <div class="block my-12 ">
+            <hr class="my-12 border-zinc-600">
+            <div class="block my-24 ">
                 {!! $page->body !!}
             </div>
         </div>
 
         {{--Explanation--}}
-        <section class="inner-container py-12">
-            @isset($extra['lowcode'])
-                <div class="grid gap-12 lg:grid-cols-2 items-center">
-                    <div data-aos="fade-left" data-aos-anchor-placement="top-bottom">
-                        <h2>
-                            {{$extra['lowcode']['title']}}
-                        </h2>
-                        {!! $extra['lowcode']['body'] !!}
-                        @isset($extra['lowcode']['url']['title'] , $extra['lowcode']['url']['address'])
-                            <a class="link-secondary" href="{{$extra['lowcode']['url']['address']}}"
-                               title="{{$extra['lowcode']['url']['title']}}">{{$extra['lowcode']['url']['title']}}</a>
-                        @endisset
+        @isset($extra['details'])
+            <section class="inner-container my-12">
+                @isset($extra['details']['title'])
+                    <h2 class="text-center">
+                        {{$extra['details']['title']}}
+                    </h2>
+                @endisset
+                {!! $extra['details']['content'] !!}
+                @if(isset($extra['details']['items']) && $extra['details']['items'])
+                    <div class="mt-6">
+                        @foreach($extra['details']['items'] as $item)
+                            <section class="grid gap-6 lg:grid-cols-2 mb-24 items-center">
+                                <div class="{{$loop->index % 2 === 0 ? '' : 'order-1 lg:order-2'}}">
+                                    @isset($item['title'])
+                                        <h3>
+                                            {{$item['title']}}
+                                        </h3>
+                                        {!! $item['content'] ?? '' !!}
+                                    @endisset
+                                    @isset($item['link_url'])
+                                        <div class="mt-3 flex justify-end">
+                                            <a href="{{$item['link_url']}}" class="link-secondary">
+                                                {{$item['link_title'] ?? __('visit')}}
+                                            </a>
+                                        </div>
+                                    @endisset
+                                </div>
+                                <div class="{{$loop->index % 2 === 0 ? '' : 'order-1 lg:order-1'}}">
+                                    <div>
+                                        @isset($item['image'])
+                                            <img src="{{$item['image']}}" width="400" height="266"
+                                                 alt="{{$item['title'] ?? $page->title}}" class="mx-auto"
+                                                 loading="lazy" fetchpriority="low" decoding="async">
+                                        @endisset
+                                    </div>
+                                </div>
+                            </section>
+                        @endforeach
                     </div>
-                    <div data-aos="fade-right" data-aos-anchor-placement="top-bottom">
-                        <img src="{{$extra['lowcode']['image'] ?? ''}}" width="400" height="266"
-                             alt="{{$extra['lowcode']['title'] ?? ''}}" class="mx-auto" loading="lazy"
-                             fetchpriority="low" decoding="async">
-                    </div>
-                </div>
-            @endisset
-            @isset($extra['bpms'])
-                <div class="grid gap-12 lg:grid-cols-2 items-center">
-                    <div class="lg:order-2" data-aos="fade-right" data-aos-anchor-placement="top-bottom">
-                        <h2>
-                            {{$extra['bpms']['title']}}
-                        </h2>
-                        {!! $extra['bpms']['body'] !!}
-                        @isset($extra['bpms']['url']['title'] , $extra['bpms']['url']['address'])
-                            <a class="link-secondary" href="{{$extra['bpms']['url']['address']}}"
-                               title="{{$extra['bpms']['url']['title']}}">{{$extra['bpms']['url']['title']}}</a>
-                        @endisset
-                    </div>
-                    <div class="lg:order-1" data-aos="fade-left" data-aos-anchor-placement="top-bottom">
-                        <img src="{{$extra['bpms']['image'] ?? ''}} " width="400" height="266"
-                             alt="{{$extra['bpms']['title'] ?? ''}}" class="mx-auto" loading="lazy" fetchpriority="low"
-                             decoding="async">
-                    </div>
-                </div>
-            @endisset
-            {{--Qaute--}}
-            @if(isset($extra['quotes']['items']) && count($extra['quotes']['items']))
+                @endif
+            </section>
+        @endisset
+        {{--Qaute--}}
+        @isset($extra['quotes'])
+            <section class="inner-container mb-12 mt-12">
+                <h2 class="text-center">
+                    @isset($extra['quotes']['title'])
+                        {{$extra['quotes']['title']}}
+                    @endisset
+                    @isset($extra['quotes']['content'])
+                        <div class="text-center">
+                            {!! $extra['quotes']['content'] !!}
+                        </div>
+                    @endisset
+                </h2>
                 <div class="lg:w-3/4 mx-auto mt-12 mb-12 flex flex-col lg:flex-row gap-12 items-start justify-center">
-
                     @foreach($extra['quotes']['items'] as $quote)
-                        <x-reference-box logo="{{$quote['image']}}" class="w-full" linkText="{{$quote['url']['title']}}"
-                                         data-aos="zoom-in" :link="$quote['url']['address'] ?? ''">
-                            {!! $quote['description'] ?? '' !!}
+                        <x-reference-box logo="{{$quote['image']}}" class="w-full" linkText="{{$quote['link_title']}}"
+                                         :link="$quote['link_url'] ?? ''">
+                            {!! $quote['content'] ?? '' !!}
                         </x-reference-box>
                     @endforeach
                 </div>
-            @endif
+            </section>
+        @endisset
 
-        </section>
         {{--STRUCTURE--}}
         <section class="inner-container mb-24">
             @isset($extra['parts'])
@@ -104,29 +120,27 @@
                         {{$extra['parts']['title']}}
                     </h2>
                 @endisset
-                @isset($extra['parts']['description'])
-                    {!! $extra['parts']['description'] !!}
-                @endisset
-                <p class="text-center">
-                </p>
+                {!! $extra['parts']['content'] ?? '' !!}
                 <div class="my-12">
                     <ul class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 p">
                         @foreach($extra['parts']['items'] as $part)
                             <li>
-                                <section class="x-box h-full flex flex-col justify-between">
+                                <section class="x-box h-full flex flex-col justify-between px-6">
                                     <div>
-                                        <h3 class="text-center">
-                                            {{$part['title']}}
-                                        </h3>
+                                        @isset($part['title'])
+                                            <h3 class="text-center">
+                                                {{$part['title']}}
+                                            </h3>
+                                        @endisset
                                         <div>
-                                            {!! $part['description'] ?? '' !!}
+                                            {!! $part['content'] ?? '' !!}
                                         </div>
                                     </div>
-                                    @isset($part['url']['title'],$part['url']['address'])
+                                    @isset($part['link_url'])
                                         <div class="text-center mt-3 justify-self-end w-full">
-                                            <a class="!text-secondary-600 md:inline-block mx-auto px-3 py-2 text-center w-full border border-gray-300 hover:bg-gray-100 rounded-lg"
-                                               href="{{$part['url']['address']}}">
-                                                {{$part['url']['title']}}
+                                            <a class="!text-secondary-600 md:inline-block mx-auto px-3 py-2 text-center w-full bordering hover:bg-gray-100 rounded-lg"
+                                               href="{{$part['link_url']}}">
+                                                {{$part['link_title']  ?? __('visit')}}
                                             </a>
                                         </div>
                                     @endisset
@@ -143,21 +157,16 @@
                             {{$extra['structure']['title']}}
                         </h3>
                     @endisset
-                    @isset($extra['structure']['description'])
-                        {!! $extra['structure']['description'] !!}
-                    @endisset
+                    {!! $extra['structure']['content']  ?? '' !!}
                     @isset($extra['structure']['image'])
                         <img src="{{$extra['structure']['image']}}"
-                             alt="{{$extra['structure']['title'] ?? 'ساختار سیستم ساز برسا نوین رای'}}"
-                             width="900" height="488" loading="lazy" decoding="async" fetchpriority="low"
-                             class="mx-auto"
-                             data-aos="zoom-out" data-aos-anchor-placement="bottom-bottom">
+                             alt="{{$extra['structure']['title'] ?? __('structure of :title' ,['title'=>__('systemsaz')])}}"
+                             width="900" height="488" loading="lazy" decoding="async" fetchpriority="low" class="mx-auto">
                     @endisset
                     <ul class="space-y-6 p mt-6">
                         @foreach($extra['structure']['items'] as $structure)
 
-                            <li class="flex flex-col md:flex-row items-center md:gap-6" data-aos="fade-left"
-                                data-aos-delay="300">
+                            <li class="flex flex-col md:flex-row items-center md:gap-6">
                                 <div class="px-3 py-1 rounded min-w-fit w-1/4" @style([
                                     "background-color: #fab244" =>$loop->iteration == 1 ,
                                     "background-color: #f2704c" =>$loop->iteration == 2 ,
@@ -165,8 +174,8 @@
                                     ])>
                                     {{$structure['title'] ?? ''}}
                                 </div>
-                                <div class="border border-slate-200 px-3 py-3 rounded w-full">
-                                    {!! $structure['description'] ?? '' !!}
+                                <div class="bordering px-3 py-3 rounded w-full">
+                                    {!! $structure['content'] ?? '' !!}
                                 </div>
                             </li>
                         @endforeach
@@ -174,12 +183,11 @@
                 </section>
             @endisset
         </section>
-        <div class="bg-slate-50 py-24">
-{{--            <x-software.customers />--}}
-{{--            <hr class="my-24 w-3/4 mx-auto border-gray-700">--}}
-            <x-software.demo />
+
+        <div class="bg-zinc-100 pb-24 pt-24 mt-24">
+            <x-software.demo/>
         </div>
-        {{--CATALOGUE--}}
+
         <section class="bg-zinc-900 mb-12">
             <div class="bg-no-repeat bg-cover bg-fixed bg-theme-4 py-24">
                 <div class="grid gap-12 xl:grid-cols-2 items-center w-11/12 mx-auto">
@@ -199,8 +207,8 @@
                     </div>
                     <div class="lg:col-span-2 xl:col-span-1">
                         <div class="grid gap-12 md:grid-cols-2">
-                            <x-book :catalogue="2"/>
-                            <x-book :catalogue="1"/>
+                            {{--                            <x-book :catalogue="2"/>--}}
+                            {{--                            <x-book :catalogue="1"/>--}}
                         </div>
                     </div>
                 </div>
@@ -217,8 +225,8 @@
                         @if(empty($benefit['title']))
                             @continue
                         @endif
-                        <li data-aos="zoom-in" data-aos-delay="{{300 * $loop->index}}">
-                            <x-benefit-item :benefit="$benefit"/>
+                        <li>
+                            {{--                            <x-benefit-item :benefit="$benefit"/>--}}
                         </li>
                     @endforeach
                 </ul>

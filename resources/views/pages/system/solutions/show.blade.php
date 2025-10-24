@@ -86,7 +86,7 @@
                                 role="list">
                                 @foreach($solution->features->toArray()['items'] as $feature)
                                     @if($feature['title'] && $feature['content'])
-                                        <li x-data="{item:{{$loop->index}}}" data-aos="zoom-in"
+                                        <li x-data="{item:{{$loop->index}}}"
                                             class="advantages-item transition-all duration-300 ease-linear"
                                             :class="{'hidden' : item > 5 && !open}"
                                             role="listitem">

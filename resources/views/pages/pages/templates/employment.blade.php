@@ -37,9 +37,7 @@
                     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                         @foreach($extra['benefits']['items'] ?? [] as  $items)
                             <li>
-                                <x-box class=""
-                                       data-aos-delay="{{100 * $loop->iteration}}"
-                                       data-aos-anchor-placement="center-bottom">
+                                <x-box class="">
                                     <figure class="text-center font-semibold text-sm">
                                         <img src="{{$items['image']}}" alt="{{$items['title']}}"
                                              width="100" height="100" loading="lazy" fetchPriority="low"

@@ -95,8 +95,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                         <div>
                             <img src="{{'/uploads/images/pages/barsa-crew.jpg'}}" alt="تیم برسا نوین رای"
                                  width="400" height="400" class="mx-auto md:mx-1 shadow-lg relative rounded-lg"
-                                 loading="lazy" fetchPriority="low" decoding="async" id="team1"
-                                 data-aos="fade-left">
+                                 loading="lazy" fetchPriority="low" decoding="async" id="team1">
 
                             <i class="tkicon !fill-gray-300 !stroke-non absolute -z-10 -start-6 -top-8 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
@@ -107,7 +106,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                                  alt="درباره برسا نوین رای" id="team2"
                                  width="300" height="300" loading="lazy" fetchPriority="low" decoding="async"
                                  class="border-2 border-slate-200  lg:shadow z-10 relative rounded-lg"
-                                 data-aos="fade-right" data-aos-anchor="#team1">
+                                 >
                             <i class="tkicon !fill-gray-300 !stroke-none absolute z-0 -end-6 -bottom-6 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
                         </div>
@@ -155,8 +154,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                             <img src="{{'/uploads/images/pages/barsa-crew-3.jpg'}}"
                                  alt="چشم‌انداز و اهداف برسا نوین رای" id="office1"
                                  width="400" height="400" class="mx-auto md:me-1 shadow-lg relative rounded-lg"
-                                 loading="lazy" fetchPriority="low" decoding="async"
-                                 data-aos="fade-left">
+                                 loading="lazy" fetchPriority="low" decoding="async">
 
                             <i class="tkicon !fill-gray-300 !stroke-none absolute -z-10 -end-6 -top-8 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
@@ -164,8 +162,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                         <div class="hidden lg:block lg:absolute top-1/2 -end-1/3 xl:end-1/3">
                             <img src="{{'/uploads/images/pages/office.jpg'}}" alt="درباره شرکت برسا" id="office2"
                                  width="300" height="300" loading="lazy" fetchPriority="low" decoding="async"
-                                 class="border-2 border-slate-200  lg:shadow z-10 relative rounded-lg"
-                                 data-aos="fade-right" data-aos-anchor="#office1">
+                                 class="border-2 border-slate-200  lg:shadow z-10 relative rounded-lg">
 
                             <i class="tkicon !fill-gray-300 !stroke-none  absolute z-0 -start-6 -bottom-6 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
