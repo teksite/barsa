@@ -10,12 +10,14 @@
                 {!! $page->introduction !!}
 
             </div>
-            <div class="grid gap-6 lg:grid-cols-2 my-12">
+            <div class="grid gap-6 lg:grid-cols-2 my-12 items-center">
                 <div>
                     {!! $page->body !!}
                 </div>
                 <div>
-
+                    @isset($extra['single-media']['image'])
+                        <img src="{{$extra['single-media']['image']}}" width="600" height="600" class="sticky top-1" alt="{{$extra['single-media']['title']?? $page->title}}" decoding="async" fetchpriority="low" loading="lazy">
+                    @endisset
                 </div>
             </div>
         </section>
@@ -84,7 +86,6 @@
                 @endforeach
             </div>
         @endisset
-
         {{--FAQ--}}
         <x-faq.section :faq="$page->faq ?? []"/>
 

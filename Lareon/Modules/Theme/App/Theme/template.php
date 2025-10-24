@@ -156,23 +156,6 @@ return [
 //         ],
 
 
-//         'trial' => [
-//             [
-//                 'template' => 'content',
-//                 'key' => 'features',
-//                 'label' => 'features',
-//             ], [
-//                 'template' => 'dynamic-table',
-//                 'key' => 'table',
-//                 'label' => 'table',
-//             ], [
-//                 'template' => 'dynamic-videos',
-//                 'key' => 'videos',
-//                 'label' => 'videos',
-//             ],
-//         ],
-
-
         'plugins' => [
             [
                 'template' => 'dynamic.media-content',
@@ -250,10 +233,10 @@ return [
         ],
         'process-builder' => [
             [
-                'template' => 'static.gallert',
-                'key' => 'advantages',
-                'label' => 'advantages',
-            ]
+                'template' => 'static.media',
+                'key' => 'single-media',
+                'label' => 'image',
+            ],
             [
                 'template' => 'dynamic.content-content',
                 'key' => 'advantages',
@@ -263,6 +246,28 @@ return [
                 'key' => 'parts',
                 'label' => 'parts',
             ]
+        ],
+        'trial' => [
+            [
+                'template' => 'static.media',
+                'key' => 'single-media',
+                'label' => 'extra media',
+            ],
+            [
+                'template' => 'dynamic.table-content',
+                'key' => 'features',
+                'label' => 'features',
+            ],
+            [
+                'template' => 'dynamic.single-content',
+                'key' => 'requirements',
+                'label' => 'requirements',
+            ],
+            [
+                'template' => 'dynamic.media-content',
+                'key' => 'training',
+                'label' => 'training',
+            ],
         ],
     ]
 
