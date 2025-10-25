@@ -12,7 +12,7 @@
         </div>
         <nav x-data="{showSearch :false}" class="hidden lg:flex lg:col-span-6 items-center justify-center gap-6" @click.away="showSearch=false">
             <div  :class=" !showSearch ? 'block': 'hidden' ">
-                  <x-menu.load menu="menu_1750587275"/>
+                  <x-menu.load menu="header-menu-start"/>
             </div>
             <div id="searchHeader" class="w-full" :class=" showSearch ? 'block': 'hidden' ">
                 <x-theme.search />
@@ -38,5 +38,5 @@
 
         </div>
     </div>
-    @include('layouts.client.partials.mobile-aside' ,['menu'=>"menu_1750587275"])
+    @include('layouts.client.partials.mobile-aside' ,['menu'=>"header-menu-mobile"])
 </header>
