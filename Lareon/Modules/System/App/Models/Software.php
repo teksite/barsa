@@ -32,6 +32,7 @@ class Software extends Model
             'slug' => SlugCast::class,
             'faq' => 'json',
             'advantages' => 'json',
+            'video' => 'json',
             'benefits' => 'json',
             'properties' => 'json',
             'featured_image' => ImageCast::class,
@@ -51,10 +52,9 @@ class Software extends Model
             'introduction'=>'nullable|string',
             'body'=>'nullable|string',
             'motto'=>'nullable|string',
-            'video'=>'nullable|string',
             'featured_image'=>'nullable|string',
             'icon'=>'nullable|string',
-            'banner'=>'nullable|array',
+            'banner'=>'nullable|string',
             'category_id'=>'nullable|sometimes|exists:blog_categories,id',
             'annotation_id'=>'nullable|sometimes|exists:blog_annotations,id',
             'catalog_id'=>'nullable|sometimes|exists:catalogs,id',
@@ -66,6 +66,8 @@ class Software extends Model
             'benefits'=>'nullable|array',
             'properties'=>'nullable|array',
             'faq' => 'nullable|array',
+            'video'=>'nullable|array',
+
 
             'template'=>'nullable|string',
 

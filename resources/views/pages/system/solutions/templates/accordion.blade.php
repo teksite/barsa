@@ -62,7 +62,7 @@
         @endif
 
         {{--advantages--}}
-        @if($solution->advantages && isset($solution->advantages['items']) && count($solution->advantages['items']))
+        @if(!empty($solution->advantages['items'] ?? []))
             <x-software.list-section :items="$solution->advantages['items'] ?? []">
                 <x-slot:title>
                     <div class="mb-12 relative">

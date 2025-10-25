@@ -11,10 +11,6 @@ use Lareon\Modules\System\App\Models\Solution;
 
 class SoftwareController extends Controller
 {
-   public function __construct()
-   {
-   }
-
     public function index()
     {
 
@@ -22,21 +18,10 @@ class SoftwareController extends Controller
 
     public function show(Solution $solution ,Software $software)
     {
-        $seo =  (new SeoGeneratorLogic())->generate($solution)->result;
+        $seo =  (new SeoGeneratorLogic())->generate($software)->result;
 
-        $softwareList=$solution->software;
-        $softwareGroup=[];
-        foreach ($softwareList as $software) {
-
-            if($software->group_id){
-                $softwareGroup[$software->group->title]['software'][]=$software;
-                $softwareGroup[$software->group->title]['description']=$software->group->body;
-            }else{
-                $softwareGroup['softwares']['software'][]=$software;
-            }
-        }
-        return View::first( ['pages.system.solutions.templates.' . $solution->template, 'pages.system.solutions.show'],
-            compact('solution','softwareGroup' ,'seo')
+        return View::first( ['pages.system.software.templates.' . $solution->template, 'pages.system.software.show'],
+            compact('solution','software' ,'seo')
         );
     }
 }

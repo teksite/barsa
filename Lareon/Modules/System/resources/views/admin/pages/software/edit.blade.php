@@ -21,6 +21,8 @@
         <x-lareon::sections.editor :title="__('introduction')" name="introduction" :placeholder="__('write a :title' ,['title'=>__('introduction')])" :required="false" rows="30" :open="true">{{old('introduction' , $software->introduction ?? '')}}</x-lareon::sections.editor>
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body' , $software->body ?? '')}}</x-lareon::sections.editor>
 
+        <x-lareon::static.media :value="old('video' ,$software->video ?? [])" :title="__('video')" name="video" :accordion="true"/>
+
         <div class="space-y-6">
             <x-lareon::dynamic.content-content :title="__('advantages')" name="advantages" :value="old('advantages'  , $software->advantages ?? [])" :required="false" :accordion="true"  :open="false" />
             <x-lareon::dynamic.single-content :title="__('properties')" name="properties" :value="old('properties'  , $software->properties ?? [])" :required="false" :accordion="true"  :open="false" />
@@ -83,7 +85,6 @@
         <x-lareon::sections.image :value="old('featured_image' ,$software->featured_image ?? '')" :title="__('featured image')" name="featured_image" size="600*400"/>
         <x-lareon::sections.image :value="old('banner',$software->banner ?? '')" :title="__('featured image')" name="banner" size="1920*700"/>
         <x-lareon::sections.image :value="old('icon' ,$software->icon ?? '')" :title="__('icon')" name="icon" size="400*400"/>
-        <x-lareon::sections.video :value="old('video' ,$software->video ?? '')" :title="__('video')" name="video" />
         <x-system::sections.software-group :value="old('group_id' ,$software->group_id)" :items="$solution->groups?->pluck('title' ,'id')->toArray()"/>
 
         <x-lareon::sections.template :value="old('template' ,$software->template ?? '')" :accordion="true" path="pages/system/software/templates"/>
