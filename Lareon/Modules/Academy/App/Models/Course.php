@@ -16,7 +16,7 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Course extends Model
 {
-    use SoftDeletes, Taggable, SeoAble;
+    use SoftDeletes, Taggable/*, SeoAble*/;
 
     protected $table = 'academy_courses';
 
@@ -61,7 +61,7 @@ class Course extends Model
 
     public function path(): ?string
     {
-        return Route::has('courses.show') ? route('courses.show',$this) : null;
+        return Route::has('courses.show') ? route('courses.show',$this) : $this->episodes()->first()->path();
     }
 
     public function firstEpisodePath(): ?string

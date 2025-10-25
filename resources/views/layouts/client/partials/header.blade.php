@@ -1,7 +1,6 @@
 <header @click.away="sidebar=false" class="sticky top-0 shadow-lg z-50 transition-transform duration-300 ease-in-out" id="headerSite">
-    <div
-        class="bg-white/85 backdrop-blur-lg grid grid-cols-2 lg:grid-cols-12 items-center border-b border-zinc-300 px-3 z-30 w-full">
-        <div class="lg:col-span-3">
+    <div class="bg-white/85 backdrop-blur-lg grid grid-cols-2 lg:grid-cols-12 items-center border-b border-zinc-300 px-3 z-30 w-full">
+        <div class="lg:col-span-2">
             <a href="/" class="inline-flex items-center justify-start gap-1 p-1">
                 <img src="{{asset('/storage/logo/logo-50.png')}}" alt="{{__(config('app.name'))}}" width="50"
                      height="50" decoding="sync" fetchPriority="high" loading="eager">
@@ -10,7 +9,7 @@
                 </span>
             </a>
         </div>
-        <nav x-data="{showSearch :false}" class="hidden lg:flex lg:col-span-6 items-center justify-center gap-6" @click.away="showSearch=false">
+        <nav x-data="{showSearch :false}" class="hidden lg:flex lg:col-span-7 items-center justify-center gap-6" @click.away="showSearch=false">
             <div  :class=" !showSearch ? 'block': 'hidden' ">
                   <x-menu.load menu="header-menu-start"/>
             </div>

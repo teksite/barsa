@@ -68,8 +68,7 @@ class Episode extends Model
 
     public function path(): ?string
     {
-        if ($this?->course) return route('courses.episodes.show', [$this->course, $this->slug]);
-        return null;
+       return route('courses.episodes.show', ['course',$this->course, $this]);
     }
 
 
