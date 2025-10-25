@@ -78,7 +78,7 @@
                                 </div>
                             @endif
                             <ul class="p-6 clip-description-list">
-                                @foreach($episode->clips as $clip)
+                                @foreach($episode?->clips ?? [] as $clip)
                                     <li class="clip-description hidden" data-time="{{$clip['seconds']}}">
                                         <h4>
                                             {{$clip['title']}}
@@ -126,6 +126,7 @@
                                 {{__('duration')}}:
                             </span>
                             <span dir="ltr">
+                                @dd(convertSeconds($episode->duration))
                                 {{convertSeconds($episode->duration , 'string')}}
                             </span>
                         @endif

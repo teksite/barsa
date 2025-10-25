@@ -24,21 +24,11 @@
                                    class=" text-sm {{$eps->path() == $episode->path() ?'text-secondary-600 font-bold' :'text-gray-200'}}">
                                     {{$eps->title}}
                                 </a>
-                                @if($eps->userView() && $eps->duration &&  $eps->duration != 0)
-                                    @php
-                                        $percentView=0;
-                                        $percentView = ($eps->userView()->time / $eps->duration) * 100;
-                                        $percentView = $percentView >= 100 ? '100' : (integer)floor($percentView);
-                                    @endphp
-                                    <span class="text-blue-300 text-xs font-bold">
-                                        ( {{$eps->userView()?->stance ? __($eps->userView()?->stance) : ''}} {{$percentView ?? ''}}% )
-                                    </span>
-                                @endif
 
                             </div>
                             @if($eps->path() == $episode->path() && $episode->clips and count($episode->clips))
                                 <ul>
-                                    @foreach($episode?->clips as $clip)
+                                    @foreach($episode?->clips ?? [] as $clip)
                                         <li>
                                             <button class="seek-btn ps-6 text-slate-50 text-sm" data-video="episode-video" data-time="{{$clip['seconds']}}">{{$clip['title']}}</button>
                                         </li>
