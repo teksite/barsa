@@ -8,7 +8,7 @@
                         class="advantages-item transition-all duration-300 ease-linear"
                         :class="{'hidden' : item > 5 && !open}"
                         role="listitem">
-                        <x-box class="p-6 h-full flex flex-col justify-between gap-3" :dark="true">
+                        <x-box class="p-6 h-full flex flex-col justify-between gap-3" :dark="$dark">
                             <div>
                                 <h3 class="{{$dark ? 'text-zinc-50' : ''}}">
                                     {{$item['title']}}

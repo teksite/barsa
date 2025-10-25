@@ -126,8 +126,7 @@
                                 {{__('duration')}}:
                             </span>
                             <span dir="ltr">
-                                @dd(convertSeconds($episode->duration))
-                                {{convertSeconds($episode->duration , 'string')}}
+                                {{convertSeconds((int)$episode->duration , 'string')}}
                             </span>
                         @endif
 

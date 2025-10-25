@@ -12,11 +12,11 @@ trait HasCourse
 
     public function courses(): BelongsToMany
     {
-        return $this->belongsToMany(Course::class , 'academy_course_user');
+        return $this->belongsToMany(Course::class, 'academy_course_user');
     }
 
 
-    public function ownedCourses()
+    public function ownedCourses(): \Illuminate\Database\Eloquent\Collection
     {
         $direct = $this->courses()->pluck('id');
 
@@ -40,7 +40,12 @@ trait HasCourse
             ->merge($viaRoleCourse)
             ->merge($viaRoleGroupCourse)
             ->unique();
-        return Course::whereIn('id', $allCourseIds)->get();
+        return Course::query()->whereIn('id', $allCourseIds)->get();
 
+    }
+
+    public function hasCourse(Course|null $course): bool
+    {
+        return $course instanceof Course && in_array($course->id, $this->ownedCourses()->pluck('id')->toArray());
     }
 }

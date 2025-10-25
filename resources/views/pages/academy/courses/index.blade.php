@@ -34,10 +34,10 @@
                                     <div class="flex flex-col h-full justify-between relative">
                                         <img class="w-full block" src="{{$course->featured_image}}" alt="{{$course->title}}" fetchpriority="auto" decoding="async" loading="lazy" width="300" height="200">
                                         <span class="bg-zinc-300 p-1 rounded-full absolute top-0">
-                                            @if($course->type->value == 'vip' && auth()->check() && auth()->user()->hasCourse($course))
+                                            @if($course->type == \Lareon\Modules\Academy\App\Enums\TypeEnum::VIP && auth()->check() && auth()->user()->hasCourse($course))
                                                 <i class="tkicon fill-none stroke-green-600 stroke-2" data-icon="lock-opened"
                                                    size="18" title="{{__('you have access to this course')}}"></i>
-                                            @elseif($course->type->value == 'public')
+                                            @elseif($course->type == \Lareon\Modules\Academy\App\Enums\TypeEnum::PUBLIC)
                                                 <i class="tkicon fill-none stroke-blue-600 stroke-2" data-icon="lock-opened"
                                                    size="18" title="{{__('you do not have access to this course')}}"></i>
                                             @else
@@ -77,5 +77,5 @@
     </main>
     @php
 
- @endphp
+        @endphp
 </x-client-layout>
