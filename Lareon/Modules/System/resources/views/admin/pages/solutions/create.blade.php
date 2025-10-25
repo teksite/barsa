@@ -17,7 +17,7 @@
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body')}}</x-lareon::sections.editor>
 
     <div class="space-y-6">
-        <x-lareon::dynamic.content-content :title="__('features')" name="features" :value="old('features' ?? [])" :required="false" :accordion="true"  :open="false" />
+        <x-lareon::dynamic.content-content :title="__('advantages')" name="advantages" :value="old('advantages' ?? [])" :required="false" :accordion="true"  :open="false" />
         <x-lareon::dynamic.single-content :title="__('properties')" name="properties" :value="old('properties' ?? [])" :required="false" :accordion="true"  :open="false" />
         <x-lareon::dynamic.single-content :title="__('benefits')" name="benefits" :value="old('benefits' ?? [])" :required="false" :accordion="true"  :open="false" />
     </div>

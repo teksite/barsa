@@ -13,7 +13,7 @@
     @endsection
     @section('form')
         <x-lareon::sections.title :value="old('title' , $software->title)" name="title" :placeholder="__('enter a unique :title',['title'=>__('title')])" :required="true"/>
-        <x-lareon::sections.slug :value="old('slug', $software->slug)" name="slug" :placeholder="__('enter a unique :title',['title'=>__('slug')])" :required="true"/>
+        <x-lareon::sections.slug :link="$software->path()" :value="old('slug', $software->slug)" name="slug" :placeholder="__('enter a unique :title',['title'=>__('slug')])" :required="true"/>
         <x-lareon::box>
             <x-lareon::sections.text :value="old('motto' ,$software->motto ?? '')" :title="__('motto')" name="motto" :placeholder="__('write a :title',['title'=>__('motto')])" :required="false"/>
         </x-lareon::box>
@@ -22,7 +22,7 @@
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body' , $software->body ?? '')}}</x-lareon::sections.editor>
 
         <div class="space-y-6">
-            <x-lareon::dynamic.content-content :title="__('features')" name="features" :value="old('features'  , $software->features ?? [])" :required="false" :accordion="true"  :open="false" />
+            <x-lareon::dynamic.content-content :title="__('advantages')" name="advantages" :value="old('advantages'  , $software->advantages ?? [])" :required="false" :accordion="true"  :open="false" />
             <x-lareon::dynamic.single-content :title="__('properties')" name="properties" :value="old('properties'  , $software->properties ?? [])" :required="false" :accordion="true"  :open="false" />
             <x-lareon::dynamic.single-content :title="__('benefits')" name="benefits" :value="old('benefits'  , $software->benefits ?? [])" :required="false" :accordion="true"  :open="false" />
         </div>

@@ -32,7 +32,7 @@ return new class extends Migration
             $table->foreignId('category_id')->nullable()->constrained('blog_categories')->cascadeOnUpdate()->nullOnDelete();
             $table->foreignId('annotation_id')->nullable()->constrained('blog_annotations')->cascadeOnUpdate()->nullOnDelete();
 
-            $table->json('features')->nullable();
+            $table->json('advantages')->nullable();
             $table->json('benefits')->nullable();
             $table->json('properties')->nullable();
             $table->json('faq')->nullable();

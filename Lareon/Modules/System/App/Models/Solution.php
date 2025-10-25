@@ -24,7 +24,7 @@ class Solution extends Model
 
     protected $table = 'system_solutions';
 
-    protected $fillable = ['title', 'slug', 'excerpt', 'introduction', 'body', 'motto', 'video', 'featured_image', 'gallery', 'icon', 'catalog_id', 'category_id', 'annotation_id', 'features', 'benefits', 'properties', 'faq', 'template', 'publish_status', 'published_at',];
+    protected $fillable = ['title', 'slug', 'excerpt', 'introduction', 'body', 'motto', 'video', 'featured_image', 'gallery', 'icon', 'catalog_id', 'category_id', 'annotation_id', 'advantages', 'benefits', 'properties', 'faq', 'template', 'publish_status', 'published_at',];
 
     protected function casts(): array
     {
@@ -33,7 +33,7 @@ class Solution extends Model
             'featured_image' => ImageCast::class,
             'gallery' => 'json',
             'faq' => 'json',
-            'features' => 'json',
+            'advantages' => 'json',
             'benefits' => 'json',
             'properties' => 'json',
             'icon' => ImageCast::class,
@@ -62,7 +62,7 @@ class Solution extends Model
             'customers'=>'nullable|array',
             'customers.*'=>'sometimes|exists:customers,id',
 
-            'features'=>'nullable|array',
+            'advantages'=>'nullable|array',
             'benefits'=>'nullable|array',
             'properties'=>'nullable|array',
             'faq' => 'nullable|array',

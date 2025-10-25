@@ -42,36 +42,20 @@
             @endisset
         </div>
         @isset($extra['advantages'])
-            <section class="pb-24 pt-12 my-24 bg-zinc-100">
-                <i class="mx-auto tkicon fill-none stroke-primary-600 stroke-2" data-icon="shield-check" size="48"></i>
-                @isset($extra['advantages']['title'])
-                    <h2 class="text-center mt-6">
-                        {{$extra['advantages']['title']}}
-                    </h2>
-                @endisset
-                {!!  $extra['advantages']['content']  ?? ''!!}
-                <ul class="grid gap-6 lg:grid-cols-3 inner-container">
-                    @foreach($extra['advantages']['items'] ?? [] as $advantage)
-                        <li class="">
-                            <x-box class="flex flex-col justify-between h-full px-6">
-                                <div>
-                                    <h4 class="text-center mb-6">
-                                        {{$advantage['title']}}
-                                    </h4>
-                                    {!! $advantage['content'] ?? '' !!}
-                                </div>
-                                @if($advantage['image'])
-                                    <img src="{{$advantage['image']}}" alt="{{$advantage['title']}}" width="500"
-                                         height="120"
-                                         class="mx-auto w-full bordering rounded-lg">
-                                @endif
-
-                            </x-box>
-                        </li>
-                    @endforeach
-                </ul>
-
-            </section>
+            {{--advantages--}}
+            <x-software.list-section :items="$extra['advantages']['items'] ?? [] ">
+                <x-slot:title>
+                    <i class="mx-auto tkicon fill-none stroke-main_color stroke-2" data-icon="shield-check" size="48"></i>
+                    @isset($extra['advantages']['title'])
+                        <h2 class="text-center mt-6 mb-12">
+                            {{$extra['advantages']['title']}}
+                        </h2>
+                    @endisset
+                </x-slot:title>
+                <x-slot:content>
+                    {!!  $extra['advantages']['content'] ?? '' !!}
+                </x-slot:content>
+            </x-software.list-section>
         @endisset
         <x-faq.section :faq="$page->faq ?? []"/>
     </main>

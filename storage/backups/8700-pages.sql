@@ -1,5 +1,3 @@
-
-
 INSERT INTO `pages` (`id`, `label`, `parent_id`, `title`, `slug`, `body`, `excerpt`, `featured_image`, `banner`, `template`, `publish_status`, `published_at`, `created_at`, `updated_at`, `deleted_at`) VALUES
                                                                                                                                                                                                              (1, 'home-page', 0, 'صفحه نخست', '/', NULL, NULL, NULL, NULL, NULL, 1, NULL, '2024-05-24 09:28:46', '2025-07-14 05:50:38', NULL),
                                                                                                                                                                                                              (2, 'blog-index', 0, 'blog', 'blog', NULL, NULL, NULL, NULL, NULL, 1, NULL, '2024-05-24 09:28:46', '2025-07-14 05:50:38', NULL),

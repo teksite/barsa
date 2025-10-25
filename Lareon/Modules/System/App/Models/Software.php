@@ -24,14 +24,14 @@ class Software extends Model
 
     protected $table = 'system_software';
 
-    protected $fillable = ['solution_id', 'title', 'slug', 'motto', 'excerpt', 'introduction', 'body', 'features', 'benefits', 'properties', 'video', 'banner', 'featured_image', 'icon', 'category_id', 'article_id' ,'catalog_id', 'group_id', 'faq', 'template', 'publish_status', 'published_at',];
+    protected $fillable = ['solution_id', 'title', 'slug', 'motto', 'excerpt', 'introduction', 'body', 'advantages', 'benefits', 'properties', 'video', 'banner', 'featured_image', 'icon', 'category_id', 'article_id' ,'catalog_id', 'group_id', 'faq', 'template', 'publish_status', 'published_at',];
 
     protected function casts(): array
     {
         return [
             'slug' => SlugCast::class,
             'faq' => 'json',
-            'features' => 'json',
+            'advantages' => 'json',
             'benefits' => 'json',
             'properties' => 'json',
             'featured_image' => ImageCast::class,
@@ -62,7 +62,7 @@ class Software extends Model
             'customers'=>'nullable|array',
             'customers.*'=>'sometimes|exists:customers,id',
 
-            'features'=>'nullable|array',
+            'advantages'=>'nullable|array',
             'benefits'=>'nullable|array',
             'properties'=>'nullable|array',
             'faq' => 'nullable|array',

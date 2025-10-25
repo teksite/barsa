@@ -132,7 +132,7 @@
                                                 {{$part['title']}}
                                             </h3>
                                         @endisset
-                                        <div>
+                                        <div class="text-sm">
                                             {!! $part['content'] ?? '' !!}
                                         </div>
                                     </div>

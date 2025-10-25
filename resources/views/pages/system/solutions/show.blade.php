@@ -4,11 +4,11 @@
     <main id="page-content" class="solution-page">
 
         {{--Header--}}
-        <header class="relative z-0 mx-auto">
+        <header class="relative z-0 mx-auto mb-24">
             <div class="bg-no-repeat bg-center bg-cover bg-theme-5">
                 <div class="mx-auto w-11/12">
                     <div class="flex flex-col items-center justify-center h-screen-1/2  min-h-screen-1/2 gap-6">
-                        <h1 class="text-center text-3xl md:text-5xl xl:text-7xl text-bold text-main_color">
+                        <h1 class="text-center text-3xl md:text-5xl text-bold text-main_color">
                             {{$solution->title}}
                         </h1>
                         <p class="text-zinc-600 text-center font-bold">
@@ -51,6 +51,7 @@
                 </div>
             </div>
         </header>
+
         {{--Introduction--}}
         @if($solution->introduction)
             <section class="inner-container my-24">
@@ -59,67 +60,26 @@
                 </div>
             </section>
         @endif
+
         {{--advantages--}}
-        @if($solution->features && isset($solution->features['items']) && count($solution->features['items']))
-            <section class="bg-zinc-100">
-                <div class="bg-no-repeat bg-cover md:bg-theme-4 py-24">
-                    <div class="inner-container-wide">
-                        <div class="mb-12 relative">
-                            <h2 class="text-center relative z-10">
-                                {{__('advantages of')}}
-                                <span class="text-second_color">
+        @if($solution->advantages && isset($solution->advantages['items']) && count($solution->advantages['items']))
+           <x-software.list-section :items="$solution->advantages['items'] ?? []">
+               <x-slot:title>
+                   <div class="mb-12 relative">
+                       <h2 class="text-center relative z-10">
+                           {{__('advantages of')}}
+                           <span class="text-second_color">
                                     {{$solution->title}}</span>
-                                {{__(config('app.name'))}}
-                            </h2>
-                            <span
-                                class=" top-1/2 -translate-y-1/2 inset-x-0 z-0 select-none text-center text-2xl  text-zinc-300 absolute hidden md:block mt-6">
-                            {!! $solution->features['title'] !!}
+                           {{__(config('app.name'))}}
+                       </h2>
+
+                       <span
+                           class="absolute top-1/2 -translate-y-1/2 inset-x-0 z-0 select-none text-center text-2xl  text-zinc-600 hidden md:block mt-6">
+                            {!! $solution->advantages['title'] !!}
                         </span>
-                        </div>
-                        <div x-data="{open:false}">
-                            <ul class="grid gap-12 md:grid-cols-2 xl:grid-cols-3 items-stretch" id="advantages-list"
-                                role="list">
-                                @foreach($solution->features['items'] as $feature)
-                                    @if($feature['title'] && $feature['content'])
-                                        <li x-data="{item:{{$loop->index}}}"
-                                            class="advantages-item transition-all duration-300 ease-linear"
-                                            :class="{'hidden' : item > 5 && !open}"
-                                            role="listitem">
-                                            <x-box class="p-6 h-full flex flex-col justify-between gap-3">
-                                                <div>
-                                                    <h3 class="">
-                                                        {{$feature['title']}}
-                                                    </h3>
-                                                    <hr class="my-3">
-                                                    <div class="">
-                                                        {!! $feature['content'] !!}
-                                                    </div>
-                                                </div>
-                                                @isset($feature['image'])
-                                                    <img src="{{$feature['image']}}" width="500" height="120"
-                                                         alt="{{$feature['title']}}" loading="lazy" decoding="async"
-                                                         fetchpriority="low"
-                                                         class="w-full h-auto rounded-xl bordering">
-                                                @endisset
-                                            </x-box>
-                                        </li>
-                                    @endif
-                                @endforeach
-                            </ul>
-                            @if(isset($solution->features['items']) && count($solution->features['items']) > 6)
-                                <div class="text-center mt-12">
-                                    <x-button.outline type="button" role="button" id="reveal-advantages-list"
-                                                      aria-controls="advantages-list" @click="open=!open"
-                                                      :class="open ? 'hidden' : ''"
-                                                      size="md" color="white">
-                                        {{__('more items')}}
-                                    </x-button.outline>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </section>
+                   </div>
+               </x-slot:title>
+           </x-software.list-section>
         @endif
         {{--Catalogues--}}
         <x-catalog.section :catalog="$solution->catalog_id"/>
