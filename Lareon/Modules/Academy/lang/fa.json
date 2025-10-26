@@ -48,5 +48,7 @@
     "in this section, you can grant users access to courses and enable downloads": "در این بخش می‌توانید به کاربران اجازه دسترسی به دوره‌ها و امکان دانلود آن‌ها را بدهید",
     "in this section, you can control which roles have access to individual courses or course groups": "در این قسمت می‌توانید دسترسی نقش‌های مختلف را به دوره‌ها و گروه‌های دوره تعیین کنید",
     "in this section, you can manage roles access to courses": "در این بخش می‌توانید دسترسی نقش‌ها به دوره‌ها را مدیریت کنید",
-    "in this section, you can manage users access to courses": "در این بخش می‌توانید دسترسی کاربران‌ها به دوره‌ها را مدیریت کنید"
+    "in this section, you can manage users access to courses": "در این بخش می‌توانید دسترسی کاربران‌ها به دوره‌ها را مدیریت کنید",
+    "dear :name, you don’t have permission to watch this video at the moment. If you need access, please contact :site": "کاربر گرامی :name، در حال حاضر دسترسی تماشای این ویدیو را ندارید. در صورت نیاز به دسترسی، لطفاً با :site تماس بگیرید",
+    "the video is not available right now. Please try again later": "ویدیو در حال حاضر دردسترس نیست. بعدا تلاش کنید"
 }

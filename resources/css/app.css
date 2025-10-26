@@ -19,7 +19,6 @@
     --background-image-back-1: url('/public_html/admin/images/background-1.jpg');
     --background-image-panel-header: url('/public_html/admin/images/background-1.jpg');
     --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
-    --background-image-no-access-video: url('/public_html/admin/images/digital-wave.jpg');
 
     --background-image-theme-1: url('/public_html/uploads/images/site/background-1.png');
     --background-image-theme-2: url('/public_html/uploads/images/site/background-2.png');
@@ -29,6 +28,7 @@
     --background-image-theme-6: url('/public_html/uploads/images/site/background-6.jpg');
     --background-image-theme-7: url('/public_html/uploads/images/site/background-7.jpg');
     --background-image-theme-8: url('/public_html/uploads/images/site/grid-background-2.png');
+    --background-image-no-access-video: url('/public_html/uploads/images/site/digital-wave.jpg');
     --background-image-theme-process: url('/public_html/uploads/images/pages/bg-process-flow.png');
 
     /* 📐 نسبت‌ها */

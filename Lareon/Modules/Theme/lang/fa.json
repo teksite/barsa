@@ -69,5 +69,9 @@
     "choose category": "دسته بندی را انتخاب کنید",
     "you have access to this course": "شما به این دوره دسترسی دارید",
     "you do not have access to this course": "شما به این دوره دسترسی ندارید",
-    "this course is about :title in barsa novin ray platform": "این دوره درباره :title در برسا نوین رای است"
+    "this course is about :title in barsa novin ray platform": "این دوره درباره :title در برسا نوین رای است",
+    "to load videos deactivate your vpn or proxy and use an IP from IRAN": "برای بارگزاری ویدیو‌ها ***شکن خود را غیر فعال کنید و از IP ایران استفاده کنید",
+    "explanations": "توضیحات",
+    "to watch this video, please :rule": "جهت مشاهده ویدیو، لطفا :rule",
+    "log in to your account":"وارد حساب کاربری خود شوید"
 }
