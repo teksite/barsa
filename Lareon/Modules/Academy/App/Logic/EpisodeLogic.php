@@ -63,7 +63,6 @@ class EpisodeLogic
             $episode->assignTags($inputs['tags'] ?? null);
             $episode->saveSeo($inputs['seo'] ?? []);
 
-
             return $episode;
         });
     }

@@ -34,6 +34,7 @@ class EpisodesController extends Controller implements HasMiddleware
      */
     public function index(Course $course)
     {
+
         $episodes = $this->logic->getByCourse($course)->result;
         $count = $this->logic->trashCount()->result;
 
