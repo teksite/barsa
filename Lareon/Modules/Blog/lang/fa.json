@@ -24,5 +24,10 @@
     "important posts": "نوشته‌های مهم",
     "the main categories cannot be be deleted'": "دسته‌بندی‌های اصلی غیر قابل حذف هستند",
     "pinned posts": "پست‌های پین شده",
-    "change update timestamp to now": "تغییر زمان آپدیت به اکنون"
+    "change update timestamp to now": "تغییر زمان آپدیت به اکنون",
+    "pinned": "پین شده",
+    "important": "مهم",
+    "pinned :title": ":title پین شده",
+    "important :title": ":title مهم",
+    "highlight your pinned and important posts to keep your audience updated on key content": "پست\u200Cهای پین\u200Cشده و مهم خود را برجسته کنید تا مخاطبانتان از محتوای کلیدی باخبر شوند"
 }

@@ -1,9 +1,6 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.courses.edit',$course)}}</x-slot>
     <main>
-        <x-banner.big :title="$course->title" :image="compressImage('/uploads/images/courses/course-banner.jpg')"
-                  :breadcrumb="$course->breadcrumb()"/>
-
         <section class="inner-container my-24">
             @if($course->body)
                 <div class="description">

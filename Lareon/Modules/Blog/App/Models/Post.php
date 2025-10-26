@@ -97,6 +97,11 @@ class Post extends Model implements HasSeo
         return $this->categories()->select($columns)->get();
     }
 
+    public function important()
+    {
+        return $this->hasOne(ImportantPost::class);
+    }
+
 
     public function sitemapGroup(): string
     {

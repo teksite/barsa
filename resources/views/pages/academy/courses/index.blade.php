@@ -75,7 +75,4 @@
             @endforeach
         </section>
     </main>
-    @php
-
-        @endphp
 </x-client-layout>

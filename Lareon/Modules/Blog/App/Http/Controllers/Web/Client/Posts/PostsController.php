@@ -4,11 +4,15 @@ namespace Lareon\Modules\Blog\App\Http\Controllers\Web\Client\Posts;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
 use Lareon\Modules\Blog\App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Lareon\Modules\Blog\App\Models\Category;
+use Lareon\Modules\Blog\App\Models\ImportantPost;
 use Lareon\Modules\Blog\App\Models\Post;
 use Lareon\Modules\Page\App\Models\Page;
 use Lareon\Modules\Seo\App\Logic\SeoGeneratorLogic;
+use Spatie\SchemaOrg\Schema;
 
 class PostsController extends Controller
 {
@@ -20,16 +24,56 @@ class PostsController extends Controller
     {
         $page=Page::where('label','blog-index')->first() ?? null;
         $seo = $page ? $this->seo->generate($page)->result : null;
-        $posts=Post::query()->with('categories',function ( $query){
-          $query->select('title')->first();
-        })->paginate(config('handler-settings.client-pagination' , 25));
 
-        return view('pages.posts.index',compact('seo' ,'page' ,'posts'));
+        $posts = Post::query()->with(['categories']);
+        if ($keyword = request()->categories) {
+            $posts = $posts->whereHas('categories', function (Builder $query) use ($keyword) {
+                $query->where('title', $keyword);
+            });
+        }
+        $posts = $posts->latest('updated_at')->select(['id' ,'slug','featured_image','title'])->paginate(20);
+        $categories=Category::query()->select('id','title')->get();
+
+        $pinnedPosts=ImportantPost::query()->with('post')->get()->map(function($item){
+            return $item->post;
+        });
+
+        $seo .= $this->generateBlogIndexSchema($page, $posts);
+
+        dd($seo);
+
+        return view('pages.blog.index',compact('seo' ,'page' ,'posts' ,'pinnedPosts' ,'categories'));
     }
 
     public function show(Post $post)
     {
         $seo =$this->seo->generate($post)->result;
-        return View::first(['pages.posts.template.'.$post->template , 'pages.posts.show'] ,compact('post' , 'seo'));
+        return View::first(['pages.blog.templates.'.$post->template , 'pages.blog.show'] ,compact('post' , 'seo'));
+    }
+
+    protected function generateBlogIndexSchema($page, $posts)
+    {
+        $itemList = Schema::itemList()->itemListElement(
+            $posts->map(function ($post, $index) {
+                return Schema::listItem()
+                    ->position($index + 1)
+                    ->url($post->path())
+                    ->item(
+                        Schema::blogPosting()
+                            ->headline($post->title)
+                            ->description(Str::limit(strip_tags($post->excerpt ?? ''), 150))
+                            ->url($post->path())
+                            ->datePublished(optional($post->published_at ?? $post->created_at)->toIso8601String())
+                            ->dateModified(optional($post->updated_at)->toIso8601String())
+                            ->image($post->featured_image)
+                    );
+            })->toArray()
+        );
+
+        return Schema::blog()
+            ->name($page->title ?? __('blog'))
+            ->description($page->description ?? __('you can see last posts of :site in this page',['site' => __(config('app.name'))]))
+            ->url(url()->current())
+            ->mainEntity($itemList)->toScript();
     }
 }

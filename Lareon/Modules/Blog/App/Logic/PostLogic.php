@@ -32,7 +32,7 @@ class PostLogic
             event(new CreateOrUpdateInstanceEvent($post ,$inputs ,ActionTypesEnum::NEW));
 
             return $post;
-        },withHandler: false);
+        });
     }
 
     public function change(array $inputs, Post $post)

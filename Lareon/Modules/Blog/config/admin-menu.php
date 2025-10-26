@@ -15,6 +15,9 @@ return [
             ], [
                 'title' => 'categories',
                 'route' => 'admin.blog.categories.index',
+            ], [
+                'title' => 'pinned posts',
+                'route' => 'admin.blog.pinned.index',
             ]
         ],
     ],
