@@ -38,6 +38,8 @@
             </div>
         </section>
         <hr class="border border-zinc-300 mx-auto w-11/12 my-6">
+
+
         <section class="inner-container-wide mb-24">
           <div class="grid gap-12 xl:grid-cols-5">
               <div class="xl:col-span-4 order-2 xl:order-1">
@@ -56,23 +58,23 @@
                                               <a href="{{$post->path()}}">{{$post->title}}</a>
                                           </h3>
                                       </header>
-                                      <hr class="my-6">
-                                      <footer class="text-end px-3 py-1">
-                                          <div class="flex items-center justify-between gap-3">
-                                        <span
-                                            class="text-gray-700 text-xs relative z-10">
-                                            {{$post->categories->first()->title}}
-                                        </span>
-                                              <a href="{{$post->path()}}"
-                                                 title="{{__('visit :title',['title'=>$post->title])}}"
-                                                 class="regular font-bold text-xs p-1">
-                                                  {{__('read')}}
-                                              </a>
-                                          </div>
-                                      </footer>
+                                     <div>
+                                         <hr class="my-3 border-zinc-600">
+                                         <footer class="text-end px-3 py-1">
+                                             <div class="flex items-center justify-between gap-3">
+                                             <span
+                                                 class="text-slate-600 text-sm relative z-10">
+                                                 {{$post->categories->first()->title}}
+                                             </span>
+                                                 <a href="{{$post->path()}}"
+                                                    title="{{__('visit :title',['title'=>$post->title])}}"
+                                                    class="regular font-bold text-sm p-1">
+                                                     {{__('read')}}
+                                                 </a>
+                                             </div>
+                                         </footer>
+                                     </div>
                                   </article>
-                                  <span
-                                      class="bottom-0 start-0 w-1/2 h-16 rounded-e-full absolute bg-gray-200  translate-y-1/2 -z-1 p-1"></span>
                               </x-box>
                           </li>
                       @endforeach
@@ -104,7 +106,7 @@
                       <h2 class="text-center">
                           {{__('categories')}}
                       </h2>
-                      <hr class="border-secondary-700 mt-6 mb-12">
+                      <hr class="border-zinc-300 mt-6 mb-6">
                       <nav>
                           <ul class="space-y-6 list-disc list-inside flex items-center justify-start xl:block flex-wrap  gap-6">
                               <li class="">

@@ -40,7 +40,6 @@ class PostsController extends Controller
 
         $seo .= $this->generateBlogIndexSchema($page, $posts);
 
-        dd($seo);
 
         return view('pages.blog.index',compact('seo' ,'page' ,'posts' ,'pinnedPosts' ,'categories'));
     }
@@ -53,7 +52,7 @@ class PostsController extends Controller
 
     protected function generateBlogIndexSchema($page, $posts)
     {
-        $itemList = Schema::itemList()->itemListElement(
+   /*     $itemList = Schema::itemList()->itemListElement(
             $posts->map(function ($post, $index) {
                 return Schema::listItem()
                     ->position($index + 1)
@@ -68,12 +67,12 @@ class PostsController extends Controller
                             ->image($post->featured_image)
                     );
             })->toArray()
-        );
+        );*/
 
         return Schema::blog()
             ->name($page->title ?? __('blog'))
             ->description($page->description ?? __('you can see last posts of :site in this page',['site' => __(config('app.name'))]))
             ->url(url()->current())
-            ->mainEntity($itemList)->toScript();
+            ->toScript();
     }
 }
