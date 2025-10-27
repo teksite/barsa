@@ -16,7 +16,7 @@ class ApplicationsController extends Controller
 
     public function store(NewApplicationApiRequest $request)
     {
-        $result= $this->logic->registerDemand($request->validated());
+        $result= $this->logic->register($request->validated());
         return JsonResponse::response()->byResult($result)->reply();
 
     }

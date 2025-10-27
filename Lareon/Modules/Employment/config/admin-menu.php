@@ -1,7 +1,7 @@
 <?php
 return [
     [
-        'title' => 'opportunities',
+        'title' => 'job opportunities',
         'icon' => 'briefcase',
         'can' => 'admin.vacancy.*',
         'active' => 'admin.employments.*',

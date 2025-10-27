@@ -69,114 +69,133 @@ class CommentReplyHandler {
 }
 
 // END -- comment //
-// ✅ START -- Form Handler
+
+
+
+//  START -- Form Handler
 function initForms() {
     const forms = document.querySelectorAll('.formMode');
     if (!forms.length) return;
 
     forms.forEach(form => {
-        // 🔒 مسیر ایمن AJAX
-        form.action = form.action.replace('/client-submitting/form', '/ajax/client-submitting/form');
+        // آدرس اکشن فرم رو برای ajax تغییر بده
+        try {
+            const url = new URL(form.action, window.location.origin);
+            const pathParts = url.pathname.split('/').filter(Boolean);
 
-        const responseEl = form.querySelector('.response-box');
+            if (!pathParts.includes('ajax')) {
+                pathParts.unshift('ajax'); // ajax را در ابتدای مسیر قرار می‌دهد
+            }
+
+            url.pathname = '/' + pathParts.join('/');
+            form.action = url.toString();
+        } catch (e) {
+            console.warn('Invalid form action:', form.action, e);
+        }
+
+
+        // پیدا کردن یا ساختن response-box
+        const responseEl = form.querySelector('.response-box') || (() => {
+            const div = document.createElement('div');
+            div.className = 'response-box mt-3';
+            form.appendChild(div);
+            return div;
+        })();
+
         const submitBtn = form.querySelector('button[type="submit"]');
         const captchaImgEl = form.querySelector('.recaptcha-image');
 
-        // 🎨 کلاس‌ها و پیام‌ها در یک‌جا
+        // کلاس‌ها و پیام‌ها
         const CLASS = {
             success: 'success-item text-green-600 text-sm mb-1',
             error: 'error-item text-red-500 text-sm mb-1',
-            errorBorder: 'error-border',
+            errorBorder: ['error-border', 'ring-1', 'ring-red-400']
         };
 
         const MESSAGES = {
-            success: 'فرم با موفقیت ارسال شد ',
-            validationError: 'برخی فیلدها به‌درستی پر نشده‌اند',
-            serverError: 'در فرآیند ثبت درخواست مشکلی پیش آمده است. لطفاً بعداً تلاش کنید.',
-            other: 'مشکلی پیش آمده، لطفاً دوباره تلاش کنید.',
+            success: 'با موفقیت انجام شد',
+            validationError: 'موارد مورد نیاز را به درستی وارد کنید',
+            serverError: 'در فرآیند ثبت درخواست شما مشکلی به‌وجود آمده‌است، لطفا بعدا تلاش کنید و یا با پشتیبانی تماس بگیرید ',
+            other: 'مشکلی بوجود آمده لطفا دوباره تلاش کنید',
         };
 
-        //  تابع کمکی برای پاک‌سازی خطاها و وضعیت قبلی
-        const resetFormState = () => {
-            responseEl.innerHTML = '';
-            form.querySelectorAll(`.${CLASS.errorBorder}`).forEach(input =>
-                input.classList.remove(CLASS.errorBorder)
-            );
-        };
-
-        //  تابع ساخت پیام
-        const createMessage = (msg, type) => {
-            const div = document.createElement('div');
-            div.className = type === 'success' ? CLASS.success : CLASS.error;
-            div.textContent = msg;
-            return div;
-        };
-
-        //  رویداد ارسال فرم
-        form.addEventListener('submit', async e => {
+        // ارسال فرم با axios
+        form.addEventListener('submit', async function (e) {
             e.preventDefault();
-            resetFormState();
+            responseEl.innerHTML = ''; // پاک کردن پیام‌های قبلی
 
-            //  آماده‌سازی داده‌ها
             const formData = new FormData(form);
             submitBtn.disabled = true;
-            submitBtn.classList.add('cursor-wait', 'opacity-75');
+            submitBtn.classList.add('cursor-wait');
             submitBtn.insertAdjacentHTML('afterbegin', loaderAnimation);
+
+            // حذف border خطاهای قبلی
+            form.querySelectorAll('.error-border').forEach(el => {
+                el.classList.remove(...CLASS.errorBorder);
+            });
 
             try {
                 const res = await axios.post(form.action, formData, {
                     headers: { 'Content-Type': 'multipart/form-data' },
-                    timeout: 15000, // ⏱ امنیت و کنترل درخواست‌های کند
-                    validateStatus: status => status >= 200 && status < 500, // جلوگیری از throw خودکار axios
                 });
 
-                //  پاسخ موفق
                 if ([200, 201].includes(res.status)) {
-                    responseEl.appendChild(createMessage(MESSAGES.success, 'success'));
+                    const div = document.createElement('div');
+                    div.className = CLASS.success;
+                    div.textContent = MESSAGES.success;
+                    responseEl.appendChild(div);
+
                     await responseAlert(MESSAGES.success, 'success');
                     form.reset();
-                    return;
                 }
+            } catch (error) {
+                const errors = error.response?.data?.errors;
+                const fragment = document.createDocumentFragment();
 
-                // ارورهای اعتبارسنجی
-                if (res.status === 422 && res.data?.errors) {
-                    const fragment = document.createDocumentFragment();
-                    Object.entries(res.data.errors).forEach(([key, messages]) => {
-                        const input = form.querySelector(`[name="${key}"]`);
-                        if (input) input.classList.add(CLASS.errorBorder);
+                if (error.response?.status === 422 && errors) {
+                    for (const key in errors) {
+                        if (errors.hasOwnProperty(key)) {
+                            const input = form.querySelector(`[name="${key}"]`);
+                            if (input) input.classList.add(...CLASS.errorBorder);
 
-                        (Array.isArray(messages) ? messages : [messages]).forEach(msg => {
-                            fragment.appendChild(createMessage(msg, 'error'));
-                        });
-                    });
-                    responseEl.appendChild(fragment);
+                            const messages = Array.isArray(errors[key]) ? errors[key] : [errors[key]];
+                            messages.forEach(msg => {
+                                const div = document.createElement('div');
+                                div.className = CLASS.error;
+                                div.textContent = msg;
+                                fragment.appendChild(div);
+                            });
+                        }
+                    }
                     await responseAlert(MESSAGES.validationError, 'warning');
-                    return;
-                }
-
-                //  خطای سرور
-                if (res.status >= 500) {
-                    responseEl.appendChild(createMessage(MESSAGES.serverError, 'error'));
+                } else if (error.response?.status === 500) {
+                    const div = document.createElement('div');
+                    div.className = CLASS.error;
+                    div.textContent = MESSAGES.serverError;
+                    fragment.appendChild(div);
                     await responseAlert(MESSAGES.serverError, 'error');
-                    return;
+                } else {
+                    const div = document.createElement('div');
+                    div.className = CLASS.error;
+                    div.textContent = MESSAGES.other;
+                    fragment.appendChild(div);
+                    await responseAlert(MESSAGES.other, 'error');
                 }
 
-                //  سایر خطاها
-                responseEl.appendChild(createMessage(MESSAGES.other, 'error'));
-                await responseAlert(MESSAGES.other, 'error');
-
-            } catch (err) {
-                console.error(' Network/Script Error:', err);
-                responseEl.appendChild(createMessage(MESSAGES.other, 'error'));
-                await responseAlert(MESSAGES.other, 'error');
+                responseEl.appendChild(fragment);
             } finally {
-                //  بازیابی وضعیت دکمه و کپچ
                 submitBtn.disabled = false;
-                submitBtn.classList.remove('cursor-wait', 'opacity-75');
+                submitBtn.classList.remove('cursor-wait');
                 submitBtn.querySelector('svg.loaderIcon')?.remove();
 
+                // ریفرش کپچا (در صورت وجود)
                 if (captchaImgEl) {
-                    new RecaptchaHandler().fetchNewCaptcha().then(src => (captchaImgEl.src = src));
+                    try {
+                        const src = await new RecaptchaHandler().fetchNewCaptcha();
+                        captchaImgEl.src = src;
+                    } catch (err) {
+                        console.warn('Captcha refresh failed:', err);
+                    }
                 }
             }
         });

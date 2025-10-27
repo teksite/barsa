@@ -19,10 +19,10 @@
                 </div>
                 <hr class="my-3">
                 <div id="modal-description" class="">
-                    <form action="{{route('occupations.demand.store')}}" method="POST" enctype="multipart/form-data"
-                          class="form collect-data-form ">
+                    <form action="{{route('occupations.demand.store')}}" method="POST" enctype="multipart/form-data" class="formMode">
                         @csrf
                         <input type="hidden" class="input hidden" name="formpot">
+                        <input type="hidden" class="input hidden" name="fuul_name">
 
                         <div class="mb-6 grid gap-6 lg:grid-cols-2 ">
                             <div class="">

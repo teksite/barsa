@@ -25,7 +25,7 @@
                     </thead>
                     <tbody class="p">
                     @foreach(\Lareon\Modules\Catalog\App\Models\Catalog::all() as $catalog)
-                        <tr class="transition-all hover:bg-zinc-100 hover:shadow-lg">
+                        <tr class="transition-all hover:bg-slate-100">
                             <td class="p-3">
                                 {{$loop->iteration}}
                             </td>

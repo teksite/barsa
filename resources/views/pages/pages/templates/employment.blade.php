@@ -9,9 +9,10 @@
                 <div>
                     {!! $page->body !!}
                     <div class="text-center mt-6">
-                        <x-link.outline size="md" href="#formOpp" :title="__('see all :title' ,['title'=>__('opportunities')])"
-                        class="flex gap-3 items-center">
-                               <i class="tkicon stroke-2 animate-bounce" data-icon="arrow-down" size="16"></i>
+                        <x-link.outline size="md" href="#formOpp"
+                                        :title="__('see all :title' ,['title'=>__('opportunities')])"
+                                        class="flex gap-3 items-center">
+                            <i class="tkicon stroke-2 animate-bounce" data-icon="arrow-down" size="16"></i>
                             {{__('see all :title' ,['title'=>__('opportunities')])}}
                         </x-link.outline>
 
@@ -57,18 +58,17 @@
                 <h3 class="text-center">
                     {{__('available job opportunities')}}
                 </h3>
-                                <x-opportunities.table :opportunities="$opportunities"/>
-                                <x-opportunities.accordion :opportunities="$opportunities"/>
-                               <div class="flex items-center justify-center mt-12">
-                                   <x-opportunities.form :opportunities="$opportunities"/>
-                               </div>
+                <x-opportunities.table :opportunities="$opportunities"/>
+                <x-opportunities.accordion :opportunities="$opportunities"/>
+                <div class="flex items-center justify-center mt-12">
+                    <x-opportunities.form :opportunities="$opportunities"/>
+                </div>
 
             </div>
             <hr class="my-12 border-zinc-600">
             <div class="">
                 <p class="text-center">
-                    در صورت داشتن هرگونه سؤال در خصوص استخدام و همکاری در برسا نوین رای می‌توانید از طریق راه‌های زیر با
-                    ما در ارتباط باشید.
+                    {{__('if you have any questions about recruitment or collaboration with :title, you can contact us through the following ways',['title'=>__(config('app.name'))])}}
                 </p>
                 <nav class="flex flex-col md:flex-row items-center justify-center gap-6">
                     <a href="mailto:hr@barsasoft.com" class="regular flex gap-3 item justify-center p-3 rounded-lg">

@@ -33,11 +33,11 @@
                             </div>
 
                         @endforeach
-                        <button class="text-sm w-full block bordering pxp-6 py-1 rounded" type="button"
+                        <x-button.outline size="md" color="zinc" class="block w-full" type="button"
                                 role="button" title=" {{__('remove filters of :title' ,['title'=>$title->title])}}"
                                 @click="resetFilters()">
                             {{__('remove filters')}}
-                        </button>
+                        </x-button.outline>
                     </div>
                 </aside>
                 <div class="lg:col-span-2 xl:col-span-3 overflow-x-auto">

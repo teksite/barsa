@@ -1,6 +1,8 @@
 <?php
+
 namespace Lareon\Modules\Employment\App\Http\Requests;
 
+use Lareon\Modules\Captcha\App\Rules\CaptchaRule;
 use Teksite\Extralaravel\Http\ApiFormRequest;
 
 class NewApplicationApiRequest extends ApiFormRequest
@@ -20,8 +22,15 @@ class NewApplicationApiRequest extends ApiFormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        return array_merge(
+            ['g-recaptcha-response' => new CaptchaRule()],
+            [
+                'name' => 'required|string|max:100',
+                'email' => 'required|email|max:150',
+                'phone' => 'required|string|max:15',
+                'opportunity' => 'required|string|max:255|exists:vacancies,id',
+                'file' => 'required|file|max:4000|mimes:pdf',
+
+            ]);
     }
 }

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('vacancy_applications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('vacancies_id')->nullable()->constrained('vacancies')->cascadeOnUpdate()->nullOnDelete();
+            $table->foreignId('vacancy_id')->nullable()->constrained('vacancies')->cascadeOnUpdate()->nullOnDelete();
             $table->string('name');
             $table->string('email');
             $table->string('phone');
