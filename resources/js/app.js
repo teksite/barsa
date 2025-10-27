@@ -217,7 +217,7 @@ function initForms() {
         });
     });
 }
-// ٍEnd Foem
+// ٍEnd Form
 
 // START -- load more //
 class LoadMore {

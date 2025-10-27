@@ -1,90 +1,118 @@
 import videojs from 'video.js';
 import 'video.js/dist/video-js.min.css';
 import 'videojs-contrib-quality-levels';
-import 'videojs-quality-selector-hls';
-import axios from 'axios';
+import 'videojs-hls-quality-selector';
 import Swal from 'sweetalert2';
-import HlsQualitySelector from "videojs-hls-quality-selector";
+import HlsQualitySelector from 'videojs-hls-quality-selector';
+import axios from 'axios';
 
-class VideoPlayer {
-    constructor(savingDataUrl = null) {
+export default class VideoPlayerManager {
+    constructor({ selector = '.video-js', debug = false } = {}) {
+        this.selector = selector;
+        this.debug = debug;
         this.players = {};
-        this.options = {};
         this.init();
     }
 
+    log(...args) {
+        if (this.debug) console.log('[VideoPlayerManager]', ...args);
+    }
+
     init() {
-        const videos = document.querySelectorAll('.video-js');
-        if (videos.length) {
-            videos.forEach(video => {
-                const videoId = video.id;
-                const episodeId = video.getAttribute('data-id') ?? null;
-                this.setupPlayer(videoId, episodeId);
-            });
+        const videos = document.querySelectorAll(this.selector);
+        if (!videos.length) return;
+
+        this.log(`Initializing ${videos.length} video(s)...`);
+        videos.forEach(videoEl => this.setupPlayer(videoEl));
+    }
+
+    setupPlayer(videoEl) {
+        const type = videoEl.dataset.type || 'mp4';
+        const checkNextUrl = videoEl.dataset.checkUrl || null;
+        const videoId = videoEl.dataset.resolver ?? null;
+        const token = videoEl.dataset.token ?? null;
+
+        const player = videojs(videoEl, {
+            preload: 'auto',
+            controls: true,
+            fluid: true,
+        });
+
+        this.players[videoEl] = player;
+        this.log('Player ready for:', videoEl.currentSrc);
+
+        // اضافه کردن انتخاب کیفیت برای HLS
+        if (type === 'm3u8') {
+            try {
+                player.hlsQualitySelector = HlsQualitySelector;
+                player.hlsQualitySelector({ displayCurrentQuality: true });
+            } catch (e) {
+                this.log('Error enabling HLS quality selector:', e);
+            }
         }
 
-        // Attach click listener for seek buttons/links
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('seek-btn')) {
-                const videoId = e.target.getAttribute('data-video');
-                const time = parseFloat(e.target.getAttribute('data-time'));
-                this.seekTo(videoId, time);
+        player.on('ended', async () => {
+            this.log('Video ended:', player.currentSrc());
+
+            if (checkNextUrl && videoId && token) {
+                await this.handleVideoEnd(checkNextUrl, videoId, token);
             }
         });
     }
 
-    setupPlayer(videoId, episodeId) {
-        const player = videojs(videoId, this.options, () => {
-            player.qualitySelectorHls();
+    async handleVideoEnd(checkUrl, videoId, token) {
+        try {
+            const res = await axios.post(
+                checkUrl,
+                { id: videoId },
+                { headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json' } }
+            );
 
-            // sync clip descriptions
-            this.syncClips(player, videoId);
-        });
-
-        this.players[videoId] = player;
-    }
-
-    syncClips(player, videoId) {
-        const clips = Array.from(document.querySelectorAll('.clip-description'));
-        if (!clips.length) return;
-
-        const clipData = clips.map(el => ({
-            el,
-            time: parseFloat(el.dataset.time)
-        })).sort((a, b) => a.time - b.time);
-
-        player.on('timeupdate', () => {
-            const current = player.currentTime();
-
-            let activeClip = null;
-            for (let i = 0; i < clipData.length; i++) {
-                if (current >= clipData[i].time) {
-                    activeClip = clipData[i];
-                }
+            const url = res.data?.data?.url ?? null;
+            if (res.status === 200) {
+                await this.handleNextVideo(url);
+            } else if (res.status === 404) {
+                await this.swalAlert('خطا', 'مشکل در ارسال اطلاعات این ویدیو', 'error');
+            } else if (res.status >= 500) {
+                await this.swalAlert('خطا', 'مشکل سرور.', 'error');
+            } else {
+                await this.swalAlert('خطا', 'مشکلی پیش آمده است.', 'error');
             }
-
-            clipData.forEach(c => c.el.classList.add('hidden'));
-
-            if (activeClip) {
-                activeClip.el.classList.remove('hidden');
-            }
-        });
-    }
-
-    seekTo(videoId, time) {
-        const player = this.players[videoId];
-        if (!player) return;
-
-        if (player.readyState() > 0) {
-            player.currentTime(time);
-            player.play();
-        } else {
-            player.one('loadedmetadata', () => {
-                player.currentTime(time);
-                player.play();
-            });
+        } catch (e) {
+            this.log('Axios error:', e);
+            await this.swalAlert('خطا', 'مشکلی در ارتباط با سرور پیش آمد.', 'error');
         }
+    }
+
+    async handleNextVideo(url) {
+        if (!url) {
+            await this.swalAlert('پایان دوره', 'ویدیوهای این دوره به اتمام رسید.', 'info');
+            return;
+        }
+
+        const result = await Swal.fire({
+            title: 'ویدیو بعدی را پخش کنیم؟',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'بله',
+            cancelButtonText: 'خیر',
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            reverseButtons: true,
+        });
+
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    }
+
+    async swalAlert(title, text, icon = 'info') {
+        await Swal.fire({
+            title,
+            text,
+            icon,
+            confirmButtonText: 'باشه',
+            confirmButtonColor: '#3085d6',
+        });
     }
 }
-
-export default VideoPlayer;

@@ -3,26 +3,54 @@
 namespace Lareon\Modules\Academy\App\Http\Controllers\Ajax\Admin\Episodes;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Lareon\Modules\Academy\App\Http\Controllers\Controller;
-use Lareon\Modules\Academy\App\Models\Course;
+use Lareon\Modules\Academy\App\Logic\EpisodeLogic;
 use Lareon\Modules\Academy\App\Models\Episode;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Throwable;
 
 class EpisodesSyncController extends Controller
 {
-    public function get(Request $request)
+    public function __construct(public EpisodeLogic $logic)
     {
-        $request->validate([
-            'title'=>['string','required'],
+    }
+
+    public function check(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => ['required', 'string', 'exists:academy_episodes,id'],
         ]);
 
-        $keyword=$request->title;
+        try {
+             $nextEpisode =$this->logic->findNext($request->id)->result;
 
-        $courses=Episode::query()->where('title','LIKE',"%$keyword%")->get(['title','id'])->toArray();
-        return response()->json([
-            'message'=>null,
-            'result'=>'success',
-            'data'=>$courses,
-            'status'=>200
-        ])->setStatusCode(200);
+            return response()->json([
+                'message' => 'success',
+                'result' => 'success',
+                'status' => 200,
+                'data' => [
+                    'url' => $nextEpisode?->path() ?? null
+                ]
+            ], 200);
+
+        } catch (ModelNotFoundException) {
+            return response()->json([
+                'message' => 'Episode not found',
+                'result' => 'not found',
+                'status' => 404,
+                'data' => []
+            ], 404);
+
+        } catch (Throwable $e) {
+            Log::error('EpisodesSyncController Error: ', ['error' => $e]);
+
+            return response()->json([
+                'message' => 'Server error',
+                'result' => 'failed',
+                'status' => 500,
+                'data' => []
+            ], 500);
+        }
     }
 }

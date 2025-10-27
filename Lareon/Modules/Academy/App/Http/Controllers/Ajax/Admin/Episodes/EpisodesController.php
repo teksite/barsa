@@ -11,6 +11,7 @@ class EpisodesController extends Controller
 {
     public function get(Request $request)
     {
+        dd($request->all());
         $request->validate([
             'title'=>['string','required'],
         ]);

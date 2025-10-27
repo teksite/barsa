@@ -75,6 +75,21 @@ class EpisodeLogic
         });
     }
 
+    public function findNext(int $id)
+    {
+        return app(ServiceWrapper::class)(function () use ($id) {
+
+            $episode = Episode::findOrFail($id);
+
+            return Episode::query()
+                ->where('course_id', $episode->course_id)
+                ->where('order', '>', $episode->order)
+                ->orderBy('order', 'ASC')
+                ->first();
+        });
+
+    }
+
     protected function getModelClass(): string
     {
         return Episode::class;
