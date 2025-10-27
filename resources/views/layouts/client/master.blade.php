@@ -26,7 +26,7 @@
     <meta name="msapplication-config" content="/storage/favicon/browserconfig.xml">
     <meta name="theme-color" content="#ffffff">
     {!!  $seo ?? '<title>'.__(config('app.name')).'</title>' !!}
-    @vite(['resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js'])
+    @vite(['resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js',])
     @stack('headerScripts')
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>

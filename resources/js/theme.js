@@ -1,363 +1,211 @@
-import Chart from 'chart.js/auto';
-import Swiper from 'swiper';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import ScrollReveal from 'scrollreveal';
+// START -- offline - online status //
+function updateOnlineStatusToOffline() {
+    const statusDiv = `<div dir="ltr" id="statusLine" style="position: fixed;top: 0;width:100%;z-index: 999999;;text-align: center;font-size: 12px;font-weight: bold;color: white;background-color: red">You are offline. Check your connection.</div>`;
+    document.body.insertAdjacentHTML('afterbegin', statusDiv);
+    window.removeEventListener('offline', updateOnlineStatusToOffline)
+    window.addEventListener('online', updateOnlineStatusToOnline);
+}
+function updateOnlineStatusToOnline() {
 
-/* ---------------------------
-   Utility helpers
-   --------------------------- */
-const $ = (sel, ctx = document) => ctx.querySelector(sel);
-const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-const rafThrottle = (fn) => {
-    let locked = false;
-    return (...args) => {
-        if (locked) return;
-        locked = true;
-        requestAnimationFrame(() => {
-            fn(...args);
-            locked = false;
-        });
-    };
-};
-
-/* ---------------------------
-   Lazy init helpers
-   - Use IntersectionObserver to init heavy widgets when they are visible
-   --------------------------- */
-function lazyInit(selector, initFn, options = {}) {
-    const el = document.querySelector(selector);
-    if (!el) return null;
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries, obs) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    initFn(el);
-                    obs.disconnect();
-                }
-            });
-        }, options);
-        io.observe(el);
-        return io;
-    } else {
-        // fallback - init immediately
-        initFn(el);
-        return null;
+    const statusDiv = document.getElementById('statusLine');
+    if (statusDiv) {
+        statusDiv.textContent = 'You are back!';
+        statusDiv.style.backgroundColor = 'green'
+        setTimeout(function () {
+            statusDiv.remove();
+        }, 2500);
     }
+    window.removeEventListener('online', updateOnlineStatusToOnline)
+    window.addEventListener('offline', updateOnlineStatusToOffline);
+
 }
 
-/* ---------------------------
-   Chart (lazy init when in view)
-   --------------------------- */
-function initRadarChart(container) {
-    const canvas = container;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+window.addEventListener('online', updateOnlineStatusToOnline);
+window.addEventListener('offline', updateOnlineStatusToOffline);
+// END -- offline - online status //
 
-    const data = {
-        labels: ['Motivation', 'Team Spirit', 'Punctuality', 'Creativity', 'Adaptability', 'Problem Solving'],
-        datasets: [{
-            data: [92, 88, 95, 90, 85, 93],
-            fill: true,
-            backgroundColor: 'rgba(54, 162, 235, 0.2)',
-            borderColor: 'rgb(54, 162, 235)',
-            pointBackgroundColor: 'rgb(54, 162, 235)',
-            pointBorderColor: '#fff'
-        }]
-    };
 
-    const config = {
-        type: 'radar',
-        data,
-        options: {
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: {
-                r: {
-                    angleLines: { color: '#555' },
-                    grid: { color: '#555' },
-                    pointLabels: { color: '#fff' },
-                    ticks: { color: '#fff', backdropColor: 'transparent' },
-                    suggestedMin: 0,
-                    suggestedMax: 100
-                }
-            },
-            animation: { duration: 600, easing: 'easeOutQuart' }
-        }
-    };
 
-    // Chart.js manages its own canvas drawing; create instance
-    new Chart(ctx, config);
-}
 
-/* ---------------------------
-   Swiper init factory
-   - single function to create swipers (reduces repetition)
-   --------------------------- */
-function createSwiper(selector, opts = {}) {
-    const container = document.querySelector(selector);
-    if (!container) return null;
-    const defaultOpts = {
-        modules: [Autoplay, Navigation],
-        loop: true,
-        centeredSlides: !!opts.centeredSlides,
-        autoplay: opts.autoplay ?? { delay: 2500, disableOnInteraction: false },
-    };
-    const finalOpts = Object.assign({}, defaultOpts, opts);
-    return new Swiper(container, finalOpts);
-}
-
-/* ---------------------------
-   GlowEffect (optimized)
-   - throttle pointermove with RAF
-   - use CSS variables but avoid layout reads inside the pointer handler
-   --------------------------- */
-class GlowEffect {
-    constructor(config = {}) {
-        this.cfg = Object.assign({
-            proximity: 40,
-            opacity: 0,
-        }, config);
-
-        this.cards = $$('.glow_box');
-        this.glowCards = $$('.glow_card');
-
-        this.handleBoxMove = rafThrottle(this.handleBoxMove.bind(this));
-        this.handleCardMove = rafThrottle(this.handleCardMove.bind(this));
-        this.init();
-    }
-
-    init() {
-        if (this.cards.length) {
-            this.cards.forEach(card => {
-                // pointermove is high-frequency: throttle via RAF wrapper
-                card.addEventListener('pointermove', (e) => this.handleBoxMove(e, card));
-                // small optimization: pointerenter/leave to toggle active quickly
-                card.addEventListener('pointerleave', () => card.style.setProperty('--active', this.cfg.opacity));
-            });
-        }
-
-        if (this.glowCards.length) {
-            this.glowCards.forEach(g => {
-                g.addEventListener('pointermove', (e) => this.handleCardMove(e, g));
-                g.addEventListener('pointerleave', () => {
-                    g.style.removeProperty('--x'); g.style.removeProperty('--y');
-                });
-            });
-        }
-    }
-
-    handleBoxMove(event, card) {
-        // read bounding rect once
-        const rect = card.getBoundingClientRect();
-
-        const within = (
-            event.clientX > rect.left - this.cfg.proximity &&
-            event.clientX < rect.right + this.cfg.proximity &&
-            event.clientY > rect.top - this.cfg.proximity &&
-            event.clientY < rect.bottom + this.cfg.proximity
-        );
-
-        card.style.setProperty('--active', within ? 1 : this.cfg.opacity);
-
-        const centerX = rect.left + rect.width * 0.5;
-        const centerY = rect.top + rect.height * 0.5;
-        let angle = Math.atan2(event.clientY - centerY, event.clientX - centerX) * 180 / Math.PI;
-        if (angle < 0) angle += 360;
-        // use CSS variable for rotation (no layout)
-        card.style.setProperty('--start', `${angle + 90}`);
-    }
-
-    handleCardMove(event, glowCard) {
-        // use client coords and set as CSS variables (no layout forced)
-        glowCard.style.setProperty('--x', `${event.clientX}px`);
-        glowCard.style.setProperty('--y', `${event.clientY}px`);
+// START -- Autoplay //
+function autoplayingVideos() {
+    const autoplayVideos = document.querySelectorAll('video[autoplay]');
+    if (autoplayVideos.length) {
+        autoplayVideos.forEach(video => video.play());
     }
 }
+//  Autoplay //
 
-/* ---------------------------
-   Semicircle Slider (optimized)
-   - compute item positions on resize only (ResizeObserver)
-   - animate dot with RAF using transforms (no left/top writes per frame)
-   - stop animation when tab hidden
-   --------------------------- */
-function initSemicircleSlider(selector = '.semicircleSlider') {
-    const container = document.querySelector(selector);
-    if (!container || window.innerWidth < 600) return;
+// -------- Start Counter --------- //
+class Counter {
+    constructor(counterEl) {
+        this.counterEl = counterEl;
+        this.start = parseInt(counterEl.getAttribute('data-count-start') ?? 0);
+        this.end = parseInt(counterEl.getAttribute('data-count-end') ?? 100);
+        this.speed = parseInt(counterEl.getAttribute('data-count-speed') ?? 1000); //ms
+        this.textEl = counterEl.querySelector('.count');
 
-    const items = $$('.semicircleSlider-item', container);
-    const dot = $('#dot', container);
-    if (!items.length || !dot) return;
+        this.step = Math.abs(this.start - this.end) / this.speed < 0 ? Math.abs(this.start - this.end) / this.speed : 1;
 
-    // cache sizes
-    let containerRect = container.getBoundingClientRect();
-    let centerX = containerRect.width / 2;
-    let centerY = containerRect.height;
-    let radius = containerRect.width / 2;
+        if (this.start > this.end) this.step = -this.step;
 
-    // store item centers (relative to container)
-    const itemCenters = [];
-
-    function computePositions() {
-        containerRect = container.getBoundingClientRect();
-        centerX = containerRect.width / 2;
-        centerY = containerRect.height;
-        radius = containerRect.width / 2;
-
-        itemCenters.length = 0;
-        items.forEach((item, i) => {
-            const angle = items.length === 1 ? Math.PI / 2 : Math.PI * (i / (items.length - 1));
-            const x = centerX + radius * Math.cos(angle);
-            const y = centerY - radius * Math.sin(angle) - (centerY / 6);
-            // position element using transform for minimal layout impact
-            item.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-            const rect = item.getBoundingClientRect();
-            itemCenters.push({
-                cx: rect.left + rect.width / 2,
-                cy: rect.top + rect.height / 2,
-                radius: Math.max(rect.width, rect.height) / 2,
-                el: item
-            });
-        });
+        this.time = (this.speed * this.step) / Math.abs(this.start - this.end);
     }
 
-    // initial compute
-    computePositions();
+    startCounter() {
+        const intervalId = setInterval(() => {
+            this.start += this.step;
 
-    // recompute on resize (use ResizeObserver when available)
-    if ('ResizeObserver' in window) {
-        const ro = new ResizeObserver(() => computePositions());
-        ro.observe(container);
-    } else {
-        window.addEventListener('resize', rafThrottle(computePositions), { passive: true });
-    }
-
-    let angle = 0;
-    let running = true;
-
-    function animate() {
-        if (!running) return;
-        // compute dot center
-        const x = centerX + radius * Math.cos(angle);
-        const y = centerY - radius * Math.sin(angle);
-
-        // place dot by transform (no layout)
-        dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-
-        // proximity check: compare with cached centers
-        for (const c of itemCenters) {
-            const dx = (c.cx) - (x + containerRect.left);
-            const dy = (c.cy) - (y + containerRect.top);
-            const dist = Math.hypot(dx, dy);
-            if (dist < c.radius) c.el.classList.add('active'); else c.el.classList.remove('active');
-        }
-
-        angle += 0.01;
-        if (angle > Math.PI) angle = 0;
-        requestAnimationFrame(animate);
-    }
-
-    // visibility control to save CPU
-    function handleVis() {
-        if (document.hidden) running = false;
-        else {
-            if (!running) {
-                running = true;
-                requestAnimationFrame(animate);
+            if ((this.start >= this.end && this.step > 0) || (this.start <= this.end && this.step < 0)) {
+                this.start = this.end;
+                this.textEl.innerText = this.end;
+                clearInterval(intervalId);
+            } else {
+                this.textEl.innerText = this.start;
             }
+        }, this.time);
+    }
+
+    static makeCountUp(el) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.intersectionRatio > 0) {
+                    new Counter(el).startCounter();
+                    io.unobserve(entry.target);
+                }
+            });
+        });
+        io.observe(el);
+    }
+
+    static initialize() {
+        const counterEls = document.querySelectorAll('.counterNumber');
+        if (counterEls.length) {
+            counterEls.forEach(Counter.makeCountUp);
         }
     }
-    document.addEventListener('visibilitychange', handleVis);
-
-    // start
-    requestAnimationFrame(animate);
 }
 
-/* ---------------------------
-   Scroll reveal replacement / controlled init
-   - We keep ScrollReveal but init lazily for performance
-   --------------------------- */
-function initScrollReveal() {
-    // configure once
-    const sr = ScrollReveal();
-    sr.reveal('.card-reveal', { easing: "ease-in", delay: 300, duration: 1500 });
-    sr.reveal('.text-reveal-from-top', {
-        delay: 125, duration: 1500, opacity: 0, distance: "50%", origin: "top",
-    });
-    sr.reveal('.text-reveal-from-left', {
-        delay: 125, duration: 1500, opacity: 0, distance: "50%", origin: "left"
-    });
+
+
+
+// Start -- post title loader //
+function makeTitleNav(){
+
+    const bodyArticle = document.querySelector('#bodyArticle');
+    if (bodyArticle) {
+        const headings = bodyArticle.querySelectorAll('h1, h2, h3');
+        if (headings.length > 1) {
+            const contentTableEl = bodyArticle.querySelector('#tableContent');
+            const tocList = document.createElement('ul');
+            tocList.classList.add('list-disc', 'list-inside', 'space-y-1', 'text-sm');
+            tocList.setAttribute('aria-label', 'Table of Contents');
+
+
+            let counterPostHeading = 1
+            headings.forEach((heading, index) => {
+                if (!heading.id) {
+                    heading.id = `heading-${counterPostHeading}`;
+                    counterPostHeading++
+                }
+
+                const listItem = document.createElement('li');
+                const link = document.createElement('a');
+                link.classList.add('hover:text-secondary-600');
+
+                link.textContent = heading.textContent;
+                link.href = `#${heading.id}`;
+                link.setAttribute('aria-label', `Jump to ${heading.textContent}`);
+
+                // Set indentation based on heading level
+                const indentLevel = parseInt(heading.tagName.charAt(1)) - 1;
+
+                listItem.appendChild(link);
+                tocList.appendChild(listItem);
+            });
+
+            contentTableEl.appendChild(tocList);
+        }
+    }
+}
+// End -- post title loader //
+
+//  START -- filter tab (certification page) //
+
+function SampleFilter(){
+    let sampleItemEls = document.querySelectorAll('.sample-item')
+    if (sampleItemEls.length) {
+        let titleEl = document.getElementById('modal-title');
+
+        let imagesBox = document.getElementById('modal-body');
+
+        sampleItemEls.forEach(sampleItemEl => {
+            sampleItemEl.addEventListener('click', event => {
+                event.preventDefault();
+
+                let imgSrc = sampleItemEl.querySelector('img').getAttribute('src');
+
+                let title = sampleItemEl.querySelector('.title').innerText;
+
+                imagesBox.innerHTML = `<img alt="${title}" src="${imgSrc}" class="w-full h-auto" width="400" height="900">`;
+
+                titleEl.innerText = title;
+            });
+        })
+
+    }
+
+    let filterDataEls = document.querySelectorAll('.filter-data'),
+        filterItemEls = document.querySelectorAll('.filter-item');
+    if (filterDataEls.length && filterItemEls.length) {
+        filterDataEls.forEach(filterDataEl => {
+            filterDataEl.addEventListener('click', e => {
+                e.preventDefault();
+
+                filterDataEls.forEach(filterData => {
+                    filterData.classList.remove('active', 'bg-main_color_alt', 'text-zinc-50');
+
+                });
+                filterDataEl.classList.add('active', 'bg-main_color_alt', 'text-zinc-50');
+
+
+                let dataSet = filterDataEl.getAttribute('data-value');
+
+                if (dataSet === 'all') {
+                    filterItemEls.forEach(filterItemEl => {
+                        filterItemEl.style.opacity = 1;
+                        setTimeout(() => {
+                            filterItemEl.classList.remove('hidden')
+                        }, 500);
+                    });
+                } else if (dataSet !== 'all') {
+                    filterItemEls.forEach(filterItemEl => {
+                        if (filterItemEl.getAttribute('data-for') !== dataSet) {
+                            filterItemEl.style.opacity = 0;
+                            setTimeout(() => {
+                                filterItemEl.classList.add('hidden')
+                            }, 500);
+                        } else {
+                            filterItemEl.style.opacity = 1;
+                            setTimeout(() => {
+                                filterItemEl.classList.remove('hidden')
+                            }, 500);
+                        }
+                    })
+                }
+
+            });
+        });
+    }
 }
 
-/* ---------------------------
-   App init (DOMContentLoaded)
-   - lazy inits, cached DOM, low-overhead handlers
-   --------------------------- */
-document.addEventListener('DOMContentLoaded', () => {
-    // Init lightweight things immediately
-    new GlowEffect({ proximity: 40, opacity: 0 });
+//  end -- filter tab //
 
-    // Swipers (init immediately because lightweight)
-    createSwiper('.portfolioSwiper', {
-        modules: [Autoplay, Navigation],
-        slidesPerView: 1,
-        spaceBetween: 10,
-        centeredSlides: true,
-        breakpoints: {
-            640: { slidesPerView: 2, spaceBetween: 20 },
-            768: { slidesPerView: 3, spaceBetween: 10 },
-            1024: { slidesPerView: 5, spaceBetween: 10 }
-        },
-        navigation: { nextEl: ".portfolioSwiper-swiper-button-next", prevEl: ".portfolioSwiper-swiper-button-prev", },
-    });
+document.addEventListener("DOMContentLoaded", function (event) {
+    updateOnlineStatusToOnline();
+    Counter.initialize();
+    makeTitleNav();
+    SampleFilter()
+    autoplayingVideos();
 
-    createSwiper('.serviceSwiper', {
-        modules: [Autoplay, Navigation],
-        slidesPerView: 1,
-        spaceBetween: 20,
-        loop: true,
-        centeredSlides: false,
-        breakpoints: {
-            640: { slidesPerView: 2, spaceBetween: 20 },
-            768: { slidesPerView: 3, spaceBetween: 20 },
-            1024: { slidesPerView: 5, spaceBetween: 20 }
-        },
-        navigation: {
-            nextEl: ".serviceSwiper-swiper-button-next",
-            prevEl: ".serviceSwiper-swiper-button-prev",
-        },
-    });
-
-    createSwiper('.testimonialSwiper', {
-        modules: [Autoplay, Pagination],
-        direction: 'vertical',
-        slidesPerView: 1,
-        pagination: { el: '.testimonialSwiper-swiper-pagination', clickable: true }
-    });
-
-    createSwiper('.feedbackSwiper', {
-        modules: [Autoplay, Pagination, Navigation],
-        slidesPerView: 1,
-        spaceBetween: 10,
-        centeredSlides: true,
-        pagination: { el: '.feedbackSwiper-swiper-pagination', clickable: true },
-        navigation: { nextEl: ".feedbackSwiper-swiper-button-next", prevEl: ".feedbackSwiper-swiper-button-prev", },
-
-    });
-
-    // lazy init chart when visible (saves work on initial load)
-    lazyInit('#personEager', (el) => initRadarChart(el), { rootMargin: '200px' });
-
-    // lazy init ScrollReveal when main content near viewport
-    lazyInit('main, .content, .portfolio', () => initScrollReveal(), { rootMargin: '300px' });
-
-    // semicircle slider (init if exists)
-    initSemicircleSlider();
-
-    // performance: pause heavy animations when page hidden
-    document.addEventListener('visibilitychange', () => {
-        // Swiper autoplay pause handled by Swiper; for our animations we used visibility checks inside funcs
-        // If you have custom intervals/timeouts, clear/pause them here
-    }, { passive: true });
 });

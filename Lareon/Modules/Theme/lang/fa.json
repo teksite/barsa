@@ -29,6 +29,10 @@
     "students": "دانش‌جو‌ها",
     "speaker": "سخن‌ران",
     "speakers": "سخن‌ران‌ها",
+    "team": "تیم",
+    "teams": "تیم‌ها",
+    "goal": "چشم‌انداز",
+    "goals": "چشم‌انداز‌ها",
     "is active?": "آیا فعال است؟",
     "registration form": "فرم ثبت نام",
     "the registration period has expired": "زمان ثبت نام به اتمام رسیده‌است",
@@ -75,5 +79,9 @@
     "to watch this video, please :rule": "جهت مشاهده ویدیو، لطفا :rule",
     "log in to your account":"وارد حساب کاربری خود شوید",
     "you can see last posts of :site in this page": "شما می‌توانید آخرین نوشته‌های :site را در این برگه مشاهده کتید",
-    "read": "مطالعه کنید"
+    "read": "مطالعه کنید",
+    "form link": "لینک فرم",
+    "scan me": "من را اسکن کنید",
+    "share it": "به اشتراک بگذارید",
+    "about :title": "درباره :title"
 }

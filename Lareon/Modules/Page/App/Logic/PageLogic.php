@@ -27,6 +27,8 @@ class PageLogic
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 
+            event(new CreateOrUpdateInstanceEvent($page ,$inputs ,ActionTypesEnum::NEW));
+
             return $page;
         });
     }
@@ -40,6 +42,8 @@ class PageLogic
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 
+            event(new CreateOrUpdateInstanceEvent($page ,$inputs ,ActionTypesEnum::CHANGE));
+
             return $page;
         });
     }
@@ -48,7 +52,9 @@ class PageLogic
     {
         return app(ServiceWrapper::class)(function () use ($page) {
             $page->deactiveSeo();
+            event(new CreateOrUpdateInstanceEvent($page ,[] ,ActionTypesEnum::DELETE));
             $page->delete();
+
         });
     }
 

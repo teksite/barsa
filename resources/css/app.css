@@ -31,7 +31,7 @@
     --background-image-no-access-video: url('/public_html/uploads/images/site/digital-wave.jpg');
     --background-image-theme-process: url('/public_html/uploads/images/pages/bg-process-flow.png');
 
-    /* 📐 نسبت‌ها */
+    /* Aspect */
     --aspect-ratio-4\/1: 4 / 1;
     --aspect-ratio-2\/1: 2 / 1;
     --aspect-ratio-1\/4: 1 / 4;
@@ -40,7 +40,7 @@
     --aspect-ratio-2\/3: 2 / 3;
     --aspect-ratio-1\/3: 1 / 3;
 
-    /* 📏 حداقل ارتفاع‌ها */
+    /* Min-Height */
     --min-height-1\/2: 50%;
     --min-height-screen-1\/4: 20vh;
     --min-height-screen-1\/3: 33vh;
@@ -48,7 +48,7 @@
     --min-height-screen-2\/3: 66vh;
     --min-height-screen-3\/4: 75vh;
 
-    /* 📏 ارتفاع‌ها */
+    /* Height */
     --height-1\/2: 50%;
     --height-screen-1\/4: 20vh;
     --height-screen-1\/3: 33vh;
@@ -125,6 +125,10 @@
     .bordering {
         @apply border border-zinc-300
     }
+    .error-border{
+        @apply border !border-red-700
+
+    }
 
     a.regular, .link-regular {
         @apply text-main_color hover:text-main_color_darker
@@ -147,13 +151,13 @@
     }
 }
 @layer base {
-    :root {
+/*    :root {
         font-size: 15px;
     }
 
     body {
         font-size: 1rem;
-    }
+    }*/
 }
 
 [x-cloak] {

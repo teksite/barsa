@@ -8,7 +8,7 @@
      {{$title}}
      </span>
     <span dir="ltr">{{$prefix}}
-        <span class="count">
+        <span class="count text-5xl">
             {{$end}}
         </span>
     </span>

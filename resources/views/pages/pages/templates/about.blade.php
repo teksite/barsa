@@ -93,21 +93,21 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                 <div class="order-2 md:order-1">
                     <div class="relative grid lg:grid-cols-1">
                         <div>
-                            <img src="{{'/uploads/images/pages/barsa-crew.jpg'}}" alt="تیم برسا نوین رای"
+                            <img src="{{'/uploads/images/pages/barsa-crew.jpg'}}" alt="{{$extra['team']['title'] ?? __(config('app.name') . ' - ' . __('team'))}}"
                                  width="400" height="400" class="mx-auto md:mx-1 shadow-lg relative rounded-lg"
                                  loading="lazy" fetchPriority="low" decoding="async" id="team1">
 
-                            <i class="tkicon !fill-gray-300 !stroke-non absolute -z-10 -start-6 -top-8 hidden md:block"
+                            <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -start-6 -top-8 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
 
                         </div>
                         <div class="hidden lg:block lg:absolute top-1/2 -start-1/3 xl:start-1/3">
                             <img src="{{'/uploads/images/pages/barsa-crew-2.jpg'}}"
-                                 alt="درباره برسا نوین رای" id="team2"
+                                 alt="{{__('about :title',['title'=>__(config('app.name'))])}}" id="team2"
                                  width="300" height="300" loading="lazy" fetchPriority="low" decoding="async"
                                  class="border-2 border-slate-200  lg:shadow z-10 relative rounded-lg"
                                  >
-                            <i class="tkicon !fill-gray-300 !stroke-none absolute z-0 -end-6 -bottom-6 hidden md:block"
+                            <i class="tkicon !fill-zinc-300 !stroke-none absolute z-0 -end-6 -bottom-6 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
                         </div>
                     </div>
@@ -152,11 +152,11 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                     <div class="relative grid lg:grid-cols-1">
                         <div>
                             <img src="{{'/uploads/images/pages/barsa-crew-3.jpg'}}"
-                                 alt="چشم‌انداز و اهداف برسا نوین رای" id="office1"
+                                 alt="{{$extra['goal']['title'] ?? __(config('app.name') .'-'.__('goal'))}}" id="office1"
                                  width="400" height="400" class="mx-auto md:me-1 shadow-lg relative rounded-lg"
                                  loading="lazy" fetchPriority="low" decoding="async">
 
-                            <i class="tkicon !fill-gray-300 !stroke-none absolute -z-10 -end-6 -top-8 hidden md:block"
+                            <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -end-6 -top-8 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
                         </div>
                         <div class="hidden lg:block lg:absolute top-1/2 -end-1/3 xl:end-1/3">
@@ -164,7 +164,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                                  width="300" height="300" loading="lazy" fetchPriority="low" decoding="async"
                                  class="border-2 border-slate-200  lg:shadow z-10 relative rounded-lg">
 
-                            <i class="tkicon !fill-gray-300 !stroke-none  absolute z-0 -start-6 -bottom-6 hidden md:block"
+                            <i class="tkicon !fill-zinc-300 !stroke-none  absolute z-0 -start-6 -bottom-6 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
                         </div>
                     </div>

@@ -28,6 +28,7 @@
             </x-button.solid>
         </div>
     @endif
+    <div class="response-box">
     @if ($errors->any())
         @if($form->id == decrypt(old('data_info.identify')))
             <hr class="my-3">
@@ -39,4 +40,5 @@
             <hr class="my-3">
         @endif
     @endif
+    </div>
 </form>

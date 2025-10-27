@@ -2,6 +2,8 @@
 
 namespace Lareon\Modules\Questionnaire\App\Http\Requests;
 
+use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Crypt;
 use Lareon\Modules\Captcha\App\Rules\CaptchaRule;
@@ -10,7 +12,7 @@ use Lareon\Modules\Questionnaire\App\Models\Inbox;
 
 class NewRegistrationRequest extends FormRequest
 {
-    public $form;
+    protected ?Form $form = null;
 
     /**
      * Determine if the user is authorized to make this request.
@@ -28,10 +30,13 @@ class NewRegistrationRequest extends FormRequest
     public function rules(): array
     {
         $this->loadForm();
-        $formRules = $this->form->validationRules->rules->pluck('rules', 'field')->toArray();
-        return array_merge(Inbox::rulesForModels(), $formRules, [
-            'g-recaptcha-response'=>new CaptchaRule()
-        ]);
+        $formRules = $this->form->validationRules->rules;
+
+        return  array_merge(
+            Inbox::rulesForModels(),
+            $this->rulesOfTheForm($this->form->validationRules->rules ?? []),
+            ['g-recaptcha-response' => new CaptchaRule()]
+        );
     }
 
     protected function passedValidation(): void
@@ -39,18 +44,37 @@ class NewRegistrationRequest extends FormRequest
         $this->merge(['form' => $this->form]);
     }
 
+    /**
+     * Load and decrypt form identify value.
+     */
     protected function loadForm(): void
     {
         $identify = $this->input('data_info.identify');
 
-        if (is_null($identify)) abort(403, 'something gos wrong, suspicion behavior');
+        if (!$identify)  abort(403, 'Suspicious behavior: missing form identifier.');
+
 
         try {
             $formId = Crypt::decrypt($identify);
             $this->form = Form::findOrFail($formId);
-        } catch (\Exception $e) {
-            abort(404, 'something goes wrong');
+        } catch (DecryptException $e) {
+            abort(403, 'Invalid or tampered form identifier.');
+        } catch (\Throwable $e) {
+            abort(404, 'Form not found or no longer available.');
         }
+    }
+
+    /**
+     * Convert dynamic rule array to associative validation rules.
+     *
+     * @param  array<int, array<string, mixed>>  $formRuleArray
+     * @return array<string, ValidationRule|array|string>
+     */
+    protected function rulesOfTheForm(array $formRuleArray): array
+    {
+        return collect($formRuleArray)
+            ->mapWithKeys(fn ($item) => [$item['field'] => $item['rules']])
+            ->toArray();
     }
 
 }

@@ -44,15 +44,17 @@ class PostLogic
             $post->assignTags($inputs['tags'] ?? null);
             $post->saveSeo($inputs['seo']??[]);
 
+            event(new CreateOrUpdateInstanceEvent($post ,$inputs ,ActionTypesEnum::CHANGE));
+
             return $post;
-        } ,withHandler: false);
+        });
     }
 
     public function delete(Post $post)
     {
         return app(ServiceWrapper::class)(function () use ($post) {
             $post->deactiveSeo();
-
+            event(new CreateOrUpdateInstanceEvent($post ,[] ,ActionTypesEnum::DELETE));
             $post->delete();
 
         });

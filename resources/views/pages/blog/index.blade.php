@@ -84,7 +84,7 @@
                   </div>
               </div>
               <aside class="xl:col-span-1 order-1 xl:order-2">
-                  <form action="" class="block xl:hidden mb-6 mt-12">
+                  <form action="" class="block xl:hidden mb-6 mt-12  bordering p-3 rounded-lg">
                       <div class="flex items-center justify-between">
                           <div class="flex items-center gap-3 w-full">
                               <x-input.label :title="__('category')" for="category" />
@@ -102,7 +102,7 @@
                           </x-button.solid>
                       </div>
                   </form>
-                  <div class="hidden xl:block p-3">
+                  <div class="hidden xl:block  bordering p-3 rounded-lg">
                       <h2 class="text-center">
                           {{__('categories')}}
                       </h2>

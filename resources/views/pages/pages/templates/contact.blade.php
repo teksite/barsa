@@ -92,7 +92,7 @@
                                                         <a href="https://instagram.com/barsanesh"
                                                            class="hover:bg-zinc-950 p-2 rounded-full inline-block"
                                                            title="اینستاگرام برسا نوین رای">
-                                                            <i class="tkicon fill-none stroke-main_color_alt"
+                                                            <i class="tkicon fill-none stroke-sky-500"
                                                                size="24" data-icon="instagram"></i>
                                                         </a>
                                                     </li>
@@ -100,7 +100,7 @@
                                                         <a href="https://t.me/barsanesh"
                                                            class="hover:bg-zinc-950 p-2 rounded-full inline-block"
                                                            title="تلگرام برسا نوین رای">
-                                                            <i class="tkicon fill-none stroke-main_color_alt"
+                                                            <i class="tkicon fill-none stroke-sky-500"
                                                                size="24" data-icon="telegram"></i>
                                                         </a>
                                                     </li>
@@ -108,7 +108,7 @@
                                                         <a href="https://my.linkedin.com/company/barsanesh"
                                                            class="hover:bg-zinc-950 p-2 rounded-full inline-block"
                                                            title="لینکدین برسا نوین رای">
-                                                            <i class="tkicon fill-none stroke-main_color_alt"
+                                                            <i class="tkicon fill-none stroke-sky-500"
                                                                size="24" data-icon="linkedin"></i>
                                                         </a>
                                                     </li>
@@ -116,7 +116,7 @@
                                                         <a href="https://chat.whatsapp.com/DLsAej8Sm0PH0p8fTQvYbq"
                                                            class="hover:bg-zinc-950 p-2 rounded-full inline-block"
                                                            title="واتساپ برسا نوین رای">
-                                                            <i class="tkicon fill-none stroke-main_color_alt"
+                                                            <i class="tkicon fill-none stroke-sky-500"
                                                                size="24" data-icon="whatsapp"></i>
                                                         </a>
                                                     </li>

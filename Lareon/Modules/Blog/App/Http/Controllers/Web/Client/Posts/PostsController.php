@@ -2,6 +2,12 @@
 
 namespace Lareon\Modules\Blog\App\Http\Controllers\Web\Client\Posts;
 
+use BaconQrCode\Renderer\Color\Rgb;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\Fill;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
@@ -40,14 +46,20 @@ class PostsController extends Controller
 
         $seo .= $this->generateBlogIndexSchema($page, $posts);
 
-
         return view('pages.blog.index',compact('seo' ,'page' ,'posts' ,'pinnedPosts' ,'categories'));
     }
 
     public function show(Post $post)
     {
         $seo =$this->seo->generate($post)->result;
-        return View::first(['pages.blog.templates.'.$post->template , 'pages.blog.show'] ,compact('post' , 'seo'));
+        $lastPosts=Post::query()->select(['id','title','slug','featured_image'])->latest()->take(5)->get();
+        $svg = (new Writer(
+            new ImageRenderer(
+                new RendererStyle(100, 0, null, null, Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(45, 55, 72))),
+                new SvgImageBackEnd
+            )
+        ))->writeString($post->path());
+        return View::first(['pages.blog.templates.'.$post->template , 'pages.blog.show'] ,compact('post' , 'seo' ,'lastPosts' ,'svg'));
     }
 
     protected function generateBlogIndexSchema($page, $posts)
@@ -75,4 +87,6 @@ class PostsController extends Controller
             ->url(url()->current())
             ->toScript();
     }
+
+
 }

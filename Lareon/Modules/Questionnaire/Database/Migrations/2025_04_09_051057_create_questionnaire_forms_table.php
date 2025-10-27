@@ -20,6 +20,7 @@ return new class extends Migration
             $table->boolean('response_client')->default(false);
             $table->boolean('active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

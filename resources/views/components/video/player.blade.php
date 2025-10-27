@@ -1,4 +1,4 @@
-@props(['video'=>null ,'poster'=>null , 'type'=>'mp4' ])
+@props(['video'=>null ,'poster'=>null , 'type'=>'mp4' , 'srcSets'=>[] ])
 @php
 $videoType=match ($type){
     'mp4'=>'video/mp4',
@@ -8,8 +8,13 @@ $videoType=match ($type){
 @endphp
 @if($video)
     <div class="video-js-box vim-css">
-        <video {{$attributes->merge(['class'=>'video-js aspect-video block w-full h-auto'])}} poster="{{$poster}}">
+        <video {{$attributes->merge(['class'=>'video-js aspect-video block w-full h-auto'])}} poster="{{$poster}}" data-type="{{$type}}">
             <source src="{{$video}}" type="{{$videoType}}">
+            @if(config($srcSets))
+                @foreach($srcSets as $src)
+                    <source type="{{$src['type'] ?? ''}}" src="{{$src['src']}}">
+                @endforeach
+            @endif
             <p class="vjs-no-js">
                 {{__('active your JavaScript in your browser')}}
             </p>

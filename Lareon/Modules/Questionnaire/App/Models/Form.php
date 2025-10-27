@@ -3,9 +3,11 @@
 namespace Lareon\Modules\Questionnaire\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Form extends Model
 {
+    use SoftDeletes;
     protected $table = 'questionnaire_forms';
 
     protected $fillable = ['title', 'body', 'template', 'has_file', 'response_client', 'active',];

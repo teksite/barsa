@@ -34,7 +34,7 @@ class InboxLogic
     {
         return app(ServiceWrapper::class)(function () use ($form, $inputs) {
             $inbox = $form->inbox()->create([
-                'data' => Arr::except($inputs, ['data_info']),
+                'data' => Arr::except($inputs, ['data_info' ,'formpot','g-recaptcha-response']),
                 'ip_address' => request()->ip(),
                 'url' => $inputs['data_info']['url']
             ]);
