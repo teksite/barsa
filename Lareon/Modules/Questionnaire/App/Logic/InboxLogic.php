@@ -3,16 +3,18 @@
 namespace Lareon\Modules\Questionnaire\App\Logic;
 
 use Illuminate\Support\Arr;
+use Lareon\CMS\App\Traits\Uploader;
 use Lareon\Modules\Questionnaire\App\Events\NewFormRegisteredEvent;
 use Lareon\Modules\Questionnaire\App\Models\Form;
 use Lareon\Modules\Questionnaire\App\Models\Inbox;
+use Lareon\Modules\Questionnaire\App\Models\UniqueCode;
 use Teksite\Extralaravel\Traits\TrashMethods;
 use Teksite\Handler\Actions\ServiceWrapper;
 use Teksite\Handler\Services\FetchDataService;
 
 class InboxLogic
 {
-    use TrashMethods;
+    use TrashMethods ,Uploader;
 
     public function get(mixed $fetchData = [])
     {
@@ -33,13 +35,21 @@ class InboxLogic
     public function register(Form $form, array $inputs)
     {
         return app(ServiceWrapper::class)(function () use ($form, $inputs) {
+           if (isset($inputs['file'])){
+               $inputs['resume'] = url($this->fileUploader($inputs['file'] , 'form_files'));
+           }
+
             $inbox = $form->inbox()->create([
                 'data' => Arr::except($inputs, ['data_info' ,'formpot','g-recaptcha-response']),
                 'ip_address' => request()->ip(),
                 'url' => $inputs['data_info']['url']
             ]);
+           if (isset($inputs['innovation_code'])){
+                UniqueCode::where('code', $inputs['innovation_code'])?->update('used_at',now());
+           }
 
             event(new NewFormRegisteredEvent($form, $inbox));
+
             return $inbox;
         });
     }

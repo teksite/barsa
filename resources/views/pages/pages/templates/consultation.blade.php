@@ -1,6 +1,5 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
-
     <main id="page-content" class="consult-page">
         <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
         <div class="inner-container ">
@@ -12,10 +11,10 @@
                 <section class="">
                     <x-box class="relative !p-6">
                         <h2 class="text-center mt-6">
-                            فرم مشاوره
+                            {{__('consult form')}}
                         </h2>
                         <p class="text-sm text-center">
-                            برای رزرو مشاوره رایگان و اختصاص یک جلسه تخصصی، همین امروز با ما تماس بگیرید.
+                            {{__('to book a free consultation and schedule a personalized session, contact us today')}}.
                         </p>
                         <x-questionnaire::form-layout form="12"/>
                         <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -start-6 -top-8 hidden md:block"

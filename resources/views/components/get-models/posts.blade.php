@@ -5,7 +5,6 @@ $posts=\Lareon\Modules\Blog\App\Models\Post::query()->select(['title','slug','fe
 @if($posts->count())
     <ul class="grid grid-6 md:grid-cols-2 lg:grid-cols-4 items-start gap-6">
         @foreach($posts  as $post)
-            @foreach($posts as $post)
                 <li class="h-full">
                     <x-box class="h-full">
                         <article class="flex flex-col h-full justify-between">
@@ -25,7 +24,6 @@ $posts=\Lareon\Modules\Blog\App\Models\Post::query()->select(['title','slug','fe
                 </li>
 
             @endforeach
-        @endforeach
     </ul>
 
 @endif

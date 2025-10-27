@@ -109,6 +109,8 @@ function initForms() {
         const CLASS = {
             success: 'success-item text-green-600 text-sm mb-1',
             error: 'error-item text-red-500 text-sm mb-1',
+            notFound: 'error-item text-red-500 text-sm mb-1',
+            forbidden: 'error-item text-red-500 text-sm mb-1',
             errorBorder: ['error-border', 'ring-1', 'ring-red-400']
         };
 
@@ -117,6 +119,8 @@ function initForms() {
             validationError: 'موارد مورد نیاز را به درستی وارد کنید',
             serverError: 'در فرآیند ثبت درخواست شما مشکلی به‌وجود آمده‌است، لطفا بعدا تلاش کنید و یا با پشتیبانی تماس بگیرید ',
             other: 'مشکلی بوجود آمده لطفا دوباره تلاش کنید',
+            notFound: 'فرم مورد نظر بصورت دائم یا موقت غیر فعال شده‌است',
+            forbidden: 'شما اجازه دسترسی ثبت اطلاعات را ندارید',
         };
 
         // ارسال فرم با axios
@@ -174,7 +178,19 @@ function initForms() {
                     div.textContent = MESSAGES.serverError;
                     fragment.appendChild(div);
                     await responseAlert(MESSAGES.serverError, 'error');
-                } else {
+                }  else if (error.response?.status === 403) {
+                    const div = document.createElement('div');
+                    div.className = CLASS.forbidden;
+                    div.textContent = MESSAGES.forbidden;
+                    fragment.appendChild(div);
+                    await responseAlert(MESSAGES.forbidden, 'error');
+                }  else if (error.response?.status === 404) {
+                    const div = document.createElement('div');
+                    div.className = CLASS.notFound;
+                    div.textContent = MESSAGES.notFound;
+                    fragment.appendChild(div);
+                    await responseAlert(MESSAGES.notFound, 'error');
+                }else {
                     const div = document.createElement('div');
                     div.className = CLASS.error;
                     div.textContent = MESSAGES.other;

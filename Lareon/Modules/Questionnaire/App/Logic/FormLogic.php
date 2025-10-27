@@ -25,6 +25,10 @@ class FormLogic
     public function register(array $inputs)
     {
         return app(ServiceWrapper::class)(function () use ($inputs) {
+            $inputs['active']= isset($inputs['active']) && $inputs['active'] == 1;
+            $inputs['has_file']= isset($inputs['has_file']) && $inputs['has_file'] == 1;
+            $inputs['response_client']= isset($inputs['response_client']) && $inputs['response_client'] == 1;
+
             $form = Form::query()->create(Arr::except($inputs, ['rules', 'announcements']));
             $form->validationRules()->create(['rules' => $inputs['rules'] ?? []]);
             $form->announcement()->create($inputs['announcements'] ?? []);
@@ -36,6 +40,10 @@ class FormLogic
     public function change(array $inputs, Form $form)
     {
         return app(ServiceWrapper::class)(function () use ($inputs, $form) {
+            $inputs['active']= isset($inputs['active']) && $inputs['active'] == 1;
+            $inputs['has_file']= isset($inputs['has_file']) && $inputs['has_file'] == 1;
+            $inputs['response_client']= isset($inputs['response_client']) && $inputs['response_client'] == 1;
+
             $form->update(Arr::except($inputs, ['rules', 'announcements']));
             $form->validationRules()->updateOrCreate(['form_id' => $form->id], ['rules' => $inputs['rules'] ?? []]);
             $form->announcement()->updateOrCreate(['form_id' => $form->id], $inputs['announcements'] ?? []);

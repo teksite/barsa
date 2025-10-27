@@ -7,12 +7,17 @@
     @endsection
     @section('list')
         <x-lareon::box>
-            <x-lareon::table :headers="['id'=>'#','title'=>__('title'),'created_at '=>__('created at'),]">
+            <x-lareon::table :headers="['id'=>'#','title'=>__('title'),'status'=>__('status'),'created_at '=>__('created at'),]">
                 @if(count($forms))
                     @foreach($forms as $key=>$form)
                         <tr>
                             <td class="p-3">{{$forms->firstItem() + $key}}</td>
                             <td>{{$form->title}}</td>
+                            <td>
+                                <span class=" {{$form->active==1 ? 'badge-green':__('badge-yellow')}}">
+                                    {{$form->active ?__('active'):__('deactivated')}}
+                                </span>
+                            </td>
                             <td>{{$form->created_at}}</td>
                             <td>
                                 <div class="action">

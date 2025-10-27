@@ -55,7 +55,7 @@ class NewRegistrationApiRequest extends ApiFormRequest
 
         try {
             $formId = Crypt::decrypt($identify);
-            $this->form = Form::findOrFail($formId);
+            $this->form = Form::query()->where('active',1)->where('id',$formId)->firstOrFail();
         } catch (DecryptException $e) {
             abort(403, 'Invalid or tampered form identifier.');
         } catch (\Throwable $e) {

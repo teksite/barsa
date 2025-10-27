@@ -214,11 +214,13 @@ return [
         "code_meli"=>"کد ملی",
         "university"=>"دانشگاه",
         "college"=>"دانشکده",
-        "file "=>"فایل",
         "target "=>"هدف",
         "users"=>"کابران",
         "roles "=>"نقش‌ها",
-        "software "=>"نرم افزار"
+        "software "=>"نرم افزار",
+        "file"=>"فایل",
+        "vacancy"=>"فرصت شغلی",
+        "opportunity"=>"فرصت",
     ],
 
 ];
