@@ -13,6 +13,7 @@
         "glob": "^11.0.3",
         "laravel-vite-plugin": "^2.0.1",
         "tailwindcss": "^4.1.14",
+        "video.js": "^8.18.1",
         "vite": "^7.1.10"
     },
     "dependencies": {
@@ -26,6 +27,9 @@
         "swiper": "^11.2.10",
         "teksluggable": "^1.0.1",
         "tksimpledebounce": "^1.0.0",
-        "tom-select": "^2.4.3"
+        "tom-select": "^2.4.3",
+        "videojs-contrib-quality-levels": "^4.1.0",
+        "videojs-hls-quality-selector": "^2.0.0",
+        "videojs-quality-selector-hls": "^1.1.1"
     }
 }

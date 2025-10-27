@@ -1,4 +1,6 @@
 // START -- offline - online status //
+import VideoPlayer from "./academy.js";
+
 function updateOnlineStatusToOffline() {
     const statusDiv = `<div dir="ltr" id="statusLine" style="position: fixed;top: 0;width:100%;z-index: 999999;;text-align: center;font-size: 12px;font-weight: bold;color: white;background-color: red">You are offline. Check your connection.</div>`;
     document.body.insertAdjacentHTML('afterbegin', statusDiv);
@@ -205,7 +207,8 @@ document.addEventListener("DOMContentLoaded", function (event) {
     updateOnlineStatusToOnline();
     Counter.initialize();
     makeTitleNav();
-    SampleFilter()
+    SampleFilter();
+    new VideoPlayer();
     autoplayingVideos();
 
 });
