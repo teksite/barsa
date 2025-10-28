@@ -96,8 +96,8 @@ export default class VideoPlayerManager {
             showCancelButton: true,
             confirmButtonText: 'بله',
             cancelButtonText: 'خیر',
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#009966',
+            cancelButtonColor: '#45556c',
             reverseButtons: true,
         });
 
@@ -112,7 +112,7 @@ export default class VideoPlayerManager {
             text,
             icon,
             confirmButtonText: 'باشه',
-            confirmButtonColor: '#3085d6',
+            confirmButtonColor: '#009966',
         });
     }
 }
