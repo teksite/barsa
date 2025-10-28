@@ -13,7 +13,7 @@
                                 <h3 class="{{$dark ? 'text-zinc-50' : ''}}">
                                     {{$item['title']}}
                                 </h3>
-                                <hr class="my-3 {{$dark ? 'border-zinc-600' : ''}}">
+                                <hr class="my-3 border-zinc-300">
                                 <div class="text-sm {{$dark ? 'text-zinc-100' : ''}}">
                                     {!! $item['content'] !!}
                                 </div>

@@ -1,7 +1,7 @@
 @props(['items'])
 @if($items->count())
     <ul class="border-e border-zinc-300 divide-y divide-zinc-300 ">
-        @foreach($items as $item)
+        @foreach($items->sortBy('order') as $item)
             <li class="flex justify-start ">
                 <div class="w-full hover:bg-zinc-100" :class="{'bg-zinc-100' : menu == {{$loop->index}}}">
                     <a {{$item->url ? "href=$item->url" :''}}

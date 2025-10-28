@@ -8,8 +8,8 @@
     };
 @endphp
 @if($items->count())
-    <ul class="grid {{$cols}} gap-6 xl:gap-12 px-3 mx-auto">
-        @foreach($items as $index=>$item)
+    <ul class="grid {{$cols}} gap-6 xl:gap-9 px-3 mx-auto">
+        @foreach($items->sortBy('position') as $index=>$item)
             <li class="{{$item->children()->count() ? 'group' :''}} {{$item->classes}}">
                 <a {{$item->url ? "href=$item->url" :''}} class="relative flex justify-between w-full select-none group items-center rounded px-2 py-2 {{$item->url ? 'hover:bg-zinc-100' : 'text-gray-400'}}">
                     @if($item->pre_icon)

@@ -1,6 +1,6 @@
 @props(['items'])
 @if($items->count())
-    <ul class="grid gap-6 xl:gap-12 @if($items->count() <= 2) grid-cols-2  @elseif($items->count() == 3) grid-cols-3  @else grid-cols-4 @endif">
+    <ul class="grid gap-3 @if($items->count() <= 2) grid-cols-2  @elseif($items->count() == 3) grid-cols-3  @else grid-cols-4 @endif">
         @foreach($items as $item)
             <li class="">
                 <a {{$item->url ? "href=$item->url" :''}}

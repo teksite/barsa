@@ -2,41 +2,43 @@
     <x-slot name="editAddressPage">{{route('admin.pages.edit', $page)}}</x-slot>
     <main>
         <h1 class="text-center mt-24">{{__('blog')}}</h1>
-        <section class="inner-container mb-24 flex items-center">
-            <div>
-                <h2>
-                    {{__('important posts')}}
-                </h2>
-                <div class="flex flex-col lg:flex-row items-center gap-3">
-                    <div class="lg:w-1/2">
-                    <a href="{{$pinnedPosts->first()->path()}}" class="w-full h-full">
-                        <figure class="flex items-center flex-col justify-between gap-3">
-                            <img class="w-full h-full" decoding="sync" fetchpriority="high" loading="eager" src="{{$pinnedPosts->first()->featured_image}}" alt="{{$pinnedPosts->first()->title}}" width="480" height="240">
-                            <figcaption>
-                                {{$pinnedPosts->first()->title}}
-                            </figcaption>
-                        </figure>
-                    </a>
-                    </div>
-                    <div class="lg:w-1/2 space-y-3">
-                        @foreach($pinnedPosts as $item)
-                        @if($loop->index > 0)
-                                <div class="">
-                                    <a href="{{$item->path()}}">
-                                        <figure class="flex flex-col lg:flex-row items-center gap-3">
-                                            <img src="{{$item->featured_image}}" alt="{{$item->title}}" width="192" height="96">
-                                            <figcaption class="text-center lg:text-start">
-                                                {{$item->title}}
-                                            </figcaption>
-                                        </figure>
-                                    </a>
-                                </div>
-                        @endif
-                        @endforeach
+       @if(isset($pinnedPosts) && count($pinnedPosts))
+            <section class="inner-container mb-24 flex items-center">
+                <div>
+                    <h2>
+                        {{__('important posts')}}
+                    </h2>
+                    <div class="flex flex-col lg:flex-row items-center gap-3">
+                        <div class="lg:w-1/2">
+                            <a href="{{$pinnedPosts->first()?->path()}}" class="w-full h-full">
+                                <figure class="flex items-center flex-col justify-between gap-3">
+                                    <img class="w-full h-full" decoding="sync" fetchpriority="high" loading="eager" src="{{$pinnedPosts->first()->featured_image}}" alt="{{$pinnedPosts->first()->title}}" width="480" height="240">
+                                    <figcaption>
+                                        {{$pinnedPosts->first()?->title}}
+                                    </figcaption>
+                                </figure>
+                            </a>
+                        </div>
+                        <div class="lg:w-1/2 space-y-3">
+                            @foreach($pinnedPosts ?? [] as $item)
+                                @if($loop->index > 0)
+                                    <div class="">
+                                        <a href="{{$item->path()}}">
+                                            <figure class="flex flex-col lg:flex-row items-center gap-3">
+                                                <img src="{{$item->featured_image}}" alt="{{$item->title}}" width="192" height="96">
+                                                <figcaption class="text-center lg:text-start">
+                                                    {{$item->title}}
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+       @endif
         <hr class="border border-zinc-300 mx-auto w-11/12 my-6">
 
 

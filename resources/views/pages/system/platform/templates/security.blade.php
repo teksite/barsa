@@ -6,7 +6,7 @@
 
         <div class="inner-container mt-24">
             @if($page->introduction)
-                <div class="mb-12">
+                <div class="">
                     {!! $page->introduction !!}
                 </div>
             @endif
@@ -16,7 +16,7 @@
                 </div>
             @endif
             @isset($extra['features'])
-                <div class="grid gap-12 md:grid-cols-2 items-center">
+                <div class="grid gap-12 md:grid-cols-2 items-center py-24">
 
                     <div>
                         @isset($extra['features']['title'])

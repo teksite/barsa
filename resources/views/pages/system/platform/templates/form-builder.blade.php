@@ -6,23 +6,21 @@
     {{--Intro--}}
     <main id="page-content">
         <section class="inner-container my-24">
-            <div class="grid gap-12 lg:grid-cols-2 mb-12 items-center bordering rounded p-6">
-                <div>
-                    {!! $page->introduction !!}
-                </div>
-                <div>
-                    @isset($extra['visualization']['video'])
-                        <figure class="bg-zinc-100 p-1 rounded-lg  shadow-lg">
-                            <video src="{{$extra['visualization']['video']}}" width="900" height="500" loop autoplay
-                                   poster="{{$extra['visualization']['image'] ?? $page->featured_image}}"
-                                   class="bordering border-2 rounded"></video>
-                            <figcaption class="text-center mt-3">
-                                {{$extra['visualization']['title'] ?? $page->title}}
-                            </figcaption>
-                        </figure>
-                    @endisset
-                </div>
-            </div>
+
+            {!! $page->introduction !!}
+
+            @isset($extra['visualization']['video'])
+                <figure class="mt-12 px-6 pt-6 pb-3 rounded-lg md:w-3/4 shadow-lg mx-auto bg-zinc-900">
+                    <video src="{{$extra['visualization']['video']}}" width="900" height="500" loop autoplay
+                           poster="{{$extra['visualization']['image'] ?? $page->featured_image}}"
+                           class="bordering border-2 rounded"></video>
+                    <figcaption class="text-center text-zinc-50 mt-3">
+                        {{$extra['visualization']['title'] ?? $page->title}}
+                    </figcaption>
+                </figure>
+            @endisset
+
+
             <div class="mb-12">
                 {!! $page->body !!}
             </div>
@@ -66,21 +64,23 @@
             {!! $extra['parts']['content'] ?? '' !!}
             <div class="inner-container my-24">
                 @foreach($extra['parts']['items'] as $part)
-                        <section class="grid gap-12 lg:grid-cols-2 mb-24">
-                            <div class="{{$loop->iteration % 2 == 0 ? 'order-1 lg:order-2' :'order-2 lg:order-1'}}">
-                                @isset($part['title'])
-                                    <h3>
-                                        {{$part['title']}}
-                                    </h3>
-                                @endisset
-                                {!! $part['content'] !!}
-                            </div>
-                            <div class="{{$loop->iteration % 2 == 0 ? 'order-2 lg:order-1' :'order-1 lg:order-2'}}">
-                                @isset($part['image'])
-                                    <img src="{{$part['image']}}" width="600" height="400" class="sticky top-1" alt="{{$part['title'] ?? $page->title}}" decoding="async" fetchpriority="low" loading="lazy">
-                                @endisset
-                            </div>
-                        </section>
+                    <section class="grid gap-12 lg:grid-cols-2 mb-24">
+                        <div class="{{$loop->iteration % 2 == 0 ? 'order-1 lg:order-2' :'order-2 lg:order-1'}}">
+                            @isset($part['title'])
+                                <h3>
+                                    {{$part['title']}}
+                                </h3>
+                            @endisset
+                            {!! $part['content'] !!}
+                        </div>
+                        <div class="{{$loop->iteration % 2 == 0 ? 'order-2 lg:order-1' :'order-1 lg:order-2'}}">
+                            @isset($part['image'])
+                                <img src="{{$part['image']}}" width="600" height="400" class="sticky top-1"
+                                     alt="{{$part['title'] ?? $page->title}}" decoding="async" fetchpriority="low"
+                                     loading="lazy">
+                            @endisset
+                        </div>
+                    </section>
                 @endforeach
             </div>
         @endisset

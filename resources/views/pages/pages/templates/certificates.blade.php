@@ -36,10 +36,8 @@
                             </li>
                         @endforeach
                     </ul>
-                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -end-4 -bottom-6"
-                       data-icon="circle-texture" size="50"></i>
-                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -start-4 -top-6"
-                       data-icon="circle-texture" size="50"></i>
+                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -end-4 -bottom-6" data-icon="circle-texture" size="50"></i>
+                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -start-4 -top-6" data-icon="circle-texture" size="50"></i>
 
                 </div>
                 <hr class="my-12">
@@ -48,7 +46,7 @@
                         <ul class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-12">
                             @foreach($certifications as $certification)
                                 <li data-for="{{$certification->group->title}}" aria-labelledby="cert-{{ $certification->id }}" class="filter-item transition-all duration-300">
-                                    <x-box x-data="" class="!p-0 sample-item overflow-hidden cursor-pointer h-full"
+                                    <x-box x-data="" class="!p-0 sample-item overflow-hidden cursor-pointer relative h-full"
                                            x-on:click.prevent="$dispatch('open-modal', 'open-certification')"
                                            target="{{$certification->id}}">
                                         <div class="w-full aspect-3/2 overflow-hidden">
@@ -62,12 +60,17 @@
                                                 </p>
                                             </div>
                                         @endif
-                                        <button type="button" role="button"  class="w-full title link-regular flex items-center justify-between py-1 px-3" aria-controls="certificate-popup">
-                                         <span class="text-start">
-                                             {{$certification->title}}
-                                         </span>
-                                            <i class="tkicon fill-none" data-icon="eye" size="16"></i>
-                                        </button>
+                                        <span class="absolute top-2 end-2 p-1 bg-slate-200/80 rounded-full">
+                                            <i class="tkicon fill-none stroke-main_color" data-icon="eye" size="16"></i>
+                                        </span>
+
+                                        <div class="px-1 px-2">
+                                           <button type="button" role="button"  class="w-full text-sm title text-gray-900 flex items-center justify-between py-1 px-3" aria-controls="certificate-popup">
+                                                <span class="text-start">
+                                                    {{$certification->title}}
+                                                </span>
+                                           </button>
+                                       </div>
                                     </x-box>
                                 </li>
                             @endforeach

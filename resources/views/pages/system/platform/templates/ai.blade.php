@@ -49,7 +49,7 @@
                 <div class="grid gap-6 lg:grid-cols-2">
                     <div x-data="{open:false}">
                         @if(isset($extra['features']['items']) && count($extra['features']['items']))
-                            <ul class="space-y-3 list-disc list-inside" id="advantages-list" role="list">
+                            <ul class="space-y-3 list-disc list-inside" id="features-list" role="list">
                                 @foreach($extra['features']['items']  as $feature)
                                     <li x-data="{item:{{$loop->index}}}"
                                         class="{{$loop->index > 5 ? 'hidden' : ''}} advantages-item transition-all duration-300 ease-linear"
@@ -61,11 +61,11 @@
                             </ul>
                         @endif
                         @if(count($extra['features']['items']) > 6)
-                            <div class="mt-12">
+                            <div class="mt-6">
                                 <button type="button" role="button" id="reveal-advantages-list"
                                         aria-controls="advantages-list"
                                         :class="open ? 'hidden' : ''" @click="open=!open"
-                                        class="text-secondary-600">
+                                        class="text-main_color">
                                     {{__('more items')}}
                                 </button>
                             </div>

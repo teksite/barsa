@@ -44,6 +44,7 @@ class PostsController extends Controller
             return $item->post;
         });
 
+
         $seo .= $this->generateBlogIndexSchema($page, $posts);
 
         return view('pages.blog.index',compact('seo' ,'page' ,'posts' ,'pinnedPosts' ,'categories'));

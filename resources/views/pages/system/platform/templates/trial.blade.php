@@ -8,7 +8,7 @@
             <div class="bg-no-repeat bg-center bg-cover bg-theme-5">
                 <div class="mx-auto w-11/12">
                     <div class="flex flex-col items-center justify-center  min-h-screen-1/2 gap-6">
-                        <h1 class="text-primary-950 text-center text-3xl md:text-5xl xl:text-7xl text-bold lg:w-1/2 lg:mx-auto">
+                        <h1 class="text-primary-950 text-center text-3xl md:text-5xl text-bold lg:w-1/2 lg:mx-auto">
                             {{$page->title}}
                         </h1>
                         <p class="text-main_color text-lg text-center font-bold">

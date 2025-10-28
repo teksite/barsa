@@ -1,13 +1,12 @@
 
-p, li, div ,.p {
-    font-family: 'Vazirmatn', 'vazir', 'iranSans', sans-serif;
+p, li, div, .p, .text {
+    /*font-family: 'Vazirmatn', 'vazir', 'iranSans', sans-serif;*/
     line-height: 2rem;
 }
-address{
-    font-style:normal;
+
+address {
+    font-style: normal;
 }
-
-
 
 
 /***********************************************/
@@ -106,10 +105,11 @@ ul.tick-double > li:before {
     animation-play-state: paused;
 
 }
-.carousel-blink{
+
+.carousel-blink {
     width: 2px;
     display: inline-block;
-    height: 100% ;
+    height: 100%;
     animation: carouselBlink 1s linear infinite;
 }
 
@@ -132,19 +132,22 @@ ul.tick-double > li:before {
     height: 100%;
 }
 
-svg.spiralCircle circle{
+svg.spiralCircle circle {
     stroke-dasharray: 8 8;
     stroke-dashoffset: 0;
     animation: 120s linear infinite;
     transform-origin: center;
     transform-box: border-box;
 }
-svg.spiralCircle circle:nth-child(odd){
+
+svg.spiralCircle circle:nth-child(odd) {
     animation-name: spiral;
 }
-svg.spiralCircle circle:nth-child(even){
+
+svg.spiralCircle circle:nth-child(even) {
     animation-name: spiral-reverse;
 }
+
 @keyframes upDownTransition {
     25% {
         transform: translateY(-4px);
@@ -158,6 +161,7 @@ svg.spiralCircle circle:nth-child(even){
         transform: translateY(0);
     }
 }
+
 @keyframes carouselBlink {
     0% {
         opacity: 1;
@@ -171,7 +175,8 @@ svg.spiralCircle circle:nth-child(even){
         opacity: 1;
     }
 }
-@keyframes spiral{
+
+@keyframes spiral {
     0% {
         transform: rotateZ(0);
     }
@@ -180,7 +185,8 @@ svg.spiralCircle circle:nth-child(even){
 
     }
 }
-@keyframes spiral-reverse{
+
+@keyframes spiral-reverse {
     0% {
         rotate: 0;
     }
@@ -198,8 +204,8 @@ svg.spiralCircle circle:nth-child(even){
 
 
 @supports (-webkit-touch-callout: none) {
-    .bg-fixed{
-        background-attachment: unset!important;
+    .bg-fixed {
+        background-attachment: unset !important;
     }
 }
 

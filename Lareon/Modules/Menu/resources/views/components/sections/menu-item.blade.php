@@ -2,8 +2,7 @@
 @if($items->count())
     @foreach($items->sortBy('position') as $item)
         <div class="list-group-item" id="menu_item-{{$item->id}}" >
-            <div x-data="{open:false , text1: ''}" class="item border border-slate-300 mb-3 rounded overflow-hidden menu_item" data-id="{{$item->id}}"
-                 >
+            <div x-data="{open:false , text1: ''}" class="item border border-slate-300 mb-3 rounded overflow-hidden menu_item" data-id="{{$item->id}}" >
                 <button type="button" class="w-full flex items-center gap-3 bg-white overflow-hidden outline-none"
                         :class="open ? 'rounded-t' : 'rounded'"
                         @click="open=!open">

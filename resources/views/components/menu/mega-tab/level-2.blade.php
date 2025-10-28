@@ -1,9 +1,9 @@
 @props(['items'])
 @if($items->count())
     <div class="h-full">
-    @foreach($items as $item)
+    @foreach($items->sortBy('order') as $item)
         @if($item->children->count())
-            <ul x-show="menu === {{$loop->index}}" class="grid gap-6 xl:gap-12 @if($item->children->count() < 2) grid-cols-1  @elseif($item->children->count() == 2) grid-cols-2 @else grid-cols-3  @endif">
+            <ul x-show="menu === {{$loop->index}}" class="grid gap-3 @if($item->children->count() < 2) grid-cols-1  @elseif($item->children->count() == 2) grid-cols-2 @else grid-cols-3  @endif">
                 @foreach($item->children as $itm)
                     <li>
                         <a {{$itm->url ? "href=$itm->url" :''}}

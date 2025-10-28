@@ -6,6 +6,107 @@
 @source "../**/*.js";
 @source "../**/*.vue";
 
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./../font/vazir/Vazirmatn-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+
+/* Artin */
+@font-face {
+    font-family: artin;
+    src: url('./../font/artin/Artin-Sharp-Regular.woff') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: artin;
+    src: url('./../font/artin/Artin-Sharp-Bold.woff') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
 @theme {
     --color-main_color: #17469e;
     --color-main_color_alt: #2871f8;
@@ -55,6 +156,10 @@
     --height-screen-1\/2: 50vh;
     --height-screen-2\/3: 66vh;
     --height-screen-3\/4: 75vh;
+
+    /* Font Family */
+    --font-vazir: "Vazirmatn";
+
 }
 
 @layer components {

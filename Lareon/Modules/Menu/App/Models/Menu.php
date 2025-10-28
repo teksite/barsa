@@ -3,6 +3,7 @@
 namespace Lareon\Modules\Menu\App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Menu extends Model
 {
@@ -20,12 +21,33 @@ class Menu extends Model
     {
         parent::boot();
         static::creating(function ($post) {
-            $post->label = 'menu_'.time();
+            $post->label = 'menu_' . time();
         });
     }
 
     public function subs()
     {
-        return $this->hasMany(MenuItem::class ,'menu_id');
+        return $this->hasMany(MenuItem::class, 'menu_id');
+    }
+
+    public function treeItems()
+    {
+        return MenuItem::query()
+            ->treeOf(function ($query) {
+                $query->where('menu_id', $this->id)
+                    ->whereNull('parent_id');
+            })
+            ->breadthFirst()
+            ->orderBy('position')
+            ->get()
+            ->toTree();
+    }
+
+
+    public static function treeByLabel(string $label)
+    {
+        $menu = static::query()->where('label', $label)->first();
+
+        return $menu ? $menu->treeItems() : collect();
     }
 }

@@ -33,12 +33,6 @@ return new class extends Migration
             $table->unique(['category_id','post_id']);
         });
 
-        Schema::create('blog_post_important', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('post_id')->constrained('blog_posts')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->float('hierarchy', 2)->default(1.00);
-            $table->unique('post_id');
-        });
     }
 
     /**
@@ -46,7 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('blog_post_important');
         Schema::dropIfExists('blog_category_post');
         Schema::dropIfExists('blog_posts');
     }

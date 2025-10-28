@@ -7,7 +7,7 @@
          x-transition:enter-start="translate-y-2"
          x-transition:enter-end="translate-y-0"
          :class="dropdownOpen ? '' : 'hidden'" style="display: none;"
-          {{$attributes->merge(['class'=>'absolute z-20  inset-x-0 w-11/12 max-w-7xl mx-auto top-10 border rounded-lg shadow-md border-neutral-200/70 mt-5 text-sm bg-white'])}}>
+          {{$attributes->merge(['class'=>'absolute z-20  inset-x-0 w-11/12 max-w-6xl mx-auto top-10 border rounded-lg shadow-md border-zinc-300 mt-5 text-sm bg-white'])}}>
         <div class="mx-auto flex " x-data="{menu:0}">
             <div class="min-w-fit w-fit">
                 <x-menu.mega-tab.level-1 :items="$items"/>
