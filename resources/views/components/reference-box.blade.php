@@ -12,7 +12,7 @@
             </p>
         @if($link)
             <div class="">
-                <hr class="my-1">
+                <hr class="my-1 border-slate-300">
                 <div class="flex items-center justify-between gap-1">
                     <span class="p text-sm">{{__('reference')}}</span>
                     <div class="flex items-center justify-end gap-3">

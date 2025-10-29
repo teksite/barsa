@@ -1,6 +1,6 @@
 @props(['items'])
 @if($items->count())
-    <ul class="border-e border-zinc-300 divide-y divide-zinc-300 ">
+    <ul class="divide-y divide-zinc-200 ">
         @foreach($items->sortBy('order') as $item)
             <li class="flex justify-start ">
                 <div class="w-full hover:bg-zinc-100" :class="{'bg-zinc-100' : menu == {{$loop->index}}}">

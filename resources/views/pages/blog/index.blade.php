@@ -54,13 +54,13 @@
                                   <article class="flex flex-col justify-between h-full">
                                       <header>
                                           <img src="{{$post->featured_image}}" alt="{{$post->title}}" width="600" height="300"
-                                               class="w-full h-auto mb-6" loading="lazy" fetchpriority="low" decoding="async">
+                                               class="w-full h-auto mb-3" loading="lazy" fetchpriority="low" decoding="async">
                                           <h3 class="text-sm text-center px-3 !mb-0">
                                               <a href="{{$post->path()}}">{{$post->title}}</a>
                                           </h3>
                                       </header>
                                      <div>
-                                         <hr class="my-3 border-zinc-600">
+                                         <hr class="my-3 border-zinc-300">
                                          <footer class="text-end px-3 py-1">
                                              <div class="flex items-center justify-between gap-3">
                                              <span

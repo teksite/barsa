@@ -1,10 +1,7 @@
 <x-client-layout :seo="$seo">
-
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
-
     <main id="page-content" class="event-page">
         <x-banner.hero :overlayer="false" :image="$page->banner" :title="$page->title" title_class="text-center"/>
-
         {{--persons--}}
         <div class="inner-container">
             <section class="grid gap-12 lg:grid-cols-2 mt-24 mb-12">
@@ -59,18 +56,18 @@
             @if(count($extra['table']['items']['titles'] ?? []) && count($extra['table']['items']['options']??[]))
                 <section class="">
                     <h2 class="text-center">
-                        {{__('presenters')}}
+                        {{__('table')}}
                     </h2>
-                    <hr class="my-12">
-                    <table class="w-full">
-                        <thead>
+                    <hr class="my-12 border-zinc-300">
+                    <table class="min-w-full w-full">
+                        <thead class="rounded-xl border border-slate-200 bg-slate-50">
                         @foreach($extra['table']['items']['titles'] as $title)
-                            <th class="text-start">
+                            <th class="text-start p-3">
                                 {{$title}}
                             </th>
                         @endforeach
                         </thead>
-                        <thead>
+                        <tbody class="divide-y divide-gray-200 border text-gray-900 ">
                         @foreach($extra['table']['items']['options'] as $option)
                             <tr>
                                 @foreach($option as $td)
@@ -80,7 +77,7 @@
                                 @endforeach
                             </tr>
                         @endforeach
-                        </thead>
+                        </tbody>
                     </table>
                 </section>
             @endif
@@ -97,6 +94,4 @@
 
 
     </main>
-
-
 </x-client-layout>

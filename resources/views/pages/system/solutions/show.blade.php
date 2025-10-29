@@ -63,23 +63,23 @@
 
         {{--advantages--}}
         @if(!empty($solution->advantages['items'] ?? []))
-           <x-software.list-section :items="$solution->advantages['items'] ?? []">
-               <x-slot:title>
-                   <div class="mb-12 relative">
-                       <h2 class="text-center relative z-10">
-                           {{__('advantages of')}}
-                           <span class="text-second_color">
+            <x-software.list-section :items="$solution->advantages['items'] ?? []">
+                <x-slot:title>
+                    <div class="mb-12 relative">
+                        <h2 class="text-center relative z-10">
+                            {{__('advantages of')}}
+                            <span class="text-second_color">
                                     {{$solution->title}}</span>
-                           {{__(config('app.name'))}}
-                       </h2>
+                            {{__(config('app.name'))}}
+                        </h2>
 
-                       <span
-                           class="absolute top-1/2 -translate-y-1/2 inset-x-0 z-0 select-none text-center text-2xl  text-zinc-600 hidden md:block mt-6">
+                        <span
+                            class="absolute top-1/2 -translate-y-1/2 inset-x-0 z-0 select-none text-center text-2xl  text-zinc-600 hidden md:block mt-6">
                             {!! $solution->advantages['title'] !!}
                         </span>
-                   </div>
-               </x-slot:title>
-           </x-software.list-section>
+                    </div>
+                </x-slot:title>
+            </x-software.list-section>
         @endif
         {{--Catalogues--}}
         <x-catalog.section :catalog="$solution->catalog_id"/>
@@ -96,63 +96,7 @@
                     {!! $solution->body !!}
                 </div>
             @endif
-
-            @if(count($softwareGroup))
-                @foreach($softwareGroup as $group=>$softwareList)
-                    <div
-                        class="inner-container p-6 softwareListBox rounded-lg bordering mb-12 shadow-lg x-box">
-                        <ul class="space-y-6">
-                            <li>
-                                <div class="">
-                                    <h3 class="-mt-9 ">
-                                        <span class="inline-block bg-white bordering px-3 py-2 rounded-lg">
-                                            {!! __($group) !!}
-                                        </span>
-                                    </h3>
-                                    @isset($softwareList['description'])
-                                        <p>
-                                            {!! $softwareList['description'] !!}
-                                        </p>
-                                    @endisset
-                                </div>
-                                <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-center mt-3">
-                                    @foreach($softwareList['software'] as $software)
-                                        @php($parent=$loop->parent->index)
-                                        <li class="">
-                                            <div
-                                                class="p-3 rounded text-center bg-gradient-to-tr to-gray-900 {{$parent==0 ? 'from-blue-950 ':''}} {{$parent==1 ? 'from-red-950 ':''}} {{$parent==2 ? 'from-green-950 ':''}} {{$parent==3 ? 'from-yellow-950 ':''}} {{$parent==4 ? 'from-blue-950 ':''}} {{$parent==5 ? 'from-red-950 ':''}} {{$parent==6 ? 'from-green-950 ':''}}">
-                                                <div class="border border-main_color rounded-lg p-3 bg-theme-1">
-                                                    <figure class="text-center p-3">
-                                                        <img src="{{$software->icon}}" width="80" height="80"
-                                                             loading="lazy" fetchpriority="low" decoding="async"
-                                                             alt="{{$software->title}}" class="mx-auto mb-3">
-                                                        <figcaption class="text-lg font-bold text-zinc-100">
-                                                            <a href="{{$software->path()}}"
-                                                               title="{{__('visit :title' ,['title'=>$software->title])}}">
-                                                                {{$software->title}}
-                                                            </a>
-                                                        </figcaption>
-                                                    </figure>
-                                                    @if($software->excerpt)
-                                                        <p class="block text-center text-zinc-200 text-sm">
-                                                            {{$software->excerpt}}
-                                                        </p>
-                                                    @endif
-                                                    <a href="{{$software->path()}}"
-                                                       class="inline-block mt-6 bg-yellow-400 hover:bg-yellow-600 px-3 py-1 rounded-lg text-primary-950"
-                                                       title="{{__('visit :title' ,['title'=>$software->title])}}">
-                                                        {{__('visit')}}
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                @endforeach
-            @endif
+                <x-software.software-list :template="$solution->template" :groups="$softwareGroup"/>
         </section>
 
         {{--benefits--}}
@@ -173,6 +117,10 @@
             </section>
         @endif
 
+        {{--FAQ--}}
+        <hr class="border-slate-300 inner-container">
+        <x-faq.section :faq="$solution->faq"/>
+
         {{--article and posts --}}
         @if($solution->article_id || $solution->category_id)
             <section class="inner-container mb-12 py-12">
@@ -183,25 +131,25 @@
                 {{--relative posts (category) --}}
                 @if($solution->category_id && $solution->postCategory->posts->count())
                     <div class="">
-                        <div class="mb-12 flex items-center">
+                        <div class="mb-12 flex items-center gap-2">
                             <h2 class="min-w-fit !mb-0">
-                                {{__('relative posts')}}
+                                {{__('related :title',['title'=>__('posts')])}}
                             </h2>
-                            <hr class="w-full">
-                            <a href="{{route('posts.index')}}?categories=مقالات دولت الکترونیک#posts"
+                            <hr class="w-full border-zinc-200">
+                            <a href="{{route('blog.posts.index')}}?categories={{$solution->postCategory->title}}#posts"
                                class="text-blue-600 text-sm min-w-fit">
-                                {{__('all relative :title',['title'=>__('posts')])}}
+                                {{__('all related :title',['title'=>__('posts')])}}
                             </a>
                         </div>
                         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4" role="list">
-                            @foreach($solution->postCategory->posts->take(4) as $post)
+                            @foreach($solution->relatedPostByCategory(4) as $post)
                                 <li role="listitem">
                                     <article
                                         class="group bg-gray-50 rounded-lg overflow-hidden h-full flex flex-col justify-between border border-slate-200 shadow relative"
                                         role="article">
                                         <header class="mb-1">
                                             <img src="{{$post->featured_image}}" alt="{{$post->title}}"
-                                                 class="aspect-3/2"
+                                                 width="400" height="200"
                                                  loading="lazy" fetchpriority="low" decoding="async">
                                             <h3 class="text-base !my-3 text-center px-3">
                                                 <a href="{{$post->path()}}">
@@ -226,7 +174,5 @@
                 @endif
             </section>
         @endif
-        {{--FAQ--}}
-        <x-faq.section :faq="$solution->faq"/>
     </main>
 </x-client-layout>

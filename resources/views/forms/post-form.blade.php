@@ -2,7 +2,7 @@
 
 <div>
     <p>
-        {{__('to download the relative file, fill the below form')}}
+        {{__('to download the related file, fill the below form')}}.
     </p>
     <div class="mb-6">
         <x-input.label for="post_name" :value="__('name')"/>

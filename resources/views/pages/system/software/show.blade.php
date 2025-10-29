@@ -151,6 +151,14 @@
                 </div>
             </section>
         @endif
+
+        {{--FAQ--}}
+        <hr class="border-slate-300 inner-container">
+        <x-faq.section :faq="$software->faq"/>
+
+        {{--CUSTOMERS--}}
+        <x-software.customers/>
+
         {{--article and posts --}}
         @if($software->article_id || $software->category_id)
             <section class="inner-container py-12">
@@ -161,25 +169,25 @@
                 {{--relative posts (category) --}}
                 @if($software->category_id && $software->postCategory->posts->count())
                     <div class="">
-                        <div class="mb-12 flex items-center">
+                        <div class="mb-12 flex items-center gap-2">
                             <h2 class="min-w-fit !mb-0">
-                                {{__('relative posts')}}
+                                {{__('related :title',['title'=>__('posts')])}}
                             </h2>
-                            <hr class="w-full">
-                            <a href="{{route('posts.index')}}#posts"
+                            <hr class="w-full border-zinc-200">
+                            <a href="{{route('blog.posts.index')}}?categories={{$software->postCategory->title}}#posts"
                                class="text-blue-600 text-sm min-w-fit">
-                                {{__('all relative :title',['title'=>__('posts')])}}
+                                {{__('all related :title',['title'=>__('posts')])}}
                             </a>
                         </div>
                         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4" role="list">
-                            @foreach($software->postCategory->posts->take(4) as $post)
+                            @foreach($software->relatedPostByCategory(4) as $post)
                                 <li role="listitem">
                                     <article
                                         class="group bg-gray-50 rounded-lg overflow-hidden h-full flex flex-col justify-between border border-slate-200 shadow relative"
                                         role="article">
                                         <header class="mb-1">
                                             <img src="{{$post->featured_image}}" alt="{{$post->title}}"
-                                                 class="aspect-3/2"
+                                                 width="400" height="200"
                                                  loading="lazy" fetchpriority="low" decoding="async">
                                             <h3 class="text-base !my-3 text-center px-3">
                                                 <a href="{{$post->path()}}">
@@ -202,12 +210,9 @@
                         </ul>
                     </div>
                 @endif
+
             </section>
         @endif
-        {{--FAQ--}}
-        <hr class="border-slate-300 inner-container">
-        <x-faq.section :faq="$software->faq"/>
-        <x-software.customers/>
 
     </main>
 </x-client-layout>

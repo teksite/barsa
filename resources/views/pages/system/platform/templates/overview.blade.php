@@ -39,7 +39,7 @@
             <div class="">
                 {!! $page->introduction !!}
             </div>
-            <hr class="my-12 border-zinc-600">
+            <hr class="my-12 border-slate-300">
             <div class="block my-24 ">
                 {!! $page->body !!}
             </div>
@@ -161,7 +161,8 @@
                     @isset($extra['structure']['image'])
                         <img src="{{$extra['structure']['image']}}"
                              alt="{{$extra['structure']['title'] ?? __('structure of :title' ,['title'=>__('systemsaz')])}}"
-                             width="900" height="488" loading="lazy" decoding="async" fetchpriority="low" class="mx-auto">
+                             width="900" height="488" loading="lazy" decoding="async" fetchpriority="low"
+                             class="mx-auto">
                     @endisset
                     <ul class="space-y-6 p mt-6">
                         @foreach($extra['structure']['items'] as $structure)
@@ -188,26 +189,28 @@
             <x-software.demo/>
         </div>
 
-      <x-catalog.section :catalog="$extra['catalog'] ?? null" :title="__('systemsaz')"/>
+        <x-catalog.section :catalog="$extra['catalog'] ?? null" :title="__('systemsaz')"/>
 
         {{--benefits--}}
-        @if(isset($extra['benefits']['items']) && count($extra['benefits']['items']))
+        @isset($extra['benefits'])
             <section class="inner-container my-24">
-                <h2 class="text-center">
-                    مزایای سیستم ساز
-                </h2>
-                <ul class="p gap-6 grid lg:grid-cols-2 2xl:grid-cols-3">
-                    @foreach($meta['benefits']['items'] as $benefit)
-                        @if(empty($benefit['title']))
-                            @continue
-                        @endif
-                        <li>
-                            {{--                            <x-benefit-item :benefit="$benefit"/>--}}
-                        </li>
-                    @endforeach
-                </ul>
+                @isset($extra['benefits']['title'])
+                    <h2 class="text-center">
+                        {{$extra['benefits']['title']}}
+                    </h2>
+                @endisset
+                {!! $extra['benefits']['content']!!}
+                @if(isset($extra['benefits']['items']) && count($extra['benefits']['items']))
+                    <ul class="p gap-6 grid lg:grid-cols-2 2xl:grid-cols-3">
+                        @foreach($extra['benefits']['items'] as $benefit)
+                            <li>
+                                <x-benefit-item :benefit="$benefit"/>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
             </section>
-        @endif
+        @endisset
 
         {{--FAQ--}}
         <x-faq.section :faq="$page->faq ?? []"/>

@@ -11,7 +11,7 @@
                 </span>
                 </a>
             </div>
-            <hr class="border-zinc-300 my-3 w-11/12">
+            <hr class="border-slate-300 my-3 w-11/12">
             <nav class=" h-full overflow-y-auto">
                 <x-menu.accordion.load :menu="$menu"/>
             </nav>

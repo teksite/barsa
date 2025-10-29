@@ -45,29 +45,29 @@ class Solution extends Model
     public static function rules(): array
     {
         return [
-            'title'=>'required|string',
-            'slug'=>'required|string|unique:system_solutions,slug',
-            'excerpt'=>'nullable|string',
-            'introduction'=>'nullable|string',
-            'body'=>'nullable|string',
-            'motto'=>'nullable|string',
-            'video'=>'nullable|string',
-            'featured_image'=>'nullable|string',
-            'icon'=>'nullable|string',
-            'gallery'=>'nullable|array',
-            'gallery.*'=>'nullable|string',
-            'category_id'=>'nullable|sometimes|exists:blog_categories,id',
-            'annotation_id'=>'nullable|sometimes|exists:blog_annotations,id',
-            'catalog_id'=>'nullable|sometimes|exists:catalogs,id',
-            'customers'=>'nullable|array',
-            'customers.*'=>'sometimes|exists:customers,id',
+            'title' => 'required|string',
+            'slug' => 'required|string|unique:system_solutions,slug',
+            'excerpt' => 'nullable|string',
+            'introduction' => 'nullable|string',
+            'body' => 'nullable|string',
+            'motto' => 'nullable|string',
+            'video' => 'nullable|string',
+            'featured_image' => 'nullable|string',
+            'icon' => 'nullable|string',
+            'gallery' => 'nullable|array',
+            'gallery.*' => 'nullable|string',
+            'category_id' => 'nullable|sometimes|exists:blog_categories,id',
+            'annotation_id' => 'nullable|sometimes|exists:blog_annotations,id',
+            'catalog_id' => 'nullable|sometimes|exists:catalogs,id',
+            'customers' => 'nullable|array',
+            'customers.*' => 'sometimes|exists:customers,id',
 
-            'advantages'=>'nullable|array',
-            'benefits'=>'nullable|array',
-            'properties'=>'nullable|array',
+            'advantages' => 'nullable|array',
+            'benefits' => 'nullable|array',
+            'properties' => 'nullable|array',
             'faq' => 'nullable|array',
 
-            'template'=>'nullable|string',
+            'template' => 'nullable|string',
 
             'publish_status' => ['required', 'string', Rule::in(array_column(PublishStatusEnum::cases(), 'value'))],
             'published_at' => 'nullable|date',
@@ -115,6 +115,17 @@ class Solution extends Model
     public function postCategory()
     {
         return $this->belongsTo(Category::class, 'category_id')->select('id', 'title', 'slug');
+    }
+
+
+    public function relatedPostByCategory(int $limit = 5)
+    {
+        return $this->postCategory
+            ->posts()
+            ->orderBy('published_at', 'desc')->orderBy('created_at', 'desc')
+            ->limit($limit)
+            ->select(['id' ,'featured_image' ,'slug','title','published_at','created_at'])
+            ->get();
     }
 
     public function annotation()

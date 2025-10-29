@@ -45,7 +45,6 @@ class PostsController extends Controller
         });
 
 
-        $seo .= $this->generateBlogIndexSchema($page, $posts);
 
         return view('pages.blog.index',compact('seo' ,'page' ,'posts' ,'pinnedPosts' ,'categories'));
     }
@@ -60,11 +59,13 @@ class PostsController extends Controller
                 new SvgImageBackEnd
             )
         ))->writeString($post->path());
-        return View::first(['pages.blog.templates.'.$post->template , 'pages.blog.show'] ,compact('post' , 'seo' ,'lastPosts' ,'svg'));
+
+        return view('pages.blog.show' ,compact('post' , 'seo' ,'lastPosts' ,'svg'));
     }
 
     protected function generateBlogIndexSchema($page, $posts)
     {
+        return '';
    /*     $itemList = Schema::itemList()->itemListElement(
             $posts->map(function ($post, $index) {
                 return Schema::listItem()

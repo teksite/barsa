@@ -52,7 +52,7 @@
                                                 </h3>
                                             </div>
                                         </div>
-                                        <hr class="my-3">
+                                        <hr class="w-full border-slate-300">
                                         <div class="p-6 grid gap-12 md:grid-cols-2 items-center">
                                             <p class="text-sm !leading-8">
                                                 {!! $module['content'] !!}
@@ -71,7 +71,7 @@
                                             </div>
                                         </div>
                                         <div class="flex gap-3 items-center">
-                                            <hr class="w-full">
+                                            <hr class="w-full border-slate-300">
                                             <div class="flex gap-3 items-center justify-end">
                                                 <a href="/"
                                                    class="rounded-lg bg-red-300 stroke-red-950 p-1 shadow-md hover:stroke-white hover:bg-red-900"

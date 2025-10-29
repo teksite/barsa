@@ -56,67 +56,14 @@
                     </ul>
                 </div>
             </header>
+            @includeWhen($post->template===null,'pages.blog.templates.aside-left')
+            @includeWhen($post->template==='one-column','pages.blog.templates.one-column')
 
-            <div class="grid gap-6 md:grid-cols-3 xl:grid-cols-4 mb-12">
-                <main class="x-box p-6 px-12  md:col-span-3 lg:col-span-2 xl:col-span-3 p blog-post" id="bodyArticle">
-                    <div>
-                        @if( $post->except)
-                            <div class="mb-6">
-                                {!! $post->except !!}
-                            </div>
-                        @endif
-                        <x-blog.content-list/>
-                        {!! $post->body !!}
-                        @if($post->has_demo)
-                            <x-software.demo-posts/>
-                        @endif
-{{--                            <x-blog.form :instance="$post->getFile('file')"/>--}}
-                    </div>
-                </main>
-                <div class=" md:col-span-3 lg:col-span-1 xl:grid-cols-1">
-                    <div class="sticky top-6">
-                        <div class=" p-3">
-                            <aside class="mb-6 x-box">
-                                <h2 class="text-lg !mb-1">
-                                    {{__('last posts')}}
-                                </h2>
-                                <hr class="my-3">
-                                <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1 divide-y divide-slate-200">
-                                    @foreach($lastPosts as $lastPost)
-                                        <li class="py-3">
-                                            <figure class="flex flex-col items-center gap-1">
-                                                <img src="{{$lastPost->featured_image}}" alt="{{$lastPost->title}}"
-                                                     width="100" height="50" fetchpriority="low" loading="lazy"
-                                                     decoding="async">
-                                                <figcaption class="text-center">
-                                                    <a href="{{$lastPost->path()}}" class="link-regular text-sm">
-                                                        {{$lastPost->title}}
-                                                    </a>
-                                                </figcaption>
-                                            </figure>
-                                        </li>
-
-                                    @endforeach
-
-                                </ul>
-                            </aside>
-                        </div>
-                        <aside class="my-12 mb-6">
-                            <div class="border-2 border-slate-200 rounded-lg p-3 relative bg-slate-50">
-                                <h5 class="text-sm bg-slate-50 px-3 py-1 absolute start-1.5 -top-5 z-10 border border-transparent rounded">
-                                    {{__('request demo')}}
-                                </h5>
-                                <x-link.outline href="/demo-request" class="flex items-center gap-6 " size="md">
-                                    <i class="tkicon fill-none stroke-current" size="32" data-icon="demo"></i>
-                                    {{__('form link')}}
-                                </x-link.outline>
-                            </div>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-            <x-blog.share :url="$post->path()" :text="$post->title" :qrcode="$svg"/>
-            {{--                <x-comment.comment-section :model="$post"/>--}}
+            @if($post->has_demo)
+                <x-software.demo-posts/>
+            @endif
+            {{-- <x-blog.form :instance="$post->getFile('file')"/> --}}
+            {{-- <x-comment.comment-section :model="$post"/> --}}
         </div>
     </article>
 </x-client-layout>

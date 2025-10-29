@@ -1,6 +1,6 @@
 @props(['items'=>[]])
 
-<ul class="space-y-3 text" role="menu">
+<ul class="space-y-3 pe-1 text" role="menu">
     @foreach($items as $item)
         <li class="relative" x-data="{ open: false }" role="none">
             @if($item->url)
@@ -10,7 +10,7 @@
             @else
                 <button
                     @click="open = !open"
-                    class="w-full text-left px-4 py-2 hover:bg-zinc-300 rounded flex justify-between items-center"
+                    class="w-full text-left ps-4 pe-1 py-2 hover:bg-zinc-300 rounded flex justify-between items-center"
                     aria-expanded="false"
                     :aria-expanded="open.toString()"
                     aria-controls="submenu-{{$item->id}}"
@@ -29,15 +29,13 @@
                     x-transition
                     id="submenu-{{$item->id}}"
                     class="mt-2 ms-4 border-s border-zinc-300 ps-4 space-y-3 list-inside"
-                    role="menu"
-                >
+                    role="menu" >
                     @if(isset($item->children) && count($item->children))
                         @foreach($item->children as $child)
                             <li role="none" class="ps-3">
                                 <a href="{{$child->url ?? '#'}}"
                                     class="block text-sm px-2 py-2 hover:bg-zinc-200 rounded {{request()->url() === url($child->url) ? 'text-main_color active' : ''}}"
-                                    role="menuitem"
-                                >
+                                    role="menuitem" >
                                     {{$child->title}}
                                 </a>
                             </li>

@@ -23,7 +23,7 @@
             </button>
         </nav>
         <div class="lg:col-span-3 flex items-center justify-end gap-6">
-            <x-link.outline class="flex items-center gap-1" title="{{__('request demo')}}">
+            <x-link.outline class="flex items-center gap-1" title="{{__('request demo')}}" href="/demo-request">
                 <i class="tkicon" size="24" data-icon="present"></i>
                <span class="hidden md:block">
                     {{__('request demo')}}

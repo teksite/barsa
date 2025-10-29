@@ -8,15 +8,16 @@
                         {{__('need more information about :title?',['title'=>$title])}}
                     @else
                         {{__('need more information?')}}
-                @endif
+                    @endif
                 </span>
                 <p class="w-full text-zinc-50 !mb-0">
-                   {{__('for more information, you can download the brochures on the right or schedule a demo at your convenience')}}
+                    {{__('for more information, you can download the brochures on the right or schedule a demo at your convenience')}}
                 </p>
-                <a href="/demo-request"
-                   class="text-zinc-50 border-zinc-300 border-2  rounded-lg px-3 py-1 inline-block my-12 hover:text-zinc-900 hover:bg-zinc-200">
-                   {{__('request demo')}}
-                </a>
+                <div class="mt-6">
+                    <x-link.outline href="/demo-request" color="white" size="md">
+                        {{__('request demo')}}
+                    </x-link.outline>
+                </div>
 
             </div>
             <div class="lg:col-span-2 xl:col-span-1">

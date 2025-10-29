@@ -2,7 +2,7 @@
     <h3 class="!mb-0 text-zinc-50">{{__('quick access')}}</h3>
     <hr class="my-3 border-main_color">
     <nav>
-        <ul class="space-y-6 list-disc list-inside text-zinc-50 text-sm">
+        <ul class="space-y-3 list-disc list-inside text-zinc-50 ">
                 <li>
                     <a href="/courses" class="regular-white">
                         {{__('courses')}}

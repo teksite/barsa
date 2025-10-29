@@ -4,10 +4,10 @@
             <x-dropdown.simple align="{{is_rtl() ? 'left': 'right' }}" width="min-w-fit" contentClasses="w-56 backdrop-blur-2xl">
                 <x-slot name="trigger">
                     <button title="{{__('profile')}}" type="button" role="button"
-                            class="inline-flex items-center text-sm leading-4 font-medium rounded-md text-zinc-600 hover:text-zinc-200 focus:outline-none transition ease-in-out duration-150">
+                            class="inline-flex items-center leading-4 font-medium rounded-md text-zinc-600 hover:text-zinc-200 focus:outline-none transition ease-in-out duration-150">
                         <img src="{{auth()->user()->featured_image ?? '/storage/admin/avatar-default.jpg'}}"
                              alt="{{auth()->user()->nickname ?? auth()->user()->name}}"
-                             width="40" height="40" class="rounded-full border border-zinc-600">
+                             width="40" height="40" class="rounded-full border border-slate-200">
                         <span class="ms-1">
                             <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -19,12 +19,12 @@
                     <div class="relative text space-y-1 ps-3">
                         <span class="font-bold block" id="profile-button-name">{{ auth()->user()->name }}</span>
                         @if(auth()->user()->slug)
-                            <span class="text-sm block" id="profile-button-username">{{ auth()->user()->slug }}</span>
+                            <span class="block" id="profile-button-username">{{ auth()->user()->slug }}</span>
                         @endif
                         <span class="absolute inset-y-0 border-s-2 border-dotted border-zinc-300 -start-1.5"></span>
                     </div>
                     <hr class="my-1 borer-zinc-300">
-                    <ul class="space-y-3 *:hover:bg-zinc-100 *:p-1 text-xs py-1 ">
+                    <ul class="space-y-3 *:hover:bg-zinc-100 *:p-1 py-1 ">
                         @can('panel')
                             @if(Route::has('panel.announcements.index'))
                             <li class="">

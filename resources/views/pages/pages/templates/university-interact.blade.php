@@ -63,7 +63,7 @@ $ways=array_merge([
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <hr class="my-3">
+                                            <hr class="my-3 border-zinc-300">
                                             <div class="modal-description" >
                                                 <x-questionnaire::form-layout form="{{$loop->iteration === 0 ? '5' : ($loop->iteration == 1  ? '5' : '6') }}"/>
                                             </div>

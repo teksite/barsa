@@ -57,7 +57,7 @@
                         </div>
                         <div>
                             @if(isset($part['video']))
-                                <video src="{{$part['video']}}" poster="{{$part['image'] ?? $part->featured_image}}" autoplay="" loop="" muted="" class=" border-2 border-slate-200 rounded p-3 "></video>
+                                <video src="{{$part['video']}}" poster="{{$part['image'] ?? $part->featured_image}}" autoplay="" loop="" muted="" class=" border-2 border-slate-300 rounded-lg p-3 "></video>
                             @elseif(isset($part['image']))
                                 <img src="{{$part['image']}}" alt="{{$part['title']}}" decoding="async"
                                      loading="lazy" fetchpriority="low" width="600" height="400"

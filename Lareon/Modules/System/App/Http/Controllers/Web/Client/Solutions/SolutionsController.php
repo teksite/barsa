@@ -35,8 +35,7 @@ class SolutionsController extends Controller
                 $softwareGroup['softwares']['software'][]=$software;
             }
         }
-        return View::first( ['pages.system.solutions.templates.' . $solution->template, 'pages.system.solutions.show'],
-            compact('solution','softwareGroup' ,'seo')
+        return view( 'pages.system.solutions.show', compact('solution','softwareGroup' ,'seo')
         );
     }
 }

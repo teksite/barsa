@@ -3,7 +3,7 @@
     <h2>
         {{$instance->article->title}}
     </h2>
-    <hr class="w-1/4 my-3">
+    <hr class="w-1/4 my-3 border-zinc-300">
     <div>
         <p>
             {!! $instance->article->excerpt !!}

@@ -23,7 +23,7 @@
                         </th>
                     </tr>
                     </thead>
-                    <tbody class="text divide-y divide-gray-200">
+                    <tbody class="text">
                     @foreach(\Lareon\Modules\Catalog\App\Models\Catalog::all() as $catalog)
                         <tr class="transition-all hover:bg-slate-100">
                             <td class="p-3">

@@ -201,6 +201,75 @@ function SampleFilter(){
 
 //  end -- filter tab //
 
+
+//  START -- type effect //
+
+// Typed Effect //
+class TypedText {
+    constructor(element, typingDelay = 100, erasingDelay = 100, newTextDelay = 1000) {
+        this.element = element;
+        this.typingDelay = typingDelay;
+        this.erasingDelay = erasingDelay;
+        this.newTextDelay = newTextDelay;
+        this.textArray = this.getTextArray();
+        this.textArrayIndex = 0;
+        this.charIndex = 0;
+        this.cursorSpan = document.createElement('span');
+        this.cursorSpan.classList.add('cursor');
+        this.element.appendChild(this.cursorSpan);
+
+        setTimeout(() => this.type(), this.newTextDelay + 250);
+    }
+
+    getTextArray() {
+        const textAttr = this.element.getAttribute('data-text');
+        if (textAttr) {
+            this.element.innerText = '';
+            return textAttr.split(',');
+        } else {
+            return [this.element.innerText];
+        }
+    }
+
+    type() {
+        if (this.charIndex < this.textArray[this.textArrayIndex].length) {
+            if (!this.cursorSpan.classList.contains("typing")) {
+                this.cursorSpan.classList.add("typing");
+            }
+            this.element.textContent += this.textArray[this.textArrayIndex].charAt(this.charIndex);
+            this.charIndex++;
+            setTimeout(() => this.type(), this.typingDelay);
+        } else {
+            this.cursorSpan.classList.remove("typing");
+            setTimeout(() => this.erase(), this.newTextDelay);
+        }
+    }
+
+    erase() {
+        if (this.charIndex > 0) {
+            if (!this.cursorSpan.classList.contains("typing")) {
+                this.cursorSpan.classList.add("typing");
+            }
+            this.element.textContent = this.textArray[this.textArrayIndex].substring(0, this.charIndex - 1);
+            this.charIndex--;
+            setTimeout(() => this.erase(), this.erasingDelay);
+        } else {
+            this.cursorSpan.classList.remove("typing");
+            this.textArrayIndex++;
+            if (this.textArrayIndex >= this.textArray.length) {
+                this.textArrayIndex = 0;
+            }
+            setTimeout(() => this.type(), this.typingDelay + 1100);
+        }
+    }
+}
+
+const typedTextEls = document.querySelectorAll(".typed-text");
+
+//  end -- type effect //
+
+
+
 document.addEventListener("DOMContentLoaded", function (event) {
     updateOnlineStatusToOnline();
     Counter.initialize();
@@ -211,6 +280,8 @@ document.addEventListener("DOMContentLoaded", function (event) {
             new VideoPlayerManager();
         });
     }
+    typedTextEls.forEach(el => new TypedText(el));
+
     autoplayingVideos();
 
 });

@@ -111,6 +111,15 @@ class Software extends Model
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
+    public function relatedPostByCategory(int $limit = 5)
+    {
+        return $this->postCategory
+            ->posts()
+            ->orderBy('published_at', 'desc')->orderBy('created_at', 'desc')
+            ->limit($limit)
+            ->select(['id' ,'featured_image' ,'slug','title','published_at','created_at'])
+            ->get();
+    }
 
     public function annotation(): BelongsTo
     {

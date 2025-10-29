@@ -36,7 +36,7 @@
         </div>
     </div>
 
-    <fieldset class="mb-6 bordering rounded p-3" id="form-demo-software">
+    <fieldset class="mb-6 border border-slate-200 rounded-lg p-3" id="form-demo-software">
         <legend  class="h4" >
             {{__('systems and software')}}
         </legend>
@@ -46,7 +46,7 @@
         <div>
             <ul class="accordion-list space-y-3"  x-data="{ selected : null }">
                 <li class="">
-                    <div :class="selected === 0 ? 'border-b' : ''">
+                    <div :class="selected === 0 ? 'border-b border-zinc-200' : ''">
                         <button type="button" role="button" title="سیستم ساز"  class="w-full justify-between flex items-center gap-6"
                                 @click="selected = selected === 0 ? null :0"
                                 :aria-expanded="selected === 0" :aria-seleced="selected === 0" aria-controls="aria-accordion-{{ $random }}-0" >
@@ -54,7 +54,6 @@
                                     سیستم ساز / BPMS
                                  </span>
                             <svg class="w-4 h-4 duration-200 ease-out" :class="{ 'rotate-180': selected === 0 }" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-
                         </button>
                     </div>
                     <div class="overflow-hidden transition-all max-h-0 duration-700" id="aria-accordion-{{ $random }}-0" x-ref="container0"  x-bind:style="selected === 0 ? 'max-height: ' + $refs.container0.scrollHeight + 'px' : ''" >
@@ -71,7 +70,7 @@
                 @foreach(\Lareon\Modules\System\App\Models\Solution::query()->select('title' ,'id','order')->get()->sortBy('order') as $solution)
                  @php($randomSol=rand(10000,99999))
                 <li class="">
-                   <div :class="selected === {{ $loop->index + 1 }} ? 'border-b' : ''">
+                   <div :class="selected === {{ $loop->index + 1 }} ? 'border-b border-zinc-200' : ''">
                              <button type="button" role="button" title="{{__('software of :title',['title'=>$solution->title])}}"  class="w-full justify-between flex items-center gap-6"
                                      @click="selected = selected === {{ $loop->index + 1 }} ? null : {{ $loop->index + 1 }}"
                                      :aria-expanded="selected === {{ $loop->index + 1 }}" :aria-seleced="selected === {{ $loop->index + 1 }}" aria-controls="aria-accordion-{{ $random }}-{{ $loop->index + 1 }}" >

@@ -31,7 +31,7 @@
                         </a>
 
                         @if($itm->children->count() )
-                            <hr class="my-1 border-slate-200">
+                            <hr class="my-1 border-slate-300">
                             <x-menu.mega-tab.level-3 :items="$itm->children"/>
                         @endif
                     </li>

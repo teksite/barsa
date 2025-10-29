@@ -6,9 +6,9 @@
 @if($accordion)
     <div x-data="{open: @js($open) }" class="transition duration-150 ease-in-out xbox">
         <button @click="open=!open" x-bind:title="open ? '{{__('close')}}' : '{{__('open')}}'" type="button"
-                role="button" class="ps-3 py-1 pe-1 w-full flex items-center gap-1 ">
+                role="button" class="ps-3 py-1 pe-1 w-full flex items-center gap-1 outline-none">
             <x-lareon::input.label for="acc-title-{{$randomSec}}" title="{{__($title)}}"/>
-            <i :class="{'!-rotate-90':open , '!-rotate-0':!open}" class="tkicon ease-in-out transition-all me-0 ms-auto icon-accordion fill-none stroke-main_color" size="9" data-icon="angle-left"></i>
+            <i :class="{'!-rotate-90':open , '!-rotate-0':!open}" class="tkicon ease-in-out  transition-all me-0 ms-auto icon-accordion fill-none stroke-main_color" size="9" data-icon="angle-left"></i>
         </button>
         <div x-show="open" x-cloak class="px-1"
              x-transition:enter="transition-transform transition-opacity ease-out duration-300"

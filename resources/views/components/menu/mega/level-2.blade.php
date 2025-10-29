@@ -1,6 +1,6 @@
 @props(['items'])
 @if($items->count())
-    <hr>
+    <hr class="border-slate-300">
     <ul class="space-y-3 mt-3">
         @foreach($items->sortBy('position') as $item)
             <li class="hover:bg-zinc-100 flex items-center">

@@ -48,7 +48,7 @@
             </div>
 
         </div>
-        <div class="mb-3 border-2 bordering p-3 rounded-b-lg">
+        <div class="my-3 bordering p-3 rounded-b-lg">
             <p class="text-red-600 px-3 text-center">
                 {{__('to load videos deactivate your vpn or proxy and use an IP from IRAN')}}
             </p>
