@@ -26,9 +26,12 @@
     <meta name="msapplication-config" content="/storage/favicon/browserconfig.xml">
     <meta name="theme-color" content="#ffffff">
     {!!  $seo ?? '<title>'.__(config('app.name')).'</title>' !!}
-    @vite(['resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js',])
+    <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
+
+    @vite(['resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js','resources/js/slider.js'])
     @stack('headerScripts')
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="{{asset('/assets/css/style.css')}}">
 </head>
 <body x-data="{sidebar:false ,togglesSidebar() { this.sidebar = !this.sidebar }}" @resize.window="sidebar = false"
       :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir bg-zinc-50 relative overflow-x-hidden min-h-svh ">
@@ -39,5 +42,7 @@
     @include('layouts.client.partials.admin-navbar')
 @endcan
 @stack('footerScripts')
+<link rel="stylesheet" href="{{asset('/assets/js/javascript.js')}}">
+
 </body>
 </html>

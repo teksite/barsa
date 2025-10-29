@@ -5,8 +5,8 @@
         @foreach($opportunities as $opportunity)
             <div class="p-3 rounded">
                 <button type="button" role="tab" title="{{__('open').'/'.__('close')}}"
-                                class="w-full text-start flex items-center justify-between gap-6 border-b-2"
-                                :class="selected === {{$loop->index}} ?  'text-second_color  border-second_color' :' border-zinc-300 {{$opportunity->status == \Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::OPENED ? 'text-zinc-600': 'text-zinc-300'}}'"
+                                class="w-full text-start flex items-center justify-between gap-6 border-b"
+                                :class="selected === {{$loop->index}} ?  'text-second_color  border-second_color' :' border-zinc-600 {{$opportunity->status == \Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::OPENED ? 'text-zinc-600': 'text-zinc-300'}}'"
                                 @click="selected !== {{$loop->index}} ? selected = {{$loop->index}} : selected = null"
                                 x-bind:aria-expanded="selected =={{$loop->index}} ?? false"
                                 aria-controls="aria-accordion-{{$random}}-{{$loop->index}}">
@@ -25,7 +25,7 @@
                          <p>
                              {!! $opportunity->body !!}
                          </p>
-                         <hr class="my-3">
+                         <hr class="my-3 border-zinc-300">
                      @endif
                      @if(count($opportunity->requirements ?? []))
                          <h4 class="!mb-2">
@@ -41,7 +41,7 @@
 
                      @endif
                      @if(count($opportunity->advantages ?? []))
-                         <hr class="my-6">
+                         <hr class="my-3 border-zinc-300">
                          <h4 class="!mb-2">
                              {{__('advantages')}}
                          </h4>

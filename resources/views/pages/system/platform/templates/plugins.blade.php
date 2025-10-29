@@ -2,7 +2,7 @@
     <x-slot name="editAddressPage">{{route('admin.platform.pages.edit',$page)}}</x-slot>
     <x-banner.small :title="$page->title" :breadcrumb="$page->breadcrumb()" description="{{$page->motto}}"/>
     <main id="page-content">
-        <section>
+        <section class="my-24">
             @if($page->introduction)
                 <div class="inner-container mb-12">
                     {!! $page->introduction !!}

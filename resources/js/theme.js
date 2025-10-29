@@ -1,6 +1,6 @@
 // START -- offline - online status //
 
-import VideoPlayerManager from "@/academy.js";
+import VideoPlayerManager from "./academy.js";
 
 function updateOnlineStatusToOffline() {
     const statusDiv = `<div dir="ltr" id="statusLine" style="position: fixed;top: 0;width:100%;z-index: 999999;;text-align: center;font-size: 12px;font-weight: bold;color: white;background-color: red">You are offline. Check your connection.</div>`;
@@ -88,8 +88,6 @@ class Counter {
         }
     }
 }
-
-
 
 
 // Start -- post title loader //
@@ -208,7 +206,11 @@ document.addEventListener("DOMContentLoaded", function (event) {
     Counter.initialize();
     makeTitleNav();
     SampleFilter();
-    new VideoPlayerManager();
+    if (document.querySelector('.video-js')) {
+        import('./academy').then(({ default: VideoPlayerManager }) => {
+            new VideoPlayerManager();
+        });
+    }
     autoplayingVideos();
 
 });

@@ -228,7 +228,7 @@
     }
 
     .bordering {
-        @apply border border-zinc-300
+        @apply border border-slate-300
     }
     .error-border{
         @apply border !border-red-700

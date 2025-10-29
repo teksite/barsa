@@ -15,9 +15,8 @@
                             {{__('send your resume')}}
                         </h3>
                     </div>
-
                 </div>
-                <hr class="my-3">
+                <hr class="my-3 border-zinc-300">
                 <div id="modal-description" class="">
                     <form action="{{route('occupations.demand.store')}}" method="POST" enctype="multipart/form-data" class="formMode">
                         @csrf

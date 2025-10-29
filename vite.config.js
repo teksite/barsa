@@ -5,6 +5,21 @@ import {globSync} from "glob";
 
 export default defineConfig({
     build: {
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    video: [
+                        'video.js',
+                        'videojs-contrib-quality-levels',
+                        'videojs-hls-quality-selector'
+                    ],
+                    sweetalert: ['sweetalert2'],
+                    axios: ['axios'],
+                },
+            },
+        },
+
+
         outDir:"public_html/build",
         //     /*  assetsDir:"minified",
         //
@@ -31,7 +46,8 @@ export default defineConfig({
                 ...globSync('Lareon/Modules/*/resources/js/app.js'),
                 ...globSync('Lareon/Modules/*/resources/css/app.css'),
 
-                'resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js',
+                'resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js'
+                , 'resources/js/slider.js',
             ],
             publicDirectory: 'public_html',
             refresh: true,

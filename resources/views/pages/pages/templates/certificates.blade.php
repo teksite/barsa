@@ -40,7 +40,7 @@
                     <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -start-4 -top-6" data-icon="circle-texture" size="50"></i>
 
                 </div>
-                <hr class="my-12">
+                <hr class="my-12 border-zinc-600">
                 @if($certifications->count())
                     <section aria-labelledby="certification-list">
                         <ul class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-12">

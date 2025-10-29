@@ -28,7 +28,11 @@ class UpdatePostRequest extends FormRequest
     public function rules(): array
     {
         return array_merge(Post::rules(), Tag::rulesForModels() , Category::rulesForModels() ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels(),
-            ['slug' => ['required','string','max:255',Rule::unique('blog_posts' ,'slug')->ignore($this->post->id)]],
+            [
+                'slug' => ['required','string','max:255',Rule::unique('blog_posts' ,'slug')->ignore($this->post->id)],
+                'changeTimestamp'=>'sometimes|boolean',
+
+            ],
         );
 
     }

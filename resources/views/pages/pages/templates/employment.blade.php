@@ -65,7 +65,7 @@
                 </div>
 
             </div>
-            <hr class="my-12 border-zinc-600">
+            <hr class="my-12 border-zinc-300">
             <div class="">
                 <p class="text-center">
                     {{__('if you have any questions about recruitment or collaboration with :title, you can contact us through the following ways',['title'=>__(config('app.name'))])}}

@@ -1,6 +1,6 @@
 @props(['accepted'=>'pdf'])
 <div class="flex flex-col flex-grow mb-3">
-    <div x-data="{ files: null }" id="FileUpload" class="block w-full py-2 px-3 relative bg-white appearance-none border-2 border-zinc-300 rounded-md text-center hover:shadow-outline-gray">
+    <div x-data="{ files: null }" id="FileUpload" class="block w-full py-2 px-3 relative  appearance-none border-2 border-slate-300 rounded-md text-center hover:shadow-outline-gray">
        <span class="block mb-3">
             <i class="tkicon stroke-cyan-600 fill-none mx-auto" data-icon="cloud-arrow" size="32"></i>
        </span>

@@ -1,11 +1,11 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.system.solutions.software.edit',[$solution,$software])}}</x-slot>
     <main id="page-content" class="software-page">
-        <x-banner.big :title="$software->title" :image="$software->banner" :breadcrumb="$software->breadcrumb()" :fixed="false"/>
+        <x-banner.big :title="$software->title" :image="$software->banner" :breadcrumb="$software->breadcrumb()" :fixed="false" class="mb-24"/>
 
         {{--Introduction and Video (box)--}}
-        <section class="inner-container py-12">
-            <div class="grid gap-6 xl:gap-12 xl:grid-cols-2 items-center relative p-6 bg-zinc-50 rounded-lg">
+        <section class="inner-container mb-24">
+            <div class="grid gap-6 xl:gap-12 xl:grid-cols-2 items-center relative bg-zinc-50 rounded-lg">
                 <div class="p">
                     {!! $software->introduction !!}
                     <div class="flex flex-col md:flex-row justify-center md:justify-start items-center gap-6 mt-6">
@@ -29,18 +29,18 @@
         </section>
         {{--BODY--}}
         @if($software->body)
-            <section class="inner-container mb-24">
-                <div class="p">
+            <section class="inner-container mb-12">
+                <div class="text">
                     {!! $software->body !!}
                 </div>
             </section>
         @endif
         <section class="bg-theme-3">
-            <div class="inner-container relative lg:grid lg:gap-x-3 lg:grid-cols-5 xl:grid-cols-1 py-24">
+            <div class="inner-container relative lg:grid lg:gap-x-3 lg:grid-cols-5 xl:grid-cols-1 pt-12 mb-24">
                 <span class="h2 block text-center mb-6 text-primary-900">
                    {{$software->video['title'] ?? __('one step ahead')}}
                 </span>
-                <div class="lg:col-span-3 mb-0 mx-auto mt-12">
+                <div class="lg:col-span-3 mb-0 mx-auto">
                    <video src="{{$software->video['video'] ?? '/uploads/images/software/sotware.mp4'}}" poster="{{$software->video['image'] ?? '/uploads/images/software/software.jpg'}}" muted autoplay loop width="900" height="601"></video>
                 </div>
             </div>
@@ -67,7 +67,7 @@
             </x-software.list-section>
         @endif
 
-        <div class="bg-zinc-100 py-12">
+        <div class="bg-zinc-100 py-24">
             <x-software.demo/>
         </div>
 
@@ -76,7 +76,7 @@
             <section class="inner-container my-24">
                 <div class="grid gap-12 xl:grid-cols-2">
                     <div>
-                        <h3 class="">
+                        <h3 class="mb-9">
                             {{__('benefits of :title' ,['title'=>$software->title])}}
                         </h3>
                         <ul class="p space-y-6">
@@ -102,10 +102,10 @@
 
         {{--features--}}
         @if(!empty($software->properties['items'] ?? []))
-            <section class="inner-container my-24">
+            <section class="inner-container my-12">
                 <div class="grid gap-12 xl:grid-cols-2">
                     <div class="xl:order-2 ">
-                        <h3 class="">
+                        <h3 class="mb-9">
                             {{__('list of some features of the :title',['title'=>$software->title])}}
                         </h3>
                         <div x-data="{ showAll: false }" id="features-list-items" aria-labelledby="show-features-list-items">
@@ -153,7 +153,7 @@
         @endif
         {{--article and posts --}}
         @if($software->article_id || $software->category_id)
-            <section class="inner-container mb-12 py-12">
+            <section class="inner-container py-12">
                 {{--Article--}}
                 @if($software->article_id)
                     <x-reveal :instance="$software"/>
@@ -205,8 +205,8 @@
             </section>
         @endif
         {{--FAQ--}}
+        <hr class="border-slate-300 inner-container">
         <x-faq.section :faq="$software->faq"/>
-
         <x-software.customers/>
 
     </main>

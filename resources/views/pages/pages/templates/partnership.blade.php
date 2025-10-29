@@ -24,9 +24,14 @@
         @if(isset($extra['companies']))
             <div class="mt-24 mb-24 inner-container ">
                 @if($extra['companies']['title'])
-                    <h3 class="text-center">
-                        {{$extra['companies']['title']}}
-                    </h3>
+                    <i class="tkicon mx-auto stroke-main_color mb-3" data-icon="hand-shake" size="64" ></i>
+                   <div class="flex items-center justify-center gap-3 mb-6">
+                       <hr class="border-slate-200 w-24">
+                       <h3 class="text-center mb-0 min-w-fit w-fit">
+                           {{$extra['companies']['title']}}
+                       </h3>
+                       <hr class="border-slate-200 w-24">
+                   </div>
                 @endif
                 @if($extra['companies']['content'])
                     {!! $extra['companies']['content'] !!}
@@ -67,11 +72,13 @@
             </div>
         @endif
         <div class="inner-container x-box !p-6">
-            <h2 class="text-center">درخواست همکاری</h2>
+            <h2 class="text-center">
+                {{__('request for cooperation')}}
+            </h2>
             <p class="text-center">
-                جهت درخواست همکاری تجاری با شرکت برسا نوین فرم زیر را تکمیل نمایید.
+                {{__('to request business cooperation with Barsa Novin Ray Company, please complete the form below')}}.
             </p>
-            <hr class="my-6">
+            <hr class="my-6 border-slate-300">
             <x-questionnaire::form-layout form="13" />
 
         </div>

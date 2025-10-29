@@ -18,7 +18,6 @@ class ImageCast implements CastsAttributes
                 return str_starts_with($value, config('app.url')) ? $value : url($value);
             }
         }
-        //TODO change for banner
         if ($key == 'avatar') {
             return url('/storage/admin/avatar-default.jpg');
         } elseif ($key == 'banner') {

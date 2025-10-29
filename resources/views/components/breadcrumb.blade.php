@@ -46,7 +46,7 @@
                         <span
                             itemprop="name"
                             aria-current="page"
-                            class="text-slate-300 cursor-default"
+                            class="text-slate-400 cursor-default"
                         >
                             {{ $title }}
                         </span>

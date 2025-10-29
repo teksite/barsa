@@ -1,4 +1,4 @@
-<header @click.away="sidebar=false" class="sticky top-0 shadow-lg z-50 transition-transform duration-300 ease-in-out" id="headerSite">
+<header @click.away="sidebar=false" class="sticky top-0 shadow-lg z-50 transition-transform duration-300 ease-in-out h-16" id="headerSite">
     <div class="bg-white/85 backdrop-blur-lg grid grid-cols-2 lg:grid-cols-12 items-center border-b border-zinc-300 px-3 z-30 w-full">
         <div class="lg:col-span-2">
             <a href="/" class="inline-flex items-center justify-start gap-1 p-1">
@@ -13,7 +13,7 @@
             <div  :class=" !showSearch ? 'block': 'hidden' ">
                   <x-menu.load menu="header-menu-start"/>
             </div>
-            <div id="searchHeader" class="w-full" :class=" showSearch ? 'block': 'hidden' ">
+            <div id="searchHeader" class="w-full" :class=" showSearch ? 'block': 'hidden' " x-cloak="showSearch">
                 <x-theme.search />
             </div>
             <button type="button" role="button" aria-controls="searchHeader" x-bind:aria-expanded="showSearch"

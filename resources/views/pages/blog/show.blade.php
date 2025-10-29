@@ -9,9 +9,7 @@
             <header class="mb-12">
                 @if($post->featured_image)
                     <div class="">
-                        <img src="{{$post->featured_image}}" alt="{{$post->title}}" width="1200" height="900"
-                             id="primaryImage" class="rounded w-full object-cover" fetchpriority="high" decoding="sync"
-                             loading="eager">
+                        <img src="{{$post->featured_image}}" alt="{{$post->title}}" width="1200" height="900" id="primaryImage" class="rounded w-full object-cover" fetchpriority="high" decoding="sync" loading="eager">
                     </div>
                 @endif
                 <div class="bordering rounded-lg mt-3 p-3">
@@ -72,7 +70,7 @@
                         @if($post->has_demo)
                             <x-software.demo-posts/>
                         @endif
-                            <x-blog.form :instance="$post->getFile('file')"/>
+{{--                            <x-blog.form :instance="$post->getFile('file')"/>--}}
                     </div>
                 </main>
                 <div class=" md:col-span-3 lg:col-span-1 xl:grid-cols-1">

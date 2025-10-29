@@ -18,7 +18,7 @@
                             <span class="">
                                 {{$title->title}}
                             </span>
-                                <hr class="my-3">
+                                <hr class="my-3 border-slate-300">
                                 <ul class="space-y-1">
                                     @foreach($title->values as $value)
                                         <li>
@@ -29,7 +29,6 @@
                                         </li>
                                     @endforeach
                                 </ul>
-
                             </div>
 
                         @endforeach
@@ -41,35 +40,35 @@
                     </div>
                 </aside>
                 <div class="lg:col-span-2 xl:col-span-3 overflow-x-auto">
-                    <table class="border-collapse table-auto w-full text-sm p bordering overflow-x-auto">
+                    <table class="border-collapse table-auto w-full text-sm p bordering overflow-x-auto rounded">
                         <thead>
                         <tr>
-                            <th class="border-b font-medium p-3 ">{{__('logo')}}</th>
-                            <th class="border-b font-medium p-3">{{__('title')}}</th>
-                            <th class="border-b font-medium p-3 ">{{__('field')}}</th>
-                            <th class="border-b font-medium p-3 ">{{__('solutions')}}</th>
+                            <th class="border-b border-slate-300 font-medium p-3 ">{{__('logo')}}</th>
+                            <th class="border-b border-slate-300 font-medium p-3">{{__('title')}}</th>
+                            <th class="border-b border-slate-300 font-medium p-3 ">{{__('field')}}</th>
+                            <th class="border-b border-slate-300 font-medium p-3 ">{{__('solutions')}}</th>
+                            <th class="border-b border-slate-300 font-medium p-3 "></th>
                         </tr>
                         </thead>
                         <tbody>
                         @foreach($customers as $customer)
                             <tr
-                                data-filter='{{ json_encode($customer->properties() , JSON_UNESCAPED_UNICODE)}}'
-                                class="customerRow hover:bg-white"
+                                data-filter='{{ json_encode($customer->properties() , JSON_UNESCAPED_UNICODE)}}' class="customerRow hover:bg-slate-100"
                                 x-show="isVisible({{ json_encode($customer->properties(), JSON_UNESCAPED_UNICODE) }})">
-                                <td class="border-b border-zinc-300 font-medium p-3">
+                                <td class="border-b border-slate-300 font-medium p-3">
                                     <img src="{{$customer->icon ?? $customer->featured_image}}"
                                          alt="{{__('logo') .' ' .$customer->title}}" width="50" height="50"
                                          loading="lazy" decoding="async" fetchPriority="low">
                                 </td>
-                                <td class="border-b border-zinc-300 font-medium p-3">
+                                <td class="border-b border-slate-300 font-medium p-3">
                                     {{$customer->title}}
                                 </td>
                                 @foreach($attributes as $attribute)
-                                    <td class="border-b border-zinc-300 font-medium p-3 text-xs">
+                                    <td class="border-b border-slate-300 font-medium p-3 text-xs">
                                         {{isset($customer->properties()[$attribute->title]) ? implode(' , ' , $customer->properties()[$attribute->title]) : '-'}}
                                     </td>
                                 @endforeach
-                                <td class="border-b border-zinc-300 font-medium p-3">
+                                <td class="border-b border-slate-300 font-medium p-3">
                                     @if($customer->active)
                                         <a href="{{$customer->path()}}" class="regular">
                                             <i class="tkicon fill-none stroke-current" size="18" data-icon="eye"></i>

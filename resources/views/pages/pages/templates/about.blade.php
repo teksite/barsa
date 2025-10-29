@@ -15,8 +15,8 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
     <main id="page-content" class="about-page">
         <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
 
-        <section class="md:mt-24 mb-3 md:mb-24">
-            <div class="grid lg:grid-cols-3 gap-6 py-24 inner-container">
+        <section class="my-24 lg:my-36 inner-container">
+            <div class="grid lg:grid-cols-3 gap-12">
                 <div class="lg:col-span-2 order-2 lg:order-1">
                     {!! $page->body !!}
                 </div>
@@ -34,28 +34,26 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
             </div>
         </section>
 
-        <div class="">
-            <div class="bg-zinc-900/75 w-full h-full bg-no-repeat bg-cover bg-center bg-fixed bg_step-upper">
-                <div class="bg-radial from-black/75 to-black/90 py-12">
-                    <div class="min-h-screen-1/2 flex flex-col items-center justify-center ">
+        <div class="bg-zinc-900/75 w-full h-full bg-no-repeat bg-cover bg-center bg-fixed bg_step-upper">
+            <div class="bg-radial from-black/75 to-black/90 py-24">
+                <div class="min-h-screen-1/2 flex flex-col items-center justify-center ">
                         <span class="text-white text-3xl  font-bold text-center my-element">
-                            یک پله بالاتر از همه
+                           {{__('one step ahead')}}
                         </span>
-                        <hr class="mx-auto my-12 w-1/2 border-zinc-300">
-                        <ul class="grid gap-12 grid-cols-2 md:grid-cols-4 text-white justify-center inner-container text-xl lg:text-3xl">
-                            @foreach($features as $feature)
-                                <li class="border border-second_color rounded-lg ">
-                                    <x-counter :title="__($feature['title'])" :prefix="$feature['prefix'] ?? '+'"
-                                               :start="$feature['data-count-start'] ?? 0"
-                                               :end="$feature['data-count-end'] ?? 100"
-                                               :speed="$feature['data-count-speed'] ?? 1000"
-                                               class="text-zinc-50 aspect-square bg-gradient-to-bl from-zinc-950/80 to-white/5 backdrop-blur flex flex-col justify-center items-center gap-9 text-2xl"
-                                    />
-                                </li>
-                            @endforeach
-                        </ul>
+                    <hr class="mx-auto my-12 w-1/2 border-slate-300">
+                    <ul class="grid gap-12 grid-cols-2 md:grid-cols-4 text-white justify-center inner-container text-xl lg:text-3xl">
+                        @foreach($features as $feature)
+                            <li class="border border-second_color rounded-lg ">
+                                <x-counter :title="__($feature['title'])" :prefix="$feature['prefix'] ?? '+'"
+                                           :start="$feature['data-count-start'] ?? 0"
+                                           :end="$feature['data-count-end'] ?? 100"
+                                           :speed="$feature['data-count-speed'] ?? 1000"
+                                           class="text-zinc-50 aspect-square bg-gradient-to-bl from-zinc-950/80 to-white/5 backdrop-blur flex flex-col justify-center items-center gap-9 text-2xl"
+                                />
+                            </li>
+                        @endforeach
+                    </ul>
 
-                    </div>
                 </div>
             </div>
         </div>
@@ -93,7 +91,8 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                 <div class="order-2 md:order-1">
                     <div class="relative grid lg:grid-cols-1">
                         <div>
-                            <img src="{{'/uploads/images/pages/barsa-crew.jpg'}}" alt="{{$extra['team']['title'] ?? __(config('app.name') . ' - ' . __('team'))}}"
+                            <img src="{{'/uploads/images/pages/barsa-crew.jpg'}}"
+                                 alt="{{$extra['team']['title'] ?? __(config('app.name') . ' - ' . __('team'))}}"
                                  width="400" height="400" class="mx-auto md:mx-1 shadow-lg relative rounded-lg"
                                  loading="lazy" fetchPriority="low" decoding="async" id="team1">
 
@@ -106,7 +105,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                                  alt="{{__('about :title',['title'=>__(config('app.name'))])}}" id="team2"
                                  width="300" height="300" loading="lazy" fetchPriority="low" decoding="async"
                                  class="border-2 border-slate-200  lg:shadow z-10 relative rounded-lg"
-                                 >
+                            >
                             <i class="tkicon !fill-zinc-300 !stroke-none absolute z-0 -end-6 -bottom-6 hidden md:block"
                                data-icon="circle-texture" size="67"></i>
                         </div>
@@ -121,7 +120,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                         {!! $extra['team']['content'] ?? '' !!}
                         @isset($extra['team']['link_title'] , $extra['team']['link_url'] )
                             <div class="flex items-center justify-end mt-6">
-                                <x-link.outline  size="md" href="{{$extra['team']['link_url']}}" size="md">
+                                <x-link.outline size="md" href="{{$extra['team']['link_url']}}" size="md">
                                     {{$extra['team']['link_title']}}
                                 </x-link.outline>
                             </div>
@@ -152,7 +151,8 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                     <div class="relative grid lg:grid-cols-1">
                         <div>
                             <img src="{{'/uploads/images/pages/barsa-crew-3.jpg'}}"
-                                 alt="{{$extra['goal']['title'] ?? __(config('app.name') .'-'.__('goal'))}}" id="office1"
+                                 alt="{{$extra['goal']['title'] ?? __(config('app.name') .'-'.__('goal'))}}"
+                                 id="office1"
                                  width="400" height="400" class="mx-auto md:me-1 shadow-lg relative rounded-lg"
                                  loading="lazy" fetchPriority="low" decoding="async">
 
@@ -196,9 +196,9 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                 </div>
 
                 {{--Solution--}}
-                <div class="mx-auto mb-6 mt-12 w-full border border-slate-200 rounded-xl p-12">
+                <div class="mx-auto mb-6 mt-12 w-full bordering rounded-xl p-12">
                     <ul class="grid gap-12 sm:grid-cols-2 xl:grid-cols-3">
-                        <li class="gap-6 h-full border border-zinc-200 rounded-lg p-3 hover:bg-white hover:shadow">
+                        <li class="gap-6 h-full border border-slate-200 rounded-lg p-3 hover:bg-white hover:shadow">
                             <div class="flex items-center gap-6">
                                 <div class="inline-block p-3 rounded-lg bg-main_color_darker">
                                     <img src="/uploads/images/software/platform/system-maker-icon.svg"
@@ -207,20 +207,21 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                                 </div>
 
                                 <span class="font-bold text-lg p">
-                                    سیستم ساز
+                                    {{__('systemsaz')}}
                                 </span>
                             </div>
                             <hr class="my-3 border-zinc-300">
-                         <div class="flex justify-end">
-                             <a href="/barsa-system-builder/what-is-system-maker" class="flex gap-1 items-center text-xs"
-                                title="{{__('visit :title',['title'=>__('systemsaz')])}}" >
-                                 {{__('visit')}}
-                                 <i class="tkicon" data-icon="chevron-left" size="12"></i>
-                             </a>
-                         </div>
+                            <div class="flex justify-end">
+                                <a href="/barsa-system-builder/what-is-system-maker"
+                                   class="flex gap-1 items-center text-xs"
+                                   title="{{__('visit :title',['title'=>__('systemsaz')])}}">
+                                    {{__('visit')}}
+                                    <i class="tkicon" data-icon="chevron-left" size="12"></i>
+                                </a>
+                            </div>
                         </li>
                         @foreach(\Lareon\Modules\System\App\Models\Solution::query()->select(['id' ,'slug' ,'icon' , 'title'])->get() as $solution)
-                            <li class="gap-6 h-full border border-zinc-200 rounded-lg p-3 hover:bg-white hover:shadow">
+                            <li class="gap-6 h-full bordering rounded-lg p-3 hover:bg-white hover:shadow">
                                 <div class="flex items-center gap-6">
                                     <div class="inline-block p-3 rounded-lg bg-main_color_darker">
                                         <img src="{{$solution->icon}}"
@@ -234,7 +235,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                                 <hr class="my-3 border-zinc-300">
                                 <div class="flex justify-end">
                                     <a href="{{$solution->path()}}" class="flex gap-1 items-center text-xs"
-                                       title="{{__('visit :title',['title'=>$solution->title])}}" >
+                                       title="{{__('visit :title',['title'=>$solution->title])}}">
                                         {{__('visit')}}
                                         <i class="tkicon" data-icon="chevron-left" size="12"></i>
                                     </a>

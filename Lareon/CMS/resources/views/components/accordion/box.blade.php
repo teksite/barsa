@@ -10,7 +10,7 @@
                 </svg>
             </button>
             <div x-cloak x-collapse x-show="isExpanded" id="{{$id}}" role="region" aria-labelledby="controlsAccordionItemOne" class="">
-                <hr class="border-zinc-300 my-3">
+                <hr class="border-÷ my-3">
                 {!! $slot ?? '' !!}
             </div>
         </div>

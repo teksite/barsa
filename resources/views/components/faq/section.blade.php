@@ -1,7 +1,7 @@
 @props(['faq' =>[]])
 {{--FAQ--}}
 @if(count($faq) )
-    <section class="my-12 pt-12 pb-12 inner-container">
+    <section class="py-12 inner-container">
         <div class="p-3 grid gap-12 lg:grid-cols-3">
             <div>
                 <h2 class="!mb-12">
@@ -11,7 +11,7 @@
                     <h3>
                         {{__('do you need guides?')}}
                     </h3>
-                    <p>
+                    <p class="">
                         {{__('if your questions are not answered in the page, you can contact our colleagues')}}.
                     </p>
                     <div class="flex items-center justify-end">

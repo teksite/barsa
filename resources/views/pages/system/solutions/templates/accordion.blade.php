@@ -86,7 +86,7 @@
 
         <div class="bg-zinc-100 py-24">
             <x-software.customers/>
-            <hr class="my-24 w-3/4 mx-auto border-zinc-600">
+            <hr class="my-24 w-3/4 mx-auto border-slate-300">
             <x-software.demo/>
         </div>
 

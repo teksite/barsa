@@ -5,7 +5,7 @@
     <main id="page-content">
         <div class="inner-container">
             @if($page->introduction)
-                <div class="mb-12 mt-12 lg:grid-cols-2 grid gap-6 items-center">
+                <div class="mb-24 mt-24 lg:grid-cols-2 grid gap-6 items-center">
                     <div>
                         {!! $page->introduction !!}
                     </div>

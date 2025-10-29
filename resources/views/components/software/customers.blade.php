@@ -2,11 +2,11 @@
 @props(['customers'=>[] ,'count'=>8])
 @php
     $customerItems= count($customers) ?
-    Customer::query()->select(['title','icon'])->whereIn('id',$customers)->inRandomOrder()->limit($count ?? 8)->get():
-    Customer::query()->select(['title','icon'])->whereNotNull('icon')->inRandomOrder()->limit($count ?? 8)->get()
+    Customer::query()->select(['title','icon','featured_image'])->whereIn('id',$customers)->inRandomOrder()->limit($count ?? 8)->get():
+    Customer::query()->select(['title','icon','featured_image'])->inRandomOrder()->limit($count ?? 8)->get()
 @endphp
 <section class="inner-container">
-    <h2 class="text-center">
+    <h2 class="text-center !mb-12">
         {{__('trusted by :title organizations', ['title'=>'+1000'])}}
     </h2>
     <div dir="rtl" class="swiper" id="customersSoftware">
@@ -25,7 +25,7 @@
         </ul>
     </div>
 
-    <div class="text-center mt-12">
+    <div class="text-center mt-6">
         <a class="link-regular regular font-bold"
            href="{{route('customers.index')}}">{{__('all :title' ,['title'=>__('customers')] )}}</a>
     </div>

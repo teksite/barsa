@@ -27,5 +27,9 @@
         <x-lareon::sections.template :value="old('template') ?? $post->template" :accordion="true" path="pages/posts/templates"/>
         <x-tag::sections.tag :value=" old('tags') ?? $post->tags->pluck('title')->toArray()"/>
         <x-lareon::sections.publish-status name="publish_status" :value="[$post->publish_status , $post->published_at]"/>
+
+        <x-lareon::box>
+            <x-lareon::sections.checkbox name="changeTimestamp" value="1" :title="__('update modified timestamp')"/>
+        </x-lareon::box>
     @endsection
 </x-lareon::admin-editor-layout>

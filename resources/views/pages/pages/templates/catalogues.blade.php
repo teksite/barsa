@@ -10,20 +10,20 @@
             @endif
             <x-box class="!p-0 my-24 relative">
                 <table class="border-collapse table-auto w-full text-sm">
-                    <thead class="border-b border-zinc-300">
+                    <thead class="border-b border-slate-300">
                     <tr class="text-xs">
-                        <th class="p-3">
+                        <th class="p-3 text-start">
                             #
                         </th>
-                        <th class="p-3">
+                        <th class="p-3 text-start">
                             {{__('title')}}
                         </th>
-                        <th class="p-3">
+                        <th class="p-3 text-start">
                             {{__('file')}}
                         </th>
                     </tr>
                     </thead>
-                    <tbody class="p">
+                    <tbody class="text divide-y divide-gray-200">
                     @foreach(\Lareon\Modules\Catalog\App\Models\Catalog::all() as $catalog)
                         <tr class="transition-all hover:bg-slate-100">
                             <td class="p-3">
@@ -37,7 +37,7 @@
                                     class="action-col">
                                     <a href="{{$catalog->file}}" download
                                        title="{{__('download :title' ,['title'=>$catalog->title])}}" class="link-secondary">
-                                        <i class="tkicon stroke-current fill-none" data-icon="download"></i>
+                                        <i class="tkicon stroke-current fill-none" data-icon="cloud-download"></i>
                                     </a>
                                 </div>
                             </td>

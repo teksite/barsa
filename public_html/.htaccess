@@ -1,24 +1,136 @@
+############################################
+# htaccess فول کانفیگ Laravel
+# شامل: امنیت، performance، SEO
+# همه بخش‌ها کامنت گذاری شده‌اند
+############################################
+
 <IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    ########################################
+    # 1. Disable MultiViews and Indexes
+    # اجباری برای امنیت (اجتناب از دسترسی به فایل‌ها و پوشه‌های مخفی)
+    ########################################
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
-    RewriteEngine On
-
-    # Handle Authorization Header
+    ########################################
+    # 2. Handle Authorization Header
+    # اجباری برای Laravel Passport / API Auth
+    ########################################
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Redirect Trailing Slashes If Not A Folder...
+    ########################################
+    # 3. Redirect Trailing Slashes if Not a Folder
+    # اختیاری برای SEO (canonical URL بدون / در انتهای مسیر)
+    ########################################
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
-    # Send Requests To Front Controller...
+    ########################################
+    # 4. Front Controller for Laravel
+    # اجباری - همه درخواست‌ها به index.php منتقل شود
+    ########################################
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+
 </IfModule>
+
+########################################
+# 5. Serve XML and Other Types Correctly
+# اجباری برای Sitemap و manifest
+########################################
+AddType application/xml .xml
+AddType application/manifest+json .webmanifest
+
+########################################
+# 6. Security Headers
+# اجباری / اختیاری: امنیت مرورگر و جلوگیری از XSS / Clickjacking
+########################################
+<IfModule mod_headers.c>
+    # جلوگیری از Clickjacking
+    Header always append X-Frame-Options SAMEORIGIN
+    # جلوگیری از MIME sniffing
+    Header set X-Content-Type-Options nosniff
+    # فعال کردن XSS protection
+    Header set X-XSS-Protection "1; mode=block"
+    # غیرفعال کردن نمایش ورژن PHP
+    Header unset X-Powered-By
+    # HSTS (HTTPS ضروری) - اختیاری ولی امن
+    # فقط اگر سایت HTTPS است فعال شود
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+</IfModule>
+
+########################################
+# 7. Cache Control برای استاتیک
+# اختیاری ولی برای سرعت بسیار مهم
+########################################
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
+
+########################################
+# 8. Compression Gzip / Brotli
+# اختیاری ولی برای Performance بسیار مهم
+########################################
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css application/javascript application/json application/xml
+</IfModule>
+
+########################################
+# 9. Prevent Hotlinking Images
+# اختیاری - جلوگیری از مصرف پهنای باند
+########################################
+#<IfModule mod_rewrite.c>
+#    RewriteCond %{HTTP_REFERER} !^$
+#    RewriteCond %{HTTP_REFERER} !^https://(www\.)?yourdomain\.com/ [NC]
+#    RewriteRule \.(jpg|jpeg|png|gif|svg)$ - [F,NC]
+#</IfModule>
+
+########################################
+# 10. Optional: Force HTTPS
+# اختیاری ولی توصیه می‌شود
+########################################
+#<IfModule mod_rewrite.c>
+#    RewriteCond %{HTTPS} off
+#    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+#</IfModule>
+
+########################################
+# 11. Optional: Prevent Access to Hidden Files / Configs
+# اختیاری اما امن
+########################################
+<FilesMatch "^(\.env|\.git|\.htaccess|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+########################################
+# 12. Sitemap Route Special Rule (اگر route-generated)
+# اختیاری: جلوگیری از تبدیل XML به HTML
+########################################
+RewriteRule ^sitemap\.xml$ /index.php [L]
+
+########################################
+# پایان فایل
+########################################
+
 #
 #<IfModule mod_rewrite.c>
 #    <IfModule mod_negotiation.c>
