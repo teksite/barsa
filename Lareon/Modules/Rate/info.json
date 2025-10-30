@@ -1,0 +1,10 @@
+{
+    "version":"1.0.0",
+    "id": "Rate",
+    "title": "Rate",
+    "alias": "rate",
+    "description": "",
+    "keywords": [],
+    "providers": "Lareon\\Modules\\Rate\\App\\Providers\\RateServiceProvider"
+}
+
