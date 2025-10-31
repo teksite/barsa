@@ -84,12 +84,12 @@
                        <div class="p-3" itemprop="text">
                           <ul class="grid gap-1 sm:grid-cols-2">
                               <li class="flex items-center gap-3 sm:col-span-2">
-                                  <x-input.checkbox data-parent="{{$randomSol}}" class="softwareInput solution-selection" id="software-{{$loop->index}}" name="software[]" label="{{$solution->title}}"/>
+                                  <x-input.checkbox data-parent="{{$randomSol}}" class="softwareInput solution-selection" id="software-{{$loop->index}}" name="software[]" label="{{$solution->title}}" :value="$solution->title"/>
                                   <x-input.label for="software-{{$loop->index}}" title="{{$solution->title}} <span class='text-xs'>({{__('select all')}})</span>" class="!mb-0 !font-bold !text-base"/>
                               </li>
                              @foreach($solution->software()->select('title' ,'id')->get() as $software)
                                  <li class="flex items-center gap-3">
-                                     <x-input.checkbox data-parent-id="{{$randomSol}}" class="softwareInput software-selection" id="software-{{$loop->parent->index}}-{{$loop->index}}" name="software[]" label="{{$software->title}}" data-child=""/>
+                                     <x-input.checkbox data-parent-id="{{$randomSol}}" class="softwareInput software-selection" id="software-{{$loop->parent->index}}-{{$loop->index}}" name="software[]" label="{{$software->title}}" data-child="" :value="$software->title"/>
                                      <x-input.label for="software-{{$loop->parent->index}}-{{$loop->index}}" :title="$software->title" class="!mb-0 !text-sm"/>
                                  </li>
                              @endforeach
@@ -101,6 +101,6 @@
             </ul>
         </div>
     </fieldset>
-    <div id="selected_software" class="my-6"></div>
+    <div id="selected_software" class="my-6 text-xs"></div>
 
 </div>

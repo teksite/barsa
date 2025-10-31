@@ -78,13 +78,12 @@ function initForms() {
     if (!forms.length) return;
 
     forms.forEach(form => {
-        // آدرس اکشن فرم رو برای ajax تغییر بده
         try {
             const url = new URL(form.action, window.location.origin);
             const pathParts = url.pathname.split('/').filter(Boolean);
 
             if (!pathParts.includes('ajax')) {
-                pathParts.unshift('ajax'); // ajax را در ابتدای مسیر قرار می‌دهد
+                pathParts.unshift('ajax');
             }
 
             url.pathname = '/' + pathParts.join('/');
@@ -94,7 +93,6 @@ function initForms() {
         }
 
 
-        // پیدا کردن یا ساختن response-box
         const responseEl = form.querySelector('.response-box') || (() => {
             const div = document.createElement('div');
             div.className = 'response-box mt-3';
@@ -105,7 +103,6 @@ function initForms() {
         const submitBtn = form.querySelector('button[type="submit"]');
         const captchaImgEl = form.querySelector('.recaptcha-image');
 
-        // کلاس‌ها و پیام‌ها
         const CLASS = {
             success: 'success-item text-green-600 text-sm mb-1',
             error: 'error-item text-red-500 text-sm mb-1',
@@ -123,7 +120,6 @@ function initForms() {
             forbidden: 'شما اجازه دسترسی ثبت اطلاعات را ندارید',
         };
 
-        // ارسال فرم با axios
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
             responseEl.innerHTML = ''; // پاک کردن پیام‌های قبلی
@@ -133,7 +129,6 @@ function initForms() {
             submitBtn.classList.add('cursor-wait');
             submitBtn.insertAdjacentHTML('afterbegin', loaderAnimation);
 
-            // حذف border خطاهای قبلی
             form.querySelectorAll('.error-border').forEach(el => {
                 el.classList.remove(...CLASS.errorBorder);
             });
@@ -151,6 +146,10 @@ function initForms() {
 
                     await responseAlert(MESSAGES.success, 'success');
                     form.reset();
+                    const successEvent = new CustomEvent("SuccessFormRegistration", {
+                        detail: {form}
+                    });
+                    window.dispatchEvent(successEvent);
                 }
             } catch (error) {
                 const errors = error.response?.data?.errors;
@@ -413,122 +412,6 @@ loader.cleanup();
 //  END -- gadget //
 
 
-// START -- demo form //
-class SoftwareSelector {
-    constructor(formSelector, selectedBoxSelector) {
-        this.form = document.querySelector(formSelector);
-        this.selectedBox = document.querySelector(selectedBoxSelector);
-        this.softwareList = [];
-
-        if (this.form && this.selectedBox) {
-            this.softwareInputs = this.form.querySelectorAll('.softwareInput');
-            this.addInputListeners();
-        }
-    }
-
-    addInputListeners() {
-        this.softwareInputs.forEach(inputEl => {
-            inputEl.addEventListener('change', () => this.handleInputChange(inputEl));
-        });
-    }
-
-    handleInputChange(inputEl) {
-        this.updateSoftwareList(inputEl);
-        this.handleParentChildRelations(inputEl);
-        this.renderSelectedSoftware();
-    }
-
-    updateSoftwareList(inputEl) {
-        const valName = inputEl.getAttribute('value');
-        if (inputEl.checked) {
-            this.softwareList.push(valName);
-        } else {
-            this.softwareList = this.softwareList.filter(item => item !== valName);
-        }
-    }
-
-    handleParentChildRelations(inputEl) {
-        if (inputEl.hasAttribute('data-parent')) {
-            this.toggleChildInputs(inputEl);
-        } else if (inputEl.hasAttribute('data-parent-id')) {
-            this.uncheckParent(inputEl);
-        }
-    }
-
-    toggleChildInputs(parentInput) {
-        const parentId = parentInput.getAttribute('data-parent');
-        const childInputs = this.form.querySelectorAll(`[data-parent-id="${parentId}"]`);
-
-        childInputs.forEach(childInput => {
-            if (parentInput.checked) {
-                this.uncheckAndDisable(childInput);
-            } else {
-                this.enableInput(childInput);
-            }
-        });
-    }
-
-    uncheckAndDisable(inputEl) {
-        inputEl.checked = false;
-        inputEl.disabled = true;
-        this.updateSoftwareList(inputEl); // Remove child from the software list if unchecked
-    }
-
-    enableInput(inputEl) {
-        inputEl.disabled = false;
-    }
-
-    uncheckParent(childInput) {
-        const parentId = childInput.getAttribute('data-parent-id');
-        const parentInput = this.form.querySelector(`input[data-parent="${parentId}"]`);
-
-        if (parentInput && parentInput.checked) {
-            parentInput.checked = false;
-            this.updateSoftwareList(parentInput);
-            this.toggleChildInputs(parentInput);
-        }
-    }
-
-    renderSelectedSoftware() {
-        this.selectedBox.innerHTML = this.softwareList.map(item => {
-            console.log(item)
-            return (
-                `<div class="mx-1 text-xs inline-flex gap-1 items-center p-1 rounded-2xl bg-zinc-300 removeSoftwareBtnBox">${item}
-                <button type="button" role="button" class="removeSoftwareBtn border-s border-zinc-600 text-red-600 px-1" data-target="${item}">X</button>
-            </div>`
-
-            );
-        }).join('');
-
-        this.addRemoveButtonListeners();
-    }
-
-    addRemoveButtonListeners() {
-        const removeSoftwareBtns = this.selectedBox.querySelectorAll('.removeSoftwareBtn');
-        removeSoftwareBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => this.handleRemoveSoftware(e, btn));
-        });
-    }
-
-    handleRemoveSoftware(e, btn) {
-        e.preventDefault();
-        const targetName = btn.getAttribute('data-target');
-        const targetInput = this.form.querySelector(`input[value="${targetName}"]`);
-
-        if (targetInput) {
-            targetInput.checked = false;
-            this.updateSoftwareList(targetInput);
-
-            if (targetInput.hasAttribute('data-parent')) {
-                this.toggleChildInputs(targetInput); // Re-enable child inputs when parent is removed
-            }
-        }
-
-        btn.parentElement.remove(); // Remove from the DOM
-    }
-}
-
-// END -- demo form //
 
 
 // ------------------------------- start
@@ -537,6 +420,5 @@ document.addEventListener("DOMContentLoaded", function (event) {
     new LoadMore();
     new RecaptchaHandler();
     initForms();
-    new SoftwareSelector('#form-demo-software', '#selected_software');
     iconSetter();
 });

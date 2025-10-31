@@ -42,7 +42,7 @@
     @include('layouts.client.partials.admin-navbar')
 @endcan
 @stack('footerScripts')
-<link rel="stylesheet" href="{{asset('/assets/js/javascript.js')}}">
+<script src="{{asset('/assets/js/javascript.js')}}"></script>
 
 </body>
 </html>

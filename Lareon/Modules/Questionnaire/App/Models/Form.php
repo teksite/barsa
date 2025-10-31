@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Form extends Model
 {
     use SoftDeletes;
+
     protected $table = 'questionnaire_forms';
 
     protected $fillable = ['title', 'body', 'template', 'has_file', 'response_client', 'active',];
@@ -16,12 +17,12 @@ class Form extends Model
     public static function rules(): array
     {
         return [
-            'title'=>'required|string|max:100|unique:questionnaire_forms,title',
-            'body'=>'nullable|string',
-            'template'=>'nullable|string',
-            'has_file'=>'sometimes|in:0,1',
-            'response_client'=>'sometimes|in:0,1',
-            'active'=>'sometimes|in:0,1',
+            'title' => 'required|string|max:100|unique:questionnaire_forms,title',
+            'body' => 'nullable|string',
+            'template' => 'nullable|string',
+            'has_file' => 'sometimes|in:0,1',
+            'response_client' => 'sometimes|in:0,1',
+            'active' => 'sometimes|in:0,1',
         ];
     }
 
@@ -30,12 +31,18 @@ class Form extends Model
         return $this->hasMany(Inbox::class, 'form_id');
     }
 
-    public  function validationRules(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function validationRules(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(FormRule::class, 'form_id');
     }
-    public  function announcement(): \Illuminate\Database\Eloquent\Relations\HasOne
+
+    public function announcement(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(FormAnnouncement::class, 'form_id');
+    }
+
+    public function response()
+    {
+        return $this->hasOne(FormResponse::class, 'form_id');
     }
 }

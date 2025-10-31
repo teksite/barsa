@@ -269,6 +269,144 @@ const typedTextEls = document.querySelectorAll(".typed-text");
 //  end -- type effect //
 
 
+// DEMO Form
+class SoftwareSelector {
+    constructor(formSelector, selectedBoxSelector) {
+        this.form = document.querySelector(formSelector);
+        this.selectedBox = document.querySelector(selectedBoxSelector);
+        this.softwareList = [];
+        console.log(formSelector ,selectedBoxSelector)
+
+        if (this.form && this.selectedBox) {
+            this.softwareInputs = this.form.querySelectorAll('.softwareInput');
+            this.addInputListeners();
+        }
+    }
+
+    addInputListeners() {
+        this.softwareInputs.forEach(inputEl => {
+            inputEl.addEventListener('change', () => this.handleInputChange(inputEl));
+        });
+    }
+
+    handleInputChange(inputEl) {
+        this.updateSoftwareList(inputEl);
+        this.handleParentChildRelations(inputEl);
+        this.renderSelectedSoftware();
+    }
+
+    updateSoftwareList(inputEl) {
+        const valName = inputEl.getAttribute('value');
+        console.log(valName)
+        if (inputEl.checked) {
+            this.softwareList.push(valName);
+        } else {
+            this.softwareList = this.softwareList.filter(item => item !== valName);
+        }
+    }
+
+    handleParentChildRelations(inputEl) {
+        if (inputEl.hasAttribute('data-parent')) {
+            this.toggleChildInputs(inputEl);
+        } else if (inputEl.hasAttribute('data-parent-id')) {
+            this.uncheckParent(inputEl);
+        }
+    }
+
+    toggleChildInputs(parentInput) {
+        const parentId = parentInput.getAttribute('data-parent');
+        const childInputs = this.form.querySelectorAll(`[data-parent-id="${parentId}"]`);
+
+        childInputs.forEach(childInput => {
+            if (parentInput.checked) {
+                this.uncheckAndDisable(childInput);
+            } else {
+                this.enableInput(childInput);
+            }
+        });
+    }
+
+    uncheckAndDisable(inputEl) {
+        inputEl.checked = false;
+        inputEl.disabled = true;
+        this.updateSoftwareList(inputEl); // Remove child from the software list if unchecked
+    }
+
+    enableInput(inputEl) {
+        inputEl.disabled = false;
+    }
+
+    uncheckParent(childInput) {
+        const parentId = childInput.getAttribute('data-parent-id');
+        const parentInput = this.form.querySelector(`input[data-parent="${parentId}"]`);
+
+        if (parentInput && parentInput.checked) {
+            parentInput.checked = false;
+            this.updateSoftwareList(parentInput);
+            this.toggleChildInputs(parentInput);
+        }
+    }
+
+    renderSelectedSoftware() {
+        this.selectedBox.innerHTML = this.softwareList.map(item =>
+            `<div class="mx-1 text-xs inline-flex gap-1 items-center p-1 rounded-2xl bg-gray-200 removeSoftwareBtnBox">${item}
+                <button type="button" class="removeSoftwareBtn border-s border-gray-700 text-red-700 px-1" data-target="${item}">X</button>
+            </div>`
+        ).join('');
+
+        this.addRemoveButtonListeners();
+    }
+
+    addRemoveButtonListeners() {
+        const removeSoftwareBtns = this.selectedBox.querySelectorAll('.removeSoftwareBtn');
+        removeSoftwareBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => this.handleRemoveSoftware(e, btn));
+        });
+    }
+
+    handleRemoveSoftware(e, btn) {
+        e.preventDefault();
+        const targetName = btn.getAttribute('data-target');
+        const targetInput = this.form.querySelector(`input[value="${targetName}"]`);
+
+        if (targetInput) {
+            targetInput.checked = false;
+            this.updateSoftwareList(targetInput);
+
+            if (targetInput.hasAttribute('data-parent')) {
+                this.toggleChildInputs(targetInput); // Re-enable child inputs when parent is removed
+            }
+        }
+
+        btn.parentElement.remove(); // Remove from the DOM
+    }
+}
+
+// Form success
+const handleSuccessFormRegistration = function (event) {
+
+    const form = event.detail.form;
+
+    if (form.hasAttribute('data-for')) {
+        const boxData = document.getElementById(form.getAttribute('data-for'));
+        if (boxData) {
+            const base64Encoded = boxData.getAttribute('data-target');
+            if (base64Encoded) {
+                const fileURL = atob(base64Encoded);
+                boxData.innerHTML = `
+                    <a class="primary-solid text-center block w-full mt-6"
+                       download
+                       href="${fileURL}">دانلود فایل</a>
+                `;
+            }
+        }
+    }
+};
+
+window.addEventListener("SuccessFormRegistration", handleSuccessFormRegistration);
+
+
+
 
 document.addEventListener("DOMContentLoaded", function (event) {
     updateOnlineStatusToOnline();
@@ -281,6 +419,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
         });
     }
     typedTextEls.forEach(el => new TypedText(el));
+    new SoftwareSelector('#form-demo-software', '#selected_software');
 
     autoplayingVideos();
 

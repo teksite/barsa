@@ -35,7 +35,7 @@ class InboxLogic
     public function register(Form $form, array $inputs)
     {
         return app(ServiceWrapper::class)(function () use ($form, $inputs) {
-           if (isset($inputs['file'])){
+           if (isset($inputs['file']) && $form->has_file){
                $inputs['resume'] = url($this->fileUploader($inputs['file'] , 'form_files'));
            }
 

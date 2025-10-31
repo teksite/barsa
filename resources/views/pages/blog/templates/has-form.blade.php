@@ -10,6 +10,19 @@
                 <x-blog.content-list/>
                 {!! $post->body !!}
 
+                @isset($extra['has_form']['form_id'])
+
+                    @if($extra['has_form']['form_id'] == 9)
+                        <div class="bg-zinc-100 py-24 mt-24">
+                            <x-software.demo/>
+                        </div>
+                    @elseif($extra['has_form']['form_id'] == 10)
+                        <x-blog.form :data="$extra['has_form']"/>
+
+                    @endif
+
+                @endisset
+
                 <div class="mt-12">
                     <x-blog.share :url="$post->path()" :text="$post->title" :qrcode="$svg"/>
                 </div>
@@ -17,7 +30,7 @@
         </main>
         <div class=" md:col-span-3 lg:col-span-1 xl:grid-cols-1">
             <div class="sticky top-6">
-                <aside class="x-box mb-6">
+                <aside class="x-box mb-9">
                     <h2 class="text-lg !mb-1">
                         {{__('last posts')}}
                     </h2>
@@ -39,7 +52,7 @@
                         @endforeach
                     </ul>
                 </aside>
-                <aside class="my-6 mb-9">
+                <aside class="mb-9">
                     <x-box class="relative p-6 ">
                         <h5 class="text-sm bg-white px-3 py-1 absolute start-1.5 -top-5 z-10 border border-transparent rounded shadow">
                             {{__('request demo')}}
