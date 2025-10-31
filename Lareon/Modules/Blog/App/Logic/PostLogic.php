@@ -38,18 +38,19 @@ class PostLogic
 
     public function change(array $inputs, Post $post)
     {
-
         return app(ServiceWrapper::class)(function () use ($inputs, $post) {
 
-            $newPostData = Arr::except($inputs, ['changeTimestamp', 'categories', 'tags', 'seo', 'metaFile']);
+            $newPostData = Arr::except($inputs, ['changeTimestamp', 'categories', 'tags', 'seo', 'extra']);
             !isset($inputs['changeTimestamp']) ?
-                DB::table('blog_posts')->where('id', $post->id)->update($newPostData) :
-                $post->update($newPostData);
+                 DB::table('blog_posts')->where('id', $post->id)->update($newPostData) :
+                 $post->update($newPostData);
 
-//TODO :: add file to download as model and migration and uncomment in posts.show
-            $post->categories()->sync($inputs['categories']);
-            $post->assignTags($inputs['tags'] ?? null);
-            $post->saveSeo($inputs['seo'] ?? []);
+
+             $post->setMeta($inputs['extra'] ?? []);
+
+             $post->categories()->sync($inputs['categories']);
+             $post->assignTags($inputs['tags'] ?? null);
+             $post->saveSeo($inputs['seo'] ?? []);
 
             event(new CreateOrUpdateInstanceEvent($post, $inputs, ActionTypesEnum::CHANGE));
 

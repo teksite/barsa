@@ -4,6 +4,7 @@ namespace Lareon\Modules\Blog\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Lareon\CMS\App\Models\MetaModel;
 use Lareon\Modules\Blog\App\Models\Category;
 use Lareon\Modules\Blog\App\Models\Post;
 use Lareon\Modules\Seo\App\Models\SeoModel;
@@ -27,7 +28,7 @@ class UpdatePostRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Post::rules(), Tag::rulesForModels() , Category::rulesForModels() ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels(),
+        return array_merge(Post::rules(), Tag::rulesForModels() , Category::rulesForModels() ,SeoSitemap::rulesForModels() , SeoModel::rulesForModels(), MetaModel::rulesForModels(),
             [
                 'slug' => ['required','string','max:255',Rule::unique('blog_posts' ,'slug')->ignore($this->post->id)],
                 'changeTimestamp'=>'sometimes|boolean',

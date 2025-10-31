@@ -1,6 +1,6 @@
 <?php
 
-namespace Lareon\Modules\Theme\App\Http\Controllers\Web\Cleint\DownlLoads;
+namespace Lareon\Modules\Theme\App\Http\Controllers\Web\Client\Downloads;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;

@@ -13,6 +13,7 @@ use Lareon\CMS\App\Cast\ImageCast;
 use Lareon\CMS\App\Enums\PublishStatusEnum;
 use Lareon\CMS\App\Models\Scopes\PublishStatusScope;
 use Lareon\CMS\App\Models\User;
+use Lareon\CMS\App\Traits\HasMetaModel;
 use Lareon\Modules\Comment\App\Models\Comment;
 use Lareon\Modules\Comment\App\Traits\Commentable;
 use Lareon\Modules\Seo\App\Interfaces\HasSeo;
@@ -23,7 +24,7 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Post extends Model implements HasSeo
 {
-    use SoftDeletes, Taggable, SeoAble, Commentable;
+    use SoftDeletes, Taggable, SeoAble, Commentable, HasMetaModel;
 
     protected $table = 'blog_posts';
 

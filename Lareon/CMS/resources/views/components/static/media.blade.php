@@ -1,7 +1,7 @@
 @props(['title', 'name','value'=>[], 'placeholder'=>null, 'required'=>false ,'open'=>false ,'accordion'=>false] )
 @php($randomItem=rand(100,9999).\Illuminate\Support\Str::random(6).rand(100,9999))
 <x-lareon::accordion.box :title="__($title)" :open="$open" :accordion="$accordion">
-
+    {{$placeholder?? ''}}
   <div>
       <div class="w-full">
           <x-lareon::input.label :title="__('title')" for="static_title-{{$randomItem}}"/>

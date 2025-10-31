@@ -1,9 +1,7 @@
 <?php
 
 return [
-    /*
-    faq
-     */
+
     'page' => [
         'about' => [
             [
@@ -268,6 +266,19 @@ return [
                 'key' => 'catalog',
                 'label' => 'catalog',
             ],
+        ],
+    ],
+
+    'post'=>[
+        'has-form' => [
+            [
+                'namespace'=>'theme',
+                'template' => 'static.blog-form',
+                'key' => 'has_form',
+                'label' => 'has form?',
+
+            ],
+
         ],
     ]
 

@@ -60,7 +60,7 @@ class PostsController extends Controller
             )
         ))->writeString($post->path());
 
-        return view('pages.blog.show' ,compact('post' , 'seo' ,'lastPosts' ,'svg'));
+        return View::first(["pages.blog.templates.$post->template", 'pages.blog.show'],compact('post' , 'seo' ,'lastPosts' ,'svg'));
     }
 
     protected function generateBlogIndexSchema($page, $posts)

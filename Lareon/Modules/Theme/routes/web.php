@@ -1,9 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Lareon\Modules\Theme\App\Http\Controllers\Web\Cleint\DownlLoads\DownloadFileController;
+use Lareon\Modules\Theme\App\Http\Controllers\Web\Client\Downloads\DownloadFileController;
 use Lareon\Modules\Theme\App\Http\Controllers\Web\Client\Pages\StaticPagesController;
-use Lareon\Modules\Theme\App\Http\Controllers\Web\Client\Users\UsersController;
 
 
 Route::get('/', [StaticPagesController::class ,'home'])->name('home');

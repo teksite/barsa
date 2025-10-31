@@ -20,7 +20,6 @@ return new class extends Migration
             $table->longText('body')->nullable();
             $table->string('featured_image')->nullable();
             $table->string('template',50)->nullable();
-            $table->boolean('has_demo')->default(false);
             $table->tinyInteger('publish_status')->default(1);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();

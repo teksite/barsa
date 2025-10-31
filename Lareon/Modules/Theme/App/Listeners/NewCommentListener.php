@@ -5,7 +5,7 @@ namespace Lareon\Modules\Theme\App\Listeners;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 
-class SubmittedFormListerner
+class NewCommentListener
 {
     /**
      * Create the event listener.

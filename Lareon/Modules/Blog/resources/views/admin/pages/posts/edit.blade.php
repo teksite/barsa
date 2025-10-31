@@ -17,6 +17,9 @@
 
         <x-lareon::sections.textarea :title="__('excerpt')" name="excerpt" :placeholder="__('write a :title' ,['title'=>__('excerpt')])" :required="false" :open="false">{{old('excerpt') ?? $post->excerpt}}</x-lareon::sections.textarea>
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body') ?? $post->body}}</x-lareon::sections.editor>
+
+        <x-lareon::sections.extra-component type="post" :template="$post->template ?? null" :value="$post->getMeta() ?? null"/>
+
         <x-seo::sections.instance-editor :instance="$post" :value="old('seo') ?? $post->getSeo()"/>
 
 
@@ -24,7 +27,7 @@
     @section('aside')
         <x-lareon::sections.image value="{{old('featured_image') ?? $post->featured_image}}" :title="__('featured image')" name="featured_image" />
         <x-blog::sections.categories name="categories[]" :value="$post->getCategories(['id'])->pluck('id')->toArray() ?? old('categories')" :accordion="false"/>
-        <x-lareon::sections.template :value="old('template') ?? $post->template" :accordion="true" path="pages/posts/templates"/>
+        <x-lareon::sections.template :value="old('template') ?? $post->template" :accordion="true" path="pages/blog/templates"/>
         <x-tag::sections.tag :value=" old('tags') ?? $post->tags->pluck('title')->toArray()"/>
         <x-lareon::sections.publish-status name="publish_status" :value="[$post->publish_status , $post->published_at]"/>
 

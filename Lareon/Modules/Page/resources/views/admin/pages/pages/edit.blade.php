@@ -14,12 +14,9 @@
     @section('form')
         <x-lareon::sections.title :value="old('title') ?? $page->title" name="title" :placeholder="__('enter a unique :title',['title'=>__('title')])" :required="true"/>
         <x-lareon::sections.slug :link="$page->path()" :value="old('slug') ?? $page->slug" name="slug" :placeholder="__('enter a unique :title',['title'=>__('slug')])" :required="true"/>
-
         <x-lareon::sections.textarea :title="__('excerpt')" name="excerpt" :placeholder="__('write a :title' ,['title'=>__('excerpt')])" :required="false" :open="false">{{old('excerpt') ?? $page->excerpt}}</x-lareon::sections.textarea>
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body') ?? $page->body}}</x-lareon::sections.editor>
-
         <x-lareon::sections.extra-component type="page" :template="$page->template ?? null" :value="$page->getMeta() ?? null"/>
-
         <x-seo::sections.instance-editor :instance="$page" :value="old('seo') ?? $page->getSeo()"/>
 
 

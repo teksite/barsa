@@ -17,7 +17,7 @@
     @section('aside')
         <x-lareon::sections.image :value="old('featured_image')" size="600*400" :title="__('featured image')" name="featured_image" />
         <x-blog::sections.categories name="categories[]" :value="old('categories')" :accordion="false"/>
-        <x-lareon::sections.template :value="old('template')" :accordion="true" path="pages/posts/templates"/>
+        <x-lareon::sections.template :value="old('template')" :accordion="true" path="pages/blog/templates"/>
         <x-tag::sections.tag :value="old('tags')"/>
         <x-lareon::sections.publish-status name="publish_status" />
     @endsection
