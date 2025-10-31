@@ -3,6 +3,8 @@
 namespace Lareon\Modules\Employment\App\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Lareon\Modules\Employment\App\Events\NewApplicationEvent;
+use Lareon\Modules\Employment\App\Listeners\NewApplicationListener;
 
 class EventServiceProvider  extends ServiceProvider
 {
@@ -11,7 +13,11 @@ class EventServiceProvider  extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        NewApplicationEvent::class => [
+            NewApplicationListener::class,
+        ]
+    ];
 
     /**
      * Indicates if events should be discovered.

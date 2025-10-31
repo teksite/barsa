@@ -41,5 +41,9 @@
     "visit the resume and info of :name": "مشاهده رزومه و اطلاعات :name",
     "visit the resume and info": "مشاهده رزومه و اطلاعات",
     "the vacancy section displays available job positions and enables professionals to join the team": "بخش فرصت‌های شغلی موقعیت‌های استخدامی فعال را نمایش می‌دهد و امکان پیوستن متخصصان جدید را فراهم می‌کند",
-    "the application section contains individuals who have submitted job requests and are pending review": "بخش متقاضیان شامل افرادی است که فرم درخواست شغلی را ارسال کرده‌اند و در انتظار بررسی هستند"
+    "the application section contains individuals who have submitted job requests and are pending review": "بخش متقاضیان شامل افرادی است که فرم درخواست شغلی را ارسال کرده‌اند و در انتظار بررسی هستند",
+    "job application": "درخواست کار",
+    "a new job opportunity (:title) request has been submitted,": "یک درخواست جدید برای فرصت شغلی (:title) ارسال شد",
+    "please review it and notify the job applicant about their submission": "لطفاً آن را بررسی کرده و متقاضی شغل را از وضعیت درخواستش مطلع کنید",
+    "new job application has been submitted in :site": "یک درخواست شغلی جدید در :site ثبت شده است"
 }

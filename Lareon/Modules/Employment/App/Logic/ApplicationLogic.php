@@ -4,6 +4,7 @@ namespace Lareon\Modules\Employment\App\Logic;
 
 use Illuminate\Support\Arr;
 use Lareon\CMS\App\Traits\Uploader;
+use Lareon\Modules\Employment\App\Events\NewApplicationEvent;
 use Lareon\Modules\Employment\App\Models\Vacancy;
 use Lareon\Modules\Employment\App\Models\VacancyApplication;
 use Teksite\Extralaravel\Traits\TrashMethods;
@@ -33,6 +34,10 @@ class ApplicationLogic
             $data['ip_address'] = request()->ip();
 
             $application = VacancyApplication::query()->create($data);
+
+            event(new NewApplicationEvent($application));
+
+
             return $application;
         });
     }

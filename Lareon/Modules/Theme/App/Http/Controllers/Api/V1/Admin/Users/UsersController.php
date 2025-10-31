@@ -5,6 +5,7 @@ namespace Lareon\Modules\Theme\App\Http\Controllers\Api\V1\Admin\Users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Validator;
+use Lareon\CMS\App\Http\Requests\Admin\UpdateUserApirRequest;
 use Lareon\CMS\App\Http\Resources\UserResource;
 use Lareon\CMS\App\Logic\UserLogic;
 use Lareon\CMS\App\Models\User;
