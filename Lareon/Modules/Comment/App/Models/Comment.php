@@ -15,6 +15,13 @@ class Comment extends Model
 
     protected $fillable = ['user_id', 'parent_id', 'model_id', 'model_type', 'message', 'confirmed','name','email' ,'ip_address'];
 
+
+    protected function casts(): array
+    {
+        return [
+            'confirmed' => 'boolean',
+        ];
+    }
     public static function rulesForModels() :array
     {
         return [
@@ -34,9 +41,9 @@ class Comment extends Model
    protected static function booted()
    {
        parent::booted();
-       static::addGlobalScope('hasModel', function (Builder $builder) {
-           $builder->whereHas('model');
-       });
+//       static::addGlobalScope('hasModel', function (Builder $builder) {
+//           $builder->whereHas('model');
+//       });
 
    }
 

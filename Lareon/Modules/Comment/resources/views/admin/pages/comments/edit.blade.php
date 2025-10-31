@@ -12,21 +12,26 @@
         <x-lareon::link.delete :href="route('admin.comments.destroy', $comment)" can="admin.comment.delete"/>
     @endsection
     @section('form')
-        <div>
+        <div class="p-6 rounded-xl border border-slate-300">
+            <span class="font-bold block">{{__('message')}}:</span>
+            <hr class="border-zinc-300 my-3">
             {{$comment->message}}
         </div>
-        <x-lareon::sections.radio classBox="flex items-center gap-3" name="confirmed" :title="__('conformation')" :items="[['title'=>__('confirmed') ,'value'=>1], ['title'=>__('unconfirmed') ,'value'=>0]]" :checked="$comment->confirmed"/>
-        <input type="hidden" name="parent_id" value="{{$comment->id}}">
-        <x-lareon::sections.editor :accordion="false" :title="__('message')" name="message" :placeholder="__('message')" :required="true" rows="6">{{old('message') ?? $comment->message }}</x-lareon::sections.editor>
+       <x-lareon::box>
+           <x-lareon::sections.radio classBox="flex items-center gap-3" name="confirmed" :title="__('conformation')" :items="[['title'=>__('confirmed') ,'value'=>1], ['title'=>__('unconfirmed') ,'value'=>0]]" :value="$comment->confirmed"/>
+           <input type="hidden" name="parent_id" value="{{$comment->id}}">
+           <x-lareon::input.label  :title="__('message')" for="message_editor"/>
+           <x-lareon::input.textarea :title="__('message')" id="message_editor" name="message" :placeholder="__('message')" :required="true" rows="6">{{old('message') ?? $comment->message }}</x-lareon::input.textarea>
+       </x-lareon::box>
     @endsection
     @section('aside')
        <x-lareon::accordion.box :title="__('information')">
-           <ul class="space-y-3">
+           <ul class="space-y-3 divide-y divide-zinc-300">
                <li class="flex items-center gap-3 justify-between">
                    <span>{{__('author')}}</span>
                    <span>
                     @if($comment->user_id)
-                           @if($comment->user?->path())
+                           @if(\Illuminate\Support\Facades\Route::has('users.show')))
                                <a href="{{$comment->user?->path()}}" target="_blank">
                         <i class="tkicon fill-none stroke-green-600" size="16" data-icon="eye"></i>
                      </a>
@@ -47,7 +52,7 @@
                </li>
                <li class="flex items-center gap-3 justify-between">
                    <span>{{__('page')}}</span>
-                   <span dir="ltr"><a href="{{$comment->path()}}" target="_blank">{{$comment->title}}</a></span>
+                   <span dir=""><a href="{{$comment->path()}}" target="_blank">{{$comment->title}}</a></span>
                </li>
            </ul>
        </x-lareon::accordion.box>

@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 use Lareon\CMS\App\Enums\ActionTypesEnum;
-use Lareon\Modules\Seo\App\Interfaces\ActionTypeInterface;
 
 class CreateOrUpdateInstanceEvent
 {

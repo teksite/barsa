@@ -19,6 +19,7 @@ use Lareon\Modules\Blog\App\Models\Post;
 use Lareon\Modules\Page\App\Models\Page;
 use Lareon\Modules\Seo\App\Logic\SeoGeneratorLogic;
 use Spatie\SchemaOrg\Schema;
+use Teksite\Handler\Actions\ServiceWrapper;
 
 class PostsController extends Controller
 {
@@ -53,20 +54,23 @@ class PostsController extends Controller
         $seo = $this->seo->generate($post)->result;
         $lastPosts = Post::query()->select(['id', 'title', 'slug', 'featured_image'])->latest()->take(5)->get();
 
-        $svg = $this->makeSvg($post);
+        $svg = $this->makeSvg($post)->result;
+
         $extra = $post->getMeta();
 
-        return View::first(["pages.blog.templates.$post->template", 'pages.blog.show'], compact('post', 'seo', 'lastPosts', 'svg','extra'));
+        return View::first(["pages.blog.templates.$post->template", 'pages.blog.show'], compact('post', 'seo', 'lastPosts', 'svg', 'extra'));
     }
 
     private function makeSvg(Post $post)
     {
-        return (new Writer(
-            new ImageRenderer(
-                new RendererStyle(100, 0, null, null, Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(45, 55, 72))),
-                new SvgImageBackEnd
-            )
-        ))->writeString($post->path());
+        return app(ServiceWrapper::class)(function () use ($post) {
+            return (new Writer(
+                new ImageRenderer(
+                    new RendererStyle(100, 0, null, null, Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(45, 55, 72))),
+                    new SvgImageBackEnd
+                )
+            ))->writeString($post->path());
+        });
     }
 
     protected function generateBlogIndexSchema($page, $posts)

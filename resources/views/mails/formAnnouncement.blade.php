@@ -8,8 +8,12 @@
     <title>{{config('app.name')}} - {{$content['subject'] ?? __('new email')}}</title>
 </head>
 <body style="background-color: #e5e7ebcc; box-sizing: border-box">
+
 <div style="display: flex;justify-content: center;align-items: center">
     <div style="padding: 1rem;background-color: #fff;border-radius: 16px; width: min(80% ,1536px );margin: 1.5rem auto">
+        <div style="margin-bottom: 2rem; margin-right: auto;margin-left: auto;text-align: center">
+            <img src="{{asset('/uploads/logo/logo.png')}}" alt="{{__('app.name')}}" width="75" height="75" loading="lazy" fetchpriority="low" decoding="async">
+        </div>
         @isset($content['heading'])
             <h1>{{$content['heading']}}</h1>
         @endisset

@@ -1,59 +1,68 @@
 <x-client-layout :seo="$seo">
-    <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
+    {{--    <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>--}}
     <header class="py-12">
         <div class="text-center mb-12">
             <div class="relative inline-block mx-auto w-fit">
-                <div
-                    class="absolute border-t-3 border-r-3 border-main_color -top-5 -right-5 w-8 h-8 rounded-tr-lg animate-fade-out"></div>
-                <div
-                    class="absolute border-b-3 border-l-3 border-main_color -bottom-5 -left-5 w-8 h-8 rounded-bl-lg animate-fade-out"></div>
+
                 <h1 class="text-5xl text-center">
-                    <span class="text-main_color">LARA</span>TEK
+                    <span class="text-main_color">{{__('search')}}
                 </h1>
                 <p class="text-center mb-0 capitalize">
-                    {{__('search in laratek website')}}.
+                    {{__('search in :site' ,['site'=>__(config('app.name'))])}}.
                 </p>
             </div>
         </div>
     </header>
     <main class="py-12 inner-container">
-        <form action="{{route('search')}}" method="get">
-            <div>
-                <x-input.label :title="__('search what you want')" class="mb-3" for="searchInput"/>
-                <div class="flex items-stretch">
-                    <x-input.text id="searchInput" name="s" class="w-full block" type="text"
-                                  placehoder="{{__('search')}}..." :value="request()->s"/>
-                    <x-button.outline class="w-fit min-w-fit" color="blue">{{__('search')}}</x-button.outline>
+        <div>
+            <form action="{{route('search')}}" method="get">
+                <div>
+                    <x-input.label :title="__('search')" class="mb-3" for="searchInput"/>
+                    <div class="flex items-stretch">
+                        <x-input.text id="searchInput" name="s" class="w-full block" type="text"
+                                      placehoder="{{__('search')}}..." :value="request()->s"/>
+                        <x-button.outline class="w-fit min-w-fit" color="blue">{{__('search')}}</x-button.outline>
+                    </div>
                 </div>
-            </div>
-        </form>
+            </form>
+            <nav class="mt-6">
+                <ul class="flex items-center gap-3 flex-wrap ">
+                    @foreach($result['count'] as $model=>$count)
+                        <li>
+                            <a href="{{request()->fullUrlWithQuery(['s'=>request()->s,'label'=>$model])}}">
+                           <span
+                               class="{{$count > 0 ? 'text-green-600' : ''}} bpy-2 px-1 bordering rounded-lg {{request()->label === $model ? 'bg-green-300':''}}">
+                              {{__($model)}} ({{$count}})
+                           </span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </nav>
+        </div>
 
         @if(request()->s)
             <hr class="border-zinc-600 my-6">
-            @if(count([$items]))
-                <ul class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-                    @foreach($items as $item)
-                        <li>
-                            <x-box.simple>
-                                <div class="text-center">
+            @if(count($result['items'] ?? []))
+                <ul class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-stretch gap-6">
+                    @foreach($result['items'] as $item)
+                        <li class="h-full">
+                            <x-box class="flex flex-col gap-3 justify-between h-full">
+                                <a class="text-center" href="{{$item->path()}}">
                                     @if($item->featured_image)
-                                        <a href="{{$item->path()}}" class="block mb-6">
-                                            <img src="{{$item->featured_image}}" alt="{{$item->title ?? $item->name}}"
-                                                 width="300" height="200" fetchpriority="low" decoding="async"
-                                                 loading="lazy">
-                                        </a>
+                                        <img src="{{$item->featured_image}}" alt="{{$item->title ?? $item->name}}"
+                                             width="300" height="200" fetchpriority="low" decoding="async"
+                                             loading="lazy">
                                     @endif
+                                    {{$item->title ?? $item->name}}
+                                </a>
 
-                                    <a href="{{$item->path()}}" class="">
-                                        {{$item->title ?? $item->name}}
-                                    </a>
-                                </div>
-                            </x-box.simple>
+                            </x-box>
                         </li>
                     @endforeach
                 </ul>
                 <div class="my-6">
-                    {{$items->appends($_GET)->links()}}
+                    {{($result['items'])->appends($_GET)->links()}}
                 </div>
             @else
                 <p>

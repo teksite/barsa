@@ -28,7 +28,7 @@
                     </div>
                 </div>
                 <div class="p-3 rounded-lg border border-slate-300">
-                    <ul class="text-sm space-y-3">
+                    <ul class="space-y-3 divide-y divide-zinc-300">
                         <li class="flex items-center gap-3 justify-between">
                             <span>{{__('created at')}}</span>
                             <span dir="ltr">{{__(dateAdapter($parentComment->created_at))}}</span>
@@ -41,7 +41,7 @@
                             <span>{{__('author')}}</span>
                             <span>
                              @if($parentComment->user_id)
-                                    @if($parentComment->user?->path())
+                                    @if(\Illuminate\Support\Facades\Route::has('users.show'))
                                         <a href="{{$parentComment->user?->path()}}" target="_blank">
                                         <i class="tkicon fill-none stroke-green-600" size="16" data-icon="eye"></i>
                                     </a>
@@ -62,7 +62,7 @@
                         </li>
                         <li class="flex items-center gap-3 justify-between">
                             <span>{{__('page')}}</span>
-                            <span dir="ltr">
+                            <span dir="">
                                <a href="{{$parentComment->path()}}" target="_blank">{{$parentComment->title}}</a>
                          </span>
                         </li>

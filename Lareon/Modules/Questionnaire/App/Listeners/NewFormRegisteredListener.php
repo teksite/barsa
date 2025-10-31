@@ -3,11 +3,15 @@
 namespace Lareon\Modules\Questionnaire\App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Lareon\Modules\Questionnaire\App\Mail\ReceivedAnnouncementMail;
 use Lareon\Modules\Questionnaire\App\Models\Form;
 use Lareon\Modules\Questionnaire\App\Models\Inbox;
+use Teksite\Handler\Actions\ServiceWrapper;
 
 class NewFormRegisteredListener implements ShouldQueue
 {
@@ -25,12 +29,12 @@ class NewFormRegisteredListener implements ShouldQueue
         $announcements = $form->announcement;
 
         $emails = $this->parseCommaSeparated($announcements->emails);
+        $apiUrls = $this->parseCommaSeparated($announcements->urls);
 
         if (!empty($emails)) $this->sendEmailsToAdmins($emails, $form, $inbox);
+        if (!empty($apiUrls)) $this->sendByApi($apiUrls, $form, $inbox);
 
-        if ($form->response_client) {
-            if (isset(($inbox->data->array())['email'])) $this->sendEmailToClient($emails, $form, $inbox);
-        }
+        if ($form->response_client && isset(($inbox->data->array())['email'])) $this->sendEmailToClient($emails, $form, $inbox);
     }
 
     /**
@@ -46,8 +50,8 @@ class NewFormRegisteredListener implements ShouldQueue
      */
     private function sendEmailsToAdmins(array $emails, Form $form, Inbox $inbox): void
     {
-        $subject = __('new form submitted :title', ['title' => $form->title]);
-        $heading = __('hi');
+        $subject = __('a new :title form submitted', ['title' => $form->title]).' - ' . __(config('app.name'));
+        $heading = "#".__('hi');
         $introduction = [
             __('a new form has been submitted: :title', ['title' => $form->title]),
             __('please check the inbox and take the necessary actions'),
@@ -56,7 +60,8 @@ class NewFormRegisteredListener implements ShouldQueue
             'title' => __('check it'),
             'url' => route('admin.questionnaire.inboxes.edit', $inbox),
         ];
-        $explanation = $this->generateEmailTable($inbox->data->toArray());
+
+        $explanation = $this->generateEmailTable($inbox->data);
         $content = [
             'subject' => $subject,
             'heading' => $heading,
@@ -75,7 +80,7 @@ class NewFormRegisteredListener implements ShouldQueue
 
     private function sendEmailToClient(array $emails, Form $form, Inbox $inbox): void
     {
-        $subject = __(config('app.name')) . ' - ' . __('new form is submitted');
+        $subject = __(config('app.name')) . ' - ' . __('your form is submitted');
         $heading = __('hi');
         $introduction = [
             __('we\'ve received your form submission on :site', ['site' => __(config('app.name'))]),
@@ -107,15 +112,68 @@ class NewFormRegisteredListener implements ShouldQueue
             if ($key === 'formpot') continue;
 
             $rowStyle = $isEvenRow
-                ? 'background:#d7d7d7;border-bottom:1px solid #fff'
+                ? 'background:#9cb9d9;border-bottom:1px solid #fff'
                 : 'background:#fff;border-bottom:1px solid #fff';
 
             $data = is_array($value) ? implode(', ', $value) : e($value);
             $label = __(e($key));
-            $tableRows .= "<tr style='{$rowStyle}'><th>{$label}</th><td>{$data}</td></tr>";
+            $tableRows .= "<tr style='{$rowStyle}'><th style='padding:12px'>{$label}</th><td style='padding:12px'>{$data}</td></tr>";
 
             $isEvenRow = !$isEvenRow;
         }
         return "<table style='width:100%;border:1px solid #ccc'><tbody>{$tableRows}</tbody></table>";
+    }
+
+
+    public function sendByApi($urls ,$form, $receive)
+    {
+        $type = $form->id == 2 ? 'صفحه دمو' : 'دمو صفحات';
+
+        $info = $receive->data;
+
+        if (in_array($form->id, [2, 9])) {
+            $data = [
+                ...$this->toSakoo($info),
+                'pageType' => $type,
+                'createDate' => Carbon::parse($receive->created_at)->format('Y-m-d H:i:s') ?? now()->format('Y-m-d H:i:s'),
+            ];
+        } else {
+            $data = [];
+        }
+        foreach ($urls as $url) {
+            app(ServiceWrapper::class)(function () use ($url, $data) {
+                $response = Http::withHeaders([
+                    'accept' => 'application/json',
+                ])->post($url, $data);
+
+                if (!in_array($response->status(), [200, 201])) {
+                    Log::error('HTTP Request Failed', [
+                        'url' => $url,
+                        'status' => $response->status(),
+                        'response' => $response->body(),
+                    ]);
+                }
+
+            });
+        }
+
+    }
+
+    private function toSakoo($info)
+    {
+        $softwareArr = isset($info['title']) ? [$info['title']] : (isset($info['software']) && is_string($info['software']) ? [$info['software']] : ($info['software'] ?? []));
+        $software = implode(", ", $softwareArr);
+        return [
+            'event' => $info['fromWhere'] ?? "NOT MENTIONED",
+            'name' => $info['name'] ?? "NOT MENTIONED",
+            'phone' => $info['phone'] ?? "NOT MENTIONED",
+            'email' => $info['email'] ?? "NOT MENTIONED",
+            'software' => $software ?? "NOT MENTIONED",
+            'company' => $info['company'] ?? "NOT MENTIONED",
+            'activities' => $info['activities'] ?? "NOT MENTIONED",
+            'token' => '$2y$10$XHmdRIr94RHi0iTwKSQAf.Ih3DmjWZBnv98AI5tCMg82zZbk646bi',
+        ];
+
+
     }
 }

@@ -7,7 +7,7 @@
         <input type="hidden" value="{{encrypt(get_class($model))}}" name="data_info[type]"  readonly>
         <input type="hidden" class="hidden" name="data_info[url]" value="{{url()->current()}}" readonly>
         <input type="hidden" class="hidden" name="data_info[fullname]">
-        <input type="hidden" class="comment_parent" name="parent" value="">
+        <input type="hidden" class="hidden comment_parent" name="parent" value="">
 
         @if(config('lareon.comment.allow') === 'any')
             <div class="flex flex-col md:flex-row gap-6 items-center mb-6 ">
@@ -30,7 +30,7 @@
             <x-input.error :message="get_error($errors , 'message')"/>
         </div>
        <div class="mt-6">
-           <x-button.solid type="submit" title="{{__('submit')}}">{{__('submit')}}</x-button.solid>
+           <x-button.solid size="md" type="submit" title="{{__('submit')}}">{{__('submit')}}</x-button.solid>
        </div>
     </form>
 @endif

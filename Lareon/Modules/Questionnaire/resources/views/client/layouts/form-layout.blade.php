@@ -27,7 +27,7 @@
         {!! $button !!}
     @else
         <div class="mt-6">
-            <x-button.solid :title="__('submit')" role="button" type="submit" color="main" class="block w-full">
+            <x-button.solid size="md" :title="__('submit')" role="button" type="submit" color="main" class="block w-full">
                 {{__('submit')}}
             </x-button.solid>
         </div>

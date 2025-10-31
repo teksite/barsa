@@ -4,7 +4,6 @@ namespace Lareon\Modules\Blog\App\Logic;
 
 use Illuminate\Support\Arr;
 use Lareon\CMS\App\Enums\ActionTypesEnum;
-use Lareon\CMS\App\Events\CreateOrUpdateInstanceEvent;
 use Lareon\Modules\Blog\App\Models\ImportantPost;
 use Lareon\Modules\Blog\App\Models\Post;
 use Teksite\Extralaravel\Traits\TrashMethods;

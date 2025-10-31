@@ -11,30 +11,45 @@ use Teksite\Handler\Services\FetchDataService;
 
 class SearchLogic
 {
-    public function search(?string $keyword)
+    public function search(?string $keyword, ?string $targetModel = 'tag')
     {
-        return app(ServiceWrapper::class)(function () use ($keyword) {
-            $tagIds = Tag::query()
-                ->where('title', 'like', "%{$keyword}%")
-                ->pluck('id');
+        $targetModel ??= 'tag';
 
-            $tagged = DB::table('tag_models')
-                ->whereIn('tag_id', $tagIds)
-                ->paginate(20);
+        return app(ServiceWrapper::class)(function () use ($targetModel, $keyword) {
 
-            $grouped = collect($tagged->items())->groupBy('model_type');
+            $searchables = collect(config('search.theme.models', []));
 
-            $items = collect();
+            $results=[];
+            foreach ($searchables as $searchable) {
+                $modelClass = $searchable['model'];
+                $columns = $searchable['columns'];
+                $label = $searchable['label'];
 
-            foreach ($grouped as $modelType => $rows) {
-                $ids = collect($rows)->pluck('model_id');
-                $models = $modelType::whereIn('id', $ids)->get();
-                $items = $items->merge($models);
+                $query = $modelClass::query();
+
+                $query->where(function ($q) use ($columns, $keyword, $modelClass) {
+
+                    foreach ($columns as $col) {
+                        // $q->orWhereFullText($col, $keyword);
+                        $q->orWhere($col, 'like', "%{$keyword}%");
+                    }
+
+                    if (method_exists($modelClass, 'tags')) {
+                        $q->orWhereHas('tags', function ($tagQuery) use ($keyword) {
+                            $tagQuery->where('title', 'like', "%{$keyword}%");
+                        });
+                    }
+
+                });
+                $results['count'][$label]=$query->count();
+                if ($targetModel ===$label){
+                    $results['items']=$query->paginate(20);
+                }
             }
+            return $results;
 
-            $paginated = $tagged->setCollection($items);
 
-            return $paginated;
+
         });
     }
 }

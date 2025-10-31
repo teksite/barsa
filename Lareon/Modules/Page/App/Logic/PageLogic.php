@@ -4,7 +4,6 @@ namespace Lareon\Modules\Page\App\Logic;
 
 use Illuminate\Support\Arr;
 use Lareon\CMS\App\Enums\ActionTypesEnum;
-use Lareon\CMS\App\Events\CreateOrUpdateInstanceEvent;
 use Lareon\Modules\Page\App\Models\Page;
 use Teksite\Extralaravel\Traits\TrashMethods;
 use Teksite\Handler\Actions\ServiceWrapper;
@@ -27,7 +26,6 @@ class PageLogic
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 
-            event(new CreateOrUpdateInstanceEvent($page ,$inputs ,ActionTypesEnum::NEW));
 
             return $page;
         });
@@ -42,8 +40,6 @@ class PageLogic
             $page->assignTags($inputs['tags'] ?? null);
             $page->saveSeo($inputs['seo'] ?? []);
 
-            event(new CreateOrUpdateInstanceEvent($page ,$inputs ,ActionTypesEnum::CHANGE));
-
             return $page;
         });
     }
@@ -52,7 +48,6 @@ class PageLogic
     {
         return app(ServiceWrapper::class)(function () use ($page) {
             $page->deactiveSeo();
-            event(new CreateOrUpdateInstanceEvent($page ,[] ,ActionTypesEnum::DELETE));
             $page->delete();
 
         });

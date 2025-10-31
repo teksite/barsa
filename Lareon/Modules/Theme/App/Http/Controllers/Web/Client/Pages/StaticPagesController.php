@@ -26,15 +26,4 @@ class StaticPagesController extends Controller
         return view('pages.home', compact('seo', 'page'));
     }
 
-    public function search(Request $request)
-    {
-
-        $page = Page::where('label', 'search page')->first() ?? null;
-        $seo = $page ? $this?->seo?->generate($page)->result : null;
-
-        $s = $request->has('s') ? $request->input('s') : null;
-         $items = $s ? (new SearchLogic())->search($s)->result : [];
-
-        return view('pages.search', compact('seo', 'page' ,'items'));
-    }
 }

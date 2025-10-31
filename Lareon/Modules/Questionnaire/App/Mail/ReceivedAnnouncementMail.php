@@ -27,8 +27,8 @@ class ReceivedAnnouncementMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: 'no-replay@teksite.net',
-            subject: $this->subject ?? __('new form has been submitted in :site' ,['title'=>__(config('app.name'))]),
+            from: 'no-reply@barsasof.com',
+            subject: $this->content['subject'] ?? __('new form has been submitted in :site' ,['site'=>__(config('app.name'))]),
 
         );
     }

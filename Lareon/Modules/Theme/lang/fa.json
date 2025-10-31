@@ -33,6 +33,8 @@
     "teams": "تیم‌ها",
     "goal": "چشم‌انداز",
     "goals": "چشم‌انداز‌ها",
+    "activity": "فعالیت",
+    "activities": "فعالیت‌ها",
     "is active?": "آیا فعال است؟",
     "registration form": "فرم ثبت نام",
     "the registration period has expired": "زمان ثبت نام به اتمام رسیده‌است",
@@ -94,5 +96,7 @@
     "has form?": "فرم دارد؟",
     "to request business cooperation with Barsa Novin Ray Company, please complete the form below": "جهت درخواست همکاری تجاری با شرکت برسا نوین فرم زیر را تکمیل نمایید",
     "to book a free consultation and schedule a personalized session, contact us today": "برای رزرو مشاوره رایگان و اختصاص یک جلسه تخصصی، همین امروز با ما تماس بگیرید",
-    "to download the related file, fill the below form": "جهت دانلود فایل مرتبط، فرم زیر را پر کنید"
+    "to download the related file, fill the below form": "جهت دانلود فایل مرتبط، فرم زیر را پر کنید",
+    "search in :site": "در :site جستجو کنید",
+    "search": "جستجو کنید"
 }

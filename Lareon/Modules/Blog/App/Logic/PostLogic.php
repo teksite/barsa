@@ -30,8 +30,6 @@ class PostLogic
             $post->assignTags($inputs['tags'] ?? null);
             $post->saveSeo($inputs['seo'] ?? []);
 
-            event(new CreateOrUpdateInstanceEvent($post, $inputs, ActionTypesEnum::NEW));
-
             return $post;
         });
     }
@@ -52,8 +50,6 @@ class PostLogic
              $post->assignTags($inputs['tags'] ?? null);
              $post->saveSeo($inputs['seo'] ?? []);
 
-            event(new CreateOrUpdateInstanceEvent($post, $inputs, ActionTypesEnum::CHANGE));
-
             return $post;
         });
     }
@@ -62,7 +58,6 @@ class PostLogic
     {
         return app(ServiceWrapper::class)(function () use ($post) {
             $post->deactiveSeo();
-            event(new CreateOrUpdateInstanceEvent($post, [], ActionTypesEnum::DELETE));
             $post->delete();
 
         });

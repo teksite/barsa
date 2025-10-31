@@ -19,57 +19,59 @@ async function responseAlert(title, icon, timer = 5000) {
 
 
 // START -- comment //
-class CommentReplyHandler {
-    static #selectors = {
-        commentBtn: '.reply_comment_btn',
-        modal: '#comment_modal',
-        commentParent: '.comment_parent',
-        commentAvatar: '.comment_avatar',
-        commentAuthor: '.comment_author',
-        commentMessage: '.comment_message',
-        replyAvatar: '#replyToAvatar',
-        replyAuthor: '#replyToAuthor',
-        replyMessage: '#replyToMessage'
-    };
 
-    static init() {
-        const buttons = document.querySelectorAll(this.#selectors.commentBtn);
-        const modal = document.querySelector(this.#selectors.modal);
+function CommentReplyHandler() {
+    const commentSection = document.querySelector('#comment-sec');
+    const replySec = document.querySelector('#replyModalComment');
 
-        if (!modal) return;
-
-        buttons.forEach(btn =>
-            btn.addEventListener('click', e => this.handleReplyClick(btn, modal))
-        );
+    if (!commentSection) {
+        console.warn("[CommentReplyHandler] #comment-sec not found");
+        return;
     }
 
-    static handleReplyClick(btn, modal) {
-        const parentId = btn.dataset.comment;
-        const commentBoxId = btn.dataset.iteration;
-
-        // Update parent input
-        modal.querySelector(this.#selectors.commentParent).value = parentId;
-
-        // Get comment data
-        const commentBox = document.getElementById(commentBoxId);
-        const {src: avatarSrc} = commentBox.querySelector(this.#selectors.commentAvatar);
-        const author = commentBox.querySelector(this.#selectors.commentAuthor).textContent;
-        const message = commentBox.querySelector(this.#selectors.commentMessage).innerHTML;
-
-        // Update modal content
-        const avatarModal = modal.querySelector(this.#selectors.replyAvatar);
-        const authorModal = modal.querySelector(this.#selectors.replyAuthor);
-        const messageModal = modal.querySelector(this.#selectors.replyMessage);
-
-        avatarModal.src = avatarSrc;
-        avatarModal.alt = author;
-        authorModal.textContent = author;
-        messageModal.innerHTML = message;
+    if (!replySec) {
+        console.warn("[CommentReplyHandler] #replyModalComment not found");
+        return;
     }
+
+    const replyToMessage = replySec.querySelector('#replyToMessage');
+    const parentInput = replySec.querySelector('input[name="parent"]');
+
+    if (!replyToMessage) {
+        console.warn("[CommentReplyHandler] #replyToMessage not found inside #replyModalComment");
+        return;
+    }
+
+    if (!parentInput) {
+        console.warn("[CommentReplyHandler] input[name='parent'] not found inside #replyModalComment");
+        return;
+    }
+
+    commentSection.addEventListener('click', (e) => {
+        const replyBtn = e.target.closest('.reply_comment_btn');
+        if (!replyBtn) return;
+
+        const parentCommentId = replyBtn.dataset.comment ?? null;
+        const parentCommentMsgId = replyBtn.dataset.msg;
+
+        console.log("[Reply Clicked] Parent ID:", parentCommentId, "Message Element ID:", parentCommentMsgId);
+
+        const messageElement = document.getElementById(parentCommentMsgId);
+
+        if (messageElement) {
+            replyToMessage.textContent = messageElement.textContent.trim();
+        } else {
+            console.warn(`[CommentReplyHandler] No message element found with ID: ${parentCommentMsgId}`);
+            replyToMessage.textContent = "";
+        }
+
+        parentInput.value = parentCommentId;
+        console.log("[CommentReplyHandler] Set parentInput value to:", parentInput.value);
+    });
 }
 
-// END -- comment //
 
+// END -- comment //
 
 
 //  START -- Form Handler
@@ -135,7 +137,7 @@ function initForms() {
 
             try {
                 const res = await axios.post(form.action, formData, {
-                    headers: { 'Content-Type': 'multipart/form-data' },
+                    headers: {'Content-Type': 'multipart/form-data'},
                 });
 
                 if ([200, 201].includes(res.status)) {
@@ -177,19 +179,19 @@ function initForms() {
                     div.textContent = MESSAGES.serverError;
                     fragment.appendChild(div);
                     await responseAlert(MESSAGES.serverError, 'error');
-                }  else if (error.response?.status === 403) {
+                } else if (error.response?.status === 403) {
                     const div = document.createElement('div');
                     div.className = CLASS.forbidden;
                     div.textContent = MESSAGES.forbidden;
                     fragment.appendChild(div);
                     await responseAlert(MESSAGES.forbidden, 'error');
-                }  else if (error.response?.status === 404) {
+                } else if (error.response?.status === 404) {
                     const div = document.createElement('div');
                     div.className = CLASS.notFound;
                     div.textContent = MESSAGES.notFound;
                     fragment.appendChild(div);
                     await responseAlert(MESSAGES.notFound, 'error');
-                }else {
+                } else {
                     const div = document.createElement('div');
                     div.className = CLASS.error;
                     div.textContent = MESSAGES.other;
@@ -216,6 +218,7 @@ function initForms() {
         });
     });
 }
+
 // ٍEnd Form
 
 // START -- load more //
@@ -239,6 +242,7 @@ class LoadMore {
     async handleClick(event) {
         event.preventDefault();
         const btn = event.currentTarget;
+        btn.disabled = true;
 
         // Validate attributes
         const attributes = this.getButtonAttributes(btn);
@@ -261,6 +265,8 @@ class LoadMore {
         } catch (error) {
             console.error('Failed to load more content:', error);
             responseAlert('something goes wrong', 'error')
+        } finally {
+            btn.disabled = false;
         }
     }
 
@@ -412,11 +418,9 @@ loader.cleanup();
 //  END -- gadget //
 
 
-
-
 // ------------------------------- start
 document.addEventListener("DOMContentLoaded", function (event) {
-    CommentReplyHandler.init();
+    CommentReplyHandler();
     new LoadMore();
     new RecaptchaHandler();
     initForms();
