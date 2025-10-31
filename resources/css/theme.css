@@ -210,3 +210,12 @@ svg.spiralCircle circle:nth-child(even) {
 }
 
 
+
+
+
+label.required::after {
+    content: " *";
+    color: red;
+    font-weight: bold;
+    margin-left: 3px;
+}

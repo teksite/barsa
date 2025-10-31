@@ -275,7 +275,6 @@ class SoftwareSelector {
         this.form = document.querySelector(formSelector);
         this.selectedBox = document.querySelector(selectedBoxSelector);
         this.softwareList = [];
-        console.log(formSelector ,selectedBoxSelector)
 
         if (this.form && this.selectedBox) {
             this.softwareInputs = this.form.querySelectorAll('.softwareInput');
@@ -382,6 +381,29 @@ class SoftwareSelector {
     }
 }
 
+
+// Form - required marker *
+function markRequiredLabels() {
+    const requiredFields = document.querySelectorAll('input[required], select[required], textarea[required]');
+
+    requiredFields.forEach(field => {
+        let label = null;
+
+        if (field.id) {
+            label = document.querySelector(`label[for="${field.id}"]`);
+        }
+
+        if (!label) {
+            label = field.closest('.form-group, .form-item')?.querySelector('label');
+        }
+
+        if (label) {
+            label.classList.add('required');
+        }
+    });
+}
+
+
 // Form success
 const handleSuccessFormRegistration = function (event) {
 
@@ -420,7 +442,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
     }
     typedTextEls.forEach(el => new TypedText(el));
     new SoftwareSelector('#form-demo-software', '#selected_software');
-
+    markRequiredLabels();
     autoplayingVideos();
 
 });

@@ -40,7 +40,9 @@
         <legend  class="h4" >
             {{__('systems and software')}}
         </legend>
-        {{__('choose at least one software or solution from the below list')}}
+        <p class="text-red-700">
+            {{__('choose at least one software or solution from the below list')}}
+        </p>
         <x-input.error :messages="$errors->get('software')" class="mt-2"/>
         <x-input.error :messages="$errors->get('software.*')" class="mt-2"/>
         <div>
