@@ -1,4 +1,4 @@
-@props(['data'=>[]])
+@props(['data'=>[] ,'pageTitle'=>null])
 @isset($data['file_url'])
     <div class="my-12 shadow p-6 bordering rounded-lg" id="formToDownload">
         <div class="grid gap-6 md:grid-cols-2">
@@ -21,7 +21,7 @@
                         <span class="h4 block">{{$data['title']}}</span>
                     @endisset
                     {!! $data['content'] !!}
-                    <x-questionnaire::form-layout form="10" data-for="file-download-box" classes="fromDownloadRequest"/>
+                    <x-questionnaire::form-layout form="10" data-for="file-download-box" classes="fromDownloadRequest" :page="$pageTitle" />
                     <div id="file-download-box" data-target="{{base64_encode($data['file_url'])}}"></div>
                 </div>
             </div>

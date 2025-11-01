@@ -140,7 +140,7 @@
                                 با استفاده از راه‌های ارتباطی گفته شده در این صفحه می‌توانید با واحد‌های مختلف شرکت
                                 برسا نوین رای در تماس باشید و نقطه نظرات و پیشنهادات خود را با ما در میان بگذارید.
                             </p>
-                            <x-questionnaire::form-layout form="1" />
+                            <x-questionnaire::form-layout form="1" :page="$page->title"  />
                         </x-box>
                         <i class="tkicon fill-zinc-300 stroke-none absolute hidden md:block -z-10 -start-8 -bottom-8"
                           data-icon="circle-texture" size="67"></i>

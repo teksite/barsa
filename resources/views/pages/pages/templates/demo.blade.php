@@ -15,7 +15,7 @@
                     <h2 class="text-center mt-6">
                         فرم درخواست دمو
                     </h2>
-                    <x-questionnaire::form-layout form="2" />
+                    <x-questionnaire::form-layout form="2" :page="$page->title" />
                     <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -start-6 -top-8 hidden md:block" data-icon="circle-texture" size="67"></i>
                     <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -end-6 -bottom-8 hidden md:block" data-icon="circle-texture" size="67"></i>
                 </x-box>

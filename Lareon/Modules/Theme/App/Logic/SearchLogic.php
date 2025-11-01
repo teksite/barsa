@@ -13,9 +13,11 @@ class SearchLogic
 {
     public function search(?string $keyword, ?string $targetModel = 'tag')
     {
-        $targetModel ??= 'tag';
 
         return app(ServiceWrapper::class)(function () use ($targetModel, $keyword) {
+
+            $targetModel ??= 'tag';
+
 
             $searchables = collect(config('search.theme.models', []));
             $results = [
@@ -29,34 +31,34 @@ class SearchLogic
                 $columns = $searchable['columns'];
                 $label = $searchable['label'];
 
-                $query = $modelClass::query()->orderBy('created_at', 'desc');
+                $hasTagsRelation = method_exists($modelClass, 'tags') ||
+                    array_key_exists('tags', (new $modelClass)->getRelations() ?? []);
 
-                $query->where(function ($q) use ($columns, $keyword, $modelClass) {
-
-                    foreach ($columns as $col) {
-                        $q->orWhere($col, 'LIKE', "%{$keyword}%");
-                    }
-
-                    if (in_array('tags', array_keys((new $modelClass)->getRelations() ?? []))
-                        || method_exists($modelClass, 'tags')) {
-
-                        $q->orWhereHas('tags', function ($tagQuery) use ($keyword) {
-                            $tagQuery->where('title', 'LIKE', "%{$keyword}%");
+                $query = $modelClass::query()
+                    ->latest()
+                    ->where(function ($q) use ($columns, $keyword, $hasTagsRelation) {
+                        foreach ($columns as $col) {
+                            $q->orWhere($col, 'LIKE', "%{$keyword}%");
+                        }
+                        $q->when($hasTagsRelation, function ($q) use ($keyword) {
+                            $q->orWhereHas('tags', function ($tagQuery) use ($keyword) {
+                                $tagQuery->where('title', 'LIKE', "%{$keyword}%");
+                            });
                         });
-                    }
-                });
+                    });
 
+                // Count Query
                 $results['count'][$label] = (clone $query)->count();
 
+                // Items only for the selected resource
                 if ($targetModel === $label) {
                     $results['items'] = $query
-                        ->select(['id','title','featured_image','slug'])
+                        ->select(['id', 'title', 'featured_image', 'slug'])
                         ->paginate(20);
                 }
             }
 
             return $results;
-
 
         });
     }

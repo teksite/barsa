@@ -2,6 +2,8 @@
 
 namespace Lareon\Modules\Questionnaire\App\Http\Controllers\Ajax\Client\Receives;
 
+use Illuminate\Support\Facades\Log;
+use Lareon\Modules\Questionnaire\App\Events\NewFormRegisteredEvent;
 use Lareon\Modules\Questionnaire\App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Lareon\Modules\Questionnaire\App\Http\Requests\NewRegistrationApiRequest;
@@ -19,6 +21,17 @@ class ReceivesController extends Controller
     public function store(NewRegistrationApiRequest $request)
     {
         $res = $this->logic->register($request->form, $request->validated());
+        // TODO: check the end point
+        if ($res?->success) {
+            try {
+                $result = $res->result;
+                event(new NewFormRegisteredEvent($result['form'], $result['inbox']));
+            } catch (\Exception $exception) {
+                Log::error($exception);
+            }
+        }
+
+
         return JsonResponse::byResult($res)->reply();
     }
 }

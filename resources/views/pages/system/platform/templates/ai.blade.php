@@ -162,7 +162,7 @@
         @endif
         {{--FAQ--}}
         <div class="bg-zinc-100 py-24 mt-24">
-            <x-software.demo/>
+            <x-software.demo :pageTitle="$page->title"/>
         </div>
 
         <x-faq.section :faq="$page->faq ?? []"/>

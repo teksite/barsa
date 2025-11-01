@@ -12,7 +12,7 @@
                     <div class="p-6 rounded-lg bordering">
                         <h3>{{__('registration form')}}</h3>
                         @if(isset($extra['is_active']) && $extra['is_active']== 1)
-                            <x-questionnaire::form-layout form="11"/>
+                            <x-questionnaire::form-layout form="11" :page="$page->title" />
                         @else
                             <img src="/uploads/images/site/expired-event.jpg" height="600" width="500"
                                  class="w-full h-auto" alt="{{__('the registration period has expired')}}"

@@ -39,10 +39,6 @@ class NewApplicationListener
     public function sendEmailsToAdmins(array $emails, VacancyApplication $application): void
     {
 
-
-
-
-
         $subject = __('job application') . ' - ' . $application->vacancy_title . ' - ' . __(config('app.name'));
         $heading = "#" . __('hi');
 
@@ -89,6 +85,7 @@ class NewApplicationListener
                 : 'background:#fff;border-bottom:1px solid #fff';
 
             $data = is_array($value) ? implode(', ', $value) : e($value);
+            $data =$key ==='file' ? url($data) : $data;
             $label = __(e($key));
             $tableRows .= "<tr style='{$rowStyle}'><th style='padding:12px'>{$label}</th><td style='padding:12px'>{$data}</td></tr>";
 

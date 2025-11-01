@@ -17,20 +17,20 @@
             <table class="w-full ">
                 @foreach($inbox?->data ?? [] as $key=>$data)
                     <tr class="border border-zinc-300">
-                        <th class="p-3">{{$key}}</th>
+                        <th class="p-3 text-start">{{__($key)}}</th>
                         <td class="p-3">{{is_array($data) ? implode(', ', $data) : $data}}</td>
                     </tr>
                 @endforeach
                 <tr class="border border-zinc-300">
-                    <th class="p-3">IP</th>
+                    <th class="p-3 text-start">IP</th>
                     <td class="p-3">{{$inbox->ip_address}}</td>
                 </tr>
                 <tr class="border border-zinc-300">
-                    <th class="p-3">{{__('url')}}</th>
-                    <td class="p-3">{{$inbox->url}}</td>
+                    <th class="p-3 text-start">{{__('url')}}</th>
+                    <td class="p-3"><a href="{{$inbox->url}}" target="_blank">{{$inbox->url}}</a></td>
                 </tr>
                 <tr class="border border-zinc-300">
-                    <th class="p-3">{{__('read by')}}</th>
+                    <th class="p-3 text-start">{{__('read by')}}</th>
                     <td class="p-3">{{$inbox->readBy->name}}</td>
                 </tr>
             </table>

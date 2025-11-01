@@ -1,4 +1,3 @@
-
 <x-post-layout :post="$post" :seo="$seo">
     <main class="text x-box p-6 px-12 text blog-post" id="bodyArticle">
         <div>
@@ -30,9 +29,7 @@
                         </figcaption>
                     </figure>
                 </li>
-
             @endforeach
-
         </ul>
     </section>
 </x-post-layout>

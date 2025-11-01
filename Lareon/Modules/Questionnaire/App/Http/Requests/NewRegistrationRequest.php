@@ -30,7 +30,6 @@ class NewRegistrationRequest extends FormRequest
     public function rules(): array
     {
         $this->loadForm();
-        $formRules = $this->form->validationRules->rules;
 
         return  array_merge(
             Inbox::rulesForModels(),

@@ -1,12 +1,13 @@
+@props(['page'=>null])
 @php
    $classed=isset($ajax) && $ajax ? 'formMode' : '';
-
 @endphp
 <form id="form-{{$form->id}}" {{$attributes->merge(['class'=>"$classed"])}} action="{{route('client.submitting.form')}}" method="POST" id="{{uuid_create().rand(10,100)}}" {{$form->has_file ? 'enctype="multipart/form-data"' : ''}}>
     @csrf
     <input type="hidden" value="{{encrypt($form->id)}}" name="data_info[identify]"  readonly>
     <input type="hidden" class="hidden" name="data_info[url]" value="{{url()->current()}}" readonly>
     <input type="hidden" class="hidden" name="data_info[fullname]">
+    <input type="hidden" class="hidden" name="data_info[page_title]" value="{{$page ?? __(config('app.name'))}}">
     <input type="text" class="hidden" name="full_name">
     <input type="text" class="hidden" name="formpot">
     @if($form->template)

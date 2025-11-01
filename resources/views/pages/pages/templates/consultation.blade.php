@@ -16,7 +16,7 @@
                         <p class="text-sm text-center">
                             {{__('to book a free consultation and schedule a personalized session, contact us today')}}.
                         </p>
-                        <x-questionnaire::form-layout form="12"/>
+                        <x-questionnaire::form-layout form="12" :page="$page->title" />
                         <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -start-6 -top-8 hidden md:block"
                            data-icon="circle-texture" size="67"></i>
                         <i class="tkicon !stroke-none !fill-zinc-300  absolute -z-10 -end-6 -bottom-8 hidden md:block"

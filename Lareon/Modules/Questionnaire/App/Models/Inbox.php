@@ -41,6 +41,7 @@ class Inbox extends Model
             'data_info' => 'array|required',
             'data_info.identify' => 'required|string',
             'data_info.url' => 'required|string',
+            'data_info.page_title' => 'nullable|string',
             'data_info.fullname' => 'prohibited',
         ];
 

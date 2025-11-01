@@ -23,7 +23,7 @@
                                 <button class="flex items-center gap-1 justify-between w-full {{isset($menu['active']) && request()->routeIs($menu['active']) ? 'text-indigo-800 font-bold' : ''}}" @click="show=!show">
                                         <span class="flex items-center gap-3 justify-start">
                                              <span class="bg-zinc-50 shadow-lg p-2 rounded-lg">
-                                                  <i class="tkicon {{isset($menu['active']) && request()->routeIs($menu['active']) ? 'fill-indigo-800 stroke-white' : ''}}" data-icon="{{$menu['icon'] ?? 'paper-blank'}}"></i>
+                                                  <i class="tkicon {{isset($menu['active']) && request()->routeIs($menu['active']) ? 'fill-indigo-800 stroke-zinc-300' : ''}}" data-icon="{{$menu['icon'] ?? 'paper-blank'}}"></i>
                                              </span>
                                              {{__($menu['title'])}}
                                         </span>
@@ -33,7 +33,7 @@
                                     @foreach($menu['children'] as $item)
                                         <li class="my-3">
                                             <a href="{{route($item['route'])}}" class="flex items-center gap-1 justify-start text-sm {{(isset($item['active']) && request()->routeIs($item['active'])) || request()->routeIs($item['route'])? 'text-indigo-800 ' : ''}}">
-                                                <i class="tkicon {{(isset($item['active']) && request()->routeIs($item['active'])) || request()->routeIs($item['route'])? 'fill-indigo-800 stroke-white' : ''}}" data-icon="circle" size="8"></i>
+                                                <i class="tkicon {{(isset($item['active']) && request()->routeIs($item['active'])) || request()->routeIs($item['route'])? 'fill-indigo-800 stroke-zinc-300' : ''}}" data-icon="circle" size="8"></i>
                                                 {{__($item['title'])}}
                                             </a>
                                         </li>
@@ -44,7 +44,7 @@
                             <li>
                                 <a href="{{route($menu['route'])}}" class="flex items-center gap-1 justify-start {{(isset($menu['active']) && request()->routeIs($menu['active'])) || request()->routeIs($menu['route'])? 'text-indigo-800 font-bold' : ''}}">
                                    <span class="bg-zinc-50 shadow-lg p-2 rounded-lg">
-                                       <i class="tkicon {{(isset($menu['active']) && request()->routeIs($menu['active'])) || request()->routeIs($menu['route'])? 'stroke-white fill-indigo-800' : ''}}" data-icon="{{$menu['icon'] ?? 'paper-blank'}}"></i>
+                                       <i class="tkicon {{(isset($menu['active']) && request()->routeIs($menu['active'])) || request()->routeIs($menu['route'])? 'stroke-zinc-300 fill-indigo-800' : ''}}" data-icon="{{$menu['icon'] ?? 'paper-blank'}}"></i>
                                    </span>
                                     {{__($menu['title'])}}
                                 </a>

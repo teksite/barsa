@@ -68,7 +68,7 @@
         @endif
 
         <div class="bg-zinc-100 py-24">
-            <x-software.demo/>
+            <x-software.demo :pageTitle="$software->title"/>
         </div>
 
         {{--benefits--}}

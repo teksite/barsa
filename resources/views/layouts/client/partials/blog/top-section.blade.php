@@ -10,31 +10,31 @@
         </div>
     @endif
     <div class="bordering rounded-lg mt-3 p-3">
-        <ul class="p p-3 space-y-3 md:columns-2 xl:columns-4">
+        <ul class="text md:columns-2 xl:columns-4">
             <li class="flex items-center gap-3">
-                                <span class="inline-flex items-center gap-1">
-                                    <i class="tkicon fill-none stroke-gray-400 calender" size="20" data-icon="user"></i>
-                                    {{__('author')}} :
-                                </span>
-                <span class="text text-sm">
-                                {{$post->user->nickname ?? $post->user->name}}
-                            </span>
+                 <span class="inline-flex items-center gap-1">
+                     <i class="tkicon fill-none stroke-gray-400 calender" size="20" data-icon="user"></i>
+                     {{__('author')}} :
+                 </span>
+                 <span class="text text-sm">
+                   {{$post->user->nickname ?? $post->user->name}}
+                 </span>
             </li>
             <li class="flex items-center gap-3">
-                                 <span class="inline-flex items-center gap-1">
-                                    <i class="tkicon fill-none stroke-gray-400 calender" size="20"
-                                       data-icon="calender"></i>
-                                    {{__('published date')}} :
-                                </span>
+                <span class="inline-flex items-center gap-1">
+                   <i class="tkicon fill-none stroke-gray-400 calender" size="20"
+                      data-icon="calender"></i>
+                   {{__('published date')}} :
+                </span>
                 <span class="text" dir="ltr">
-                                    {{dateAdapter($post->published_at ?? $post->created_at  ,'Y-m-d')}}
-                                </span>
+                    {{dateAdapter($post->published_at ?? $post->created_at  ,'Y-m-d')}}
+                </span>
             </li>
             <li class="flex items-center gap-3">
-                                <span class="inline-flex items-center gap-1">
-                                    <i class="tkicon fill-none stroke-gray-400" size="20" data-icon="folder-open"></i>
-                                    {{__('categories')}}:
-                                </span>
+                <span class="inline-flex items-center gap-1">
+                    <i class="tkicon fill-none stroke-gray-400" size="20" data-icon="folder-open"></i>
+                    {{__('categories')}}:
+                </span>
                 {{$post->categories->pluck('title')->implode(', ')}}
             </li>
             <li class="flex items-center gap-3">

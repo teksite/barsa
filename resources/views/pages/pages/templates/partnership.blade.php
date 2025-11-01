@@ -79,7 +79,7 @@
                 {{__('to request business cooperation with Barsa Novin Ray Company, please complete the form below')}}.
             </p>
             <hr class="my-6 border-slate-300">
-            <x-questionnaire::form-layout form="13" />
+            <x-questionnaire::form-layout form="13" :page="$page->title" />
 
         </div>
     </main>

@@ -14,7 +14,7 @@ use Teksite\Handler\Services\FetchDataService;
 
 class InboxLogic
 {
-    use TrashMethods ,Uploader;
+    use TrashMethods, Uploader;
 
     public function get(mixed $fetchData = [])
     {
@@ -35,22 +35,22 @@ class InboxLogic
     public function register(Form $form, array $inputs)
     {
         return app(ServiceWrapper::class)(function () use ($form, $inputs) {
-           if (isset($inputs['file']) && $form->has_file){
-               $inputs['resume'] = url($this->fileUploader($inputs['file'] , 'form_files'));
-           }
+
+            if (isset($inputs['file']) && $form->has_file) $inputs['resume'] = url($this->fileUploader($inputs['file'], 'form_files'));
+
+            $inputs['page title'] = $inputs['data_info']['page_title'] ?? __(config('app.name'));
 
             $inbox = $form->inbox()->create([
-                'data' => Arr::except($inputs, ['data_info' ,'formpot','g-recaptcha-response']),
+                'data' => Arr::except($inputs, ['data_info', 'formpot', 'g-recaptcha-response']),
                 'ip_address' => request()->ip(),
                 'url' => $inputs['data_info']['url']
             ]);
-           if (isset($inputs['innovation_code'])){
-                UniqueCode::where('code', $inputs['innovation_code'])?->update('used_at',now());
-           }
+            if (isset($inputs['innovation_code'])) {
+                UniqueCode::where('code', $inputs['innovation_code'])?->update('used_at', now());
+            }
 
-            event(new NewFormRegisteredEvent($form, $inbox));
 
-            return $inbox;
+            return ['form'=>$form,'inbox'=>$inbox];
         });
     }
 

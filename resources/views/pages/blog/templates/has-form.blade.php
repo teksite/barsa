@@ -17,7 +17,7 @@
                             <x-software.demo/>
                         </div>
                     @elseif($extra['has_form']['form_id'] == 10)
-                        <x-blog.form :data="$extra['has_form']"/>
+                        <x-blog.form :data="$extra['has_form']" :pageTitle="$post->title"/>
 
                     @endif
 

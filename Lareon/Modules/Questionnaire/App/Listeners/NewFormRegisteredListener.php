@@ -28,8 +28,8 @@ class NewFormRegisteredListener implements ShouldQueue
 
         $announcements = $form->announcement;
 
-        $emails = $this->parseCommaSeparated($announcements->emails);
-        $apiUrls = $this->parseCommaSeparated($announcements->urls);
+        $emails = $this->parseCommaSeparated($announcements?->emails);
+        $apiUrls = $this->parseCommaSeparated($announcements?->urls);
 
         if (!empty($emails)) $this->sendEmailsToAdmins($emails, $form, $inbox);
         if (!empty($apiUrls)) $this->sendByApi($apiUrls, $form, $inbox);
@@ -125,37 +125,37 @@ class NewFormRegisteredListener implements ShouldQueue
     }
 
 
-    public function sendByApi($urls ,$form, $receive)
+    public function sendByApi($urls ,$form, $inbox)
     {
+        $info = $inbox->data;
         $type = $form->id == 2 ? 'صفحه دمو' : 'دمو صفحات';
 
-        $info = $receive->data;
 
         if (in_array($form->id, [2, 9])) {
             $data = [
                 ...$this->toSakoo($info),
                 'pageType' => $type,
-                'createDate' => Carbon::parse($receive->created_at)->format('Y-m-d H:i:s') ?? now()->format('Y-m-d H:i:s'),
+                'createDate' => Carbon::parse($inbox->created_at)->format('Y-m-d H:i:s') ?? now()->format('Y-m-d H:i:s'),
             ];
         } else {
             $data = [];
         }
-        foreach ($urls as $url) {
-            app(ServiceWrapper::class)(function () use ($url, $data) {
-                $response = Http::withHeaders([
-                    'accept' => 'application/json',
-                ])->post($url, $data);
+       foreach ($urls as $url) {
+           app(ServiceWrapper::class)(function () use ($url, $data) {
+               $response = Http::withHeaders([
+                   'accept' => 'application/json',
+               ])->post($url, $data);
 
-                if (!in_array($response->status(), [200, 201])) {
-                    Log::error('HTTP Request Failed', [
-                        'url' => $url,
-                        'status' => $response->status(),
-                        'response' => $response->body(),
-                    ]);
-                }
+               if (!in_array($response->status(), [200, 201])) {
+                   Log::error('HTTP Request Failed', [
+                       'url' => $url,
+                       'status' => $response->status(),
+                       'response' => $response->body(),
+                   ]);
+               }
 
-            });
-        }
+           });
+       }
 
     }
 

@@ -1,3 +1,4 @@
+@props(['pageTitle'=>null])
 <section class="inner-container grid md:grid-cols-2 gap-6 items-center">
     <div>
           <span class="h2 block mb-3">
@@ -16,7 +17,7 @@
             <h2>
                 {{__('request demo form')}}
             </h2>
-            <x-questionnaire::form-layout form="9" />
+            <x-questionnaire::form-layout form="9" :page="$pageTitle" />
         </x-box>
     </div>
 </section>

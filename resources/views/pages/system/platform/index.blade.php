@@ -7,6 +7,8 @@
     ]
 @endphp
 <x-client-layout :seo="$seo">
+    <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
+
     <main>
         <header class="min-h-screen-1/3 h-72 flex items-center justify-center relative w-full overflow-hidden">
             <svg aria-hidden="true" class="spiralCircle absolute inset-0 w-screen -z-10" width="100vw" height="2042"
@@ -165,7 +167,7 @@
 
         </div>
         <div class="bg-slate-50 py-24">
-            <x-software.demo/>
+            <x-software.demo :pageTitle="$page->title"/>
         </div>
         <section class="inner-container py-12 my-12 i">
             <div>

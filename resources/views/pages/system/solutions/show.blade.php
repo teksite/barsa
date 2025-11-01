@@ -87,7 +87,7 @@
         <div class="bg-zinc-100 py-24">
             <x-software.customers/>
             <hr class="my-24 w-3/4 mx-auto border-slate-300">
-            <x-software.demo/>
+            <x-software.demo :pageTitle="$solution->title"/>
         </div>
         {{--Body and Software--}}
         <section class="my-24">
