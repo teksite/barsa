@@ -43,64 +43,51 @@
 @once
     @push('footerScripts')
         <script>
-            let inputId = '';
             document.addEventListener("DOMContentLoaded", function () {
-
-                let imageBtnEls = document.querySelectorAll('.button_image-single')
-                imageBtnEls.forEach(imageBtnEl => {
-                    imageBtnEl.addEventListener('click', e => {
+                document.querySelectorAll('.button_image-single, .button_video-single').forEach(btn => {
+                    btn.addEventListener('click', e => {
                         e.preventDefault();
-                        inputId = imageBtnEl.getAttribute('data-for');
-                        window.open('{{route('fm.fm-button')}}', 'fm', 'width=1200,height=800');
+                        const targetId = btn.getAttribute('data-for');
+                        const type = btn.classList.contains('button_video-single') ? 'video' : 'image';
+                        window.open('{{ route("fm.fm-button") }}', `fm-${targetId}`, 'width=1200,height=800');
+
+                        // assign a dynamic setter for this input
+                        window.fmSetLinkCurrent = function(url) {
+                            const inputEl = document.getElementById(targetId);
+                            const previewEl = document.getElementById(`${targetId}-prev`);
+                            inputEl.value = url;
+                            if (previewEl) previewEl.src = url;
+                        };
+                    });
+                });
+
+                document.querySelectorAll('.image-delete-btn, .video-delete-btn').forEach(btn => {
+                    btn.addEventListener('dblclick', e => {
+                        e.preventDefault();
+                        const targetId = btn.getAttribute('data-for');
+                        const inputEl = document.getElementById(targetId);
+                        const previewEl = document.getElementById(`${targetId}-prev`);
+                        if(inputEl) inputEl.value = '';
+                        if(previewEl) previewEl.src = previewEl.getAttribute('data-placheolder');
+                    });
+                });
+
+                document.querySelectorAll('.input_image-single, .input_video-single').forEach(inputEl => {
+                    inputEl.addEventListener('input', () => {
+                        const targetId = inputEl.getAttribute('data-id');
+                        const previewEl = document.getElementById(`${targetId}-prev`);
+                        if(previewEl) previewEl.src = inputEl.value || previewEl.getAttribute('data-placheolder');
                     });
                 });
             });
 
-            function fmSetLink($url) {
-                const inputEl=document.getElementById(`${inputId}`);
-                const previewEl=document.getElementById(`${inputId}-prev`);
-                inputEl.value = $url;
-                if (previewEl) previewEl.setAttribute('src', $url);
+            // این تابع توسط فایل منیجر صدا زده می شود
+            function fmSetLink(url) {
+                if(typeof window.fmSetLinkCurrent === 'function'){
+                    window.fmSetLinkCurrent(url);
+                }
             }
 
-            const imageDeleteBtnEls = document.querySelectorAll('.image-delete-btn');
-            if (imageDeleteBtnEls.length) {
-                imageDeleteBtnEls.forEach(imageDeleteBtn => {
-                    imageDeleteBtn.addEventListener('dblclick', event => {
-                        event.preventDefault();
-                        const uniqueId = imageDeleteBtn.getAttribute('data-for');
-                        document.getElementById(`${uniqueId}`).value = '';
-                        const previewEl = document.getElementById(`${uniqueId}-prev`);
-                        if (previewEl) {
-                            previewEl.src = previewEl.getAttribute('data-placheolder');
-
-                        }
-                    })
-                })
-            }
-
-            let inputImageEls = document.querySelectorAll('.input_image-single')
-            if (inputImageEls.length) {
-                inputImageEls.forEach(inputImageEl => {
-                    inputImageEl.addEventListener('keydown', () => {
-                        const uniqueId = inputImageEl.getAttribute('data-id');
-                        const previewEl =document.getElementById(`${uniqueId}-prev`);
-                        console.log(uniqueId , previewEl)
-                        if (inputImageEl.value.length > 0) {
-                            previewEl.src = inputImageEl.value;
-                        } else {
-                            previewEl.src = previewEl.getAttribute('data-placeholder');
-
-                        }
-                    })
-                })
-            }
-
-            function deleteGalleryItem(event) {
-                event.preventDefault();
-                let del = event.target;
-                del.parentElement.remove();
-            }
 
         </script>
 

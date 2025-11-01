@@ -53,52 +53,35 @@
         <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
         <script>
             document.addEventListener('DOMContentLoaded', () => {
-
-                // فعال کردن Sortable روی هر gallery_box
-                document.querySelectorAll('.gallery_box').forEach(box => {
-                    new Sortable(box, {
-                        animation: 150,
-                        handle: 'img',
-                        ghostClass: 'opacity-50',
-                        draggable: '.gallery_item'
-                    });
-                });
-
-                // باز کردن File Manager
                 document.querySelectorAll('.button_image-gallery').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        window._currentGalleryTarget = btn.dataset.target;
-                        window._currentGalleryName = btn.dataset.name;
-                        window.open('{{ route('fm.fm-button') }}', 'fm', 'width=1200,height=800');
+                        const galleryBoxId = btn.dataset.target;
+                        const galleryInputName = btn.dataset.name;
+                        window.open('{{ route("fm.fm-button") }}', `fm-${galleryBoxId}`, 'width=1200,height=800');
+
+                        window.fmSetLinkCurrent = function(url) {
+                            const galleryBox = document.getElementById(galleryBoxId);
+                            if(!galleryBox) return;
+                            const countItems = galleryBox.querySelectorAll('.gallery_item').length;
+                            const newItem = document.createElement('div');
+                            newItem.classList.add('relative', 'gallery_item', 'w-[100px]', 'h-[75px]');
+                            newItem.innerHTML = `
+                    <img src="${url}" alt="item-${countItems}" class="w-full h-full object-cover rounded">
+                    <input type="hidden" name="${galleryInputName}" value="${url}">
+                    <button type="button" class="delete-gallery-item absolute top-1 end-0 text-red-600 font-bold text-xs">delete</button>
+                `;
+                            galleryBox.appendChild(newItem);
+                        };
                     });
                 });
 
                 document.addEventListener('dblclick', e => {
-                    if (e.target.matches('.delete-gallery-item')) {
+                    if(e.target.matches('.delete-gallery-item')) {
                         e.target.closest('.gallery_item').remove();
                     }
                 });
             });
 
-            // تابعی که File Manager فراخوانی می‌کند
-            function fmSetLink(url) {
-                const galleryBox = document.getElementById(window._currentGalleryTarget);
-                if (!galleryBox) return;
-
-                const countItems = galleryBox.querySelectorAll('.gallery_item').length;
-
-                const newItem = document.createElement('div');
-                newItem.classList.add('relative', 'gallery_item', 'w-[100px]', 'h-[75px]');
-                newItem.dataset.index = countItems;
-                newItem.innerHTML = `
-                    <img src="${url}" alt="item-${countItems}" class="w-full h-full object-cover rounded" decoding="async" loading="lazy" fetchpriority="low">
-                    <input type="hidden" name="${window._currentGalleryName}" value="${url}">
-                    <button type="button" class="delete-gallery-item absolute top-1 end-0 text-red-600 font-bold text-xs">
-                        {{ __('delete') }}
-                </button>
-`;
-                galleryBox.appendChild(newItem);
-            }
         </script>
     @endpush
 @endonce
