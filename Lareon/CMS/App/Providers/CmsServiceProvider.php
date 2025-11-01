@@ -6,6 +6,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
+use Lareon\CMS\App\Console\Command\FlushDataBaseCache;
 use Lareon\CMS\App\Console\Command\StorageCustomLink;
 use Lareon\CMS\App\Http\Middleware\SetLanguage;
 use Lareon\CMS\App\Providers\Modules\ModulesManagerServiceProvider;
@@ -114,7 +115,8 @@ class CmsServiceProvider extends ServiceProvider
     protected function bootCommands(): void
     {
          $this->commands([
-             StorageCustomLink::class
+             StorageCustomLink::class,
+             FlushDataBaseCache::class
          ]);
     }
 

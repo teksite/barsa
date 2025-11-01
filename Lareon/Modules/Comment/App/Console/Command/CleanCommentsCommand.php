@@ -26,7 +26,7 @@ class CleanCommentsCommand extends Command
      */
     public function handle()
     {
-        Comment::onlyTrashed()->where('created_at', '<', now()->subMonth())->forceDelete();
+        Comment::onlyTrashed()->where('deleted_at', '<', now()->subWeek())->forceDelete();
         Comment::query()->where('confirmed', 0)->where('created_at', '<', now()->subWeeks(2))->delete();
     }
 }
