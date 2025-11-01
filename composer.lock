@@ -8353,16 +8353,16 @@
         },
         {
             "name": "teksite/handler",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/teksite/handler.git",
-                "reference": "1014b5c0b4e5f59acdc7b66d420c3c5a8a05fc17"
+                "reference": "34d3bdab259b4da4c35e4e1e6f6619a65a96dc28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/teksite/handler/zipball/1014b5c0b4e5f59acdc7b66d420c3c5a8a05fc17",
-                "reference": "1014b5c0b4e5f59acdc7b66d420c3c5a8a05fc17",
+                "url": "https://api.github.com/repos/teksite/handler/zipball/34d3bdab259b4da4c35e4e1e6f6619a65a96dc28",
+                "reference": "34d3bdab259b4da4c35e4e1e6f6619a65a96dc28",
                 "shasum": ""
             },
             "require": {
@@ -8394,9 +8394,9 @@
             "description": "Some features to handle Laravel codes better",
             "support": {
                 "issues": "https://github.com/teksite/handler/issues",
-                "source": "https://github.com/teksite/handler/tree/1.0.2"
+                "source": "https://github.com/teksite/handler/tree/1.0.3"
             },
-            "time": "2025-10-15T06:10:55+00:00"
+            "time": "2025-11-01T07:58:03+00:00"
         },
         {
             "name": "teksite/lareon",

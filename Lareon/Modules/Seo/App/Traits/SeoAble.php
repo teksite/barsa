@@ -5,6 +5,7 @@ namespace Lareon\Modules\Seo\App\Traits;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Arr;
+use Lareon\Modules\Seo\App\Jobs\GenerateSitemapJob;
 use Lareon\Modules\Seo\App\Models\SeoSitemap;
 
 trait SeoAble
@@ -33,8 +34,11 @@ trait SeoAble
 
     public function saveSeo(array $input =[])
     {
-        $this->addToSitemap($input['sitemap'] ?? []);
+        $res=$this->addToSitemap($input['sitemap'] ?? []);
+
         $this->addToMetaTag($input['meta'] ?? [] , $input['schema'] ?? []);
+
+        if ($res) GenerateSitemapJob::dispatch()->delay(now()->addMinutes(2));
 
     }
 

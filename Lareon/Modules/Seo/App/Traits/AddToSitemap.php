@@ -18,7 +18,7 @@ trait AddToSitemap
     }
 
 
-    public function addToSitemap(array $data, string $group = 'general'): void
+    public function addToSitemap(array $data, string $group = 'general')
     {
         $sitemap = SeoSitemap::query()->where('model_type', get_class($this))->where('model_id', $this->id)->first();
 
@@ -54,7 +54,7 @@ trait AddToSitemap
             $active = now();
         }
         try {
-            SeoSitemap::query()->updateOrCreate(
+            return SeoSitemap::query()->updateOrCreate(
                 [
                     'model_type' => get_class($this),
                     'model_id' => $this->id
@@ -71,7 +71,7 @@ trait AddToSitemap
             );
         } catch (\Exception $exception) {
             Log::error($exception->getMessage());
-            return;
+            return null;
         }
     }
 

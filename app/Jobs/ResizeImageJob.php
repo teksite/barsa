@@ -16,7 +16,6 @@ class ResizeImageJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    // نام صف
 
     private array $sizes = [200, 480, 768, 1200];
     private array $modernFormats = ['avif', 'webp'];

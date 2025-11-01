@@ -21,7 +21,6 @@ class ReceivesController extends Controller
     public function store(NewRegistrationApiRequest $request)
     {
         $res = $this->logic->register($request->form, $request->validated());
-        // TODO: check the end point
         if ($res?->success) {
             try {
                 $result = $res->result;
