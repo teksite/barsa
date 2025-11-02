@@ -153,8 +153,11 @@
         @endif
 
         {{--FAQ--}}
-        <hr class="border-slate-300 inner-container">
-        <x-faq.section :faq="$software->faq"/>
+        @if($software->faq)
+            <hr class="border-slate-300 inner-container">
+            <x-faq.section :faq="$software->faq"/>
+        @endif
+
 
         {{--CUSTOMERS--}}
         <x-software.customers/>

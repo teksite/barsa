@@ -25,7 +25,9 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return collect(User::rules())->merge( SeoSitemap::rulesForModels())->merge( SeoModel::rulesForModels())->merge(Skill::rulesForModels())->merge([
+        return collect(User::rules())
+//            ->merge( SeoSitemap::rulesForModels())->merge( SeoModel::rulesForModels())
+            ->merge([
             'password' => 'nullable|string',
             'meta' => 'array',
             'email_verified' => 'sometimes',

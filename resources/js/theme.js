@@ -132,7 +132,6 @@ function makeTitleNav(){
 // End -- post title loader //
 
 //  START -- filter tab (certification page) //
-
 function SampleFilter(){
     let sampleItemEls = document.querySelectorAll('.sample-item')
     if (sampleItemEls.length) {
@@ -198,7 +197,6 @@ function SampleFilter(){
         });
     }
 }
-
 //  end -- filter tab //
 
 
@@ -263,7 +261,6 @@ class TypedText {
         }
     }
 }
-
 const typedTextEls = document.querySelectorAll(".typed-text");
 
 //  end -- type effect //

@@ -36,19 +36,22 @@ class PostLogic
 
     public function change(array $inputs, Post $post)
     {
+
         return app(ServiceWrapper::class)(function () use ($inputs, $post) {
 
             $newPostData = Arr::except($inputs, ['changeTimestamp', 'categories', 'tags', 'seo', 'extra']);
             !isset($inputs['changeTimestamp']) ?
-                 DB::table('blog_posts')->where('id', $post->id)->update($newPostData) :
-                 $post->update($newPostData);
+                DB::table('blog_posts')->where('id', $post->id)->update($newPostData) :
+                $post->update($newPostData);
 
 
-             $post->setMeta($inputs['extra'] ?? []);
+            $post->setMeta($inputs['extra'] ?? []);
 
-             $post->categories()->sync($inputs['categories']);
-             $post->assignTags($inputs['tags'] ?? null);
-             $post->saveSeo($inputs['seo'] ?? []);
+            $post->categories()->sync($inputs['categories']);
+            $post->assignTags($inputs['tags'] ?? null);
+
+
+            $post->saveSeo($inputs['seo'] ?? []);
 
             return $post;
         });

@@ -87,8 +87,6 @@
                     window.fmSetLinkCurrent(url);
                 }
             }
-
-
         </script>
 
     @endpush
