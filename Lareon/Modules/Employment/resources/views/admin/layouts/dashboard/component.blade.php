@@ -17,7 +17,7 @@
 @push('footerScripts')
 
     <script>
-        const ctx = document.getElementById('employmentChart');
+        var ctx = document.getElementById('employmentChart');
 
         new Chart(ctx, {
             type: 'bar',

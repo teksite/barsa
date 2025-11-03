@@ -3,7 +3,7 @@
     @endphp
 
 <x-lareon::admin-layout>
-    <div class="grid sm:grid-cols-2 md:grid-cols-3">
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
 
         @foreach($modules as $module)
             @php
