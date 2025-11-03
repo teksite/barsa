@@ -11,7 +11,7 @@
                         LAREON
                     </h1>
                     <span class="text-zinc-600 font-black text-sm">
-                        {{__('welcome :title' ,['title'=>'sina'])}}!
+                        {{__('welcome :title' ,['title'=>auth()->user()->name])}}!
                      </span>
                 </div>
             </div>

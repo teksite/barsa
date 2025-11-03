@@ -1,7 +1,7 @@
 import axios from 'axios';
 import iconSetter from "./icon.js";
 import Alpine from 'alpinejs'
-import {copyToClipboard,debounce, loader ,SlugMaker} from './utilities.js'
+import {copyToClipboard, debounce, loader, SlugMaker} from './utilities.js'
 import TomSelect from "tom-select";
 import 'tom-select/dist/css/tom-select.css';
 import Swal from 'sweetalert2'
@@ -15,19 +15,20 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 Alpine.plugin(collapse);
 Alpine.start();
 
-function logoutHandler(selector='.logoutBtn'  ,formId='logoutForm'){
-   const btnEls= document.querySelectorAll(selector);
-   const form= document.getElementById(formId);
-   if(form && btnEls.length){
-       btnEls.forEach(btn=>{
-           btn.addEventListener('click', e=>{
-               e.preventDefault();
-               form.submit();
-           });
-       });
-   }
+function logoutHandler(selector = '.logoutBtn', formId = 'logoutForm') {
+    const btnEls = document.querySelectorAll(selector);
+    const form = document.getElementById(formId);
+    if (form && btnEls.length) {
+        btnEls.forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                form.submit();
+            });
+        });
+    }
 
 }
+
 function confirmationAlert(title = "are you sure to proceed?") {
     return Swal.fire({
         icon: 'warning',
@@ -321,9 +322,43 @@ const initializeAjaxSelects = () => {
     // Cleanup on page unload
     window.addEventListener('beforeunload', cleanup);
 
-    return { instances: tomSelectInstances, cleanup };
+    return {instances: tomSelectInstances, cleanup};
 };
 
+function getColumnsCount() {
+    const width = window.innerWidth;
+    if (width >= 992) return 3;
+    if (width >= 768) return 2;
+    return 1;
+}
+
+function initMasonry(containerId) {
+    const container = document.getElementById(containerId);
+    const items = Array.from(container.children);
+    container.innerHTML = '';
+
+    const columns = getColumnsCount();
+    const cols = [];
+
+    // ایجاد ستون‌ها
+    for (let i = 0; i < columns; i++) {
+        const col = document.createElement('div');
+        col.classList.add('masonry-column');
+        container.appendChild(col);
+        cols.push(col);
+    }
+
+    // قرار دادن آیتم‌ها در کوتاه‌ترین ستون
+    items.forEach(item => {
+        let minCol = cols[0];
+        cols.forEach(col => {
+            if (col.offsetHeight < minCol.offsetHeight) minCol = col;
+        });
+        minCol.appendChild(item);
+    });
+}
+
+window.addEventListener('resize', () => initMasonry('masonry'));
 document.addEventListener("DOMContentLoaded", function (event) {
     new MetaDetector('#metaTitleIndicator', 50, 60);
     new MetaDetector('#metaDescriptionIndicator', 150, 165);
@@ -334,5 +369,6 @@ document.addEventListener("DOMContentLoaded", function (event) {
     new RecaptchaHandler();
     const slugMaker = new SlugMaker('-');
     slugMaker.attachToInput();
+    initMasonry('masonry');
     iconSetter();
 });

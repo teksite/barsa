@@ -30,5 +30,9 @@
     "a new :title form submitted": "یک فرم :title جدید ثبت شد",
     "یک فرم جدید ثبت شد: :title": "یک فرم :title جدید ثبت شده‌است",
     "your form is submitted": "فرم شما با ثبت شد",
-    "new form has been submitted in :site": "یک فرم جدید در :site ثبت شده است"
+    "new form has been submitted in :site": "یک فرم جدید در :site ثبت شده است",
+    "current year": "سال جاری",
+    "last year": "سال گذشته",
+    "total": "مجموع",
+    "above data are collected :date": "اطلاعات فوق از :date جمع‌آوری شده‌اند"
 }
