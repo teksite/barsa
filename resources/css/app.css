@@ -255,15 +255,15 @@
         text-align-last: left;
     }
 }
-@layer base {
-/*    :root {
+/*@layer base {
+!*    :root {
         font-size: 15px;
     }
 
     body {
         font-size: 1rem;
-    }*/
-}
+    }*!
+}*/
 
 [x-cloak] {
     display: none !important;

@@ -334,6 +334,7 @@ function getColumnsCount() {
 
 function initMasonry(containerId) {
     const container = document.getElementById(containerId);
+    if (!container) return;
     const items = Array.from(container.children);
     container.innerHTML = '';
 

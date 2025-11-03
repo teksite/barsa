@@ -1,5 +1,5 @@
 @php use Lareon\Modules\Customer\App\Models\Customer; @endphp
-@props(['customers'=>[] ,'count'=>8])
+@props(['customers'=>[] ,'count'=>8 ,'title'=>__('trusted by :title organizations', ['title'=>'+1000'])])
 @php
     $customerItems= count($customers) ?
     Customer::query()->select(['title','icon','featured_image'])->whereIn('id',$customers)->inRandomOrder()->limit($count ?? 8)->get():
@@ -7,7 +7,7 @@
 @endphp
 <section class="inner-container">
     <h2 class="text-center !mb-12">
-        {{__('trusted by :title organizations', ['title'=>'+1000'])}}
+        {{$title}}
     </h2>
     <div dir="rtl" class="swiper" id="customersSoftware">
         <ul class="swiper-wrapper">

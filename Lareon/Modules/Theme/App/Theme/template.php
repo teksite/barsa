@@ -3,6 +3,49 @@
 return [
 
     'page' => [
+        'home' => [
+
+            [
+                'template' => 'dynamic.content',
+                'key' => 'banner',
+                'label' => 'banner',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'introduction',
+                'label' => 'introduction',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'features',
+                'label' => 'features',
+            ],
+            [
+                'template' => 'dynamic.content-content',
+                'key' => 'solutions',
+                'label' => 'solutions',
+            ],
+            [
+                'template' => 'static.content',
+                'key' => 'about',
+                'label' => 'about',
+            ],
+            [
+                'template' => 'sections.select-ajax',
+                'key' => 'customers',
+                'label' => 'customers',
+                'attributes' => [
+                    'multiple' => true,
+                    'required' => false,
+                    'model' => \Lareon\Modules\Customer\App\Models\Customer::class,
+                    "dataValue" => 'id',
+                    "dataLabel" => 'title',
+                    "dataSearch" => 'title',
+                    "url" => route('admin.ajax.customers.get')
+                ]
+
+            ],
+        ],
         'about' => [
             [
                 'template' => 'static.content',

@@ -24,10 +24,7 @@ function CommentReplyHandler() {
     const commentSection = document.querySelector('#comment-sec');
     const replySec = document.querySelector('#replyModalComment');
 
-    if (!commentSection) {
-        console.warn("[CommentReplyHandler] #comment-sec not found");
-        return;
-    }
+    if (!commentSection) return;
 
     if (!replySec) {
         console.warn("[CommentReplyHandler] #replyModalComment not found");
