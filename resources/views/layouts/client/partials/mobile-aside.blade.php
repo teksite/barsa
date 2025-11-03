@@ -4,8 +4,8 @@
         <div class="overflow-auto flex flex-col gap-1">
             <div class="flex items-center gap-1 min-h-fit h-fit">
                 <a href="/" class="inline-flex items-center justify-start gap-1 p-1">
-                    <img src="{{asset('/storage/logo/logo-50.png')}}" alt="{{__(config('app.name'))}}" width="50"
-                         height="50" decoding="sync" fetchPriority="high" loading="eager">
+                    <img src="{{asset('/uploads/logo/logo-75x56.png')}}" alt="{{__(config('app.name'))}}" width="65"
+                         height="56" decoding="sync" fetchPriority="high" loading="eager">
                     <span class="text text-sm font-bold min-w-fit w-fit">
                     {{__(config('app.name'))}}
                 </span>

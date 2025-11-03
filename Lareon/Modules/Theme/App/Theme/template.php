@@ -6,7 +6,7 @@ return [
         'home' => [
 
             [
-                'template' => 'dynamic.content',
+                'template' => 'dynamic.media',
                 'key' => 'banner',
                 'label' => 'banner',
             ],

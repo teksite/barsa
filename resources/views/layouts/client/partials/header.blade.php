@@ -2,8 +2,8 @@
     <div class="bg-white/85 backdrop-blur-lg grid grid-cols-2 lg:grid-cols-12 items-center border-b border-zinc-300 px-3 z-30 w-full">
         <div class="lg:col-span-2">
             <a href="/" class="inline-flex items-center justify-start gap-1 p-1">
-                <img src="{{asset('/storage/logo/logo-50.png')}}" alt="{{__(config('app.name'))}}" width="50"
-                     height="50" decoding="sync" fetchPriority="high" loading="eager">
+                <img src="{{asset('/uploads/logo/logo-75x56.png')}}" alt="{{__(config('app.name'))}}" width="65"
+                     height="56" decoding="sync" fetchPriority="high" loading="eager">
                 <span class="hidden md:block lg:hidden xl:block font-bold min-w-fit w-fit mb-0">
                     {{__(config('app.name'))}}
                 </span>

@@ -14,7 +14,7 @@
         in_array($color, ['blue', 'update']) => 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-zinc-50',
         in_array($color, ['yellow', 'warning']) => 'border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-zinc-50',
         in_array($color, ['teal', 'index']) => 'border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-zinc-50',
-        in_array($color, ['secondary']) => 'border-secondary_color text-secondary_color hover:bg-secondary_color hover:text-zinc-50',
+        in_array($color, ['secondary']) => 'border-second_color text-second_color hover:bg-second_color hover:text-zinc-50',
         default => 'border-main_color text-main_color hover:bg-main_color hover:text-zinc-50',
     };
 
