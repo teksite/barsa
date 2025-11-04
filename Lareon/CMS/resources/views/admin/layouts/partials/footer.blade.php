@@ -17,4 +17,3 @@
         });
     </script>
 @endif
-@stack('footerScripts')

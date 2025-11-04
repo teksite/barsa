@@ -3,11 +3,155 @@
 namespace Lareon\Modules\Questionnaire\App\Logic;
 
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Lareon\Modules\Questionnaire\App\Models\Form;
+use Lareon\Modules\Questionnaire\App\Models\Inbox;
 use Teksite\Handler\Actions\ServiceWrapper;
 
 class AnalyticInboxLogic
 {
+
+    public function getByForm($startDate = null, $endDate = null, $range = 'month')
+    {
+        return app(ServiceWrapper::class)(function () use ($startDate, $endDate, $range) {
+
+            $fromDate = Carbon::parse($startDate);
+            $toDate = Carbon::parse($endDate);
+
+            $period = match ($range) {
+                'day' => '1 day',
+                'week' => '1 week',
+                'month' => '1 month',
+                'year' => '1 year',
+                default => '1 month'
+            };
+
+            $dates = [];
+            $current = $fromDate->copy();
+            while ($current->lte($toDate)) {
+                $dates[] = $current->copy();
+                $current->add($period);
+            }
+
+            $forms = Form::pluck('id', 'title');
+
+
+            $inboxes = Inbox::whereBetween('created_at', [$fromDate, $toDate])
+                ->select([
+                    'form_id',
+                    DB::raw("DATE_FORMAT(created_at,
+                CASE
+                    WHEN '{$range}' = 'day' THEN '%Y-%m-%d'
+                    WHEN '{$range}' = 'week' THEN '%x-%v'
+                    WHEN '{$range}' = 'month' THEN '%Y-%m'
+                    WHEN '{$range}' = 'year' THEN '%Y'
+                END
+            ) as period"),
+                    DB::raw('COUNT(*) as total')
+                ])
+                ->groupBy('form_id', 'period')
+                ->orderBy('form_id')
+                ->orderBy('period')
+                ->get()
+                ->groupBy('form_id')
+                ->map(function ($group) {
+                    return $group->pluck('total', 'period');
+                });
+
+            $result = [];
+            foreach ($forms as $title => $id) {
+                $result[$title] = collect($dates)->mapWithKeys(function ($date) use ($range, $inboxes, $id) {
+                    $key = match ($range) {
+                        'day' => $date->format('Y-m-d'),
+                        'week' => $date->format('o-W'),
+                        'month' => $date->format('Y-m'),
+                        'year' => $date->format('Y'),
+                    };
+
+                    return [$key => $inboxes[$id][$key] ?? 0];
+                })->toArray();
+            }
+            return $result;
+        }, hasTransaction: false);
+
+    }
+
+    public function getForChart($startDate = null, $endDate = null, string $range = 'month')
+    {
+        return app(ServiceWrapper::class)(function () use ($startDate, $endDate, $range) {
+
+        $fromDate = Carbon::parse($startDate);
+        $toDate = Carbon::parse($endDate);
+        $period = match($range) {
+            'day' => '1 day',
+            'week' => '1 week',
+            'month' => '1 month',
+            'year' => '1 year',
+            default => '1 day'
+        };
+
+        $dates = [];
+        $current = $fromDate->copy();
+        while ($current->lte($toDate)) {
+            $dates[] = $current->copy();
+            $current->add($period);
+        }
+
+        $categories = collect($dates)->map(function($date) use ($range) {
+            return match($range) {
+                'day' => $date->format('Y-m-d'),
+                'week' => $date->format('o-\WW'), // e.g., 2025-W40
+                'month' => $date->format('Y-m'),
+                'year' => $date->format('Y'),
+            };
+        })->toArray();
+
+        // گرفتن داده‌ها از دیتابیس و گروه‌بندی بر اساس فرم و دوره
+        $inboxes = Inbox::whereBetween('created_at', [$fromDate, $toDate])
+            ->select([
+                'form_id',
+                DB::raw("DATE_FORMAT(created_at,
+                CASE
+                    WHEN '{$range}' = 'day' THEN '%Y-%m-%d'
+                    WHEN '{$range}' = 'week' THEN '%x-%v'
+                    WHEN '{$range}' = 'month' THEN '%Y-%m'
+                    WHEN '{$range}' = 'year' THEN '%Y'
+                END
+            ) as period"),
+                DB::raw('COUNT(*) as total')
+            ])
+            ->groupBy('form_id', 'period')
+            ->orderBy('form_id')
+            ->orderBy('period')
+            ->get()
+            ->groupBy('form_id')
+            ->map(function($group) {
+                return $group->pluck('total', 'period');
+            });
+
+        $forms = Form::pluck('id', 'title'); // ['Form A' => 1, 'Form B' => 2]
+
+        // ساخت series برای ApexCharts
+        $series = [];
+        foreach ($forms as $title => $id) {
+            $data = [];
+            foreach ($categories as $key) {
+                $data[] = $inboxes[$id][$key] ?? 0;
+            }
+            $series[] = [
+                'name' => $title,
+                'data' => $data
+            ];
+        }
+
+        return [
+            'categories' => $categories,
+            'series' => $series
+        ];
+        }, hasTransaction: false);
+
+    }
+
     public function generate($startDate = null, $endDate = null, $range = 'month')
     {
         $startDate = Carbon::parse($startDate ?? now()->startOfMonth())->startOfDay();
@@ -53,7 +197,7 @@ class AnalyticInboxLogic
             $query->select('form_id', 'created_at')
                 ->whereBetween('created_at', [
                     $dateRanges[0]['start'],
-                    $dateRanges[count($dateRanges)-1]['end']
+                    $dateRanges[count($dateRanges) - 1]['end']
                 ]);
         }])->cursor();
 

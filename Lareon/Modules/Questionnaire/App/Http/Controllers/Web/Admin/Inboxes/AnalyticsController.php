@@ -6,9 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Lareon\Modules\Questionnaire\App\Http\Controllers\Controller;
 use Lareon\Modules\Questionnaire\App\Logic\AnalyticInboxLogic;
 use Lareon\Modules\Questionnaire\App\Models\Form;
+use Lareon\Modules\Questionnaire\App\Models\Inbox;
 
 class AnalyticsController extends Controller implements HasMiddleware
 {
@@ -23,10 +25,9 @@ class AnalyticsController extends Controller implements HasMiddleware
         ];
     }
 
-    public function show(Request $request)
+    public function show()
     {
-        $res=$this->logic->generate($request->get('fromDate'), $request->get('toDate'), $request->get('range' ,'day'))->result;
-        return view('questionnaire::admin.pages.analytics.show' ,['chartData'=>$res['chart']]);
+        return view('questionnaire::admin.pages.analytics.show');
     }
 
 }

@@ -20,6 +20,7 @@
         "@alpinejs/collapse": "^3.15.0",
         "@majidh1/jalalidatepicker": "^0.9.12",
         "alpinejs": "^3.15.0",
+        "apexcharts": "^5.3.6",
         "chart.js": "^4.5.1",
         "scrollreveal": "^4.0.9",
         "sortablejs": "^1.15.6",

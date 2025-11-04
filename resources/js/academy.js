@@ -41,7 +41,6 @@ export default class VideoPlayerManager {
         this.players[videoEl] = player;
         this.log('Player ready for:', videoEl.currentSrc);
 
-        // اضافه کردن انتخاب کیفیت برای HLS
         if (type === 'm3u8') {
             try {
                 player.hlsQualitySelector = HlsQualitySelector;

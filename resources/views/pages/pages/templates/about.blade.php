@@ -17,7 +17,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
 
         <section class="my-24 lg:my-36 inner-container">
             <div class="grid lg:grid-cols-3 gap-12">
-                <div class="lg:col-span-2 order-2 lg:order-1">
+                <div class="lg:col-span-2 order-2 lg:order-1"  data-sr="fade-up" data-sr-delay="500" data-sr-distance="50px">
                     {!! $page->body !!}
                 </div>
                 <div class="self-center order-1 lg:order-2">
@@ -48,8 +48,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                                            :start="$feature['data-count-start'] ?? 0"
                                            :end="$feature['data-count-end'] ?? 100"
                                            :speed="$feature['data-count-speed'] ?? 1000"
-                                           class="text-zinc-50 aspect-square bg-gradient-to-bl from-zinc-950/80 to-white/5 backdrop-blur flex flex-col justify-center items-center gap-9 text-2xl"
-                                />
+                                           class="text-zinc-50 aspect-square bg-gradient-to-bl from-zinc-950/80 to-white/5 backdrop-blur flex flex-col justify-center items-center gap-9 text-2xl"/>
                             </li>
                         @endforeach
                     </ul>
@@ -198,7 +197,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                 {{--Solution--}}
                 <div class="mx-auto mb-6 mt-12 w-full bordering rounded-xl p-12">
                     <ul class="grid gap-12 sm:grid-cols-2 xl:grid-cols-3">
-                        <li class="gap-6 h-full border border-slate-200 rounded-lg p-3 hover:bg-white hover:shadow">
+                        <li class="gap-6 h-full border border-slate-200 rounded-lg p-3 hover:bg-white hover:shadow" data-sr="fade-up" data-sr-delay="100" data-sr-distance="50px">
                             <div class="flex items-center gap-6">
                                 <div class="inline-block p-3 rounded-lg bg-main_color_darker">
                                     <img src="/uploads/images/software/platform/system-maker-icon.svg"
@@ -221,7 +220,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
                             </div>
                         </li>
                         @foreach(\Lareon\Modules\System\App\Models\Solution::query()->select(['id' ,'slug' ,'icon' , 'title'])->get() as $solution)
-                            <li class="gap-6 h-full bordering rounded-lg p-3 hover:bg-white hover:shadow">
+                            <li class="gap-6 h-full bordering rounded-lg p-3 hover:bg-white hover:shadow" data-sr="fade-up" data-sr-delay="{{100 * $loop->iteration}}" data-sr-distance="50px">
                                 <div class="flex items-center gap-6">
                                     <div class="inline-block p-3 rounded-lg bg-main_color_darker">
                                         <img src="{{$solution->icon}}"
@@ -255,7 +254,7 @@ $certificates=\Lareon\Modules\Certificate\App\Models\Certificate::query()->where
             </h3>
             <ul class="grid gap-12 md:grid-cols-2 lg:grid-cols-3 items-stretch">
                 @foreach(\Lareon\Modules\Customer\App\Models\Customer::query()->select(['icon' ,'title' ,'featured_image'])->inRandomOrder()->take(9)->get() as $customer)
-                    <li>
+                    <li data-sr="fade" data-sr-delay="150">
                         <div class="x-box h-full">
                             <figure class="text-center">
                                 <img src="{{$customer->icon ?? $customer->featured_image}}" alt="{{$customer->title}}"

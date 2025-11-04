@@ -8400,16 +8400,16 @@
         },
         {
             "name": "teksite/lareon",
-            "version": "2.0.5",
+            "version": "2.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/teksite/lareon.git",
-                "reference": "a0fb56695e5cfc35ad35569677dd2a4514aa8aa6"
+                "reference": "459fe1d7aaef34b78423f4803cc52cf5652f4a47"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/teksite/lareon/zipball/a0fb56695e5cfc35ad35569677dd2a4514aa8aa6",
-                "reference": "a0fb56695e5cfc35ad35569677dd2a4514aa8aa6",
+                "url": "https://api.github.com/repos/teksite/lareon/zipball/459fe1d7aaef34b78423f4803cc52cf5652f4a47",
+                "reference": "459fe1d7aaef34b78423f4803cc52cf5652f4a47",
                 "shasum": ""
             },
             "require": {
@@ -8468,9 +8468,9 @@
             ],
             "support": {
                 "issues": "https://github.com/teksite/lareon/issues",
-                "source": "https://github.com/teksite/lareon/tree/2.0.5"
+                "source": "https://github.com/teksite/lareon/tree/2.0.6"
             },
-            "time": "2025-11-01T07:37:18+00:00"
+            "time": "2025-11-03T13:16:12+00:00"
         },
         {
             "name": "teksite/module",

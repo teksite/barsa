@@ -1,6 +1,6 @@
 // START -- offline - online status //
 
-import VideoPlayerManager from "./academy.js";
+import ScrollReveal from "scrollreveal";
 
 function updateOnlineStatusToOffline() {
     const statusDiv = `<div dir="ltr" id="statusLine" style="position: fixed;top: 0;width:100%;z-index: 999999;;text-align: center;font-size: 12px;font-weight: bold;color: white;background-color: red">You are offline. Check your connection.</div>`;
@@ -421,9 +421,31 @@ const handleSuccessFormRegistration = function (event) {
         }
     }
 };
-
 window.addEventListener("SuccessFormRegistration", handleSuccessFormRegistration);
 
+
+// ScrollReveal
+function initScrollReveal() {
+    const sr = ScrollReveal(); // بدون پیش‌فرض
+
+    // همه المان‌های data-sr
+    document.querySelectorAll('[data-sr]').forEach(el => {
+        const config = {
+            mobile:false,
+            desktop: true
+        };
+
+        Array.from(el.attributes).forEach(attr => {
+            if (attr.name.startsWith('data-sr-') && attr.name !== 'data-sr') {
+                const key = attr.name.replace('data-sr-', '').replace(/-([a-z])/g, (_, char) => char.toUpperCase());
+
+                config[key] = isNaN(attr.value) ? attr.value : Number(attr.value);
+            }
+        });
+        console.log(config)
+        sr.reveal(el, config);
+    });
+}
 
 
 
@@ -441,5 +463,6 @@ document.addEventListener("DOMContentLoaded", function (event) {
     new SoftwareSelector('#form-demo-software', '#selected_software');
     markRequiredLabels();
     autoplayingVideos();
+    initScrollReveal();
 
 });

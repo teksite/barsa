@@ -9,6 +9,49 @@ class DashboardController extends Controller
 {
     public function show()
     {
-        return view('lareon::admin.pages.dashboard');
+        $views=$this->loadComponents();
+        return view('lareon::admin.pages.dashboard',compact('views'));
     }
+
+    private function loadComponents(){
+        $modules = \Teksite\Module\Facade\Module::enables();
+        $views = [];
+        $topViews = []; // برای فایل‌های top- اولویت دار
+
+        $cmsPath = base_path("Lareon/CMS/resources/views/admin/layouts/dashboard");
+        foreach (glob($cmsPath . '/*.blade.php') as $file) {
+            $viewName = pathinfo($file, PATHINFO_FILENAME);
+            $viewName = str_replace('.blade','',$viewName);
+            $fullView = "lareon::admin.layouts.dashboard.{$viewName}";
+
+            if (str_starts_with($viewName, 'top-')) {
+                $topViews[] = $fullView;
+            } else {
+                $views[] = $fullView;
+            }
+        }
+
+        foreach($modules as $module){
+            $module = strtolower($module);
+            $path = base_path("Lareon/Modules/{$module}/resources/views/admin/layouts/dashboard");
+
+            if (is_dir($path)) {
+                foreach (glob($path . '/*.blade.php') as $file) {
+                    $viewName = pathinfo($file, PATHINFO_FILENAME);
+                    $viewName = str_replace('.blade','',$viewName);
+                    $fullView = "{$module}::admin.layouts.dashboard.{$viewName}";
+
+                    if (str_starts_with($viewName, 'top-')) {
+                        $topViews[] = $fullView;
+                    } else {
+                        $views[] = $fullView;
+                    }
+                }
+            }
+        }
+
+        // اول فایل‌های top- سپس بقیه
+        return array_merge($topViews, $views);
+    }
+
 }
