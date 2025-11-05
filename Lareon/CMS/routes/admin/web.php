@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Appearance\IconsController;
@@ -17,7 +16,7 @@ use Lareon\CMS\App\Http\Controllers\Web\Admin\Users\UsersController;
 Route::get('/', [DashboardController::class, 'show'])->name('dashboard');
 
 Route::get('/setlang', function (\Illuminate\Http\Request $request) {
-    $lang = $request->cookie('admin-lang' ,'en') === 'en' ? 'fa' : 'en';
+    $lang = $request->cookie('admin-lang' ,'fa') === 'en' ? 'fa' : 'en';
     App::setLocale($lang);
     Cookie::queue('admin-lang', $lang, 60 * 24 * 30);
     return back();

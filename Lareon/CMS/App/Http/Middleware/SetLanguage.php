@@ -22,11 +22,15 @@ class SetLanguage
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->routeIs('admin.*')) {
-            $lang = $request->cookie('admin-lang' ,'en');
+            $lang = $request->cookie('admin-lang' ,'fa');
+        }elseif($request->routeIs('panel.*')){
+            $lang = $request->cookie('panel-lang' ,'fa');
         }else{
-            $lang = $request->cookie('client-lang' ,'en');
+            $lang = $request->cookie('client-lang' ,'fa');
         }
         if ($request->uri()->host() == 'fa.localhost') {
+            $lang = 'fa';
+        }elseif ($request->uri()->host() == 'en.localhost'){
             $lang = 'fa';
         }
         App::setLocale($lang);

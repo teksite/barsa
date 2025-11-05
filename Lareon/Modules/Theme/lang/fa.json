@@ -101,5 +101,9 @@
     "search": "جستجو کنید",
     "department": "دپارتمان",
     "based on": "بر اساس",
-    "page title": "عنوان صفحه"
+    "page title": "عنوان صفحه",
+    "contact page": "صفحه تماس",
+    "Sorry, we couldn’t find the page you’re looking for": "متاسفانه صفحه‌ای که به‌دنبال آن هستید پیدا نکردیم",
+    "Oops something went wrong. Try to refresh this page or": "مشکلی بوجود آمده‌است، دوباره این برگه را ریفرش کیند یا",
+    "feel free to contact us if the problem persists": "اگر مشکل پابرجاست با ما تماس بگیرید."
 }
