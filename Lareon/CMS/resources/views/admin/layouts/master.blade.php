@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Favicon اصلی -->
+    <link rel="shortcut icon" href="/uploads/favicon/favicon.ico" type="image/x-icon">
+    <!-- Favicon های PNG -->
+    <link rel="apple-touch-icon" sizes="16x16" href="/uploads/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="32x32" href="/uploads/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/uploads/favicon/favicon-192x192.png">
+    <meta name="theme-color" content="#ffffff">
     <title>@yield('title',__('dashboard')) - {{__(config('app.name'))}} - Lareon</title>
     @vite(['Lareon/CMS/resources/css/app.css','Lareon/CMS/resources/js/app.js'])
     @stack('headerScripts')
@@ -21,6 +28,5 @@
 @include('lareon::admin.layouts.partials.footer')
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 @stack('footerScripts')
-
 </body>
 </html>
