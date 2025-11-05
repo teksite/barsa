@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Appearance\IconsController;
+use Lareon\CMS\App\Http\Controllers\Web\Admin\Appearance\MediaController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Authorization\PermissionsController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Authorization\RolesController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\DashboardController;
@@ -25,7 +26,8 @@ Route::get('/setlang', function (\Illuminate\Http\Request $request) {
 
 Route::prefix('appearance')->name('appearance.')->group(function () {
     Route::get('/icons', [IconsController::class, 'index'])->name('icons.index');
-    // Route::get('/file-media', [MediaController::class, 'index'])->name('media.index');
+     Route::get('/file-media', [MediaController::class, 'index'])->name('media.index');
+     Route::get('/file-media/preview', [MediaController::class, 'preview'])->name('media.preview');
 });
 
 Route::prefix('authorize')->name('authorize.')->group(function () {

@@ -15,6 +15,10 @@ return [
                 'title' => 'icons library',
                 'route' => 'admin.appearance.icons.index',
             ],
+            [
+                'title' => 'file manager',
+                'route' => 'admin.appearance.media.index',
+            ],
         ],
     ],
     [
