@@ -23,9 +23,9 @@
         if ($response->successful()) {
             $parsedData=$response->json();
             $data=$parsedData['data']??[];
+
             $series = array_column($data, 'watch_time') ?? [];
             $labels = array_column($data, 'time') ?? [];
-
         }
     } catch (\Exception $e) {
 
@@ -66,5 +66,6 @@
 @endpush
 <x-lareon::box>
     <h4>میزان تماشای ویدیوها در 28 روز اخیر</h4>
+
     <div id="chartWatchJs" class="w-full *:w-full"></div>
 </x-lareon::box>

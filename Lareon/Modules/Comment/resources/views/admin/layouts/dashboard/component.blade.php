@@ -50,6 +50,7 @@
                         data: unconfirmedData
                     }
                 ],
+
                 xaxis: {
                     categories: labels,
                     labels: { show: false } // همانند Chart.js که X مخفی بود
@@ -66,7 +67,9 @@
                         columnWidth: "45%"
                     }
                 },
-                colors: ["#f4d608", "#1ca60e"],
+                colors: ["#fddc00", "#119f00"],
+
+
                 dataLabels: { enabled: false },
                 legend: { position: 'top' },
                 title: {

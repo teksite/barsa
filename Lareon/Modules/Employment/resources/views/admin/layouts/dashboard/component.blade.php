@@ -32,14 +32,24 @@
                 },
                 series: @json($data),
                 labels: @json($labels),
+                colors: ['#22c55e', '#ff0101', '#f59e0b'], // Base colors
+
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'light',
+                        shadeIntensity: 0.4,
+                        type: 'diagonal1', // vertical | horizontal | diagonal1 | diagonal2
+                        opacityFrom: 0.6,
+                        opacityTo: 1,
+                        stops: [0, 90, 100]
+                    }
+                },
 
                 stroke: {
                     colors: ['#ffffff']
                 },
 
-                fill: {
-                    opacity: 0.9
-                },
 
                 legend: {
                     position: 'bottom'

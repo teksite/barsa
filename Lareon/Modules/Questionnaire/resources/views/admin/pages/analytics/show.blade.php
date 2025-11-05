@@ -32,6 +32,5 @@
     <div id="inboxLineChart" class="w-full h-[400px]"></div>
 @push('headerScripts')
         @vite(['Lareon/Modules/Questionnaire/resources/js/app.js'])
-
 @endpush
 </x-lareon::admin-layout>

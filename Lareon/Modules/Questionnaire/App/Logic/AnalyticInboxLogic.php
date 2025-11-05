@@ -15,99 +15,99 @@ class AnalyticInboxLogic
     {
         return app(ServiceWrapper::class)(function () use ($startDate, $endDate, $range) {
 
-            $fromDate = Carbon::parse($startDate);
-            $toDate = Carbon::parse($endDate);
-
-            $period = match ($range) {
-                'day' => '1 day',
-                'week' => '1 week',
-                'month' => '1 month',
-                'year' => '1 year',
-                default => '1 month'
-            };
-
-            $dates = [];
-            $current = $fromDate->copy();
-            while ($current->lte($toDate)) {
-                $dates[] = $current->copy();
-                $current->add($period);
-            }
+            [$fromDate, $toDate] = $this->parseDates($startDate, $endDate);
+            $dates = $this->generateDateRange($fromDate, $toDate, $range);
+            $inboxes = $this->queryInboxes($fromDate, $toDate, $range);
 
             $forms = Form::pluck('id', 'title');
-
-
-            $inboxes = Inbox::whereBetween('created_at', [$fromDate, $toDate])
-                ->select([
-                    'form_id',
-                    DB::raw("DATE_FORMAT(created_at,
-                CASE
-                    WHEN '{$range}' = 'day' THEN '%Y-%m-%d'
-                    WHEN '{$range}' = 'week' THEN '%x-%v'
-                    WHEN '{$range}' = 'month' THEN '%Y-%m'
-                    WHEN '{$range}' = 'year' THEN '%Y'
-                END
-            ) as period"),
-                    DB::raw('COUNT(*) as total')
-                ])
-                ->groupBy('form_id', 'period')
-                ->orderBy('form_id')
-                ->orderBy('period')
-                ->get()
-                ->groupBy('form_id')
-                ->map(function ($group) {
-                    return $group->pluck('total', 'period');
-                });
 
             $result = [];
             foreach ($forms as $title => $id) {
                 $result[$title] = collect($dates)->mapWithKeys(function ($date) use ($range, $inboxes, $id) {
-                    $key = match ($range) {
-                        'day' => $date->format('Y-m-d'),
-                        'week' => $date->format('o-W'),
-                        'month' => $date->format('Y-m'),
-                        'year' => $date->format('Y'),
-                    };
-
+                    $key = $this->formatDateKey($date, $range);
                     return [$key => $inboxes[$id][$key] ?? 0];
                 })->toArray();
             }
-            return $result;
-        }, hasTransaction: false);
 
+            return $result;
+
+        }, hasTransaction: false);
     }
 
     public function getForChart($startDate = null, $endDate = null, string $range = 'month')
     {
         return app(ServiceWrapper::class)(function () use ($startDate, $endDate, $range) {
 
-        $fromDate = Carbon::parse($startDate);
-        $toDate = Carbon::parse($endDate);
-        $period = match($range) {
-            'day' => '1 day',
-            'week' => '1 week',
-            'month' => '1 month',
-            'year' => '1 year',
-            default => '1 day'
-        };
+            [$fromDate, $toDate] = $this->parseDates($startDate, $endDate);
+            $dates = $this->generateDateRange($fromDate, $toDate, $range);
+
+            $categories = collect($dates)->map(fn($date) => $this->formatDateKey($date, $range))->toArray();
+            $inboxes = $this->queryInboxes($fromDate, $toDate, $range);
+
+            $forms = Form::pluck('id', 'title');
+
+            $series = [];
+            foreach ($forms as $title => $id) {
+                $series[] = [
+                    'name' => $title,
+                    'data' => array_map(fn($key) => $inboxes[$id][$key] ?? 0, $categories)
+                ];
+            }
+
+            return [
+                'categories' => $categories,
+                'series' => $series
+            ];
+
+        }, hasTransaction: false);
+    }
+
+    // --------------------- Helper Methods --------------------- //
+
+    private function parseDates($startDate, $endDate): array
+    {
+        return [Carbon::parse($startDate), Carbon::parse($endDate)];
+    }
+
+    private function generateDateRange(Carbon $fromDate, Carbon $toDate, string $range): array
+    {
+        $period = $this->getPeriodUnit($range);
 
         $dates = [];
         $current = $fromDate->copy();
+
         while ($current->lte($toDate)) {
             $dates[] = $current->copy();
             $current->add($period);
         }
 
-        $categories = collect($dates)->map(function($date) use ($range) {
-            return match($range) {
-                'day' => $date->format('Y-m-d'),
-                'week' => $date->format('o-\WW'), // e.g., 2025-W40
-                'month' => $date->format('Y-m'),
-                'year' => $date->format('Y'),
-            };
-        })->toArray();
+        return $dates;
+    }
 
-        // گرفتن داده‌ها از دیتابیس و گروه‌بندی بر اساس فرم و دوره
-        $inboxes = Inbox::whereBetween('created_at', [$fromDate, $toDate])
+    private function getPeriodUnit(string $range): string
+    {
+        return match ($range) {
+            'day' => '1 day',
+            'week' => '1 week',
+            'month' => '1 month',
+            'year' => '1 year',
+            default => '1 month'
+        };
+    }
+
+    private function formatDateKey(Carbon $date, string $range): string
+    {
+        return match ($range) {
+            'day' => $date->format('Y-m-d'),
+            'week' => $date->format('o-\WW'),
+            'month' => $date->format('Y-m'),
+            'year' => $date->format('Y'),
+        };
+    }
+
+    private function queryInboxes(Carbon $fromDate, Carbon $toDate, string $range)
+    {
+        return Inbox::whereBetween('created_at', [$fromDate, $toDate])
             ->select([
                 'form_id',
                 DB::raw("DATE_FORMAT(created_at,
@@ -116,8 +116,7 @@ class AnalyticInboxLogic
                     WHEN '{$range}' = 'week' THEN '%x-%v'
                     WHEN '{$range}' = 'month' THEN '%Y-%m'
                     WHEN '{$range}' = 'year' THEN '%Y'
-                END
-            ) as period"),
+                END) as period"),
                 DB::raw('COUNT(*) as total')
             ])
             ->groupBy('form_id', 'period')
@@ -125,134 +124,6 @@ class AnalyticInboxLogic
             ->orderBy('period')
             ->get()
             ->groupBy('form_id')
-            ->map(function($group) {
-                return $group->pluck('total', 'period');
-            });
-
-        $forms = Form::pluck('id', 'title'); // ['Form A' => 1, 'Form B' => 2]
-
-        // ساخت series برای ApexCharts
-        $series = [];
-        foreach ($forms as $title => $id) {
-            $data = [];
-            foreach ($categories as $key) {
-                $data[] = $inboxes[$id][$key] ?? 0;
-            }
-            $series[] = [
-                'name' => $title,
-                'data' => $data
-            ];
-        }
-
-        return [
-            'categories' => $categories,
-            'series' => $series
-        ];
-        }, hasTransaction: false);
-
-    }
-
-    public function generate($startDate = null, $endDate = null, $range = 'month')
-    {
-        $startDate = Carbon::parse($startDate ?? now()->startOfMonth())->startOfDay();
-        $endDate = Carbon::parse($endDate ?? now()->endOfMonth())->endOfDay();
-
-        return app(ServiceWrapper::class)(function () use ($startDate, $endDate, $range) {
-            $dateRanges = $this->generateDateRange($startDate, $endDate, $range);
-            $data = $this->fetchInboxCounts($dateRanges);
-            $chartData = $this->formatForChartJs($data, $dateRanges);
-            return [
-                'data' => $data,
-                'chart' => $chartData,
-            ];
-        }, hasTransaction: false);
-    }
-
-    private function generateDateRange(Carbon $startDate, Carbon $endDate, string $range): array
-    {
-        $interval = match ($range) {
-            'day' => '1 day',
-            'week' => '1 week',
-            'year' => '1 year',
-            default => '1 month',
-        };
-
-        $dates = [];
-        $current = $startDate->copy();
-
-        while ($current <= $endDate) {
-            $dates[] = [
-                'start' => $current->copy(),
-                'end' => min($current->copy()->add($interval)->subSecond(), $endDate)
-            ];
-            $current->add($interval);
-        }
-
-        return $dates;
-    }
-
-    private function fetchInboxCounts(array $dateRanges): array
-    {
-        $results = Form::with(['inbox' => function ($query) use ($dateRanges) {
-            $query->select('form_id', 'created_at')
-                ->whereBetween('created_at', [
-                    $dateRanges[0]['start'],
-                    $dateRanges[count($dateRanges) - 1]['end']
-                ]);
-        }])->cursor();
-
-        $inboxesGroup = [];
-
-        foreach ($results as $form) {
-            $counts = array_fill(0, count($dateRanges), 0);
-
-            foreach ($form->inbox as $inbox) {
-                foreach ($dateRanges as $index => $range) {
-                    if ($inbox->created_at->between($range['start'], $range['end'])) {
-                        $counts[$index]++;
-                        break;
-                    }
-                }
-            }
-
-            $inboxesGroup[$form->title] = array_combine(
-                array_map(fn($range) => $range['start']->format('Y-m-d'), $dateRanges),
-                $counts
-            );
-        }
-
-        return $inboxesGroup;
-    }
-
-    private function formatForChartJs(array $data, array $dateRanges): array
-    {
-        // Extract labels (dates) from date ranges
-        $labels = array_map(fn($range) => $range['start']->format('Y-m-d'), $dateRanges);
-
-        // Prepare datasets (one per form)
-        $datasets = [];
-        foreach ($data as $formTitle => $counts) {
-            $datasets[] = [
-                'label' => $formTitle,
-                'data' => array_values($counts), // Counts in the same order as labels
-//                'borderColor' => $this->generateRandomColor(), // Optional: Random color for each form
-//                'backgroundColor' => $this->generateRandomColor(0.2), // Optional: Semi-transparent for bars
-                'fill' => false, // Set to true for filled charts like area charts
-            ];
-        }
-
-        return [
-            'labels' => $labels,
-            'datasets' => $datasets,
-        ];
-    }
-
-    private function generateRandomColor(float $opacity = 1): string
-    {
-        // Generate a random RGB color
-        $r = mt_rand(0, 255);
-        $g = mt_rand(0, 255);
-        $b = mt_rand(0, 255);
-        return "rgba($r, $g, $b, $opacity)";
+            ->map(fn($group) => $group->pluck('total', 'period'));
     }
 }
