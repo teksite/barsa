@@ -6,36 +6,38 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Uri;
 use Symfony\Component\HttpFoundation\Response;
 
 class SetLanguage
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     */
+    protected array $supportedLocales = ['fa', 'en'];
+
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->routeIs('admin.*')) {
-            $lang = $request->cookie('admin-lang' ,'fa');
-        }elseif($request->routeIs('panel.*')){
-            $lang = $request->cookie('panel-lang' ,'fa');
-        }else{
-            $lang = $request->cookie('client-lang' ,'fa');
-        }
-        if ($request->uri()->host() == 'fa.localhost') {
-            $lang = 'fa';
-        }elseif ($request->uri()->host() == 'en.localhost'){
-            $lang = 'fa';
-        }
-        App::setLocale($lang);
-        Config::set('app.locale', $lang);
+        $host = $request->getHost();
+        $subdomain = explode('.', $host)[0];
+
+        $localeFromSubdomain = in_array($subdomain, $this->supportedLocales)  ? $subdomain : null;
+
+        $cookieName = $this->getCookieName($request);
+        $localeFromCookie = $request->cookie($cookieName, 'fa');
+
+        $locale = $localeFromCookie
+            ?? $localeFromSubdomain
+            ?? config('app.fallback_locale', 'fa');
+
+        App::setLocale($locale);
+        Config::set('app.locale', $locale);
 
         return $next($request);
+    }
+
+    private function getCookieName(Request $request): string
+    {
+        return match (true) {
+            $request->routeIs('admin.*') => 'admin-lang',
+            $request->routeIs('panel.*') => 'panel-lang',
+            default => 'client-lang',
+        };
     }
 }
