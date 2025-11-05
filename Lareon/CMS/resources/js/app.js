@@ -67,7 +67,7 @@ deleteForms.forEach(form => {
     const iconListEl = document.getElementById('iconList');
     if (!iconListEl) return;
 
-    const {iconList} = await import("./icon.js");
+    const {iconList} = await import("./licon-list.js");
     const fragment = document.createDocumentFragment();
 
     // Create template once and reuse
