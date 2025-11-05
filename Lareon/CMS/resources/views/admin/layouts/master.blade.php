@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>@yield('title',__('dashboard')) - Lareon</title>
+    <title>@yield('title',__('dashboard')) - {{__(config('app.name'))}} - Lareon</title>
     @vite(['Lareon/CMS/resources/css/app.css','Lareon/CMS/resources/js/app.js'])
     @stack('headerScripts')
 </head>

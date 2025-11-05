@@ -38,7 +38,7 @@
     <!-- Optional: theme-color for mobile browsers -->
     <meta name="theme-color" content="#ffffff">
 
-    <title>@yield('title',__('dashboard')) - Lareon</title>
+    <title>@yield('title',__('dashboard')) - {{__(config('app.name'))}}</title>
     @vite(['Lareon/CMS/resources/css/app.css','Lareon/CMS/resources/js/app.js'])
     @stack('headerScripts')
 </head>

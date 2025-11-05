@@ -1,4 +1,4 @@
-<svg class="fill-main_color"  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"  viewBox="0 0 200 169.5" xml:space="preserve" {{ $attributes }}>
+<svg class="fill-blue-900"  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"  viewBox="0 0 200 169.5" xml:space="preserve" {{ $attributes }}>
     <g>
         <path d="M23.79,98.46L11.13,81.9c-2.34-3.31-8.38-9.54-8.38-9.54H41.9l11.3,15l-13.44,15.58 C30.99,111.51,23.79,98.46,23.79,98.46z"/>
         <path d="M37.03,108.58c0,0,3.7-0.39,8.77-7.21l72.07-87.46v47.53l-33.89,40.12c0,0-6.04,7.01-15,7.01H37.03z"/>
