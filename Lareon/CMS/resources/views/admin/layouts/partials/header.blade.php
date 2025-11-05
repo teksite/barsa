@@ -1,6 +1,7 @@
 <header
     class=" mb-6 w-full rounded-lg overflow-hidden  bg-theme-4 bg-cover bg-no-repeat bg-fixed">
-    <div class="bg-zinc-900/50 w-full h-full p-3 min-h-64 flex items-center">
+    <div class="bg-zinc-900/50 w-full h-full ">
+    <div class="w-full h-full p-3 min-h-64 flex items-center">
        <div class="px-3">
            <h2 class="mb-3 text-zinc-50 ">
                @yield('title' ,  __('dashboard'))
@@ -20,5 +21,5 @@
             </div>
         </div>
     @endif
-
+    </div>
 </header>
