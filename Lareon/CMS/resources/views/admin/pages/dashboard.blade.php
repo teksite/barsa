@@ -7,5 +7,4 @@
         @endforeach
     </section>
 
-
 </x-lareon::admin-layout>

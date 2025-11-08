@@ -17,7 +17,7 @@
     <meta name="theme-color" content="#ffffff">
 
     <title>@yield('title',__('dashboard')) - {{__(config('app.name'))}}</title>
-    @vite(['Lareon/CMS/resources/css/app.css','Lareon/CMS/resources/js/app.js'])
+    @vite(['Lareon/CMS/resources/css/panel.css','Lareon/CMS/resources/js/panel.js'])
     @stack('headerScripts')
 </head>
 <body class="bg-slate-100" x-data="{sidebar:true ,togglesSidebar() { this.sidebar = !this.sidebar }}">
@@ -30,7 +30,7 @@
     <div class="me-0 ms-auto " :class="{'xl:w-5/6' : sidebar }">
         @include('lareon::panel.layouts.partials.lower-header')
         @include('lareon::panel.layouts.partials.errors')
-        <div class="p-6">
+        <div class="p-6 min-h-svh">
             {!! $slot !!}
         </div>
     </div>
