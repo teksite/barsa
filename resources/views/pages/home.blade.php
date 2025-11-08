@@ -1,9 +1,9 @@
 <x-client-layout :seo="$seo">
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
 
-    <main id="main-page" class="main-page mt-24">
+    <main id="main-page" class="main-page">
         @isset($extra['banner'])
-            <header>
+            <header class=" mb-24">
                 <div dir="rtl" class="swiper" id="homepageSlider">
                     <div class="swiper-wrapper">
                         @foreach($extra['banner']['items'] ?? [] as $banner)
