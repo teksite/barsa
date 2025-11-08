@@ -10,7 +10,7 @@
             </a>
         </div>
         <nav x-data="{showSearch :false}" class="hidden lg:flex lg:col-span-7 items-center justify-center gap-6" @click.away="showSearch=false">
-            <div  :class=" !showSearch ? 'block': 'hidden' ">
+            <div :class=" !showSearch ? 'block': 'hidden' ">
                   <x-menu.load menu="header-menu-start"/>
             </div>
             <div id="searchHeader" class="w-full" :class=" showSearch ? 'block': 'hidden' " x-cloak="showSearch">
@@ -34,7 +34,6 @@
                      aria-controls="aside-header-menu"  x-bind:aria-label="sidebar ? '{{__('close menu')}}' : '{{__('open menu')}}'" x-bind:title="sidebar ? '{{__('close menu')}}' : '{{__('open menu')}}'">
                 <i class="tkicon fill-none stroke-main_color block rounded-lg p-1" size="28" data-icon="bar-3"></i>
             </button>
-
         </div>
     </div>
     @include('layouts.client.partials.mobile-aside' ,['menu'=>"header-menu-mobile"])
