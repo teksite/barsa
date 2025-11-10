@@ -17,8 +17,7 @@ class DashboardController extends Controller
     private function loadComponents(){
         $modules = \Teksite\Module\Facade\Module::enables();
         $views = [];
-        $topViews = []; // برای فایل‌های top- اولویت دار
-
+        $topViews = [];
         $cmsPath = base_path("Lareon/CMS/resources/views/panel/layouts/dashboard");
         foreach (glob($cmsPath . '/*.blade.php') as $file) {
             $viewName = pathinfo($file, PATHINFO_FILENAME);
@@ -51,7 +50,6 @@ class DashboardController extends Controller
             }
         }
 
-        // اول فایل‌های top- سپس بقیه
         return array_merge($topViews, $views);
     }
 

@@ -14,9 +14,9 @@
                                          class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
                                     <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
                                         <div class="homepageSlider_desc_box order-2 lg:order-1">
-                                <span class="h1 font-bold mb-12 block homepageSlider_title">
-                                   {{$banner['title']}}
-                                </span>
+                                            <span class="h1 font-bold mb-12 block homepageSlider_title">
+                                               {{$banner['title']}}
+                                            </span>
                                             @if($banner['content'])
                                                 <span class="p text-lg block homepageSlider_description">
                                                  {!! $banner['content'] !!}
@@ -64,7 +64,7 @@
                 </div>
                 @if(isset($extra['introduction']['items']) && count($extra['introduction']['items']))
                     <div
-                            class="relative min-h-screen-3/4 h-screen-3/4 inner-container-wide bg-theme-process bg-center bg-no-repeat mt-6">
+                            class="relative lg:min-h-screen-3/4 lg:h-screen-3/4 inner-container-wide bg-theme-process bg-center bg-no-repeat mt-6">
                         @isset($extra['introduction']['image'])
                             <img src="{{$extra['introduction']['image']}}"
                                  alt="{{$extra['introduction']['title'] ?? __(config('app.name'))}}" width="450"
@@ -73,7 +73,7 @@
                         @endisset
                         @foreach($extra['introduction']['items'] as $item)
                             <div
-                                    class="x-box xl:absolute xl:max-w-96 bg-white/50 backdrop-blur p-3 rounded-lg bordering shadow-lg upDownTransition  {{$loop->index % 2 ===0 ? 'right-5' : 'left-5'}} {{$loop->index > 1 ? 'top-5' : 'bottom-5'}}">
+                                    class="x-box lg:absolute xl:max-w-96 bg-white/50 backdrop-blur p-3 rounded-lg bordering shadow-lg upDownTransition mb-6  {{$loop->index % 2 ===0 ? 'right-5' : 'left-5'}} {{$loop->index > 1 ? 'top-5' : 'bottom-5'}}">
                                 @isset($item['title'])
                                     <div class="flex items-center justify-start gap-3">
                                         <span

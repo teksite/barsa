@@ -1,4 +1,4 @@
-@props(['name' ,'title' , 'placeholder'=>null, 'required'=>false , 'type'=>'text' ,'open'=>false ,'accordion'=>true] )
+@props(['name' ,'title' , 'placeholder'=>null, 'required'=>false , 'type'=>'text' ,'open'=>false ,'accordion'=>true ] )
 @php
     $random='textarea__'.strtolower(\Illuminate\Support\Str::random(4)).rand(1000 ,9999);
     $stringifiedName=dotToArray($name);
