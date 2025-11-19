@@ -2,7 +2,7 @@
        :class="sidebar ? '{{is_rtl() ? 'translate-x-full' : '-translate-x-full'}} xl:translate-x-0' : 'translate-x-0 {{is_rtl() ? 'xl:translate-x-full' :'xl:-translate-x-full'}}' ">
     <div class="w-full flex flex-col justify-between p-3 py-3 rounded-lg h-full bg-white/50 backdrop-blur-lg">
         <div class="h-full overflow-auto flex flex-col gap-1">
-            <div class="mb-6 flex items-center gap-1 min-h-fit h-fit">
+            <div class="mflex items-center gap-1 min-h-fit h-fit">
                 <div class="w-16">
                     <x-logo-project/>
                 </div>
@@ -10,10 +10,13 @@
                     <h1 class="text-3xl font-bold mb-1 capitalize">
                         {{__(config('app.name'))}}
                     </h1>
-                    <span class="text-zinc-600 font-black text-sm">
-                        {{__('welcome :title' ,['title'=>auth()->user()->name])}}!
-                     </span>
+
                 </div>
+            </div>
+            <div class="my-3">
+                 <span class="text-zinc-600 font-black text-sm">
+                        {{__('welcome :title' ,['title'=>auth()->user()->name])}}!
+                 </span>
             </div>
             <hr class="border-zinc-300">
             <nav class=" h-full overflow-y-auto">

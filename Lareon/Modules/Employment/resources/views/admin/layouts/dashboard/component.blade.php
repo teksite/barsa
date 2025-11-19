@@ -32,7 +32,7 @@
                 },
                 series: @json($data),
                 labels: @json($labels),
-                colors: ['#22c55e', '#ff0101', '#f59e0b'], // Base colors
+                colors: ['#22c55e', '#ff0101', '#7a4d02'], // Base colors
 
                 fill: {
                     type: 'gradient',

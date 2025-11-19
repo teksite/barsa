@@ -4,7 +4,7 @@
         <div class="h-full overflow-auto flex flex-col gap-1">
             <div class="mb-6 flex items-center gap-1 min-h-fit h-fit">
                 <div class="w-16">
-                    <x-lareon::logo/>
+                    <x-logo-project/>
                 </div>
                 <div>
                     <h1 class="text-3xl font-bold mb-1 capitalize">

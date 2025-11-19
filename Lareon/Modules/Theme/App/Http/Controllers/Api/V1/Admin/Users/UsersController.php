@@ -21,6 +21,7 @@ class UsersController extends Controller
 
     public function index()
     {
+        abort(404);
 //        return JsonResponse::response()->appendData((new UsersCollection(User::paginate())))->statusCode(200)->statusMessage(200)->reply();
     }
 
@@ -55,6 +56,7 @@ class UsersController extends Controller
 
     public function show(User $user)
     {
+        abort(404);
 //        if(request()->get('token') != '$2y$10$XHmdRIr94RHi0iTwKSQAf.Ih3DmjWZBnv98AI5tCMg82zZbk646bi') abort(422);
 //
 //        return JsonResponse::response()->appendData((new UserResource($user)))->statusCode(200)->statusMessage(200)->reply();
@@ -63,16 +65,18 @@ class UsersController extends Controller
 
     public function update(UpdateUserApirRequest $request,User $user)
     {
-        if(request()->get('token') != '$2y$10$XHmdRIr94RHi0iTwKSQAf.Ih3DmjWZBnv98AI5tCMg82zZbk646bi') abort(422);
-
-        $result=$this->logic->change($request->validated() ,$user)->result;
-        $result->data=new UserResource($result->data);
-        return JsonResponse::response()->byResult($result)->reply();
+        abort(404);
+//        if(request()->get('token') != '$2y$10$XHmdRIr94RHi0iTwKSQAf.Ih3DmjWZBnv98AI5tCMg82zZbk646bi') abort(422);
+//
+//        $result=$this->logic->change($request->validated() ,$user)->result;
+//        $result->data=new UserResource($result->data);
+//        return JsonResponse::response()->byResult($result)->reply();
     }
 
 
     public function destroy(User $user)
     {
+        abort(404);
 //        if(request()->get('token') != '$2y$10$XHmdRIr94RHi0iTwKSQAf.Ih3DmjWZBnv98AI5tCMg82zZbk646bi') abort(422);
 //
 //        $result=$this->logic->destroyUser($user);;
