@@ -67,7 +67,7 @@
                         columnWidth: "45%"
                     }
                 },
-                colors: ["#fddc00", "#119f00"],
+                colors: ["#119f00","#fddc00"],
 
 
                 dataLabels: { enabled: false },

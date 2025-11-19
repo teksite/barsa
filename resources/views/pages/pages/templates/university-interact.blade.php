@@ -12,7 +12,7 @@ $ways=array_merge([
     <main id="page-content" class="university-page">
         <x-banner.big :title="$page->title" :image="$page->banner" :breadcrumb="$page->breadcrumb()"/>
 
-        <section class="inner-container md:mt-24 mb-3 md:mb-24">
+        <section class="inner-container mt-6 md:mt-24 mb-3 md:mb-24">
             <div class="mb-12">
                 {!! $page->body !!}
             </div>

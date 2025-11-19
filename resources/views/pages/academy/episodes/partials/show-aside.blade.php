@@ -14,7 +14,7 @@
                         <li>
                             <div class="flex items-center gap-3">
                                 @if(!auth()->check() || ($course->type === \Lareon\Modules\Academy\App\Enums\TypeEnum::PUBLIC && !auth()->user()->hasCourse($course)))
-                                    <i class="tkicon stroke-red-600 fill-none" size="16" data-icon="lock-closed"></i>
+                                    <i class="tkicon stroke-red-600 fill-none stroke-2" size="16" data-icon="lock-closed"></i>
                                 @else
                                     <i class="tkicon stroke-second_color {{$eps->path() === $episode->path() ?'fill-second_color_alt' :'fill-none'}}"
                                        size="8" data-icon="circle"></i>

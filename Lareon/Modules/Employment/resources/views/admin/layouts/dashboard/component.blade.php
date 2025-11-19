@@ -32,7 +32,7 @@
                 },
                 series: @json($data),
                 labels: @json($labels),
-                colors: ['#22c55e', '#ff0101', '#7a4d02'], // Base colors
+                colors: ['#22c55e', '#ff0101', '#9c6710'], // Base colors
 
                 fill: {
                     type: 'gradient',
@@ -91,9 +91,15 @@
     <div id="employmentChart" class="w-full"></div>
 
     <div class="mt-3">
-        <a href="{{ route('admin.employments.applications.index') }}"
-           class="text-blue-600 text-sm font-semibold">
-            {{ __('all :title', ['title' => __('applications')]) }}
-        </a>
+        @if($stats->pending  > 0)
+            <div class="flex items-center gap-3 mb-3">
+                <span>{{__('pending')}}:</span>
+                <span class=" font-bold text-red-600 text-sm">{{$stats->pending ?? 0}}</span>
+            </div>
+        @endif
+    <a href="{{ route('admin.employments.applications.index') }}"
+       class="text-blue-600 text-sm font-semibold">
+        {{ __('all :title', ['title' => __('applications')]) }}
+    </a>
     </div>
 </x-lareon::box>

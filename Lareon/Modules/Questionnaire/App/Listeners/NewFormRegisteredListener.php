@@ -8,9 +8,11 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 use Lareon\Modules\Questionnaire\App\Mail\ReceivedAnnouncementMail;
 use Lareon\Modules\Questionnaire\App\Models\Form;
 use Lareon\Modules\Questionnaire\App\Models\Inbox;
+use Lareon\Modules\Questionnaire\App\Notifications\NewFormSubmitNotifiaction;
 use Teksite\Handler\Actions\ServiceWrapper;
 
 class NewFormRegisteredListener implements ShouldQueue
@@ -27,6 +29,7 @@ class NewFormRegisteredListener implements ShouldQueue
         $form = $event->form;
 
         $announcements = $form->announcement;
+
 
         $emails = $this->parseCommaSeparated($announcements?->emails);
         $apiUrls = $this->parseCommaSeparated($announcements?->urls);
@@ -50,8 +53,8 @@ class NewFormRegisteredListener implements ShouldQueue
      */
     private function sendEmailsToAdmins(array $emails, Form $form, Inbox $inbox): void
     {
-        $subject = __('a new :title form submitted', ['title' => $form->title]).' - ' . __(config('app.name'));
-        $heading = "#".__('hi');
+        $subject = __('a new :title form submitted', ['title' => $form->title]) . ' - ' . __(config('app.name'));
+        $heading = "#" . __('hi');
         $introduction = [
             __('a new form has been submitted: :title', ['title' => $form->title]),
             __('please check the inbox and take the necessary actions'),
@@ -69,12 +72,9 @@ class NewFormRegisteredListener implements ShouldQueue
             'action' => $action,
             'explanation' => $explanation,
         ];
-        $mail = new ReceivedAnnouncementMail($content);
 
-        $mail->onQueue(self::QUEUE_NAME);
-
-        foreach ($emails as $email) {
-            Mail::to($email)->queue($mail);
+        foreach ($emails as $to) {
+            Notification::route('mail',$to)->notify(new NewFormSubmitNotifiaction($content));
         }
     }
 
@@ -125,7 +125,7 @@ class NewFormRegisteredListener implements ShouldQueue
     }
 
 
-    public function sendByApi($urls ,$form, $inbox)
+    public function sendByApi($urls, $form, $inbox)
     {
         $info = $inbox->data;
         $type = $form->id == 2 ? 'صفحه دمو' : 'دمو صفحات';
@@ -140,22 +140,22 @@ class NewFormRegisteredListener implements ShouldQueue
         } else {
             $data = [];
         }
-       foreach ($urls as $url) {
-           app(ServiceWrapper::class)(function () use ($url, $data) {
-               $response = Http::withHeaders([
-                   'accept' => 'application/json',
-               ])->post($url, $data);
+        foreach ($urls as $url) {
+            app(ServiceWrapper::class)(function () use ($url, $data) {
+                $response = Http::withHeaders([
+                    'accept' => 'application/json',
+                ])->post($url, $data);
 
-               if (!in_array($response->status(), [200, 201])) {
-                   Log::error('HTTP Request Failed', [
-                       'url' => $url,
-                       'status' => $response->status(),
-                       'response' => $response->body(),
-                   ]);
-               }
+                if (!in_array($response->status(), [200, 201])) {
+                    Log::error('HTTP Request Failed', [
+                        'url' => $url,
+                        'status' => $response->status(),
+                        'response' => $response->body(),
+                    ]);
+                }
 
-           });
-       }
+            });
+        }
 
     }
 
