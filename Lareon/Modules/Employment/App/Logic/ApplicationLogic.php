@@ -35,9 +35,6 @@ class ApplicationLogic
 
             $application = VacancyApplication::query()->create($data);
 
-            event(new NewApplicationEvent($application));
-
-
             return $application;
         });
     }

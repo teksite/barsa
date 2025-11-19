@@ -3,6 +3,7 @@
 namespace Lareon\Modules\Employment\App\Http\Controllers\Ajax\Client\Applications;
 
 use Illuminate\Http\Request;
+use Lareon\Modules\Employment\App\Events\NewApplicationEvent;
 use Lareon\Modules\Employment\App\Http\Controllers\Controller;
 use Lareon\Modules\Employment\App\Http\Requests\NewApplicationApiRequest;
 use Lareon\Modules\Employment\App\Logic\ApplicationLogic;
@@ -17,6 +18,9 @@ class ApplicationsController extends Controller
     public function store(NewApplicationApiRequest $request)
     {
         $result= $this->logic->register($request->validated());
+        if ($result->success){
+            event(new NewApplicationEvent($result->result));
+        }
         return JsonResponse::response()->byResult($result)->reply();
 
     }
