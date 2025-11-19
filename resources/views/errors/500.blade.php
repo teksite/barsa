@@ -9,10 +9,10 @@
             <h1 class="mt-5 text-[36px] font-bold text-slate-800 lg:text-[50px]">500 - Server error</h1>
             <p class="text-slate-600 mt-5 lg:text-lg">{{__('Oops something went wrong. Try to refresh this page or')}} <br> {{__('feel free to contact us if the problem persists')}}.</p>
             <div class="mt-10 flex items-center justify-center gap-x-6">
-                <a href="#" class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                <a href="/" class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                     {{__('home page')}}
                 </a>
-                <a href="#" class="text-sm font-semibold text-gray-900">{{__('contact page')}} <span aria-hidden="true">&larr;</span></a>
+                <a href="/about-barsa" class="text-sm font-semibold text-gray-900">{{__('contact page')}} <span aria-hidden="true">&larr;</span></a>
             </div>
         </div>
     </div>

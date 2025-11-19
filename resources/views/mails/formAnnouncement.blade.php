@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="{{is_rtl() ? 'rtl': 'ltr' }}">
+<html lang="{{is_rtl() ? 'fa': 'en' }}" dir="{{is_rtl() ? 'rtl': 'ltr' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"

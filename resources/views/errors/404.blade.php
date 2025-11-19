@@ -7,10 +7,10 @@
                 {{__('Sorry, we couldn’t find the page you’re looking for')}}.
             </p>
             <div class="mt-10 flex items-center justify-center gap-x-6">
-                <a href="#" class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                <a href="/" class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                     {{__('home page')}}
                 </a>
-                <a href="#" class="text-sm font-semibold text-gray-900">{{__('contact page')}} <span aria-hidden="true">&larr;</span></a>
+                <a href="/about-barsa" class="text-sm font-semibold text-gray-900">{{__('contact page')}} <span aria-hidden="true">&larr;</span></a>
             </div>
         </div>
     </main>
