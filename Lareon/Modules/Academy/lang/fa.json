@@ -50,5 +50,6 @@
     "in this section, you can manage roles access to courses": "در این بخش می‌توانید دسترسی نقش‌ها به دوره‌ها را مدیریت کنید",
     "in this section, you can manage users access to courses": "در این بخش می‌توانید دسترسی کاربران‌ها به دوره‌ها را مدیریت کنید",
     "dear :name, you don’t have permission to watch this video at the moment. If you need access, please contact :site": "کاربر گرامی :name، در حال حاضر دسترسی تماشای این ویدیو را ندارید. در صورت نیاز به دسترسی، لطفاً با :site تماس بگیرید",
-    "the video is not available right now. Please try again later": "ویدیو در حال حاضر دردسترس نیست. بعدا تلاش کنید"
+    "the video is not available right now. Please try again later": "ویدیو در حال حاضر دردسترس نیست. بعدا تلاش کنید",
+    "you dont have access to this video": "شما اجازه مشاهده این ویدیو را ندارید"
 }

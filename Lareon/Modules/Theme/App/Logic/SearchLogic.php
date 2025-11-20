@@ -26,10 +26,10 @@ class SearchLogic
             ];
 
             foreach ($searchables as $searchable) {
-
                 $modelClass = $searchable['model'];
                 $columns = $searchable['columns'];
                 $label = $searchable['label'];
+                $selected=$searchable['selected'] ??['id', 'title', 'featured_image', 'slug'] ;
 
                 $hasTagsRelation = method_exists($modelClass, 'tags') ||
                     array_key_exists('tags', (new $modelClass)->getRelations() ?? []);
@@ -53,7 +53,7 @@ class SearchLogic
                 // Items only for the selected resource
                 if ($targetModel === $label) {
                     $results['items'] = $query
-                        ->select(['id', 'title', 'featured_image', 'slug'])
+                        ->select($selected)
                         ->paginate(20);
                 }
             }

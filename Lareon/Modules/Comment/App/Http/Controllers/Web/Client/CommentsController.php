@@ -14,7 +14,7 @@ class CommentsController extends Controller
     {
     }
 
-    public function store(NewCommentRequest $request): WebResponse
+    public function store(NewCommentRequest $request)
     {
         $result = $this->logic->reply($request->validated());
         return WebResponse::byResult($result)->go();

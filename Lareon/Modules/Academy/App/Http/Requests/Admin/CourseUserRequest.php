@@ -24,6 +24,7 @@ class CourseUserRequest extends FormRequest
         return [
            'related_courses'=>'nullable|array',
             'related_courses.*'=>'nullable|exists:academy_courses,id',
+            'canDownload'=>'nullable|boolean',
         ];
     }
 }

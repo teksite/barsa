@@ -18,7 +18,7 @@ class EpisodesController extends Controller
         return view('pages.academy.episodes.show', compact('course', 'episode', 'seo', 'status'));
     }
 
-    private function canWatch(Course $course, Episode $episode)
+    private function canWatch(Course $course, Episode $episode) :array
     {
         if (!$episode->m3u8) {
             return [
@@ -26,7 +26,13 @@ class EpisodesController extends Controller
                 'message' => __('the video is not available right now. Please try again later'),
             ];
         }
-        if ($course->type === TypeEnum::PUBLIC || $episode->type === TypeEnum::PUBLIC) return true;
+        if ($course->type === TypeEnum::PUBLIC || $episode->type === TypeEnum::PUBLIC) {
+            return [
+                'canWatch' => true,
+                'message' => '',
+            ];
+
+        }
 
         $user = auth()->user();
 
@@ -47,11 +53,14 @@ class EpisodesController extends Controller
         if ($course->type === TypeEnum::VIP && $user->hasCourse($course)) {
             return [
                 'canWatch' => true,
-                'message' => null,
+                'message' => '',
             ];
         }
 
-        return false;
+        return  [
+            'canWatch' => false,
+            'message' => __('you dont have access to this video') . ', ' .__('you can call support crew'),
+        ];
 
 
     }

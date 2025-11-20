@@ -11,7 +11,7 @@
             <x-lareon::sections.select-ajax :accordion="false"
                 name="related_courses[]"
                 title="related courses"
-                :required="true"
+                :required="false"
                 :multiple="true"
                 :model="\Lareon\Modules\Academy\App\Models\Course::class"
                 dataValue="id"

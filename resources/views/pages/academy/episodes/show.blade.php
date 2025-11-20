@@ -18,7 +18,7 @@
                     </aside>
                     <div class=" 2xl:col-span-5 order-1 2xl:order-2">
                         <div id="video-section p-1" class="video-section aspect-video">
-                            @if($status['canWatch'])
+                            @if(isset($status['canWatch']) && $status['canWatch'])
                                 <x-video.player :src="$episode->m3u8" :poster="$episode->featured_image" type="m3u8" videoId="{{$episode->id}}" :checkUrl="route('ajax.courses.episodes.check-time')"/>
                             @else
                                 <div

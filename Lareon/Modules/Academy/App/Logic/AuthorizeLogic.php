@@ -41,10 +41,9 @@ class AuthorizeLogic
             isset($input['related_courses']) ?
                 $user->courses()->sync($input['related_courses']) :
                 $user->courses()->detach();
-
-            isset($input['canDownload']) ?
-                $user->permissions()->detach($this->downloadPermission->id) :
-                $user->permissions()->attach($this->downloadPermission->id);
+            (isset($input['canDownload']) && $input['canDownload'] ) ?
+                $user->permissions()->attach($this->downloadPermission->id):
+                $user->permissions()->detach($this->downloadPermission->id);
 
         });
     }

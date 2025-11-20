@@ -56,6 +56,7 @@
                                     {{$item->title ?? $item->name}}
                                 </a>
 
+
                             </x-box>
                         </li>
                     @endforeach

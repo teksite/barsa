@@ -82,8 +82,8 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function edit(User $user)
     {
-        $meta=$this->metaLogic->get($user ,['social','images' ,'general'] ,'value')->result;
-        return view('lareon::admin.pages.users.edit', compact('user' ,'meta'));
+//        $meta=$this->metaLogic?->get($user ,['social','images' ,'general'] ,'value')->result;
+        return view('lareon::admin.pages.users.edit', compact('user'/* ,'meta'*/));
     }
 
     /**
@@ -91,9 +91,8 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function update(UpdateUserRequest $request, User $user)
     {
-        $response_user = $this->logic->change($request->validated() , $user);
-        $response_meta = $this->metaLogic->registerOrChange($user , $request->validated('meta'));
-        $res=new ServiceResult($response_meta->success &&  $response_user->success , null);
+        $res = $this->logic->change($request->validated() , $user);
+//        $response_meta = $this->metaLogic->registerOrChange($user , $request->validated('meta'));
         return WebResponse::byResult($res, route('admin.users.edit', $user))->go();
     }
 

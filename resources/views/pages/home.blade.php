@@ -29,7 +29,7 @@
                                                     </x-link.outline>
                                                 @endif
                                                 @if(isset($banner['link_url_2'] , $banner['link_title_2']))
-                                                    <x-link.outline :href="$banner['link_title_2']" color="secondary" size="md">
+                                                    <x-link.outline :href="$banner['link_url_2']" color="secondary" size="md">
                                                         {{$banner['link_title_2']}}
                                                     </x-link.outline>
                                                 @endif
