@@ -3,6 +3,8 @@
 namespace Lareon\Modules\Questionnaire\App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Lareon\CMS\App\Services\ModuleDashboardData;
+use Lareon\Modules\Questionnaire\App\Models\Inbox;
 
 class QuestionnaireServiceProvider extends ServiceProvider
 {
@@ -22,6 +24,7 @@ class QuestionnaireServiceProvider extends ServiceProvider
     {
          $this->registerCommands();
          $this->registerCommandSchedules();
+         $this->bootSharedData();
     }
 
 
@@ -43,4 +46,16 @@ class QuestionnaireServiceProvider extends ServiceProvider
             //     $schedule->command('inspire')->hourly();
             // });
         }
+
+    protected function bootSharedData(): void
+    {
+        ModuleDashboardData::add('questionnaire', function () {
+            return [
+                'title'=>__('inboxes'),
+                'count'=>Inbox::where('read_at', null)->count(),
+                'link'=>route('admin.questionnaire.inboxes.index'),
+                'icon'=>'inbox'
+            ];
+        });
+    }
 }

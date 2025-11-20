@@ -5,6 +5,7 @@ namespace Lareon\Modules\Comment\App\Providers;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
 use Lareon\CMS\App\Models\User;
+use Lareon\CMS\App\Services\ModuleDashboardData;
 use Lareon\Modules\Comment\App\Models\Comment;
 
 class CommentServiceProvider extends ServiceProvider
@@ -25,7 +26,7 @@ class CommentServiceProvider extends ServiceProvider
     {
          $this->registerCommands();
          $this->registerCommandSchedules();
-         $this->bootDynamicRelations();
+         $this->bootSharedData();
     }
 
 
@@ -48,12 +49,15 @@ class CommentServiceProvider extends ServiceProvider
             });
         }
 
-        protected function bootDynamicRelations(): void
+        protected function bootSharedData(): void
         {
-            User::resolveRelationUsing('comments', function ($model , bool $withTrashed = false) {
-                return $model->hasMany(Comment::class)->when($withTrashed, function ($query) {
-                    $query->withTrashed();
-                });
+            ModuleDashboardData::add('comment', function () {
+                return [
+                    'title'=>__('comments'),
+                    'count'=>Comment::where('confirmed', false)->count(),
+                    'link'=>route('admin.comments.index'),
+                    'icon'=>'comment'
+                ];
             });
         }
 }
