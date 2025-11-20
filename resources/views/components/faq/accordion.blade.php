@@ -13,7 +13,7 @@
     $faqScript = Schema::fAQPage()->mainEntity(array_values($items->toArray()))->toScript();
 @endphp
 
-@push('seo')
+@push('seoScripts')
     {!! $faqScript !!}
 @endpush
 

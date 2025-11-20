@@ -15,6 +15,7 @@
     <meta name="theme-color" content="#ffffff">
 
     {!!  $seo ?? '<title>'.__(config('app.name')).'</title>' !!}
+    @stack('seoScripts')
     <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
 

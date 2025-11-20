@@ -59,7 +59,7 @@ class WebsiteGeneratorService
         if (!count($data)) return null;
         $local = Schema::{$this->getLocalBusinessType($data['type'] ?? 'LocalBusiness')}();
         $local
-            ->name($data['name'] ?? config('app.name'))
+            ->name($data['name'] ?? __( config('app.name')))
             ->description($data['description'] ?? null)
             ->image($data['image'] ?? null)
             ->identifier($data['id_url'] ?? config('app.url') . '#localBusiness')

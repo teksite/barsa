@@ -27,7 +27,7 @@ class FlushDataBaseCache extends Command
         $deletedFiles = 0;
 
         foreach (File::allFiles($cachePath) as $file) {
-            if ($file->getMTime() < time()) { // یا شرط منقضی شدن دیگه
+            if ($file->getMTime() < time()) {
                 File::delete($file->getRealPath());
                 $deletedFiles++;
             }

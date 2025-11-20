@@ -9,6 +9,7 @@ Artisan::command('inspire', function () {
 
 
 Schedule::call(function () {
+   Artisan::call('cache:flush-all');
    Artisan::call('comment:clear');
    Artisan::call('auth:clear-resets');
 })->daily();

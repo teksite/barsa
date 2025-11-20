@@ -22,12 +22,17 @@ class SeoGeneratorLogic
             $metaScript=implode("", $meta);
             $schema =(new SchemaGeneratorService($model , $manualData))->generate();
             $site =(new WebsiteGeneratorService())->generate();
-
             $graph=(new Graph());
-            foreach ([...$schema , ...$site] as $item){
+//            $grapSiteh=(new Graph());
+            $siteItems=[];
+            foreach ($schema  as $item){
                 $graph->set($item);
             }
-            return $metaScript ."\n".$graph->toScript() .'<!-- SINA ZANGIBAND 09126037279 -->'."\n\n";
+            foreach ($site  as $item){
+                $siteItems[]=$item->toScript();
+            }
+            $siteSchema=implode("\n" ,$siteItems);
+            return $metaScript ."\n". $siteSchema ."\n".$graph->toScript() .'<!-- SINA ZANGIBAND 09126037279 -->'."\n\n";
 
        }, hasTransaction: false);
     }
