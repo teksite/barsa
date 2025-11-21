@@ -32,7 +32,7 @@ class SeoGeneratorLogic
                 $siteItems[]=$item->toScript();
             }
             $siteSchema=implode("\n" ,$siteItems);
-            return $metaScript ."\n". $siteSchema ."\n".$graph->toScript() .'<!-- SINA ZANGIBAND 09126037279 -->'."\n\n";
+            return $metaScript ."\n". $siteSchema ."\n".$graph->toScript() .'<!-- SINA ZANGIBAND 09126037279 -->'."\n";
 
        }, hasTransaction: false);
     }

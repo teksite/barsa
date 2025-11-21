@@ -3,5 +3,15 @@
 use Illuminate\Support\Facades\Route;
 
 //Route::get('/test',function(){
-//auth()->loginUsingId(500);
+//
+//    $parentDir = realpath(__DIR__ . '/../../barsaso1/');
+//
+//
+//    $process = new Process(['ls', '-l', $parentDir]);
+//    $process->run();
+//
+//
+//// نمایش خروجی
+//    echo $process->getOutput();
+//
 //});

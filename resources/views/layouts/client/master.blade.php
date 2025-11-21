@@ -2,9 +2,8 @@
 <html lang="{{app()->getLocale()}}" dir="{{is_rtl() ? 'rtl': 'ltr' }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+
 
     <!-- Favicon اصلی -->
     <link rel="shortcut icon" href="/uploads/favicon/favicon.ico" type="image/x-icon">
@@ -18,10 +17,16 @@
     @stack('seoScripts')
     <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
-
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #f8fafc; margin:0; }
+    </style>
     @vite(['resources/css/app.css','resources/css/theme.css', 'resources/js/app.js', 'resources/js/theme.js','resources/js/slider.js'])
     @stack('headerScripts')
-    <link rel="stylesheet" href="{{asset('/assets/css/style.css')}}">
+{{--    <link rel="stylesheet" href="{{asset('/assets/css/style.css')}}">--}}
+    <link rel="preload" href="{{ asset('/assets/css/style.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="{{ asset('/assets/css/style.css') }}">
+    </noscript>
 </head>
 <body x-data="{sidebar:false ,togglesSidebar() { this.sidebar = !this.sidebar }}" @resize.window="sidebar = false"
       :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir bg-zinc-50 relative overflow-x-hidden min-h-svh ">
@@ -32,7 +37,7 @@
     @include('layouts.client.partials.admin-navbar')
 @endcan
 @stack('footerScripts')
-<script src="{{asset('/assets/js/javascript.js')}}"></script>
+<script src="{{asset('/assets/js/javascript.js')}}" defer></script>
 
 </body>
 </html>

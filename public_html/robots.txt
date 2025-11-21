@@ -3,4 +3,4 @@ Disallow: /ajax/
 Disallow: /ajax
 
 
-Sitemap: https://barsasoft.com/sitemaps/sitemap.xml
+Sitemap: https://barsasoft.com/sitemap/sitemap.xml
