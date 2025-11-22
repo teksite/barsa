@@ -1,7 +1,7 @@
 import './bootstrap';
 import iconSetter from "../../Lareon/CMS/resources/js/icon.js";
 import RecaptchaHandler from '../../Lareon/Modules/Captcha/resources/js/app.js';
-import Swal from 'sweetalert2'
+// import Swal from 'sweetalert2'
 
 // Global Data
 const CURRENT_URL = window.location.href;
@@ -12,6 +12,7 @@ const loaderAnimation = `<svg class="loaderIcon animate-spin h-8 -8 text-blue-70
 
 // START -- response alerts using Swal //
 async function responseAlert(title, icon, timer = 5000) {
+    const { default: Swal } = await import('sweetalert2');
     await Swal.fire({title, icon, timer});
 }
 

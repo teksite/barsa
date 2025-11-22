@@ -72,7 +72,7 @@ class UserLogic
     public function delete(User $user): ServiceResult
     {
         return app(ServiceWrapper::class)(function () use ($user) {
-            $user->deactiveSeo();
+//            $user->deactiveSeo();
 
             $user->delete();
         });

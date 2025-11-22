@@ -1,6 +1,6 @@
 <x-post-layout :post="$post" :seo="$seo">
     <div class="grid gap-6 md:grid-cols-3 xl:grid-cols-4 mb-12">
-        <main class="x-box p-3 px-12  md:col-span-3 lg:col-span-2 xl:col-span-3 text blog-post" id="bodyArticle">
+        <main class="x-box py-3 px-6  md:col-span-3 lg:col-span-2 xl:col-span-3 text blog-post" id="bodyArticle">
             <div>
                 @if( $post->except)
                     <div class="mb-6">

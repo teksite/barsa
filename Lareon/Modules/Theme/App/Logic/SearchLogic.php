@@ -48,7 +48,7 @@ class SearchLogic
                     });
 
                 // Count Query
-                $results['count'][$label] = (clone $query)->count();
+                $results['count'][$label] = (clone $query)->count() ?? 0;
 
                 // Items only for the selected resource
                 if ($targetModel === $label) {

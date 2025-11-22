@@ -19,15 +19,12 @@ class AdminLayout extends Component
     {
         $user = auth()->user();
 
-        $cacheKey = 'admin_module_data_user_' . $user->id;
-        $this->moduleData = Cache::remember($cacheKey, now()->addMinutes(5), function () {
             $raw = ModuleDashboardData::all();
-            $result = [];
-            foreach ($raw as $key => $value) {
-                $result[$key] = is_callable($value) ? $value() : $value;
-            }
-            return $result;
-        });
+        $result = array_map(function ($value) {
+            return is_callable($value) ? $value() : $value;
+        }, $raw);
+        $this->moduleData = $result;
+
     }
 
     /**

@@ -55,8 +55,8 @@
                 @elseif(count($extra['banner']['items'] ?? []) === 1)
                     <div dir="rtl" class="homeBanner" id="homeBanner">
                             @foreach($extra['banner']['items'] ?? [] as $banner)
-                                    <div class="w-full min-h-screen-1/2  h-screen-1/2 lg:h-[600px] bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden relative">
-                                        <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="lazy"
+                                    <div class="w-full  bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden relative">
+                                        <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="eager"
                                              width="1900" height="600"
                                              class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
                                         <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
@@ -66,8 +66,8 @@
                                             </span>
                                                 @if($banner['content'])
                                                     <span class="p text-lg block homepageSlider_description">
-                                                 {!! $banner['content'] !!}
-                                            </span>
+                                                         {!! $banner['content'] !!}
+                                                    </span>
                                                 @endif
                                                 <div class="flex flex-col md:flex-row items-center gap-6 my-6">
                                                     @if(isset($banner['link_url'] , $banner['link_title']))

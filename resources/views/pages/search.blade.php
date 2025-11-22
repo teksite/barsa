@@ -28,11 +28,11 @@
             <nav class="mt-6 flex items-center gap-6">
                 <span class="font-semibold text-sm">{{__('based on')}}:</span>
                 <ul class="flex items-center gap-2 flex-wrap ">
-                    @foreach($result['count'] as $model=>$count)
+                    @foreach($result['count'] ?? [] as $model=>$count)
                         <li>
                             <a href="{{request()->fullUrlWithQuery(['s'=>request()->s,'label'=>$model])}}"
                                class="{{$count > 0 ? 'text-green-700' : ''}} px-2 py-1 bordering rounded-lg text-sm hover:bg-green-300 {{request()->input('label' ,'tag') === $model ? 'bg-green-200':''}}" >
-                                {{__($model)}} ({{$count}})
+                                {{__($model)}} ({{$count ?? 0}})
                             </a>
                         </li>
                     @endforeach
