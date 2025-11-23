@@ -21,7 +21,7 @@
             <x-academy::sections.chapter  :value="old('chapters' ,$vacancy->chapters ?? ['فضل 1'])" :required="false" :accordion="true"  :open="true" />
         </x-lareon::box>
 
-        <x-seo::sections.instance-editor :value="old('seo')"/>
+{{--        <x-seo::sections.instance-editor :value="old('seo')"/>--}}
     @endsection
     @section('aside')
         <x-lareon::sections.image value="{{old('featured_image')}}" :title="__('featured image')" name="featured_image" />

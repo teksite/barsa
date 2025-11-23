@@ -35,7 +35,7 @@ class CourseLogic
             $inputs['order'] = Course::query()->max('order') + 1;
             $course = Course::query()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
             $course->assignTags($inputs['tags'] ?? null);
-            $course->saveSeo($inputs['seo'] ?? []);
+//            $course->saveSeo($inputs['seo'] ?? []);
 
             $this->syncChapters($course, $inputs['chapters'] ?? []);
 
@@ -45,11 +45,10 @@ class CourseLogic
 
     public function change(array $inputs, Course $course)
     {
-
         return app(ServiceWrapper::class)(function () use ($inputs, $course) {
             $course->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
             $course->assignTags($inputs['tags'] ?? null);
-            $course->saveSeo($inputs['seo'] ?? []);
+//            $course->saveSeo($inputs['seo'] ?? []);
 
             $this->syncChapters($course, $inputs['chapters'] ?? []);
 
@@ -61,7 +60,7 @@ class CourseLogic
     public function delete(Course $course)
     {
         return app(ServiceWrapper::class)(function () use ($course) {
-            $course->deactiveSeo();
+//            $course->deactiveSeo();
             $course->delete();
         });
     }

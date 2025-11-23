@@ -16,8 +16,9 @@ use Teksite\Extralaravel\Casts\SlugCast;
 
 class Course extends Model
 {
-    use SoftDeletes, Taggable/*, SeoAble*/;
+    use SoftDeletes, Taggable /*, SeoAble*/;
 
+    protected bool $has_sitemap = false;
     protected $table = 'academy_courses';
 
     protected $fillable = ['group_id','order','title','slug','body','excerpt','featured_image','video','duration','mentor','type','is_completed','publish_status', 'published_at'];

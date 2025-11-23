@@ -27,7 +27,7 @@ class UpdateCourseRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Course::rules(), Chapter::rulesForModel(), Tag::rulesForModels(), SeoSitemap::rulesForModels(), SeoModel::rulesForModels(), [
+        return array_merge(Course::rules(), Chapter::rulesForModel(), Tag::rulesForModels()/*, SeoSitemap::rulesForModels(), SeoModel::rulesForModels()*/, [
             'slug' => ['required','string','max:255',Rule::unique('academy_courses' ,'slug')->ignore($this->course->id)],
         ]);
     }

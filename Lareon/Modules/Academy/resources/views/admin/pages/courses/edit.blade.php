@@ -28,7 +28,7 @@
             <x-academy::sections.chapter :title="__('chapters')" :value="old('chapters' ,$course->chapters?->pluck('title' ,'id')->toArray() ?? [])" :required="false" :accordion="true"  :open="true" />
         </x-lareon::box>
 
-        <x-seo::sections.instance-editor :instance="$course" :value="old('seo') ?? $course->getSeo()"/>
+{{--        <x-seo::sections.instance-editor :instance="$course" :value="old('seo') ?? $course->getSeo()"/>--}}
 
 
     @endsection

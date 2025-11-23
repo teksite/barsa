@@ -4,9 +4,11 @@ namespace Lareon\Modules\Gadget\App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Gadget extends Model
 {
+    use SoftDeletes;
     protected $fillable = ['label', 'title', 'body','template'];
 
     public function scopeGetGadget(Builder $query, string $label)

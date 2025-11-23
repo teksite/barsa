@@ -4,7 +4,6 @@ namespace Lareon\Modules\System\App\Http\Controllers\Web\Client\Platform;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
-use Lareon\Modules\Blog\App\Models\Post;
 use Lareon\Modules\Page\App\Models\Page;
 use Lareon\Modules\Seo\App\Logic\SeoGeneratorLogic;
 use Lareon\Modules\System\App\Http\Controllers\Controller;

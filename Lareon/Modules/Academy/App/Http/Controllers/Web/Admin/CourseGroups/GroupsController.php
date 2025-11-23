@@ -34,8 +34,7 @@ class GroupsController extends Controller implements HasMiddleware
     public function index()
     {
         $groups = $this->logic->get()->result;
-        $count = $this->logic->trashCount()->result;
-        return view('academy::admin.pages.groups.index', compact('groups' ,'count'));
+        return view('academy::admin.pages.groups.index', compact('groups'));
     }
 
     /**

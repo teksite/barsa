@@ -9,7 +9,7 @@ use Lareon\Modules\System\App\Http\Controllers\Controller;
 use Lareon\Modules\System\App\Http\Requests\Admin\NewPlatformPageRequest;
 use Lareon\Modules\System\App\Http\Requests\Admin\UpdatePlatformPageRequest;
 use Lareon\Modules\System\App\Logic\PlatformPageLogic;
-use Lareon\Modules\System\App\Models\PlatFormPage;
+use Lareon\Modules\System\App\Models\PlatformPage;
 use Teksite\Lareon\Facade\WebResponse;
 
 class PlatformPagesController extends Controller implements HasMiddleware
