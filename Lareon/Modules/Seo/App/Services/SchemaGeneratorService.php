@@ -36,7 +36,7 @@ class SchemaGeneratorService
                 [
                     'path' => $this->model?->path() ?? null,
                     'like' => $this->model?->like ?? null,
-                    'breadcrumb' => method_exists($this->model , 'breadcrumb') ? $this->model?->breadcrumb() : null,
+                    'breadcrumb' => method_exists($this->model, 'breadcrumb') ? $this->model?->breadcrumb() : null,
                 ]
             );
         } elseif (count($manualData)) {
@@ -53,7 +53,7 @@ class SchemaGeneratorService
         }
     }
 
-    public function generate(bool $forceWebsite =true): array
+    public function generate(bool $forceWebsite = true): array
     {
         $method = isset($this->schema['seo_type']) && self::SCHEMA_TYPES[$this->schema['seo_type']] ? self::SCHEMA_TYPES[$this->schema['seo_type']] : null;
         if (!$method || !method_exists($this, $method)) return [$this->generateWebPage()];
@@ -79,9 +79,9 @@ class SchemaGeneratorService
             ?? $this->instance['name']
             ?? $this->instance['title']
             ?? null;
-      if (method_exists($this->model, 'breadcrumb')) {
-          $breadcrumb = $this->createBreadcrumb($this->model->breadcrumb() ?? []);
-      }
+        if (method_exists($this->model, 'breadcrumb')) {
+            $breadcrumb = $this->createBreadcrumb($this->model->breadcrumb() ?? []);
+        }
 
         $webPage = Schema::webPage()
             ->name($name)
@@ -107,7 +107,7 @@ class SchemaGeneratorService
         $updated_at = $this->instance['updated_at'] ?? $this->instance['created_at'] ?? now();
 
         return $article
-            ->mainEntityOfPage( Schema::webPage()->identifier(url()->current()) )
+            ->mainEntityOfPage(Schema::webPage()->identifier(url()->current()))
             ->headline($this->getTitle())
             ->description($this->getDescription())
             ->datePublished($this->formatDate($published_at))
@@ -120,11 +120,11 @@ class SchemaGeneratorService
     private function generateEvent(): \Spatie\SchemaOrg\Event
     {
         $event = Schema::event()
+            ->identifier(url()->current() . "#event")
             ->name($this->getTitle())
             ->description($this->getDescription())
             ->image($this->getImage($this->schema['images'] ?? $this->instance['featured_image'] ?? null))
             ->eventStatus($this->schema['eventStatus'] ?? null);
-
         $this->setEventDates($event);
         $this->setEventAttendance($event);
 
@@ -157,10 +157,9 @@ class SchemaGeneratorService
             ->image($this->getImage($this->schema['images'] ?? $this->instance['featured_image'] ?? null))
             ->responsibilities($this->schema['responsibilities'] ?? null)
             ->qualifications($this->schema['skills'] ?? [])
-            ->if(isset($this->schema['experienceRequirements']), function ($jb){
-                     $jb->experienceRequirements(Schema::occupationalExperienceRequirements()->monthsOfExperience($this->schema['experienceRequirements'] ?? 0));
-             })
-        ;
+            ->if(isset($this->schema['experienceRequirements']), function ($jb) {
+                $jb->experienceRequirements(Schema::occupationalExperienceRequirements()->monthsOfExperience($this->schema['experienceRequirements'] ?? 0));
+            });
 
 
         $this->setJobLocation($job);
@@ -290,17 +289,52 @@ class SchemaGeneratorService
 
     private function setEventAttendance($event): void
     {
-        $data = $this->schema['location'] ?? [];
-        if (empty($data)) {
+        $locations = $this->schema['location'] ?? [];
+        $attendanceMode = $this->schema['attendance_mode'] ?? null;
+        if (!$attendanceMode || empty($locations)) {
             return;
         }
+        $eventLocations = [];
 
-        $event->eventAttendanceMode($this->schema['attendance_mode'] ?? 'none')
-            ->location([
-                Schema::place()->name($data['name'] ?? null)
-                    ->address($this->createAddress($data)),
-                Schema::virtualLocation()->url($data['url'] ?? null)
-            ]);
+        if (in_array($attendanceMode, ["https://schema.org/OfflineEventAttendanceMode", "https://schema.org/MixedEventAttendanceMode"])) {
+            if (!empty($locations['name'])) {
+                $place = Schema::place()
+                    ->name($locations['name'])
+                    ->address($this->createAddress($locations));
+                $eventLocations[] = $place;
+            }
+        }
+
+        // Online location
+        if (in_array($attendanceMode, ["https://schema.org/OnlineEventAttendanceMode", "https://schema.org/MixedEventAttendanceMode"])) {
+            if (!empty($locations['url'])) {
+                $virtual = Schema::virtualLocation()->url($locations['url']);
+                $eventLocations[] = $virtual;
+            }
+        }
+        // Set attendance mode and locations
+         $event->eventAttendanceMode($attendanceMode)
+             ->location($eventLocations);
+//        $eventLocations = [];
+//        if ($this->schema['attendance_mode']) {
+//            if ($this->schema['attendance_mode'] === "https://schema.org/OnlineEventAttendanceMode" && isset($data['url'])) {
+//                $event->eventAttendanceMode("https://schema.org/OnlineEventAttendanceMode")->location([
+//                    Schema::virtualLocation()->url($data['url'])]);
+//            } elseif ($this->schema['attendance_mode'] === "https://schema.org/OfflineEventAttendanceMode") {
+//                $event->eventAttendanceMode("https://schema.org/OfflineEventAttendanceMode")
+//                        ->location([Schema::place()->name($data['name'] ?? null)
+//                        ->address($this->createAddress($data))
+//                    ]);
+//            }elseif($this->schema['attendance_mode'] === "https://schema.org/MixedEventAttendanceMode"){
+//                $event->eventAttendanceMode("https://schema.org/MixedEventAttendanceMode")
+//                    ->location([
+//                        Schema::place()->name($data['name'] ?? null)->address($this->createAddress($data)),
+//                        Schema::virtualLocation()->url($data['url'])
+//                    ]);
+//            }
+//
+//        }
+
     }
 
     private function createAddress(array $data): mixed
@@ -450,24 +484,24 @@ class SchemaGeneratorService
         if (empty($data)) {
             return null;
         }
-        if (($data['ratingCount'] ?? 0) == 0){
+        if (($data['ratingCount'] ?? 0) == 0) {
             return null;
         }
 
-        $ratingValue  = $data['ratingValue'] ?? null;
-        $ratingCount  = $data['ratingCount'] ?? null;
-        $bestRating   = $data['bestRating'] ?? null;
-        $worstRating  = $data['worstRating'] ?? null;
+        $ratingValue = $data['ratingValue'] ?? null;
+        $ratingCount = $data['ratingCount'] ?? null;
+        $bestRating = $data['bestRating'] ?? null;
+        $worstRating = $data['worstRating'] ?? null;
 
         if (is_null($ratingValue) && is_null($ratingCount)) {
             return null;
         }
 
         return \Spatie\SchemaOrg\Schema::aggregateRating()
-            ->ratingValue((float) $ratingValue)
-            ->ratingCount((int) $ratingCount)
-            ->bestRating((float) ($bestRating ?? 5))
-            ->worstRating((float) ($worstRating ?? 1));
+            ->ratingValue((float)$ratingValue)
+            ->ratingCount((int)$ratingCount)
+            ->bestRating((float)($bestRating ?? 5))
+            ->worstRating((float)($worstRating ?? 1));
     }
 
     private function formatDate($date): ?string
