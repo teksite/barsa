@@ -14,7 +14,7 @@
         </div>
     </header>
     <main class="py-12 inner-container">
-        <div>
+        <search>
             <form action="{{route('search')}}" method="get">
                 <div>
                     <x-input.label :title="__('search')" class="mb-3" for="searchInput"/>
@@ -38,7 +38,7 @@
                     @endforeach
                 </ul>
             </nav>
-        </div>
+        </search>
 
         @if(request()->s)
             <hr class="border-zinc-600 my-6">

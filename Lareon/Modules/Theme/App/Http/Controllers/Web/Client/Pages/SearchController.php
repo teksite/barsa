@@ -21,14 +21,46 @@ class SearchController extends Controller
     public function search(Request $request)
     {
         $page = Page::where('label', 'search-page')->first() ?? null;
-        $seo = $page ? (new SeoGeneratorLogic())->generate($page)->result : null;
-
-
         $keyword = $request->has('q') ? $request->input('q') : null;
+
+        $seo = (new SeoGeneratorLogic())->generate($page)->result  ;
+        $seo = $page ?:  $seo ."\n". $this->defaultSearchSeo($keyword);
+
         $label = $request->has('label') ? $request->input('label') : null;
         $result = $keyword ? (new SearchLogic())->search($keyword, $label)->result : [];
 
 
         return view('pages.search', compact('seo', 'page', 'result'));
     }
+
+
+    private function defaultSearchSeo(string $keyword = null): string
+    {
+        $siteName = __(config('site.name'));
+        $url = url()->current();
+
+        $title = $keyword
+            ? __('search results for :title', ['title' => $keyword])
+            : __('search on :site', ['site' => $siteName]);
+
+        $description = $keyword
+            ? __("explore search results for :title on :site.", [
+                'site'  => $siteName,
+                'title' => $keyword
+            ])
+            : __("search across all content on :site to find products, articles, and more.", [
+                'site' => $siteName
+            ]);
+
+        return <<<HTML
+<title>{$title}</title>
+<meta name="description" content="{$description}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{$url}">
+HTML;
+    }
+
+
 }
+
+

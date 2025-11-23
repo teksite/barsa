@@ -352,6 +352,10 @@
     "active your JavaScript in your browser": "جاوااسکریپت را در مرورگر خود فعال کنید",
     "welcome :title": ":title خوشآمدید",
     "hi :title": ":title سلام",
-    "you can call support crew": "شما می‌توانید با تیم پشتیبانی تماس بگیرید"
+    "you can call support crew": "شما می‌توانید با تیم پشتیبانی تماس بگیرید",
+    "search results for :title": "نتایج جستجو برای :title",
+    "search on :site": "جست‌وجپ در :site",
+    "explore search results for :title on :site.": "نتایج جستجوی :title را در :site بررسی کنید.",
+    "search across all content on :site to find products, articles, and more.": "برای یافتن محصولات، مقالات و موارد دیگر، در تمام محتوای :site جستجو کنید."
 
 }

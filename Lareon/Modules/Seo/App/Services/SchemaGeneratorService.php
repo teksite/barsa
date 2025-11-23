@@ -315,25 +315,6 @@ class SchemaGeneratorService
         // Set attendance mode and locations
          $event->eventAttendanceMode($attendanceMode)
              ->location($eventLocations);
-//        $eventLocations = [];
-//        if ($this->schema['attendance_mode']) {
-//            if ($this->schema['attendance_mode'] === "https://schema.org/OnlineEventAttendanceMode" && isset($data['url'])) {
-//                $event->eventAttendanceMode("https://schema.org/OnlineEventAttendanceMode")->location([
-//                    Schema::virtualLocation()->url($data['url'])]);
-//            } elseif ($this->schema['attendance_mode'] === "https://schema.org/OfflineEventAttendanceMode") {
-//                $event->eventAttendanceMode("https://schema.org/OfflineEventAttendanceMode")
-//                        ->location([Schema::place()->name($data['name'] ?? null)
-//                        ->address($this->createAddress($data))
-//                    ]);
-//            }elseif($this->schema['attendance_mode'] === "https://schema.org/MixedEventAttendanceMode"){
-//                $event->eventAttendanceMode("https://schema.org/MixedEventAttendanceMode")
-//                    ->location([
-//                        Schema::place()->name($data['name'] ?? null)->address($this->createAddress($data)),
-//                        Schema::virtualLocation()->url($data['url'])
-//                    ]);
-//            }
-//
-//        }
 
     }
 
