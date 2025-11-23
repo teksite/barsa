@@ -23,7 +23,6 @@ class SeoGeneratorLogic
             $schema =(new SchemaGeneratorService($model , $manualData))->generate();
             $site =(new WebsiteGeneratorService())->generate();
             $graph=(new Graph());
-//            $grapSiteh=(new Graph());
             $siteItems=[];
             foreach ($schema  as $item){
                 $graph->set($item);

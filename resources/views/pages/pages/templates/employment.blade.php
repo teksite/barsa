@@ -1,8 +1,30 @@
 <x-client-layout :seo="$seo">
-    @php($opportunities=cache()->get('jobOpportunities') ?? \Lareon\Modules\Employment\App\Models\Vacancy::whereIn('status',[\Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::OPENED,\Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::CLOSED])->orderBy('status','ASC')->orderBy('order')->get())
+    @php
+        $opportunities=cache()->get('jobOpportunities') ?? \Lareon\Modules\Employment\App\Models\Vacancy::whereIn('status',[\Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::OPENED,\Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::CLOSED])->with('seo')->orderBy('status','ASC')->orderBy('order')->get();
+           $itemList = \Spatie\SchemaOrg\Schema::ItemList();
+           $position = 1;
+          $items=[];
+          $openedOpportunities=$opportunities->filter(fn($item)=>$item->status ===\Lareon\Modules\Employment\App\Enums\VacancyStatusEnum::OPENED);
+           foreach ($openedOpportunities as $opportunity){
+               if ($opportunity->seo && $opportunity->seo?->schema){
+                    $schemaObject =(new \Lareon\Modules\Seo\App\Services\SchemaGeneratorService($opportunity))->generate(false);
 
+                    $listItem = \Spatie\SchemaOrg\Schema::ListItem()
+                    ->position($position)
+                    ->item($schemaObject);
+
+                     $items[]=$listItem;
+
+                     $position++;
+               }
+           }
+           $itemList->itemListElement($items);
+
+    @endphp
+    @push('seoScripts')
+        {!! isset($itemList) ?  $itemList?->toScript() : null!!}
+    @endpush
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
-
     <main id="page-content" class="jobOpportunities-page">
         <section class="my-24 inner-container ">
             <div class="grid gap-6 lg:grid-cols-2">
@@ -83,4 +105,5 @@
             </div>
         </section>
     </main>
+
 </x-client-layout>

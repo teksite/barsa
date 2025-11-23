@@ -19,8 +19,8 @@
                 <div>
                     <x-input.label :title="__('search')" class="mb-3" for="searchInput"/>
                     <div class="flex items-stretch">
-                        <x-input.text id="searchInput" name="s" class="w-full block" type="text"
-                                      placehoder="{{__('search')}}..." :value="request()->s"/>
+                        <x-input.text id="searchInput" name="q" class="w-full block" type="text"
+                                      placehoder="{{__('search')}}..." :value="request()->q"/>
                         <x-button.outline class="w-fit min-w-fit" color="blue">{{__('search')}}</x-button.outline>
                     </div>
                 </div>

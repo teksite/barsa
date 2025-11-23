@@ -40,12 +40,14 @@ class WebsiteGeneratorService
     public function generateWebSite($data = []): ?WebSite
     {
         if (!count($data)) return null;
-        $website = (new WebSite())->name($data['title'] ?? config('app.name'))
+        $website = (new WebSite())
+            ->identifier(config('app.url') . '#webpage')
+            ->name($data['title'] ?? config('app.name'))
             ->description($data['description'] ?? null)
             ->url(config('app.url'))
             ->if(Route::has('search'), function ($qrt) {
                 $qrt->potentialAction((new SearchAction())
-                    ->target(route('search') . '?s={search_term_string}')
+                    ->target(route('search') . '?q={search_term_string}')
                     ->setProperty('query-input', "required name=search_term_string"));
             })
             ->inLanguage($data['language'] ?? app()->getLocale() ?? null);
@@ -59,10 +61,11 @@ class WebsiteGeneratorService
         if (!count($data)) return null;
         $local = Schema::{$this->getLocalBusinessType($data['type'] ?? 'LocalBusiness')}();
         $local
+            ->identifier(config('app.url') . '#localbusiness')
             ->name($data['name'] ?? __( config('app.name')))
             ->description($data['description'] ?? null)
             ->image($data['image'] ?? null)
-            ->identifier($data['id_url'] ?? config('app.url') . '#localBusiness')
+            ->logo($data['image'] ?? null)
             ->url(config('app.url'))
             ->telephone($data['telephone'] ?? null)
             ->priceRange($data['price_range'] ?? null)
@@ -130,8 +133,8 @@ class WebsiteGeneratorService
     {
         if (!isset($data['latitude']) || !isset($data['longitude'])) return null;
         return Schema::geoCoordinates()
-            ->latitude($data['latitude'])
-            ->longitude($data['longitude']);
+            ->latitude((float)$data['latitude'])
+            ->longitude((float)$data['longitude']);
 
     }
 

@@ -1,4 +1,4 @@
-@props(['value'=>[] ,'instance'=>null ,'accordion'=>true ,'open'=>true ,'url'=>route('admin.ajax.seo.schema_model')])
+@props(['value'=>[] ,'instance'=>null ,'accordion'=>true ,'open'=>true ,'url'=>route('admin.ajax.seo.schema_model') , 'meta'=>true ,'sitemap'=>true, "schema"=>true] )
 <x-lareon::accordion.box :title="__('seo')" :accordion="$accordion" :open="$open">
     <input type="hidden" value="{{!is_null($instance) ? get_class($instance) : ''}}"  id="instance">
     <input type="hidden" value="{{!is_null($instance) ? $instance->id : ''}}"  id="instanceId">
@@ -23,13 +23,26 @@
         <div class="shadow">
             <x-lareon::box>
                 <section x-show="tabs.find(tab => tab.id === 1).active">
-                    <x-seo::sections.instance.meta :data="$value['meta'] ?? []"/>
+                    @if($meta)
+                        <x-seo::sections.instance.meta :data="$value['meta'] ?? []"/>
+                    @else
+                        <x-seo::sections.instance.not-active/>
+                    @endif
                 </section>
                 <section x-show="tabs.find(tab => tab.id === 2).active">
+                    @if($schema)
                     <x-seo::sections.instance.schema :data="$value['schema'] ?? []"/>
+                    @else
+                        <x-seo::sections.instance.not-active/>
+                    @endif
                 </section>
                 <section x-show="tabs.find(tab => tab.id === 3).active">
+                    @if($sitemap)
+
                     <x-seo::sections.instance.sitemap :data="$value['sitemap'] ?? []"/>
+                    @else
+                        <x-seo::sections.instance.not-active/>
+                    @endif
                 </section>
             </x-lareon::box>
         </div>

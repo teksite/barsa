@@ -24,7 +24,7 @@ class VacancyLogic
         return app(ServiceWrapper::class)(function () use ($inputs) {
             $vacancy = Vacancy::query()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
             $vacancy->assignTags($inputs['tags'] ?? null);
-//            $vacancy->saveSeo($inputs['seo'] ?? []);
+            $vacancy->saveSeo($inputs['seo'] ?? []);
             return $vacancy;
         });
     }
@@ -34,7 +34,7 @@ class VacancyLogic
         return app(ServiceWrapper::class)(function () use ($inputs, $vacancy) {
             $vacancy->update(Arr::except($inputs, ['tag', 'meta', 'seo']));
             $vacancy->assignTags($inputs['tags'] ?? null);
-//            $vacancy->saveSeo($inputs['seo'] ?? []);
+            $vacancy->saveSeo($inputs['seo'] ?? []);
             return $vacancy;
         });
     }

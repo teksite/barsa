@@ -18,6 +18,7 @@ use Lareon\CMS\Database\Factories\UserFactory;
 use Lareon\Modules\Academy\App\Models\Course;
 use Lareon\Modules\Academy\App\Models\CourseGroup;
 use Lareon\Modules\Academy\App\Traits\HasCourse;
+use Lareon\Modules\Comment\App\Models\Comment;
 use Lareon\Modules\Seo\App\Traits\SeoAble;
 use Teksite\Authorize\Traits\HasAuthorization;
 
@@ -109,6 +110,11 @@ class User extends Authenticatable
     public function parent(): ?BelongsTo
     {
         return $this->parent_id ? $this->belongsTo(self::class, 'parent_id') : null;
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 
 

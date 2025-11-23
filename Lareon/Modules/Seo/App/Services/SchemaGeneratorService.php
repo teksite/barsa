@@ -36,7 +36,7 @@ class SchemaGeneratorService
                 [
                     'path' => $this->model?->path() ?? null,
                     'like' => $this->model?->like ?? null,
-                    'breadcrumb' => $this->model?->breadcrumb() ?? null,
+                    'breadcrumb' => method_exists($this->model , 'breadcrumb') ? $this->model?->breadcrumb() : null,
                 ]
             );
         } elseif (count($manualData)) {
@@ -53,11 +53,11 @@ class SchemaGeneratorService
         }
     }
 
-    public function generate(): array
+    public function generate(bool $forceWebsite =true): array
     {
         $method = isset($this->schema['seo_type']) && self::SCHEMA_TYPES[$this->schema['seo_type']] ? self::SCHEMA_TYPES[$this->schema['seo_type']] : null;
         if (!$method || !method_exists($this, $method)) return [$this->generateWebPage()];
-        return [$this->$method(), $this->generateWebPage()];
+        return $forceWebsite ? [$this->$method(), $this->generateWebPage()] : [$this->$method()];
     }
 
     private function generateWebPage(): WebPage
@@ -144,6 +144,7 @@ class SchemaGeneratorService
 
     private function generateJobPosting(): \Spatie\SchemaOrg\JobPosting
     {
+
         $job = Schema::jobPosting()
             ->title($this->getTitle())
             ->description($this->getDescription())
@@ -153,7 +154,14 @@ class SchemaGeneratorService
             ->datePosted($this->schema['datePosted'] ?? now())
             ->validThrough($this->schema['validThrough'] ?? now()->addMonth())
             ->baseSalary($this->createBaseSalary($this->schema['baseSalary'] ?? []))
-            ->image($this->getImage($this->schema['images'] ?? $this->instance['featured_image'] ?? null));
+            ->image($this->getImage($this->schema['images'] ?? $this->instance['featured_image'] ?? null))
+            ->responsibilities($this->schema['responsibilities'] ?? null)
+            ->qualifications($this->schema['skills'] ?? [])
+            ->if(isset($this->schema['experienceRequirements']), function ($jb){
+                     $jb->experienceRequirements(Schema::occupationalExperienceRequirements()->monthsOfExperience($this->schema['experienceRequirements'] ?? 0));
+             })
+        ;
+
 
         $this->setJobLocation($job);
 
@@ -338,6 +346,7 @@ class SchemaGeneratorService
     {
         return empty($data) ? null : Schema::monetaryAmount()
             ->name($data['unitText'] ?? null)
+            ->currency($data['unitText'] ?? null)
             ->value(Schema::quantitativeValue()
                 ->minValue($data['minValue'] ?? null)
                 ->maxValue($data['maxValue'] ?? null)

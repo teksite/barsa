@@ -76,7 +76,7 @@
                                 <option id="deleteManyForm_selected" value="">{{__('selected')}}</option>
                                 <option id="deleteManyForm_all" value="all">{{__('all')}}</option>
                             </x-lareon::input.select>
-                            <x-lareon::button.outline type="submit" class="min-w-fit" color="danger">{{__('do it')}}</x-lareon::button.outline>
+                            <x-lareon::button.outline type="submit" class="min-w-fit" color="danger" size="sm">{{__('do it')}}</x-lareon::button.outline>
                         </div>
                     </form>
                 </div>

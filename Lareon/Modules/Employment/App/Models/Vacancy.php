@@ -9,11 +9,14 @@ use Illuminate\Validation\Rule;
 use Lareon\CMS\App\Cast\ImageCast;
 use Lareon\Modules\Employment\App\Enums\VacancyStatusEnum;
 use Lareon\Modules\Page\App\Models\Page;
+use Lareon\Modules\Seo\App\Traits\SeoAble;
 use Lareon\Modules\Tag\App\Traits\Taggable;
 
 class Vacancy extends Model
 {
-    use SoftDeletes, Taggable;
+    use SoftDeletes, Taggable ,SeoAble;
+
+    protected $has_sitemap=false;
 
     protected $fillable = ['title', 'body', 'requirements', 'advantages', 'featured_image', 'status','order',];
 
@@ -49,5 +52,10 @@ class Vacancy extends Model
     public function applications()
     {
         return $this->hasMany(VacancyApplication::class, 'vacancy_id');
+    }
+
+    public function sitemapGroup(): string
+    {
+        return 'vacancies';
     }
 }

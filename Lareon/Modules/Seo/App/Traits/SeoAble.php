@@ -12,9 +12,9 @@ trait SeoAble
 {
     use AddToSitemap, AddToSeoModel;
 
-    public function getSeo(array $types = ['meta', 'schema', 'sitemap']): array
+    public function getSeo(array|string $types = ['meta', 'schema', 'sitemap']): array
     {
-
+        $types= is_array($types) ? $types : [$types];
         $data = [];
         if (in_array('meta', $types) || in_array('schema', $types)) {
             $meta = $this->seo?->toArray() ?? [];
@@ -34,11 +34,16 @@ trait SeoAble
 
     public function saveSeo(array $input =[])
     {
-        $res=$this->addToSitemap($input['sitemap'] ?? []);
 
-        $this->addToMetaTag($input['meta'] ?? [] , $input['schema'] ?? []);
 
-        if ($res) GenerateSitemapJob::dispatch()->delay(now()->addMinutes(2));
+        if ($this->has_schema ===true || $this->has_schema ===null ) {
+            $this->addToMetaTag($input['meta'] ?? [], $input['schema'] ?? []);
+        }
+
+        if ($this->has_sitemap ===true || $this->has_sitemap ===null ){
+            $res=$this->addToSitemap($input['sitemap'] ?? []);
+            if ($res) GenerateSitemapJob::dispatch()->delay(now()->addMinutes(2));
+        }
 
     }
 

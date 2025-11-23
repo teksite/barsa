@@ -24,9 +24,9 @@ class SearchController extends Controller
         $seo = $page ? (new SeoGeneratorLogic())->generate($page)->result : null;
 
 
-        $s = $request->has('s') ? $request->input('s') : null;
+        $keyword = $request->has('q') ? $request->input('q') : null;
         $label = $request->has('label') ? $request->input('label') : null;
-        $result = $s ? (new SearchLogic())->search($s, $label)->result : [];
+        $result = $keyword ? (new SearchLogic())->search($keyword, $label)->result : [];
 
 
         return view('pages.search', compact('seo', 'page', 'result'));

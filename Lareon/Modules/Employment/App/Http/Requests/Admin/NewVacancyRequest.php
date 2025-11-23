@@ -4,6 +4,7 @@ namespace Lareon\Modules\Employment\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Lareon\Modules\Employment\App\Models\Vacancy;
+use Lareon\Modules\Seo\App\Models\SeoModel;
 use Lareon\Modules\Tag\App\Models\Tag;
 
 class NewVacancyRequest extends FormRequest
@@ -23,7 +24,7 @@ class NewVacancyRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Vacancy::rules(), Tag::rulesForModels());
+        return array_merge(Vacancy::rules(), Tag::rulesForModels() , SeoModel::rulesForModels() );
 
     }
 }

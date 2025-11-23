@@ -16,6 +16,7 @@
         <x-lareon::sections.editor :title="__('body')" name="body" :placeholder="__('write a :title' ,['title'=>__('body')])" :required="false" rows="30" :open="true">{{old('body') ?? $vacancy->body}}</x-lareon::sections.editor>
         <x-lareon::dynamic.single :title="__('requirements')" name="requirements" :value="old('requirements' ,$vacancy->requirements ?? [])" :required="false" :accordion="true"  :open="false" />
         <x-lareon::dynamic.single :title="__('advantages')" name="advantages" :value="old('advantages' ,$vacancy->advantages ?? [])" :required="false" :accordion="true"  :open="false" />
+        <x-seo::sections.instance-editor :instance="$vacancy" :value="old('seo') ?? $vacancy->getSeo()" :sitemap="false"/>
 
 
     @endsection
