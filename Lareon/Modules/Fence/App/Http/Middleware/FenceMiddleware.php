@@ -13,6 +13,7 @@ class FenceMiddleware
 
     public function handle(Request $request, Closure $next): Response
     {
+
         $type = $this->fenceType();
         $ip = $request->ip();
         if ($this->isDatabaseStorage()) {
@@ -20,10 +21,10 @@ class FenceMiddleware
         } else {
             $isExist = $this->searchInFile($ip, $type);
         }
-        if ($type === 'whitelist' && $isExist) {
+        if ($type === 'white' && $isExist) {
             return $next($request);
         }
-        if ($type === 'blacklist' && !$isExist) {
+        if ($type === 'black' && !$isExist) {
             return $next($request);
         }
         abort(403, 'your ip is limited,');
@@ -36,7 +37,7 @@ class FenceMiddleware
 
     private function fenceType(): string
     {
-        return config('lareon.fence.type', 'blacklist');
+        return config('lareon.fence.type', 'black');
     }
 
     private function searchInDatabase(string $ip, string $type = 'black'): bool
@@ -46,8 +47,7 @@ class FenceMiddleware
 
     private function searchInFile(string $ip, string $type = 'black'): bool
     {
-
-        $filePath = storage_path('app/ip_address.php');
+        $filePath = storage_path('app/private/ip_address.php');
         if (File::exists($filePath)) {
             $ips = require $filePath;
             return in_array($ip, $ips[$type]);

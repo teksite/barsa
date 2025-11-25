@@ -40,7 +40,7 @@
             </nav>
         </search>
 
-        @if(request()->s)
+        @if(request()->q)
             <hr class="border-zinc-600 my-6">
             @if(count($result['items'] ?? []))
                 <ul class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-stretch gap-6">

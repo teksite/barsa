@@ -29,7 +29,6 @@ class SearchController extends Controller
         $label = $request->has('label') ? $request->input('label') : null;
         $result = $keyword ? (new SearchLogic())->search($keyword, $label)->result : [];
 
-
         return view('pages.search', compact('seo', 'page', 'result'));
     }
 
