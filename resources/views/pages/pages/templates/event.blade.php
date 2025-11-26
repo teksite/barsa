@@ -57,9 +57,12 @@
             {{--table--}}
             @if(count($extra['table']['items']['titles'] ?? []) && count($extra['table']['items']['options']??[]))
                 <section class="">
-                    <h2 class="text-center">
-                        {{__('table')}}
-                    </h2>
+                    @isset($extra['table']['title'])
+                        <h2 class="text-center">
+                            {{$extra['table']['title']}}
+                        </h2>
+                        {!! $extra['table']['content'] !!}
+                    @endisset
                     <hr class="my-12 border-zinc-300">
                     <table class="min-w-full w-full">
                         <thead class="rounded-xl border border-slate-200 bg-slate-50">
@@ -73,7 +76,7 @@
                         @foreach($extra['table']['items']['options'] as $option)
                             <tr>
                                 @foreach($option as $td)
-                                    <td>
+                                    <td class="p-1  border border-slate-200">
                                         {!! $td !!}
                                     </td>
                                 @endforeach

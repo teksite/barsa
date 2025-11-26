@@ -5,7 +5,8 @@
     $creditDiff = null;
     $expireClass = 'text-zinc-900';
     $creditClass = 'text-zinc-900';
-
+    $series=[];
+    $labels=[];
     try {
        $response = Http::withHeaders([
            'Content-Type' => 'application/json',
