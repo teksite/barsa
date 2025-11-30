@@ -58,7 +58,7 @@ class User extends Authenticatable
             'name' => 'required|string|max:255',
 //          'nick_name'=>'nullable|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'phone' => 'required|string|max:11',
+            'phone' => 'required|string|max:11|unique:users',
 //          'telegram_id'=>'nullable|string|max:255',
 //          'featured_image'=>'nullable|string|max:255',
             'password' => 'required|string|min:8',

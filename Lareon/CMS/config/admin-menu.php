@@ -62,18 +62,18 @@ return [
     [
         'title' => 'user authorizations',
         'icon' => 'lock-closed',
-        'can' => 'admin.role.index',
+        'can' => 'admin.role.read',
         'active' => 'admin.authorize.*',
         'children' => [
             [
                 'title' => 'roles',
                 'route' => 'admin.authorize.roles.index',
-                'can' => 'admin.role.index',
+                'can' => 'admin.role.read',
             ],
             [
                 'title' => 'permissions',
                 'route' => 'admin.authorize.permissions.index',
-                'can' => 'admin.permission.index',
+                'can' => 'admin.permission.read',
             ],
         ],
     ],
