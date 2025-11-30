@@ -3,7 +3,7 @@ return [
     [
         'title' => 'certificates',
         'icon' => 'paper-certificate',
-        'can' => 'admin.certificate.*',
+        'can' => 'admin.certificate.read',
         'active' => 'admin.certificates.*',
         'children' => [
             [

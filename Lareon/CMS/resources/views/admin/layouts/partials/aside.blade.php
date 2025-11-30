@@ -18,6 +18,7 @@
             <nav class=" h-full overflow-y-auto">
                 <ul class="menu space-y-6">
                     @foreach(\Lareon\CMS\App\Services\MenuService::getAdminMenu() as $menu)
+                       @can($menu['can'] ?? null)
                         @isset($menu['children'])
                             <li class="" x-data="{show: @js(isset($menu['active']) && request()->routeIs($menu['active']))}">
                                 <button class="flex items-center gap-1 justify-between w-full {{isset($menu['active']) && request()->routeIs($menu['active']) ? 'text-indigo-800 font-bold' : ''}}" @click="show=!show">
@@ -31,12 +32,14 @@
                                 </button>
                                 <ul class="" x-show="show" x-collapse x-cloak>
                                     @foreach($menu['children'] as $item)
+                                        @can($item['can'] ?? null)
                                         <li class="my-3">
                                             <a href="{{route($item['route'])}}" class="flex items-center gap-1 justify-start text-sm {{(isset($item['active']) && request()->routeIs($item['active'])) || request()->routeIs($item['route'])? 'text-indigo-800 ' : ''}}">
                                                 <i class="tkicon {{(isset($item['active']) && request()->routeIs($item['active'])) || request()->routeIs($item['route'])? 'fill-indigo-800 stroke-zinc-300' : ''}}" data-icon="circle" size="8"></i>
                                                 {{__($item['title'])}}
                                             </a>
                                         </li>
+                                        @endcan
                                     @endforeach
                                 </ul>
                             </li>
@@ -50,6 +53,7 @@
                                 </a>
                             </li>
                         @endisset
+                        @endcan
                     @endforeach
                 </ul>
             </nav>

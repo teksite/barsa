@@ -93,6 +93,14 @@ class PermissionsSeeder extends Seeder
                'title'=>'admin.setting.log.delete',
                'description'=>'have access to delete log files (in the admin panel)',
            ],
+           [
+               'title'=>'admin.file.manager.edit',
+               'description'=>'have access to manage file manager (in the admin panel)',
+           ],
+           [
+               'title'=>'admin.info.read',
+               'description'=>'have access to read general info of site (in the admin panel)',
+           ],
            /* users */
            [
                'title'=>'admin.user.read',

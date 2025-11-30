@@ -1,7 +1,6 @@
+@can('admin.vacancy.read')
 @php
-    use Lareon\Modules\Employment\App\Models\VacancyApplication;
-
-    $stats = VacancyApplication::query()
+    $stats = \Lareon\Modules\Employment\App\Models\VacancyApplication::query()
         ->selectRaw('
             COUNT(*) as total,
             SUM(result = "2") as rejected,
@@ -103,3 +102,4 @@
     </a>
     </div>
 </x-lareon::box>
+@endcan

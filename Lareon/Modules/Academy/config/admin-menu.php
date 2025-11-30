@@ -3,7 +3,7 @@ return [
     [
         'title' => 'academy',
         'icon' => 'education',
-        'can' => 'admin.course.*',
+        'can' => 'admin.course.read',
         'active' => 'admin.academy.*',
         'children' => [
             [

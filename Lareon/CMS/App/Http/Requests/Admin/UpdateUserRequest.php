@@ -3,6 +3,7 @@
 namespace Lareon\CMS\App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Collection;
 use Lareon\CMS\App\Models\User;
 use Lareon\Modules\Seo\App\Models\SeoModel;
 use Lareon\Modules\Seo\App\Models\SeoSitemap;
@@ -25,26 +26,18 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return collect(User::rules())
-//            ->merge( SeoSitemap::rulesForModels())->merge( SeoModel::rulesForModels())
-            ->merge([
-            'password' => 'nullable|string',
-            'meta' => 'array',
-            'email_verified' => 'sometimes',
-            'phone_verified' => 'sometimes',
+        return collect(User::rules())->merge([
+        'password' => 'nullable|string',
+        'meta' => 'array',
+        'email_verified' => 'sometimes',
+        'phone_verified' => 'sometimes',
 
-            'permissions' => 'array|sometimes',
-            'permissions.*' => 'exists:auth_permissions,id',
-        ])->filter(function ($item, $key) {
-            if (auth()->user()->hasRole(['admin', 'administrator', 'owner'])) {
-                return !in_array($key, ['email', 'phone']);
-            }
-            return true;
-        })->when(auth()->id() != $this->user->id , function ($col){
-            $col->merge([
-                'roles' => 'array|required',
-                'roles.*' => 'exists:auth_roles,id',
-            ]);
+        'permissions' => 'array|sometimes',
+        'permissions.*' => 'exists:auth_permissions,id',
+        'roles' => 'array|required',
+        'roles.*' => 'exists:auth_roles,id',
+    ])->when(auth()->user()->hasPermission('admin.user.edit'), function (Collection $data) {
+        return $data->filter(fn ($item ,$key)=>!in_array($key,['email','phone']));
         })->toArray();
     }
 }

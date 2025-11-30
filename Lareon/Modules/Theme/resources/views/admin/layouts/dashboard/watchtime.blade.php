@@ -1,4 +1,7 @@
-@php
+
+@can('admin.info.read')
+
+    @php
     $expired_at = null;
     $credit = 0;
     $daysDiff = null;
@@ -70,3 +73,4 @@
 
     <div id="chartWatchJs" class="w-full *:w-full"></div>
 </x-lareon::box>
+@endcan

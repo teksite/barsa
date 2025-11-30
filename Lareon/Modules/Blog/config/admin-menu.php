@@ -3,7 +3,7 @@ return [
     [
         'title' => 'blog',
         'icon' => 'paper-text',
-        'can' => 'admin.blog.*',
+        'can' => 'admin.blog.post.read',
         'active' => 'admin.blog.*',
         'children' => [
             [

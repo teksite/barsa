@@ -4,6 +4,7 @@ return [
         'title' => 'SEO',
         'icon' => 'magnifier',
         'active' => 'admin.seo.*',
+        'can' => 'admin.seo.site.edit',
 
         'children' => [
             [

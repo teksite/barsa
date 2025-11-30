@@ -3,7 +3,7 @@ return [
     [
         'title' => 'catalog',
         'icon' => 'book-opened',
-        'can' => 'admin.catalog.*',
+        'can' => 'admin.catalog.read',
         'active' => 'admin.catalogs.*',
         'children' => [
             [

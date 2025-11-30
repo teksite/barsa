@@ -1,9 +1,6 @@
+@can('admin.questionnaire.form.read')
 @php
-    use Lareon\Modules\Questionnaire\App\Models\Form;
-    use Lareon\Modules\Questionnaire\App\Models\Inbox;
-
-    // گرفتن فرم‌ها همراه با تعداد کل و تعداد خوانده نشده
-    $forms = Form::whereHas('inbox')
+    $forms = \Lareon\Modules\Questionnaire\App\Models\Form::whereHas('inbox')
         ->select(['id','title'])
         ->withCount([
             'inbox',
@@ -11,12 +8,11 @@
         ])
         ->get();
 
-    // گرفتن آمار سال جاری، سال گذشته و کل برای فرم‌های مشخص
     $formIds = [9,2,7];
     $firstDayCurrentYear = jdate()->getFirstDayOfYear()->getFirstDayOfYear()->toCarbon();
     $firstDayLastYear = jdate()->getFirstDayOfYear()->getFirstDayOfYear()->subYears()->toCarbon();
 
-    $inboxes = Inbox::whereIn('form_id', $formIds);
+    $inboxes = \Lareon\Modules\Questionnaire\App\Models\Inbox::whereIn('form_id', $formIds);
 
     $totalCount = $inboxes->count();
     $currentYearCount = (clone $inboxes)->where('created_at', '>=', $firstDayCurrentYear)->count();
@@ -67,3 +63,4 @@
         {{ __('above data are collected :date', ['date' => dateAdapter('2024-09-22', 'Y-m-d')]) }}
     </p>
 </x-lareon::box>
+@endcan

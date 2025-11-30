@@ -3,7 +3,7 @@ return [
     [
         'title' => 'platform',
         'icon' => 'creativeapp',
-        'can' => 'admin.software.*',
+        'can' => 'admin.software.read',
         'active' => 'admin.platform.pages.*',
         'children' => [
             [
@@ -20,7 +20,7 @@ return [
     [
         'title' => 'solutions',
         'icon' => 'light-bulb',
-        'can' => 'admin.software.*',
+        'can' => 'admin.software.read',
         'active' => 'admin.system.solutions.*',
         'children' => [
             [

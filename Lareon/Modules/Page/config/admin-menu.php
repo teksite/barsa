@@ -3,6 +3,7 @@ return [
     [
         'title' => 'pages',
         'icon' => 'paper-blank',
+        'can' => 'admin.page.read',
         'active' => 'admin.pages.*',
 
         'children' => [

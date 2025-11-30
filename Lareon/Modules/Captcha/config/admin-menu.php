@@ -2,7 +2,6 @@
 return [
     [
         'title' => 'settings',
-        'can' => 'admin.settings.*',
         'children' => [
             [
                 'title' => 'captcha',

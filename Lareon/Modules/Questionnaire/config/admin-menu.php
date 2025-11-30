@@ -3,7 +3,7 @@ return [
     [
         'title' => 'questionnaire',
         'icon' => 'paper-board',
-        'canany' => 'admin.questionnaire.*',
+        'can' => 'admin.questionnaire.form.read',
         'active' => 'admin.questionnaire.*',
 
         'children' => [

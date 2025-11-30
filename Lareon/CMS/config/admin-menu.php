@@ -17,6 +17,7 @@ return [
             ],
             [
                 'title' => 'file manager',
+                'can'=>'admin.file.manager.edit',
                 'route' => 'admin.appearance.media.index',
             ],
         ],
@@ -24,7 +25,7 @@ return [
     [
         'title' => 'settings',
         'icon' => 'gears',
-        'can' => 'admin.setting.*',
+        'can' => 'admin.setting.read',
         'active' => 'admin.settings.*',
         'children' => [
             [
@@ -61,7 +62,7 @@ return [
     [
         'title' => 'user authorizations',
         'icon' => 'lock-closed',
-        'canany' => ['admin.role.index', 'admin.permission.index'],
+        'can' => 'admin.role.index',
         'active' => 'admin.authorize.*',
         'children' => [
             [

@@ -2,9 +2,9 @@
 return [
     [
         'title' => 'visual elements',
-        'can' => 'admin.menu.read',
         'children' => [
             [
+                'can' => 'admin.menu.read',
                 'title' => 'menus',
                 'route' => 'admin.appearance.menus.index',
             ],

@@ -1,7 +1,6 @@
+@can('admin.comment.read')
 @php
-    use Lareon\Modules\Comment\App\Models\Comment;
-
-    $comments = Comment::query()
+    $comments = \Lareon\Modules\Comment\App\Models\Comment::query()
        ->selectRaw('model_type, model_id,
                  COUNT(*) as total,
                  SUM(CASE WHEN confirmed = 1 THEN 1 ELSE 0 END) as confirmed_count,
@@ -82,3 +81,4 @@
         });
     </script>
 @endpush
+@endcan

@@ -1,7 +1,5 @@
+@can('admin.info.read')
 @php
-    use Illuminate\Support\Facades\Http;
-    use Illuminate\Support\Carbon;
-
     $expired_at = null;
     $credit = 0;
     $daysDiff = null;
@@ -10,7 +8,7 @@
     $creditClass = 'text-zinc-900';
 
     try {
-        $response = Http::get('https://api.kavenegar.com/v1/6E31756F507370506E314C61756B4143564576796739744E504E6F6F5A6B6A71/account/info.json');
+        $response = \Illuminate\Support\Facades\Http::get('https://api.kavenegar.com/v1/6E31756F507370506E314C61756B4143564576796739744E504E6F6F5A6B6A71/account/info.json');
 
         if ($response->successful()) {
             $data = $response->json();
@@ -30,7 +28,7 @@
                 }
 
                 if (!empty($entries['expiredate'])) {
-                    $expired_at = Carbon::createFromTimestamp($entries['expiredate']);
+                    $expired_at = \Illuminate\Support\Carbon::createFromTimestamp($entries['expiredate']);
                     $daysDiff = $expired_at->diff(now())->days;
 
                     if ($daysDiff < 10) {
@@ -66,3 +64,4 @@
         </li>
     </ul>
 </x-lareon::box>
+@endcan

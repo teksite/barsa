@@ -3,7 +3,7 @@ return [
     [
         'title' => 'customer',
         'icon' => 'customer',
-        'can' => 'admin.customers.*',
+        'can' => 'admin.customer.read',
         'active' => 'admin.customers.*',
         'children' => [
             [

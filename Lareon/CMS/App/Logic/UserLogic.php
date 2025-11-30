@@ -53,13 +53,11 @@ class UserLogic
 
             if (isset($input['email_verified'])) $user->markEmailAsVerified();
             if (isset($input['phone_verified'])) $user->markPhoneAsVerified();
-//                $user->skills()?->sync($input['skills'] ?? []);
 
             if(request()->routeIs('admin.*') && auth()->id() != $user->id){
                 $user->assignRole($input['roles'] ?? $user->roles()->pluck('id')->toArray());
                 $user->syncPermissions($input['permissions'] ?? []);
             }
-//            $user->saveSeo($input['seo'] ?? []);
 
             return $user;
         });

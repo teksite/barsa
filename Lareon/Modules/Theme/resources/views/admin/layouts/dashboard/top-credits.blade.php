@@ -1,3 +1,4 @@
+@can('admin.info.read')
 @php
     $items=[
          'barsa'=>[
@@ -109,3 +110,4 @@
 
     @endforeach
 </div>
+@endcan

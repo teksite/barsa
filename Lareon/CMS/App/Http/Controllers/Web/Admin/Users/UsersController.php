@@ -82,6 +82,7 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function edit(User $user)
     {
+        $this->checkPermit($user);
 //        $meta=$this->metaLogic?->get($user ,['social','images' ,'general'] ,'value')->result;
         return view('lareon::admin.pages.users.edit', compact('user'/* ,'meta'*/));
     }
@@ -91,6 +92,7 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function update(UpdateUserRequest $request, User $user)
     {
+        $this->checkPermit($user);
         $res = $this->logic->change($request->validated() , $user);
 //        $response_meta = $this->metaLogic->registerOrChange($user , $request->validated('meta'));
         return WebResponse::byResult($res, route('admin.users.edit', $user))->go();
@@ -103,7 +105,16 @@ class UsersController extends Controller implements HasMiddleware
     {
       //  Gate::authorize('delete', $role);
 
+        $this->checkPermit($user);
         $res = $this->logic->delete($user);
         return WebResponse::byResult($res, route('admin.users.index'))->go();
+    }
+
+
+
+    protected function checkPermit(User $user){
+        if (auth()->user()->roles()->min('hierarchy') > $user->roles()->min('hierarchy')){
+            abort(403);
+        }
     }
 }

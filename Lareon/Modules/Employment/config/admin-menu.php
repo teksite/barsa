@@ -3,7 +3,7 @@ return [
     [
         'title' => 'job opportunities',
         'icon' => 'briefcase',
-        'can' => 'admin.vacancy.*',
+        'can' => 'admin.vacancy.read',
         'active' => 'admin.employments.*',
         'children' => [
             [

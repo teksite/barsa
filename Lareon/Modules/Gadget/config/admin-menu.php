@@ -2,10 +2,9 @@
 return [
     [
         'title' => 'visual elements',
-        'can' => 'admin.gadget.read',
-
         'children' => [
             [
+                'can' => 'admin.gadget.read',
                 'title' => 'gadgets',
                 'route' => 'admin.appearance.gadgets.index',
             ],
