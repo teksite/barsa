@@ -36,8 +36,8 @@
                             </li>
                         @endforeach
                     </ul>
-                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -end-4 -bottom-6" data-icon="circle-texture" size="50"></i>
-                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -start-4 -top-6" data-icon="circle-texture" size="50"></i>
+                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -end-4 -bottom-6 hidden md:block " data-icon="circle-texture" size="50"></i>
+                    <i class="tkicon !fill-zinc-300 !stroke-none absolute -z-10 -start-4 -top-6 hidden md:block " data-icon="circle-texture" size="50"></i>
 
                 </div>
                 <hr class="my-12 border-zinc-600">

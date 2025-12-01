@@ -47,8 +47,8 @@
 
 
                 </table>
-                <i class="tkicon fill-gray-200 stroke-gray-200 stroke-1 absolute -z-10 -start-6 -top-8" data-icon="circle-texture" size="60"></i>
-                <i class="tkicon fill-gray-200 stroke-gray-200 stroke-1 absolute -z-10 -end-6 -bottom-8" data-icon="circle-texture" size="60"></i>
+                <i class="tkicon fill-gray-200 stroke-gray-200 stroke-1 absolute -z-10 -start-6 -top-8 hidden md:block " data-icon="circle-texture" size="60"></i>
+                <i class="tkicon fill-gray-200 stroke-gray-200 stroke-1 absolute -z-10 -end-6 -bottom-8 hidden md:block " data-icon="circle-texture" size="60"></i>
             </x-box>
         </div>
     </main>
