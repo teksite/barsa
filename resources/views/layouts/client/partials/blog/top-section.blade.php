@@ -17,7 +17,7 @@
                      {{__('author')}} :
                  </span>
                  <span class="text text-sm">
-                   {{$post->user->nick_name ?? $post->user->name}}
+                   {{$post->user?->nick_name ?? $post->user?->name ?? __(config('app.name'))}}
                  </span>
             </li>
             <li class="flex items-center gap-3">
