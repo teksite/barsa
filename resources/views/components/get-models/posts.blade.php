@@ -1,6 +1,6 @@
-@props(['value'=>[]])
+@props(['value'=>[],'excerpt'=>false])
 @php
-$posts=\Lareon\Modules\Blog\App\Models\Post::query()->select(['title','slug','featured_image'])->whereIn('id',$value)->get()
+$posts=\Lareon\Modules\Blog\App\Models\Post::query()->select(['title','slug','featured_image' ,'excerpt'])->whereIn('id',$value)->get()
  @endphp
 @if($posts->count())
     <ul class="grid grid-6 md:grid-cols-2 lg:grid-cols-4 items-start gap-6">
@@ -16,9 +16,17 @@ $posts=\Lareon\Modules\Blog\App\Models\Post::query()->select(['title','slug','fe
                                     </figcaption>
                                 </figure>
                             </header>
+                            @if($excerpt)
+                               <div>
+                                   <p class="text-center">
+                                       {!! $post->excerpt !!}
+                                   </p>
+                               </div>
+                            @endif
                             <div class="text-center mt-3">
                                 <a class="link-regular regular" href="{{$post->path()}}">{{__('read more')}}</a>
                             </div>
+
                         </article>
                     </x-box>
                 </li>

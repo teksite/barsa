@@ -1,7 +1,9 @@
 .bg_step-upper{
     background-image: url("/uploads/images/pages/about-why-banner.jpeg");
 }
-
+table.colored tbody tr:nth-child(odd){
+    background-color: #dcfff8;
+}
 
 /*Banner*/
 .main-slider-2 .h1{
