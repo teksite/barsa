@@ -36,7 +36,7 @@
 </div>
 
 <div class="mb-6">
-    <x-input.label for="code-{{$random}}" :title="__('code')"/>
+    <x-input.label for="code-{{$random}}" :title="__('discount code')"/>
     <x-input.text id="code-{{$random}}" class="block mt-1 w-full" type="text" name="code" :value="old('code')" required/>
     <x-input.error :messages="$errors->get('code')" class="mt-2"/>
 </div>

@@ -127,6 +127,16 @@ return [
                 'label' => 'speakers',
             ],
             [
+                'template' => 'static.content',
+                'key' => 'callback',
+                'label' => 'callback',
+            ],
+            [
+                'template' => 'static.address',
+                'key' => 'address',
+                'label' => 'address',
+            ],
+            [
                 'template' => 'sections.select-ajax',
                 'key' => 'posts',
                 'label' => 'posts',
@@ -141,6 +151,7 @@ return [
                 ]
 
             ],
+
         ],
         'university-interact' => [
             [

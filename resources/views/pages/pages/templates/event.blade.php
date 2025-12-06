@@ -89,24 +89,43 @@
                 </section>
             @endif
 
-            <section class="p-6 bordering my-6 rounded-lg">
-                <h3 class="text-center">
-                    آدرس:
-                </h3>
-                <p class="text-center mb-12">
-                    تهران، خیابان شیخ بهایی جنوبی، شهرک والفجر، خیابان ایرانشناسی، خیابان نهم، پلاک 6
-                </p>
-                <iframe  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d680.7464489246397!2d51.391288683713306!3d35.74603415296945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e06e0938a1d0b%3A0x602d2cc1944fe12!2sIndustrial%20Management%20Institute%20Building%20No.2!5e0!3m2!1sen!2s!4v1764740964736!5m2!1sen!2s" width="900" height="400" class="mx-auto w-full" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </section>
+            @isset($extra['address']['address'])
+                <section class="p-6 bordering my-6 rounded-lg">
+                    <h3 class="text-center">
+                        {{$extra['address']['title'] ?? __('address')}}
+                    </h3>
+                    <p class="text-center mb-12">
+                        {{$extra['address']['address']}}
+                    </p>
+                    @if($extra['address']['script'] && strlen(trim($extra['address']['script'])))
+                        {!! $extra['address']['script'] !!}
+                    @endif
+
+                </section>
+            @endisset
             <picture>
                 <source media="(max-width: 720px)" width="400" height="533" srcset="{{ asset('/uploads/images/events/yalda-event-1404-400.jpg') }}">
                 <source media="(max-width: 920px)" width="720" height="405" srcset="{{ asset('/uploads/images/events/yalda-event-1404-720.jpg') }}">
                 <img src="{{ asset('/uploads/images/events/yalda-event-1404.jpg') }}" alt="{{ $page->title }}" width="1920" height="600" class="mx-auto my-12">
             </picture>
-            <p class="my-24 text-center">
-                جهت کسب اطلاعات بیشتر با شماره تلفن 02143000090 داخلی 226 تماس حاصل فرمایید. کارشناسان ما آماده پاسخگویی
-                به سوالات احتمالی شما و راهنمایی‌های بیشتر هستند.
-            </p>
+            @isset($extra['callback'])
+                @isset($extra['callback']['title'])
+                    <h2 class="text-center">
+                        {{$extra['callback']['title']}}
+                    </h2>
+                @endisset
+                @if(strlen(trim($extra['callback']['content'])))
+                    <p class="my-24 text-center">
+                        {{trim($extra['callback']['content'])}}
+                    </p>
+                @endif
+            @else
+                <p class="my-24 text-center">
+                    جهت کسب اطلاعات بیشتر با شماره تلفن 02143000090 داخلی 226 تماس حاصل فرمایید. کارشناسان ما آماده
+                    پاسخگویی
+                    به سوالات احتمالی شما و راهنمایی‌های بیشتر هستند.
+                </p>
+            @endisset
             @if(count($extra['posts'] ?? []))
                 <div class="mt-24 mb-12">
                     <x-get-models.posts :value="$extra['posts'] ?? []" :excerpt="true"/>
