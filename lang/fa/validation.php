@@ -194,6 +194,8 @@ return [
         "slug" => "اسلاگ",
         "body" => "بدنه",
         "excerpt" => "خلاصه",
+        "content" => "محتوا",
+        "introduction" => "مقدمه",
         "category" => "دسته‌بندی",
         "categories" => "دسته‌بندی‌ها",
         "tag" => "برچسب",
@@ -221,6 +223,11 @@ return [
         "file"=>"فایل",
         "vacancy"=>"فرصت شغلی",
         "opportunity"=>"فرصت",
+        "code"=>"کد",
+        "job position"=>"سمت شغلی",
+        "software"=>"نرم‌افزار",
+        "recaptcha"=>"کپچا",
+        "captcha"=>"کپچا",
     ],
 
 ];

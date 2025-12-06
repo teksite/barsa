@@ -13,26 +13,12 @@
                     <div class="p-6 rounded-lg bordering">
                         <h3>{{__('registration form')}}</h3>
                         @if(isset($extra['is_active']) && $extra['is_active']== 1)
-                            <x-questionnaire::form-layout form="11" :page="$page->title"/>
+                            <x-questionnaire::form-layout form="14" :page="$page->title"/>
                         @else
-                            {{--                            <img src="/uploads/images/site/expired-event.jpg" height="600" width="500"--}}
-                            {{--                                 class="w-full h-auto" alt="{{__('the registration period has expired')}}"--}}
-                            {{--                                 loading="lazy" decoding="sync" fetchpriority="high">--}}
+                            <img src="{{asset('/uploads/images/site/expired-event.jpg')}}" height="600" width="500"
+                                 class="w-full h-auto" alt="{{__('the registration period has expired')}}"
+                                 loading="lazy" decoding="sync" fetchpriority="high">
                         @endif
-
-                        <div class="evand-widget evand-widget-event-registration" data-event-slug="یلدای-سیستم-سازی" data-setting="">
-                            <script>(function () {
-                                    if (!document.getElementById('evand-widget-event-registration')) {
-                                        var t = document.createElement("script");
-                                        t.type = "text/javascript";
-                                        t.async = !0;
-                                        t.src = ("https:" == document.location.protocol ? "https://" : "http://") + "widgets.evand.com/event-registration.js?load=1";
-                                        t.setAttribute('id', 'evand-widget-event-registration');
-                                        var e = document.getElementsByTagName("script")[0];
-                                        e.parentNode.insertBefore(t, e);
-                                    }
-                                })();</script>
-                        </div>
                     </div>
                 </section>
             </section>

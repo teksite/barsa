@@ -11,4 +11,3 @@ Route::get('/search', [SearchController::class ,'search'])->name('search');
 //Route::get('/profiles/{user:slug}' , [UsersController::class,'show'])->name('users.show');
 Route::get('downloads',[DownloadFileController::class,'download'])->name('downloads.get');
 
-
