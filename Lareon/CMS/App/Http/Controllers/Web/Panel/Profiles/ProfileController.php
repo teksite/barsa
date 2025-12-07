@@ -14,7 +14,7 @@ use Teksite\Lareon\Facade\WebResponse;
 class ProfileController extends Controller implements HasMiddleware
 {
 
-    public function __construct(public UserLogic $logic , public UserMetaLogic $metaLogic)
+    public function __construct(public UserLogic $logic /*, public UserMetaLogic $metaLogic*/)
     {
 
     }
@@ -32,9 +32,9 @@ class ProfileController extends Controller implements HasMiddleware
     public function edit()
     {
         $user=auth()->user();
-        $meta=$this->metaLogic->get($user ,['social','images' ,'general'] ,'value')->result;
+//        $meta=$this->metaLogic->get($user ,['social','images' ,'general'] ,'value')->result;
 
-        return view('lareon::panel.pages.profiles.edit', compact('user' ,'meta'));
+        return view('lareon::panel.pages.profiles.edit', compact('user' /*,'meta'*/));
     }
     /**
      * Update the specified resource in storage.
@@ -43,8 +43,8 @@ class ProfileController extends Controller implements HasMiddleware
     {
         $user=auth()->user();
         $response_user = $this->logic->change($request->validated() , $user);
-        $response_meta = $this->metaLogic->registerOrChange($user , $request->validated('meta'));
-        $res=new ServiceResult($response_meta->success &&  $response_user->success , null);
+//        $response_meta = $this->metaLogic->registerOrChange($user , $request->validated('meta'));
+        $res=new ServiceResult(/*$response_meta->success &&  */$response_user->success , null);
         return WebResponse::byResult($res, route('panel.profile.edit', $user))->go();
     }
 }

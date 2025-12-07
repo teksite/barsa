@@ -8,11 +8,10 @@ use Lareon\CMS\App\Http\Requests\Auth\NewUserApiRequest;
 use Lareon\CMS\App\Logic\UserLogic;
 use Lareon\CMS\App\Logic\UserMetaLogic;
 use Teksite\Lareon\Facade\JsonResponse;
-use function Pest\Laravel\json;
 
 class CreateUserController extends Controller
 {
-    public function __construct(public UserLogic $logic , public UserMetaLogic $metaLogic)
+    public function __construct(public UserLogic $logic /*, public UserMetaLogic $metaLogic*/)
     {
     }
 

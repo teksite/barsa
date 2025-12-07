@@ -37,7 +37,7 @@ class NewFormSubmitNotifiaction extends Notification
     {
         return (new MailMessage)
             ->view('mails.formAnnouncement',['content' => $this->content])
-            ->from('no-reply@barsasoft.com')
+            ->from('no-reply@barsasoft.com', __(config('app.name')))
             ->subject($this->content['subject'] ?? __('new form has been submitted in :site' ,['site'=>__(config('app.name'))]));
 
     }

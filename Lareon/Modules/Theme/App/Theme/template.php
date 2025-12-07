@@ -334,6 +334,15 @@ return [
             ],
 
         ],
+        'faq' => [
+            [
+                'template' => 'dynamic.faq',
+                'key' => 'faq',
+                'label' => 'faq',
+                'name' => 'faq',
+            ],
+
+        ],
     ]
 
 ];

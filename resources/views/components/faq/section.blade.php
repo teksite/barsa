@@ -1,7 +1,7 @@
-@props(['faq' =>[]])
+@props(['faq' =>[] ,'class'=>'py-12 inner-container'])
 {{--FAQ--}}
 @if(count($faq) )
-    <section class="py-12 inner-container">
+    <section class="{{$class}}">
         <div class="p-3 grid gap-12 lg:grid-cols-3">
             <div>
                 <h2 class="!mb-12">
