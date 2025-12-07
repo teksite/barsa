@@ -2,7 +2,7 @@
     background-image: url("/uploads/images/pages/about-why-banner.jpeg");
 }
 table.colored tbody tr:nth-child(odd){
-    background-color: #dcfff8;
+    background-color: #f4f5ff;
 }
 
 /*Banner*/

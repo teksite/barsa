@@ -53,7 +53,7 @@ class NewFormRegisteredListener implements ShouldQueue
      */
     private function sendEmailsToAdmins(array $emails, Form $form, Inbox $inbox): void
     {
-        $subject = __('a new :title form submitted', ['title' => $form->title]) . ' - ' . __(config('app.name'));
+        $subject =__(config('app.name')) . ' - '. __('a new :title form submitted', ['title' => $form->title]);
         $heading = "#" . __('hi');
         $introduction = [
             __('a new form has been submitted: :title', ['title' => $form->title]),

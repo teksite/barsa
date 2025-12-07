@@ -29,7 +29,7 @@
 
     <div class="mb-6">
         <x-input.label for="phone-{{$random}}" :title="__('phone')"/>
-        <x-input.text id="phone-{{$random}}" class="block mt-1 w-full" type="tel" name="phone" :value="old('phone')" required/>
+        <x-input.text id="phone-{{$random}}" class="block mt-1 w-full" pattern="^(?:\+98|0098|0)?9\d{9}$" type="tel" name="phone" :value="old('phone')" required/>
         <x-input.error :messages="$errors->get('phone')" class="mt-2"/>
     </div>
 
