@@ -155,6 +155,8 @@
     "items": "آیتم‌ها",
     "detail": "جزء",
     "details": "جزییات",
+    "details of :title": "جزئیات :title",
+    "in this window you can see details of the :title": "در این برگه شما می‌توانید جزییات :title را مشاهده کنید",
     "structure": "ساختار",
     "structures": "ساختار‌ها",
     "part": "قطعه",
