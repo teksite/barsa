@@ -27,7 +27,7 @@ class DeleteIpRequest extends FormRequest
 
         return [
             'ip_address' => ['required'],
-            'type' => 'required|string|in:whitelist,blacklist',
+            'type' => 'required|string|in:white,black',
         ];
     }
 

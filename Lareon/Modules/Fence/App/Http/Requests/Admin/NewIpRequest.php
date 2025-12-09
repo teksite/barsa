@@ -27,7 +27,7 @@ class NewIpRequest extends FormRequest
 
         return [
             'ip_address' => ['required', 'ip', $this->uniqueIpAddressRule($isFileStorage),            ],
-            'type' => 'required|string|in:whitelist,blacklist',
+            'type' => 'required|string|in:white,black',
         ];
     }
 

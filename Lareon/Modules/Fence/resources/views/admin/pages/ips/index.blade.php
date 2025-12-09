@@ -7,8 +7,8 @@
             <x-lareon::sections.text :title="__('ip')" name="ip_address" :placeholder="__('enter a unique :title' ,['title'=>__('ip')])" :required="true"/>
             <x-lareon::input.label :title="__('type')" name="type" :required="true" for="type"/>
             <x-lareon::input.select name="type" :required="true" id="type">
-                <option value="blacklist">{{__('blacklist')}}</option>
-                <option value="whitelist">{{__('whitelist')}}</option>
+                <option value="black">{{__('blacklist')}}</option>
+                <option value="white">{{__('whitelist')}}</option>
             </x-lareon::input.select>
         @endsection
     @endcan

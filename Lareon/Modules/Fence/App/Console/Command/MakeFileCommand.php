@@ -38,8 +38,8 @@ class MakeFileCommand extends Command
 <?php
 
 return [
-    'blacklist' => [],
-    'whitelist' => [],
+    'black' => [],
+    'white' => [],
 ];
 PHP;
         try {
