@@ -15,7 +15,7 @@ class IpLogic
 
     public function __construct()
     {
-        $this->filePath = storage_path('app/ip_address.php');
+        $this->filePath = storage_path('app/private/ip_address.php');
 
         if (!file_exists($this->filePath)) {
             Artisan::call('fence:make-file');

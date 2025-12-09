@@ -49,7 +49,7 @@ class NewIpRequest extends FormRequest
      */
     private function loadFile(): array
     {
-        $filePath = storage_path('app/ip_address.php');
+        $filePath = storage_path('app/private/ip_address.php');
 
         if (!file_exists($filePath)) {
             return [];

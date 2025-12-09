@@ -27,7 +27,7 @@ class MakeFileCommand extends Command
      */
     public function handle()
     {
-        $filePath = storage_path('app/ip_address.php');
+        $filePath = storage_path('app/private/ip_address.php');
 
         if (Storage::exists($filePath)) {
             $this->warn('The ip_address.php file already exists in storage/app.');
