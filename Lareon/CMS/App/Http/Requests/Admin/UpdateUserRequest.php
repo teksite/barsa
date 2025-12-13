@@ -34,10 +34,15 @@ class UpdateUserRequest extends FormRequest
 
         'permissions' => 'array|sometimes',
         'permissions.*' => 'exists:auth_permissions,id',
-        'roles' => 'array|required',
-        'roles.*' => 'exists:auth_roles,id',
+
     ])->when(auth()->user()->hasPermission('admin.user.edit'), function (Collection $data) {
         return $data->filter(fn ($item ,$key)=>!in_array($key,['email','phone']));
-        })->toArray();
+        })->when(auth()->user()->id != $this->user->id , function (Collection $data) {
+            return $data->merge([
+                'roles' => 'array|required',
+                'roles.*' => 'exists:auth_roles,id',
+            ]);
+        })
+            ->toArray();
     }
 }

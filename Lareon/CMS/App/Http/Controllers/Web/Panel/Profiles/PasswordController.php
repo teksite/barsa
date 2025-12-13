@@ -35,6 +35,7 @@ class PasswordController extends Controller implements HasMiddleware
     {
         $user=auth()->user();
         $res=$this->logic->changePassword($user , $request->validated());
+        auth()->logout();
         return WebResponse::byResult($res, route('panel.profile.edit', $user))->go();
 
     }

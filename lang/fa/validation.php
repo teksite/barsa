@@ -228,6 +228,8 @@ return [
         "software"=>"نرم‌افزار",
         "recaptcha"=>"کپچا",
         "captcha"=>"کپچا",
+        "type"=>"نوغ",
+        "gateway"=>"درگاه"
     ],
 
 ];

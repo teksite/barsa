@@ -48,7 +48,7 @@ class UserLogic
     public function change(array $input, User $user): ServiceResult
     {
         return app(ServiceWrapper::class )(function () use ($input, $user) {
-            if (!isset($input['password']) || $input['password'] == null) unset($input['password']);
+            if (!isset($input['password']) || $input['password'] == null || trim($input['password'])==='') unset($input['password']);
             $user->update(Arr::except($input, ['roles', 'permissions', 'meta']));
 
             if (isset($input['email_verified'])) $user->markEmailAsVerified();
@@ -58,7 +58,6 @@ class UserLogic
                 $user->assignRole($input['roles'] ?? $user->roles()->pluck('id')->toArray());
                 $user->syncPermissions($input['permissions'] ?? []);
             }
-
             return $user;
         });
     }

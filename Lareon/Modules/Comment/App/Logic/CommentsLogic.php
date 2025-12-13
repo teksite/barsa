@@ -37,7 +37,7 @@ class CommentsLogic
             $data = [
                 'model_type' => $inputs['data_info']['type'] ?? null,
                 'model_id' => $inputs['data_info']['identify'] ?? null,
-                'message' => $inputs['message'] ?? null,
+                'message' => htmlspecialchars($inputs['message'] ?? null ,ENT_QUOTES),
                 'name' => $inputs['name'] ?? auth()->user()->nick_name ?? auth()->user()->name,
                 'email' => $inputs['email'] ?? auth()->user()->email,
                 'user_id' => auth()->check() ? auth()->id() : null,
