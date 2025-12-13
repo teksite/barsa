@@ -60,7 +60,7 @@ trait AddToSitemap
                     'model_id' => $this->id
                 ], [
                     'group' => $this->sitemapGroup() ?? $group,
-                    'url' => $this->path(),
+                    'url' => $this->path() === url('home') ? url('/') : $this->path(),
                     'priority' => $data['priority'] ?? '0.5',
                     'changefreq' => $data['changefreq'] ?? 'yearly',
                     'lastmod' => $this->published_at ?? $this->updated_at ?? $this->created_at ?? now(),
