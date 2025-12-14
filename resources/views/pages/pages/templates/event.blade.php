@@ -89,7 +89,42 @@
                 </section>
             @endif
 
-            @isset($extra['address']['address'])
+
+            {{--panel--}}
+            @if(count($extra['panel']['items']['titles'] ?? []) && count($extra['panel']['items']['options']??[]))
+                <section class="x-box mt-12">
+                    @isset($extra['panel']['title'])
+                        <h2 class="text-center">
+                            {{$extra['panel']['title']}}
+                        </h2>
+                        {!! $extra['panel']['content'] !!}
+                    @endisset
+                    <hr class="my-12 border-zinc-300">
+                    <table class="min-w-full w-full colored">
+                        <thead class="rounded-xl border border-slate-200 bg-slate-50">
+                        @foreach($extra['panel']['items']['titles'] as $title)
+                            <th class="text-start p-3">
+                                {{$title}}
+                            </th>
+                        @endforeach
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 border text-gray-900 ">
+                        @foreach($extra['panel']['items']['options'] as $option)
+                            <tr>
+                                @foreach($option as $td)
+                                    <td class="p-1  border border-slate-200">
+                                        {!! $td !!}
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </section>
+            @endif
+
+
+        @isset($extra['address']['address'])
                 <section class="p-6 bordering my-6 rounded-lg">
                     <h3 class="text-center">
                         {{$extra['address']['title'] ?? __('address')}}

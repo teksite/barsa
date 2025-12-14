@@ -13,11 +13,11 @@
     @endsection
     @section('form')
         <div>
-            {{$comment->message}}
+            {{strip_tags($comment->message)}}
         </div>
         <x-lareon::sections.radio classBox="flex items-center gap-3" name="confirmed" :title="__('conformation')" :items="[['title'=>__('confirmed') ,'value'=>1], ['title'=>__('unconfirmed') ,'value'=>0]]" :checked="$comment->confirmed"/>
         <input type="hidden" name="parent_id" value="{{$comment->id}}">
-        <x-lareon::sections.editor :accordion="false" :title="__('message')" name="message" :placeholder="__('message')" :required="true" rows="6">{{old('message') ?? $comment->message }}</x-lareon::sections.editor>
+        <x-lareon::sections.editor :accordion="false" :title="__('message')" name="message" :placeholder="__('message')" :required="true" rows="6">{{old('message') ?? strip_tags($comment->message) }}</x-lareon::sections.editor>
     @endsection
     @section('aside')
        <x-lareon::accordion.box :title="__('information')">

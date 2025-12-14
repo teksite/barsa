@@ -117,6 +117,11 @@ return [
                 'label' => 'table',
             ],
             [
+                'template' => 'dynamic.table-content',
+                'key' => 'panel',
+                'label' => 'panel',
+            ],
+            [
                 'template' => 'dynamic.content-content',
                 'key' => 'items',
                 'label' => 'items',

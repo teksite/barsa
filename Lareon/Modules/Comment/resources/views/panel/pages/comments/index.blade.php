@@ -14,7 +14,7 @@
                         {{$comments->firstItem() + $key}}
                      </span>
                    <div>
-                       {{$comment->message}}
+                       {{strip_tags($comment->message)}}
                    </div>
                 </div>
                 <hr class="border-zinc-300 my-3">
