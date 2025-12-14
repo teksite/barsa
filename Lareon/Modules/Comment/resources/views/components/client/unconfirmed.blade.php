@@ -19,8 +19,7 @@
                     </div>
                     <div class="">
                         <p>
-                            {{$comment->message}}
-                        </p>
+                            {{strip_tags($comment->message ?? '')}}                        </p>
                     </div>
                 </li>
             @endforeach

@@ -26,7 +26,7 @@
         @endif
         <div>
             <x-lareon::input.label for="comment_message-{{$rand}}" :title="__('message')" :required="true" />
-            <x-lareon::input.textarea maxlength="600" id="comment_message-{{$rand}}" name="message" class="w-full block" rows="5" :required="true">{{old('message')}}</x-lareon::input.textarea>
+            <x-lareon::input.textarea maxlength="600" id="comment_message-{{$rand}}" name="message" class="w-full block" rows="5" :required="true">{{strip_tags(old('message') ?? '')}}</x-lareon::input.textarea>
             <x-lareon::input.error :message="get_error($errors , 'message')"/>
         </div>
        <div class="mt-6">

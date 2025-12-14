@@ -15,7 +15,7 @@ class NewApplicationApiRequest extends ApiFormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->ajax();;
     }
 
     /**

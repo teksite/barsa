@@ -15,7 +15,7 @@
     </div>
     <div class="md:ms-16">
         <p class="comment_message">
-            {{$comment->message}}
+            {{strip_tags($comment->message ?? '')}}
         </p>
     </div>
     <div class="flex justify-end">

@@ -19,6 +19,7 @@ class NewCommentApiRequest extends ApiFormRequest
      */
     public function authorize(): bool
     {
+        if (!$this->ajax()) return false;
         if (config('lareon.comment.allow') === 'auth') {
             return auth()->check() && auth()->user()->can('client.comment.create');
         } elseif (config('lareon.comment.allow') === 'any') {
