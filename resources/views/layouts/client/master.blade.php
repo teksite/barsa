@@ -1,19 +1,17 @@
 <!doctype html>
 <html lang="{{app()->getLocale()}}" dir="{{is_rtl() ? 'rtl': 'ltr' }}">
 <head>
-{{--    @if(env('APP_ENV') === 'production')--}}
+        @if(app()->isProduction())
+            <!-- Google tag (gtag.js) -->
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQ4MBM8G1P"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
 
-{{--        <!-- Global site tag (gtag.js) - Google Analytics -->--}}
-{{--        <script async src="https://www.googletagmanager.com/gtag/js?id=G-KBSCMZSEJX"></script>--}}
-{{--        <script>--}}
-{{--            window.dataLayer = window.dataLayer || [];--}}
-{{--            function gtag() {--}}
-{{--                dataLayer.push(arguments);--}}
-{{--            }--}}
-{{--            gtag('js', new Date());--}}
-{{--            gtag('config', 'G-KBSCMZSEJX');--}}
-{{--        </script>--}}
-{{--    @endif--}}
+                gtag('config', 'G-YQ4MBM8G1P');
+            </script>
+        @endif
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
 
