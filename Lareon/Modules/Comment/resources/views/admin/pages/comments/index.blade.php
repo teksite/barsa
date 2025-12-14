@@ -38,7 +38,7 @@
                                         </div>
                                     </div>
                                     <div class="text-sm mt-1">
-                                        {{$comment->message}}
+                                        {{strip_tags($comment->message)}}
                                     </div>
                                 </div>
 

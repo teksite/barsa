@@ -4,11 +4,14 @@ namespace Lareon\Modules\Comment\App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
+use Lareon\CMS\App\Traits\DetectMaliciousPayload;
 use Lareon\Modules\Comment\App\Models\Comment;
 use Lareon\Modules\Comment\App\Rules\CheckParentCommentRule;
 
 class NewCommentRequest extends FormRequest
 {
+    use DetectMaliciousPayload;
 
     /**
      * Determine if the user is authorized to make this request.
@@ -55,5 +58,23 @@ class NewCommentRequest extends FormRequest
                 'identify' => decrypt($this->input('data_info.identify')),
             ],
         ]);
+    }
+
+
+    protected function moreRules(Validator $validator): void
+    {
+        if ($validator->errors()->isNotEmpty()) return;
+        $validated = $validator->validated();
+        $type = $validated['data_info']['type'];
+        $id = $validated['data_info']['identify'];
+        $allowed = config('lareon.comment.classes', []);
+        if (!in_array($type, $allowed)) {
+            $this->validator->errors()->add('process', 'something go wrong with your data');
+            return;
+        }
+        if (!(new $type)->whereId($id)->exists()) {
+            $this->validator->errors()->add('process', 'something go wrong with your data!');
+            return;
+        }
     }
 }

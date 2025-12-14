@@ -58,7 +58,8 @@ trait AddToSitemap
                 [
                     'model_type' => get_class($this),
                     'model_id' => $this->id
-                ], [
+                ],
+                [
                     'group' => $this->sitemapGroup() ?? $group,
                     'url' => $this->path() === url('home') ? url('/') : $this->path(),
                     'priority' => $data['priority'] ?? '0.5',

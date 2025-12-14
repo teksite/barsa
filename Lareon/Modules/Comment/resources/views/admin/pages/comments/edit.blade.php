@@ -15,13 +15,13 @@
         <div class="p-6 rounded-xl border border-slate-300">
             <span class="font-bold block">{{__('message')}}:</span>
             <hr class="border-zinc-300 my-3">
-            {{$comment->message}}
+            {{strip_tags($comment->message)}}
         </div>
        <x-lareon::box>
            <x-lareon::sections.radio classBox="flex items-center gap-3" name="confirmed" :title="__('conformation')" :items="[['title'=>__('confirmed') ,'value'=>1], ['title'=>__('unconfirmed') ,'value'=>0]]" :value="$comment->confirmed"/>
            <input type="hidden" name="parent_id" value="{{$comment->id}}">
            <x-lareon::input.label  :title="__('message')" for="message_editor"/>
-           <x-lareon::input.textarea :title="__('message')" id="message_editor" name="message" :placeholder="__('message')" :required="true" rows="6">{{old('message') ?? $comment->message }}</x-lareon::input.textarea>
+           <x-lareon::input.textarea :title="__('message')" id="message_editor" name="message" :placeholder="__('message')" :required="true" rows="6">{{old('message') ?? strip_tags($comment->message) }}</x-lareon::input.textarea>
        </x-lareon::box>
     @endsection
     @section('aside')

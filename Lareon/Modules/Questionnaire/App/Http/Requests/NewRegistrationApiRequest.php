@@ -4,6 +4,7 @@ namespace Lareon\Modules\Questionnaire\App\Http\Requests;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Crypt;
+use Lareon\CMS\App\Traits\DetectMaliciousPayload;
 use Lareon\Modules\Captcha\App\Rules\CaptchaRule;
 use Lareon\Modules\Questionnaire\App\Models\Form;
 use Lareon\Modules\Questionnaire\App\Models\Inbox;
@@ -11,6 +12,8 @@ use Teksite\Extralaravel\Http\ApiFormRequest;
 
 class NewRegistrationApiRequest extends ApiFormRequest
 {
+    use DetectMaliciousPayload;
+
     protected ?Form $form = null;
 
     /**

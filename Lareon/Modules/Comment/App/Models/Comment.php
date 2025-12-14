@@ -25,27 +25,18 @@ class Comment extends Model
     public static function rulesForModels() :array
     {
         return [
-            'message'=>['required','string' , new NoHtmlRule()],
+            'message'=>['required','string' , new NoHtmlRule(), 'max:150'],
             'data_info.fullname'=>'prohibited'
         ];
     }
     public static function rules() :array
     {
         return [
-            'message'=>['required','string' , new NoHtmlRule()],
+            'message'=>['required','string' , new NoHtmlRule(), 'max:150'],
             'confirmed'=>'sometimes|in:1,0',
             'parent_id'=>'nullable',
         ];
     }
-
-   protected static function booted()
-   {
-       parent::booted();
-//       static::addGlobalScope('hasModel', function (Builder $builder) {
-//           $builder->whereHas('model');
-//       });
-
-   }
 
     public function user()
     {

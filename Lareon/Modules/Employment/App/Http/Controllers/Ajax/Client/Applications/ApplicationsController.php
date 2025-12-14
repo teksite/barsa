@@ -17,6 +17,7 @@ class ApplicationsController extends Controller
 
     public function store(NewApplicationApiRequest $request)
     {
+        if (!request()->ajax()) abort(404);
         $result= $this->logic->register($request->validated());
         if ($result->success){
             event(new NewApplicationEvent($result->result));

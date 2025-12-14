@@ -258,6 +258,9 @@ return [
         ],
         'delete'=>1440, //after this time user can delete the comment
         'edit'=>1440 ,//after this time user can edit the comment
+        'classes'=>[
+            \Lareon\Modules\Blog\App\Models\Post::class,
+        ]
 
     ],
     /*

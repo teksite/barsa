@@ -6,12 +6,15 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Crypt;
+use Lareon\CMS\App\Traits\DetectMaliciousPayload;
 use Lareon\Modules\Captcha\App\Rules\CaptchaRule;
 use Lareon\Modules\Questionnaire\App\Models\Form;
 use Lareon\Modules\Questionnaire\App\Models\Inbox;
 
 class NewRegistrationRequest extends FormRequest
 {
+    use DetectMaliciousPayload;
+
     protected ?Form $form = null;
 
     /**
@@ -31,7 +34,7 @@ class NewRegistrationRequest extends FormRequest
     {
         $this->loadForm();
 
-        return  array_merge(
+        return array_merge(
             Inbox::rulesForModels(),
             $this->rulesOfTheForm($this->form->validationRules->rules ?? []),
             ['g-recaptcha-response' => new CaptchaRule()]
@@ -50,7 +53,7 @@ class NewRegistrationRequest extends FormRequest
     {
         $identify = $this->input('data_info.identify');
 
-        if (!$identify)  abort(403, 'Suspicious behavior: missing form identifier.');
+        if (!$identify) abort(403, 'Suspicious behavior: missing form identifier.');
 
 
         try {
@@ -66,13 +69,13 @@ class NewRegistrationRequest extends FormRequest
     /**
      * Convert dynamic rule array to associative validation rules.
      *
-     * @param  array<int, array<string, mixed>>  $formRuleArray
+     * @param array<int, array<string, mixed>> $formRuleArray
      * @return array<string, ValidationRule|array|string>
      */
     protected function rulesOfTheForm(array $formRuleArray): array
     {
         return collect($formRuleArray)
-            ->mapWithKeys(fn ($item) => [$item['field'] => $item['rules']])
+            ->mapWithKeys(fn($item) => [$item['field'] => $item['rules']])
             ->toArray();
     }
 

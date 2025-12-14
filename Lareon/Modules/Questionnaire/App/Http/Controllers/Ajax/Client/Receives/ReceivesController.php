@@ -20,6 +20,8 @@ class ReceivesController extends Controller
 
     public function store(NewRegistrationApiRequest $request)
     {
+        if (!$request->ajax()) abort(404);
+
         $res = $this->logic->register($request->form, $request->validated());
         if ($res?->success) {
             try {

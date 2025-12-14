@@ -2,11 +2,14 @@
 
 namespace Lareon\Modules\Employment\App\Http\Requests;
 
+use Lareon\CMS\App\Traits\DetectMaliciousPayload;
 use Lareon\Modules\Captcha\App\Rules\CaptchaRule;
 use Teksite\Extralaravel\Http\ApiFormRequest;
 
 class NewApplicationApiRequest extends ApiFormRequest
 {
+    use DetectMaliciousPayload;
+
     /**
      * Determine if the user is authorized to make this request.
      */

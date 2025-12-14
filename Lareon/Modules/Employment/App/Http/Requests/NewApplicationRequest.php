@@ -2,11 +2,14 @@
 namespace Lareon\Modules\Employment\App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Lareon\CMS\App\Traits\DetectMaliciousPayload;
 use Lareon\Modules\Employment\App\Models\Vacancy;
 use Lareon\Modules\Tag\App\Models\Tag;
 
 class NewApplicationRequest extends FormRequest
 {
+    use DetectMaliciousPayload;
+
     /**
      * Determine if the user is authorized to make this request.
      */

@@ -17,12 +17,14 @@ class CommentsController extends Controller
 
     public function store(NewCommentApiRequest $request)
     {
+        if (!$request->ajax()) abort(404);
         $result = $this->logic->reply($request->validated());
         return JsonResponse::byResult($result)->reply();
     }
 
     public function load(LoadMoreCommentApiRequest $request)
     {
+        if (!$request->ajax()) abort(404);
         $result = $this->logic->loadMoreCommentByAjax($request->validated());
         return JsonResponse::byResult($result)->reply();
     }

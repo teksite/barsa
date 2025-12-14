@@ -16,6 +16,7 @@ class GadgetsController extends Controller
 
     public function load(LoadGadgetApiRequest $request)
     {
+        if (!$request->ajax()) abort(404);
         $res=$this->logic->load($request->validated());
 
         return JsonResponse::byResult($res)->reply();
