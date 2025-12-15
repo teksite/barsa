@@ -77,7 +77,12 @@
                 }
             };
 
-            new ApexCharts(document.querySelector("#commentsChart"), options).render();
+            const chart =new ApexCharts(document.querySelector("#commentsChart"), options);
+
+            window.addEventListener('load', () => {
+                chart.render();
+                chart.resize();
+            });
         });
     </script>
 @endpush

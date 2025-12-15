@@ -27,9 +27,10 @@
         if ($response->successful()) {
             $parsedData=$response->json();
             $data=$parsedData['data']??[];
-
-            $series = array_column($data, 'watch_time') ?? [];
-            $labels = array_column($data, 'time') ?? [];
+           foreach ($data as $item){
+               $labels[]=dateAdapter($item['time'] ?? [] ,'Y-m-d');
+               $series[]=$item['watch_time'] ?? 0;
+           }
         }
     } catch (\Exception $e) {
 
@@ -37,35 +38,61 @@
 @endphp
 @push('footerScripts')
     <script>
+        function minutesToHourMinute(minutes) {
+            const h = Math.floor(minutes / 60);
+            const m = Math.round(minutes % 60);
+            return h + ':' + String(m).padStart(2, '0');
+        }
+
         const chart = new ApexCharts(document.querySelector("#chartWatchJs"), {
             chart: {
                 type: 'area',
                 height: 350,
-                width:'100%'
+                width: '100%'
             },
             series: [{
-                name: 'Watch Time',
+                name: 'مدت زمان تماشا',
                 data: @json($series),
             }],
             xaxis: {
                 categories: @json($labels),
-                type: 'datetime',
+                tickAmount: 6, // تعداد آیتم‌های قابل نمایش
+                labels: {
+                    rotate: -45,
+                    hideOverlappingLabels: true,
+                    trim: true
+                }
             },
             stroke: {
                 curve: 'smooth',
-                width:1
-            },
-            yaxis: {
-                title: {
-                    text: '{{__('minute')}}'
-                }
+                width: 1
             },
             dataLabels: {
                 enabled: false
             },
+            yaxis: {
+                labels: {
+                    formatter: function (val) {
+                        return minutesToHourMinute(val);
+                    }
+                },
+                title: {
+                    text: 'ساعت : دقیقه'
+                }
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return minutesToHourMinute(val);
+                    }
+                }
+            }
         });
 
-        chart.render();
+        window.addEventListener('load', () => {
+            chart.render();
+            chart.resize();
+        });
     </script>
 @endpush
 <x-lareon::box>
