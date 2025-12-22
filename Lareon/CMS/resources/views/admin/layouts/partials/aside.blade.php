@@ -1,6 +1,6 @@
-<aside class=" fixed top-0 start-0 w-3/4 md:w-1/2 lg:w-1/3 xl:w-1/6 transition-all duration-100 "
-       :class="sidebar ? '{{is_rtl() ? 'translate-x-full' : '-translate-x-full'}} xl:translate-x-0' : 'translate-x-0 {{is_rtl() ? 'xl:translate-x-full' :'xl:-translate-x-full'}}' ">
-    <div class="h-svh bg-slate-50 xl:bg-transparent shadow-sm xl:shadow-none border border-zinc-200 xl:border-none flex flex-col justify-between ps-3 py-3 rounded-lg">
+<aside class="z-10 fixed top-0 start-0 w-3/4 md:w-1/2 lg:w-1/3 xl:w-1/6 transition-all duration-100 " :class="sidebar ? '{{is_rtl() ? 'translate-x-full' : '-translate-x-full'}} xl:translate-x-0' : 'translate-x-0 {{is_rtl() ? 'xl:translate-x-full' :'xl:-translate-x-full'}}' ">
+    <div class="relative h-svh bg-slate-50 xl:bg-transparent shadow-sm xl:shadow-none border border-zinc-200 xl:border-none flex flex-col justify-between ps-3 py-3 rounded-lg">
+    <button type="button" role="button" title="{{__('close')}}" class="absolute text-red-600 end-0 top-0 p-3" @click="togglesSidebar()">X</button>
         <div class=" overflow-auto flex flex-col gap-1">
             <div class="mb-6 flex items-center gap-1 min-h-fit h-fit">
                 <div class="w-16">

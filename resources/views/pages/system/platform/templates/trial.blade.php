@@ -44,6 +44,7 @@
                     @if(\Illuminate\Support\Facades\Route::has('downloads.get'))
                         <div class="mt-6">
                             <x-link.download-temp
+
                                 :url="\Illuminate\Support\Facades\URL::temporarySignedRoute('downloads.get',now()->addDay(), ['file'=>'systemsaz-setup.zip'])"
                                 :title="__('download :title' ,['title'=>__('free version')])"/>
                         </div>

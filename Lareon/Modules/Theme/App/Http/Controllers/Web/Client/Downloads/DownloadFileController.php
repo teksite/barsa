@@ -17,7 +17,9 @@ class DownloadFileController extends Controller
             'file' => 'sometimes|string'
         ]);
         if (isset($validated['url']) && $validated['url']) {
-            return redirect()->to($validated['url']);
+            return redirect()->to($validated['url'])->withHeaders([
+                'X-Robots-Tag' => 'noindex, nofollow',
+            ]);
         }
 
         if (isset($validated['file']) && $validated['file']) {

@@ -10,9 +10,7 @@
                             @foreach($extra['banner']['items'] ?? [] as $banner)
                                 <div class="swiper-slide min-h-screen-1/2  w-screen-1/2 main-slider-{{$loop->iteration}}">
                                     <div class="w-full min-h-screen-1/2  w-screen-1/2 lg:h-[600px] bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden relative">
-                                        <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="lazy"
-                                             width="1900" height="600"
-                                             class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
+                                        <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="lazy" width="1900" height="600" class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
                                         <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
                                             <div class="homepageSlider_desc_box order-2 lg:order-1">
                                             <span class="h1 font-bold mb-12 block homepageSlider_title">
@@ -61,13 +59,13 @@
                                              class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
                                         <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
                                             <div class="homepageSlider_desc_box order-2 lg:order-1">
-                                            <span class="h1 font-bold mb-12 block homepageSlider_title">
+                                            <h1 class="h1 font-bold mb-12 block homepageSlider_title">
                                                {{$banner['title']}}
-                                            </span>
+                                            </h1>
                                                 @if($banner['content'])
-                                                    <span class="p text-lg block homepageSlider_description">
+                                                    <p class="p text-lg block homepageSlider_description">
                                                          {!! $banner['content'] !!}
-                                                    </span>
+                                                    </p>
                                                 @endif
                                                 <div class="flex flex-col md:flex-row items-center gap-6 my-6">
                                                     @if(isset($banner['link_url'] , $banner['link_title']))

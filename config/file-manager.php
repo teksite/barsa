@@ -82,12 +82,14 @@ return [
      *
      * [] - no restrictions
      */
-    'allowFileTypes'    => [],
+    'allowFileTypes'    => [
+        'webp','png','jpg','jpeg','gif','bmp','pdf'
+    ],
 
     /**
      * Show / Hide system files and folders
      */
-    'hiddenFiles'       => true,
+    'hiddenFiles'       => false,
 
     /***************************************************************************
      * Middleware

@@ -1,5 +1,5 @@
-<div class="p-0.5 mb-6 flex items-center justify-between">
-    <ul class="min-w-fit flex items-center justify-start gap-3">
+<div class="p-0.5 mb-6 flex flex-wrap items-center justify-between">
+    <ul class="min-w-fit w-fit flex items-center justify-start gap-3">
        <li>
            <a href="{{route('admin.dashboard')}}" class="flex items-center gap-1 btn-stroke bg-slate-50">
                <i class="tkicon" data-icon="gage"></i>
@@ -27,8 +27,8 @@
                 @endforeach
         @endisset
     </ul>
-    <hr class="border-dotted border-gray-300 w-full">
-    <div class="min-w-fit flex justify-end items-center gap-6 btn-stroke bg-slate-50">
+    <hr class="border-dotted border-gray-300  my-3">
+    <div class="min-w-fit w-fit flex justify-end  items-center gap-6 btn-stroke bg-slate-50">
         <a href="{{route('admin.setlang')}}">
             Fa\En
         </a>
