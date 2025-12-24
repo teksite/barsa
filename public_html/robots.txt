@@ -4,4 +4,4 @@ Disallow: /ajax
 Disallow: /downloads
 
 
-Sitemap: https://barsasoft.com/sitemap/sitemap.xml
+Sitemap: https://barsasoft.com/sitemaps/sitemap.xml

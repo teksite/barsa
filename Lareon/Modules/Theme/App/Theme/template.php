@@ -185,6 +185,13 @@ return [
                 'label' => 'finance',
             ],
         ],
+        'customer-experiences' => [
+            [
+                'template' => 'dynamic.media-out-content',
+                'key' => 'customers',
+                'label' => 'customers',
+            ]
+        ]
     ],
 
     'platform' => [
@@ -306,7 +313,7 @@ return [
                 'template' => 'dynamic.content-content',
                 'key' => 'details',
                 'label' => 'details',
-            ],  [
+            ], [
                 'template' => 'dynamic.content-content',
                 'key' => 'quotes',
                 'label' => 'quotes',
@@ -320,7 +327,7 @@ return [
                 'label' => 'structure',
             ],
             [
-                'namespace'=>'catalog',
+                'namespace' => 'catalog',
                 'template' => 'sections.catalogs',
                 'key' => 'catalog',
                 'label' => 'catalog',
@@ -328,10 +335,10 @@ return [
         ],
     ],
 
-    'post'=>[
+    'post' => [
         'has-form' => [
             [
-                'namespace'=>'theme',
+                'namespace' => 'theme',
                 'template' => 'static.blog-form',
                 'key' => 'has_form',
                 'label' => 'has form?',

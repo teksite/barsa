@@ -13,13 +13,19 @@
                                         <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="lazy" width="1900" height="600" class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
                                         <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
                                             <div class="homepageSlider_desc_box order-2 lg:order-1">
-                                            <span class="h1 font-bold mb-12 block homepageSlider_title">
-                                               {{$banner['title']}}
-                                            </span>
+                                                @if($loop->index===0)
+                                                    <h1 class="h1 font-bold mb-12 block homepageSlider_title">
+                                                        {{$banner['title']}}
+                                                    </h1>
+                                                @else
+                                                <h2 class="h1 font-bold mb-12 block homepageSlider_title">
+                                                     {{$banner['title']}}
+                                                </h2>
+                                                @endif
                                                 @if($banner['content'])
-                                                    <span class="p text-lg block homepageSlider_description">
+                                                    <p class="p text-lg block homepageSlider_description">
                                                  {!! $banner['content'] !!}
-                                            </span>
+                                                    </p>
                                                 @endif
                                                 <div class="flex flex-col md:flex-row items-center gap-6 my-6">
                                                     @if(isset($banner['link_url'] , $banner['link_title']))
@@ -52,45 +58,45 @@
 
                 @elseif(count($extra['banner']['items'] ?? []) === 1)
                     <div dir="rtl" class="homeBanner" id="homeBanner">
-                            @foreach($extra['banner']['items'] ?? [] as $banner)
-                                    <div class="w-full  bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden relative">
-                                        <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="eager"
-                                             width="1900" height="600"
-                                             class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
-                                        <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
-                                            <div class="homepageSlider_desc_box order-2 lg:order-1">
-                                            <h1 class="h1 font-bold mb-12 block homepageSlider_title">
-                                               {{$banner['title']}}
-                                            </h1>
-                                                @if($banner['content'])
-                                                    <p class="p text-lg block homepageSlider_description">
-                                                         {!! $banner['content'] !!}
-                                                    </p>
-                                                @endif
-                                                <div class="flex flex-col md:flex-row items-center gap-6 my-6">
-                                                    @if(isset($banner['link_url'] , $banner['link_title']))
-                                                        <x-link.outline :href="$banner['link_url']" color="primary" size="md">
-                                                            {{$banner['link_title']}}
-                                                        </x-link.outline>
-                                                    @endif
-                                                    @if(isset($banner['link_url_2'] , $banner['link_title_2']))
-                                                        <x-link.outline :href="$banner['link_url_2']" color="secondary" size="md">
-                                                            {{$banner['link_title_2']}}
-                                                        </x-link.outline>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                            <div class="homepageSlider_image_box self-center order-1 lg:order-2">
-                                                @isset($banner['icon'])
-                                                    <img src="{{$banner['icon']}}" alt="{{$banner['title'] ?? $page->title}}"
-                                                         width="900"
-                                                         height="500" fetchpriority="high" decoding="async" loading="lazy"
-                                                         class="homepageSlider_image mx-auto">
-                                                @endisset
-                                            </div>
+                        @foreach($extra['banner']['items'] ?? [] as $banner)
+                            <div class="w-full  bg-cover bg-center bg-no-repeat homepageSlider_background overflow-hidden relative">
+                                <img src="{{$banner['image']?? ''}}" alt="{{$banner['title']}}" loading="eager"
+                                     width="1900" height="600"
+                                     class="w-full h-full absolute inset-0 -z-10" fetchpriority="high" decoding="sync">
+                                <div class="w-full h-full p-12 grid items-center gap-6 lg:grid-cols-2">
+                                    <div class="homepageSlider_desc_box order-2 lg:order-1">
+                                        <h1 class="h1 font-bold mb-12 block homepageSlider_title">
+                                            {{$banner['title']}}
+                                        </h1>
+                                        @if($banner['content'])
+                                            <p class="p text-lg block homepageSlider_description">
+                                                {!! $banner['content'] !!}
+                                            </p>
+                                        @endif
+                                        <div class="flex flex-col md:flex-row items-center gap-6 my-6">
+                                            @if(isset($banner['link_url'] , $banner['link_title']))
+                                                <x-link.outline :href="$banner['link_url']" color="primary" size="md">
+                                                    {{$banner['link_title']}}
+                                                </x-link.outline>
+                                            @endif
+                                            @if(isset($banner['link_url_2'] , $banner['link_title_2']))
+                                                <x-link.outline :href="$banner['link_url_2']" color="secondary" size="md">
+                                                    {{$banner['link_title_2']}}
+                                                </x-link.outline>
+                                            @endif
                                         </div>
                                     </div>
-                            @endforeach
+                                    <div class="homepageSlider_image_box self-center order-1 lg:order-2">
+                                        @isset($banner['icon'])
+                                            <img src="{{$banner['icon']}}" alt="{{$banner['title'] ?? $page->title}}"
+                                                 width="900"
+                                                 height="500" fetchpriority="high" decoding="async" loading="lazy"
+                                                 class="homepageSlider_image mx-auto">
+                                        @endisset
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 @endif
             </header>
@@ -107,7 +113,7 @@
                 </div>
                 @if(isset($extra['introduction']['items']) && count($extra['introduction']['items']))
                     <div
-                            class="relative lg:min-h-screen-3/4 lg:h-screen-3/4 inner-container-wide bg-theme-process bg-center bg-no-repeat mt-6">
+                        class="relative lg:min-h-screen-3/4 lg:h-screen-3/4 inner-container-wide bg-theme-process bg-center bg-no-repeat mt-6">
                         @isset($extra['introduction']['image'])
                             <img src="{{$extra['introduction']['image']}}"
                                  alt="{{$extra['introduction']['title'] ?? __(config('app.name'))}}" width="450"
@@ -116,11 +122,11 @@
                         @endisset
                         @foreach($extra['introduction']['items'] as $item)
                             <div
-                                    class="x-box lg:absolute xl:max-w-96 bg-white/50 backdrop-blur p-3 rounded-lg bordering shadow-lg upDownTransition mb-6  {{$loop->index % 2 ===0 ? 'right-5' : 'left-5'}} {{$loop->index > 1 ? 'top-5' : 'bottom-5'}}">
+                                class="x-box lg:absolute xl:max-w-96 bg-white/50 backdrop-blur p-3 rounded-lg bordering shadow-lg upDownTransition mb-6  {{$loop->index % 2 ===0 ? 'right-5' : 'left-5'}} {{$loop->index > 1 ? 'top-5' : 'bottom-5'}}">
                                 @isset($item['title'])
                                     <div class="flex items-center justify-start gap-3">
                                         <span
-                                                class="flex items-center justify-center p-2 bg-main_color_darker rounded-lg shadow shadow-main_color_darker">
+                                            class="flex items-center justify-center p-2 bg-main_color_darker rounded-lg shadow shadow-main_color_darker">
                                             <i class="tkicon stroke-zinc-50 stroke-2" data-icon="tick-circle"
                                                size="20"></i>
                                         </span>
@@ -148,7 +154,7 @@
                 @endisset
                 {!! $extra['features']['content'] !!}
                 <div
-                        class="inner-container grid lg:grid-cols-2 xl:grid-cols-4 xl:grid-rows-2 gap-6 items-stretch mt-12">
+                    class="inner-container grid lg:grid-cols-2 xl:grid-cols-4 xl:grid-rows-2 gap-6 items-stretch mt-12">
                     @foreach($extra['features']['items'] ?? [] as $feature)
                         <div @class([
                      'h-full'=>$loop->iteration==1,

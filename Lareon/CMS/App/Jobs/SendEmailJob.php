@@ -34,9 +34,6 @@ class SendEmailJob implements ShouldQueue
     {
         try {
             Mail::to($this->recipient->email)->send($this->mailable);
-            Log::info("ایمیل با موفقیت برای {$this->recipient->email} ارسال شد.", [
-                'mailable' => get_class($this->mailable),
-            ]);
         } catch (\Exception $e) {
             Log::error("خطا در ارسال ایمیل: " . $e->getMessage(), [
                 'email' => $this->recipient->email,
