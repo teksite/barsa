@@ -28,7 +28,7 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $this->passwordRules(),
         ])->validate();
         $user= User::create([
-            'slug' => time().rand(1,100),
+//            'slug' => time().rand(1,100),
             'name' => $input['name'],
             'email' => $input['email'],
             'phone' => $input['phone'],

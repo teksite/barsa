@@ -6,14 +6,14 @@
             {{$title}}
         </legend>
         <div>
-            @foreach($value['items'] ?? [] as $key=>$item)
+            @foreach($value ?? [] as $key=>$item)
                 @php($rand=\Illuminate\Support\Str::random(6).rand(100,9999))
                 <div class="dynamicGroup_{{$randomItem}} border border-zinc-600 mb-3 rounded-lg p-3" id="content-content-{{$rand}}-{{$loop->index}}" x-data="{ removeField() { document.getElementById('content-content-{{$rand}}-{{$loop->index}}').remove(); }}">
                     <div class=" mb-3 flex justify-between items-center gap-6">
                         <div class="w-full md:grid-cols-2 gap-3 grid">
                             <div class="w-full">
                                 <x-lareon::input.label :title="__('title') . ' #'. ($loop->iteration)" for="dynamic_item_title-{{$rand}}-{{$loop->index}}"/>
-                                <x-lareon::input.text  name="{{$name}}[{{$loop->index}}][faq]" id="dynamic_item_title-{{$rand}}-{{$loop->index}}" class="block w-full" :value="$item['title'] ?? ''"/>
+                                <x-lareon::input.text  name="{{$name}}[{{$loop->index}}][faq]" id="dynamic_item_title-{{$rand}}-{{$loop->index}}" class="block w-full" :value="$item['answer'] ?? ''"/>
                             </div>
                         </div>
                         <button type="button" class="text-red-600 deleteItemBtn" data-target="dynamic_item-{{$rand}}-{{$loop->index}}" @dblclick="removeField">
