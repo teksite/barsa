@@ -52,7 +52,7 @@
                                     <x-lareon::input.textarea  x-bind:id="`dynamic_new_item_answer-${index + lngth + 1}`" class="block w-full" x-model="field.txt3" x-bind:name="`{{$name}}[${index + lngth + 1}][answer]`"></x-lareon::input.textarea>
                                 </div>
                             </div>
-
+                        </div>
                     </template>
                     <div class="my-3">
                         <x-lareon::button.solid type="button" role="button" title="{{__('add title')}}" id="addDynamic_{{$randomItem}}" @click="addNewField()">
