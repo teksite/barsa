@@ -29,7 +29,7 @@
                                 <ul class="space-y-3">
                                     @foreach($episode?->clips ?? [] as $clip)
                                         <li>
-                                            <button class="seek-btn ps-6 text-slate-100 text-sm" data-video="episode-video" data-time="{{$clip['seconds']}}"> --  {{$clip['title']}}</button>
+                                            <button class="seek-btn ps-6 text-slate-100 text-sm" data-video="episode-video" data-resolver="{{$episode->id}}" data-time="{{$clip['seconds']}}"> --  {{$clip['title']}}</button>
                                         </li>
                                     @endforeach
                                 </ul>

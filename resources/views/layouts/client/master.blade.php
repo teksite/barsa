@@ -3,25 +3,24 @@
 <head>
         @if(app()->isProduction())
             <!-- Google tag (gtag.js) -->
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQ4MBM8G1P"></script>
-            <script>
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
+{{--            <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQ4MBM8G1P"></script>--}}
+{{--            <script>--}}
+{{--                window.dataLayer = window.dataLayer || [];--}}
+{{--                function gtag(){dataLayer.push(arguments);}--}}
+{{--                gtag('js', new Date());--}}
 
-                gtag('config', 'G-YQ4MBM8G1P');
-            </script>
+{{--                gtag('config', 'G-YQ4MBM8G1P');--}}
+{{--            </script>--}}
         @endif
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
 
 
     <!-- Favicon اصلی -->
-    <link rel="shortcut icon" href="/uploads/favicon/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="{{url('/uploads/favicon/favicon.ico')}}" type="image/x-icon">
     <!-- Favicon های PNG -->
-    <link rel="apple-touch-icon" sizes="16x16" href="/uploads/favicon/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="32x32" href="/uploads/favicon/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="192x192" href="/uploads/favicon/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="16x16" href="{{url('/uploads/favicon/favicon-16x16.png')}}">
+    <link rel="apple-touch-icon" sizes="32x32" href="{{url('/uploads/favicon/favicon-32x32.png')}}">
     <meta name="theme-color" content="#ffffff">
 
     {!!  $seo ?? '<title>'.__(config('app.name')).'</title>' !!}

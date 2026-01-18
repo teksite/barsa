@@ -1,13 +1,15 @@
 import videojs from 'video.js';
 import 'video.js/dist/video-js.min.css';
-import 'videojs-contrib-quality-levels';
-import 'videojs-hls-quality-selector';
+// import 'videojs-contrib-quality-levels';
+// import 'videojs-hls-quality-selector';
+import 'videojs-quality-selector-hls';
+// import HlsQualitySelector from 'videojs-hls-quality-selector';
+
 import Swal from 'sweetalert2';
-import HlsQualitySelector from 'videojs-hls-quality-selector';
 import axios from 'axios';
 
 export default class VideoPlayerManager {
-    constructor({ selector = '.video-js', debug = false } = {}) {
+    constructor({selector = '.video-js', debug = false} = {}) {
         this.selector = selector;
         this.debug = debug;
         this.players = {};
@@ -24,13 +26,25 @@ export default class VideoPlayerManager {
 
         this.log(`Initializing ${videos.length} video(s)...`);
         videos.forEach(videoEl => this.setupPlayer(videoEl));
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('seek-btn')) {
+                const videoId = e.target.getAttribute('data-resolver');
+                const time = parseFloat(e.target.getAttribute('data-time'));
+                this.seekTo(videoId, time);
+            }
+        });
     }
 
     setupPlayer(videoEl) {
+        videoEl.addEventListener('contextmenu',e=>{
+            e.preventDefault();
+        });
         const type = videoEl.dataset.type || 'mp4';
         const checkNextUrl = videoEl.dataset.checkUrl || null;
         const videoId = videoEl.dataset.resolver ?? null;
         const token = videoEl.dataset.token ?? null;
+        const resolver = videoEl.dataset.resolver ?? null;
 
         const player = videojs(videoEl, {
             preload: 'auto',
@@ -38,13 +52,20 @@ export default class VideoPlayerManager {
             fluid: true,
         });
 
-        this.players[videoEl] = player;
+        this.players[resolver] = player;
         this.log('Player ready for:', videoEl.currentSrc);
+
+        this.syncClips(player, videoId);
+
 
         if (type === 'm3u8') {
             try {
-                player.hlsQualitySelector = HlsQualitySelector;
-                player.hlsQualitySelector({ displayCurrentQuality: true });
+                this.log('Player quality levels for:', videoEl.currentSrc , player.qualityLevels());
+
+                player.qualitySelectorHls();
+                // player.hlsQualitySelector = HlsQualitySelector;
+                // player.hlsQualitySelector(player,{displayCurrentQuality: true});
+
             } catch (e) {
                 this.log('Error enabling HLS quality selector:', e);
             }
@@ -63,8 +84,8 @@ export default class VideoPlayerManager {
         try {
             const res = await axios.post(
                 checkUrl,
-                { id: videoId },
-                { headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json' } }
+                {id: videoId},
+                {headers: {'X-CSRF-TOKEN': token, 'Accept': 'application/json'}}
             );
 
             const url = res.data?.data?.url ?? null;
@@ -102,6 +123,49 @@ export default class VideoPlayerManager {
 
         if (result.isConfirmed) {
             window.location.href = url;
+        }
+    }
+
+    syncClips(player, videoId) {
+        const clips = Array.from(document.querySelectorAll('.clip-description'));
+        if (!clips.length) return;
+
+        const clipData = clips.map(el => ({
+            el,
+            time: parseFloat(el.dataset.time)
+        })).sort((a, b) => a.time - b.time);
+
+        player.on('timeupdate', () => {
+            const current = player.currentTime();
+
+            let activeClip = null;
+            for (let i = 0; i < clipData.length; i++) {
+                if (current >= clipData[i].time) {
+                    activeClip = clipData[i];
+                }
+            }
+
+            clipData.forEach(c => c.el.classList.add('hidden'));
+
+            if (activeClip) {
+                activeClip.el.classList.remove('hidden');
+            }
+        });
+    }
+
+    seekTo(reolverId, time) {
+        const players= this.players;
+        const player =players[reolverId]
+        if (!player) return;
+
+        if (player.readyState() > 0) {
+            player.currentTime(time);
+            player.play();
+        } else {
+            player.one('loadedmetadata', () => {
+                player.currentTime(time);
+                player.play();
+            });
         }
     }
 
