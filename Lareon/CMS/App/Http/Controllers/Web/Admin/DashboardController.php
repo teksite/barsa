@@ -9,7 +9,8 @@ class DashboardController extends Controller
 {
     public function show()
     {
-        $views=$this->loadComponents();
+//        $views=$this->loadComponents();
+        $views=[];
         return view('lareon::admin.pages.dashboard',compact('views'));
     }
 

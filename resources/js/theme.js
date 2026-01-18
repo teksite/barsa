@@ -442,7 +442,6 @@ function initScrollReveal() {
                 config[key] = isNaN(attr.value) ? attr.value : Number(attr.value);
             }
         });
-        console.log(config)
         sr.reveal(el, config);
     });
 }

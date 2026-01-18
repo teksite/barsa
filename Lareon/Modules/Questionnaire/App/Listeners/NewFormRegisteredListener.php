@@ -3,6 +3,7 @@
 namespace Lareon\Modules\Questionnaire\App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
@@ -13,6 +14,7 @@ use Lareon\Modules\Questionnaire\App\Mail\ReceivedAnnouncementMail;
 use Lareon\Modules\Questionnaire\App\Models\Form;
 use Lareon\Modules\Questionnaire\App\Models\Inbox;
 use Lareon\Modules\Questionnaire\App\Notifications\NewFormSubmitNotifiaction;
+use PHPUnit\Exception;
 use Teksite\Handler\Actions\ServiceWrapper;
 
 class NewFormRegisteredListener implements ShouldQueue
@@ -33,7 +35,6 @@ class NewFormRegisteredListener implements ShouldQueue
 
         $emails = $this->parseCommaSeparated($announcements?->emails);
         $apiUrls = $this->parseCommaSeparated($announcements?->urls);
-
         if (!empty($emails)) $this->sendEmailsToAdmins($emails, $form, $inbox);
         if (!empty($apiUrls)) $this->sendByApi($apiUrls, $form, $inbox);
 
@@ -74,7 +75,13 @@ class NewFormRegisteredListener implements ShouldQueue
         ];
 
         foreach ($emails as $to) {
-            Notification::route('mail',$to)->notify(new NewFormSubmitNotifiaction($content));
+            try {
+                Notification::route('mail',$to)->notify(new NewFormSubmitNotifiaction($content));
+
+            }catch (Exception $exception ){
+                Log::error("sending mail to (admin side) $to failed");
+                Log::error($exception);
+            }
         }
     }
 
@@ -96,7 +103,13 @@ class NewFormRegisteredListener implements ShouldQueue
         $mail = new ReceivedAnnouncementMail($content);
         $mail->onQueue(self::QUEUE_NAME);
         foreach ($emails as $email) {
-            Mail::to($email)->queue($mail);
+            try {
+                Mail::to($email)->queue($mail);
+
+            }catch (Exception $exception){
+                Log::error("sending mail to (client side) $email failed");
+                Log::error($exception);
+            }
         }
     }
 
@@ -141,7 +154,7 @@ class NewFormRegisteredListener implements ShouldQueue
             $data = [];
         }
         foreach ($urls as $url) {
-            app(ServiceWrapper::class)(function () use ($url, $data) {
+            try {
                 $response = Http::withHeaders([
                     'accept' => 'application/json',
                 ])->post($url, $data);
@@ -153,8 +166,11 @@ class NewFormRegisteredListener implements ShouldQueue
                         'response' => $response->body(),
                     ]);
                 }
+            }catch (Exception|ConnectionException $exception){
+                Log::error("sending data to SAKOO ($url) or connecting to it failed");
+                Log::error($exception);
+            }
 
-            });
         }
 
     }

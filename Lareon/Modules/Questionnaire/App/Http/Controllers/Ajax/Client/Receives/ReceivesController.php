@@ -23,7 +23,7 @@ class ReceivesController extends Controller
         if (!$request->ajax()) abort(404);
 
         $res = $this->logic->register($request->form, $request->validated());
-        if ($res?->success) {
+        if ($res->success) {
             try {
                 $result = $res->result;
                 event(new NewFormRegisteredEvent($result['form'], $result['inbox']));
@@ -31,7 +31,6 @@ class ReceivesController extends Controller
                 Log::error($exception);
             }
         }
-
 
         return JsonResponse::byResult($res)->reply();
     }

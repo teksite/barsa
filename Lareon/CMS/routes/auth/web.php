@@ -12,11 +12,11 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
     $verificationLimiter = config('fortify.limiters.verification', '6,1');
 
 
-//    Route::post(RoutePath::for('login', '/login'), [AuthenticatedSessionController::class, 'store'])
-//        ->middleware(array_filter([
-//            'guest:' . config('fortify.guard'),
-//            $limiter ? 'throttle:' . $limiter : null,
-//        ]))->name('login.store');
+    Route::post(RoutePath::for('login', '/login'), [AuthenticatedSessionController::class, 'store'])
+        ->middleware(array_filter([
+            'guest:' . config('fortify.guard'),
+            $limiter ? 'throttle:' . $limiter : null,
+        ]))->name('login.store');
 
     Route::post(RoutePath::for('two-factor.login', '/two-factor-challenge'), [TwoFactorAuthenticatedSessionController::class, 'store'])
         ->middleware(array_filter([
