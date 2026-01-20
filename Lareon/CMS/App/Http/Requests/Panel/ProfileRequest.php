@@ -3,7 +3,6 @@ namespace Lareon\CMS\App\Http\Requests\Panel;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Lareon\CMS\App\Models\User;
-use Lareon\Modules\Skill\App\Models\Skill;
 
 class ProfileRequest extends FormRequest
 {
@@ -22,7 +21,7 @@ class ProfileRequest extends FormRequest
      */
     public function rules(): array
     {
-        return collect(User::rules())->merge(Skill::rulesForModels())->merge([
+        return collect(User::rules())->merge([
             'password' => 'nullable|string',
             'meta' => 'array',
         ])->forget(['email','phone'])->toArray();

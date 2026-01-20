@@ -7,7 +7,6 @@ use Illuminate\Support\Collection;
 use Lareon\CMS\App\Models\User;
 use Lareon\Modules\Seo\App\Models\SeoModel;
 use Lareon\Modules\Seo\App\Models\SeoSitemap;
-use Lareon\Modules\Skill\App\Models\Skill;
 
 class UpdateUserRequest extends FormRequest
 {

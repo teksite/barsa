@@ -180,9 +180,9 @@
                     کد نرم افزار سازمانی مورد نیاز را طراحی و توسعه دهید با سیستم ساز با کمترین کد نرم افزار سازمانی
                     مورد نیاز را طراحی و توسعه دهید
                 </p>
-                <ul class="mt-12 flex flex-col md:flex-row flex-wrap  gap-6 items-center justify-center">
+                <ul class="mt-12 flex flex-wrap  gap-6 items-center justify-center">
                     @foreach(\Lareon\Modules\System\App\Models\Solution::all() as $solution)
-                        <li class="sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5">
+                        <li class="w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5">
                             <a href="{{$solution->path()}}">
                                 <figure class="text-center">
                                     <img src="{{$solution->icon}}" alt="{{$solution->title}}" width="75" height="75"

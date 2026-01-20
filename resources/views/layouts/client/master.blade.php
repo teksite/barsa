@@ -25,8 +25,8 @@
 
     {!!  $seo ?? '<title>'.__(config('app.name')).'</title>' !!}
     @stack('seoScripts')
-    <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ Vite::asset('resources/font/vazir/Vazirmatn-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('resources/font/vazir/Vazirmatn-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('resources/font/vazir/Vazirmatn-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
     <style>
         body { font-family: 'Vazirmatn', sans-serif; background-color: #f8fafc; margin:0; }
     </style>
@@ -34,9 +34,7 @@
     @stack('headerScripts')
 {{--    <link rel="stylesheet" href="{{asset('/assets/css/style.css')}}">--}}
     <link rel="preload" href="{{ asset('/assets/css/style.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="{{ asset('/assets/css/style.css') }}">
-    </noscript>
+    <link rel="stylesheet" href="{{ asset('/assets/css/style.css') }}">
 </head>
 <body x-data="{sidebar:false ,togglesSidebar() { this.sidebar = !this.sidebar }}" @resize.window="sidebar = false"
       :class="sidebar ? 'overflow-hidden' : ''" id="site-body" class="font-vazir bg-zinc-50 relative overflow-x-hidden min-h-svh ">

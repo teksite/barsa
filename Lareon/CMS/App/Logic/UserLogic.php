@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Lareon\CMS\App\Events\UserRegistrationEvent;
 use Lareon\CMS\App\Models\User;
-use Lareon\Modules\Skill\App\Models\Skill;
 use Teksite\Handler\Actions\ServiceResult;
 use Teksite\Handler\Actions\ServiceWrapper;
 use Teksite\Handler\Services\FetchDataService;
