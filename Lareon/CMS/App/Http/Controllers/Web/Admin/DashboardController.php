@@ -9,8 +9,7 @@ class DashboardController extends Controller
 {
     public function show()
     {
-//        $views=$this->loadComponents();
-        $views=[];
+        $views=$this->loadComponents();
         return view('lareon::admin.pages.dashboard',compact('views'));
     }
 
@@ -52,7 +51,6 @@ class DashboardController extends Controller
             }
         }
 
-        // اول فایل‌های top- سپس بقیه
         return array_merge($topViews, $views);
     }
 

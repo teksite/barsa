@@ -3,7 +3,7 @@ import 'video.js/dist/video-js.min.css';
 // import 'videojs-contrib-quality-levels';
 // import 'videojs-hls-quality-selector';
 import 'videojs-quality-selector-hls';
-// import HlsQualitySelector from 'videojs-hls-quality-selector';
+import HlsQualitySelector from 'videojs-hls-quality-selector';
 
 import Swal from 'sweetalert2';
 import axios from 'axios';
@@ -37,7 +37,7 @@ export default class VideoPlayerManager {
     }
 
     setupPlayer(videoEl) {
-        videoEl.addEventListener('contextmenu',e=>{
+        videoEl.addEventListener('contextmenu', e => {
             e.preventDefault();
         });
         const type = videoEl.dataset.type || 'mp4';
@@ -47,28 +47,26 @@ export default class VideoPlayerManager {
         const resolver = videoEl.dataset.resolver ?? null;
 
         const player = videojs(videoEl, {
-            preload: 'auto',
             controls: true,
             fluid: true,
+            html5: {
+                hls: {overrideNative: true}
+            }
         });
 
         this.players[resolver] = player;
         this.log('Player ready for:', videoEl.currentSrc);
 
         this.syncClips(player, videoId);
-
-
         if (type === 'm3u8') {
-            try {
-                this.log('Player quality levels for:', videoEl.currentSrc , player.qualityLevels());
+            player.on('loadedmetadata', e => {
 
                 player.qualitySelectorHls();
                 // player.hlsQualitySelector = HlsQualitySelector;
-                // player.hlsQualitySelector(player,{displayCurrentQuality: true});
+                // player.hlsQualitySelector({displayCurrentQuality: true});
+            });
 
-            } catch (e) {
-                this.log('Error enabling HLS quality selector:', e);
-            }
+
         }
 
         player.on('ended', async () => {
@@ -154,8 +152,8 @@ export default class VideoPlayerManager {
     }
 
     seekTo(reolverId, time) {
-        const players= this.players;
-        const player =players[reolverId]
+        const players = this.players;
+        const player = players[reolverId]
         if (!player) return;
 
         if (player.readyState() > 0) {

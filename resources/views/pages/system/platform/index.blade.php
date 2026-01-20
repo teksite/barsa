@@ -22,10 +22,11 @@
             </svg>
             <div>
                 <h1 class="text-center">
-                    سیستم ساز برسا
+                    نرم افزار سیستم ساز برسا
                 </h1>
-                <p class="text-center text-base font-bold">سیستم ساز برسا، اولین پلتفرم کم کد + BPMS ایرانی با قابلیت
-                    تولید انواع نرم افزار سازمانی</p>
+                <p class="text-center text-base font-bold">
+                    نرم افزار سیستم ساز، اولین پلتفرم کم کد + BPMS ایرانی با قابلیت تولید انواع نرم افزار سازمانی
+                </p>
             </div>
         </header>
 
@@ -37,11 +38,11 @@
                         پلتفرم بومی طراحی و توسعه سیستم اطلاعاتی
                     </h2>
                     <p class="text-base">
-                        اولین و تنها پلتفرم سیستم ساز جهت طراحی انواع سیستم‌های اطلاعاتی و سازمانی بصورت کم یا بدون کد
+                        اولین و تنها پلتفرم و نرم افزار سیستم ساز جهت طراحی انواع سیستم‌های اطلاعاتی و سازمانی بصورت کم یا بدون کد
                     </p>
                     <div class="flex flex-col md:flex-row items-center justify-start gap-6 mt-6">
-                        <x-link.solid size="md" href="/barsa-system-builder/what-is-system-maker"
-                                      title="مشاهده نگاه کلی به سیستم ساز">نگاه کلی به سیستم ساز
+                        <x-link.solid size="md" href="/barsa-system-builder/what-is-system-maker" title="سیستم ساز">
+                            سیستم ساز
                         </x-link.solid>
                         <x-link.outline size="md" href="/barsa-system-builder/trial-download"
                                         title="دانلود نسخه آموزشی سیستم">نسخه آموزشی سیستم ساز

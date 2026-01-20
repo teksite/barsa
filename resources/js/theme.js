@@ -8,6 +8,7 @@ function updateOnlineStatusToOffline() {
     window.removeEventListener('offline', updateOnlineStatusToOffline)
     window.addEventListener('online', updateOnlineStatusToOnline);
 }
+
 function updateOnlineStatusToOnline() {
 
     const statusDiv = document.getElementById('statusLine');
@@ -28,15 +29,35 @@ window.addEventListener('offline', updateOnlineStatusToOffline);
 // END -- offline - online status //
 
 
-
-
 // START -- Autoplay //
 function autoplayingVideos() {
     const autoplayVideos = document.querySelectorAll('video[autoplay]');
-    if (autoplayVideos.length) {
-        autoplayVideos.forEach(video => video.play());
-    }
+    if (!autoplayVideos.length) return;
+    autoplayVideos.forEach(video => {
+        if (video.muted) {
+            video.play().catch(err => {
+                console.warn('Muted autoplay failed:', err);
+            });
+        }
+    });
+
+    const videosWithSound = Array.from(autoplayVideos).filter(video => !video.muted);
+    videosWithSound.length
+    if (!videosWithSound.length) return;
+        const playOnInteraction = () => {
+            videosWithSound.forEach(video => {
+                video.play().catch(err => {
+                    console.warn('Play after interaction failed:', err);
+                });
+            });
+            document.removeEventListener('click', playOnInteraction);
+            document.removeEventListener('keydown', playOnInteraction);
+        };
+        document.addEventListener('click', playOnInteraction);
+        document.addEventListener('keydown', playOnInteraction);
+
 }
+
 //  Autoplay //
 
 // -------- Start Counter --------- //
@@ -91,7 +112,7 @@ class Counter {
 
 
 // Start -- post title loader //
-function makeTitleNav(){
+function makeTitleNav() {
 
     const bodyArticle = document.querySelector('#bodyArticle');
     if (bodyArticle) {
@@ -129,10 +150,11 @@ function makeTitleNav(){
         }
     }
 }
+
 // End -- post title loader //
 
 //  START -- filter tab (certification page) //
-function SampleFilter(){
+function SampleFilter() {
     let sampleItemEls = document.querySelectorAll('.sample-item')
     if (sampleItemEls.length) {
         let titleEl = document.getElementById('modal-title');
@@ -197,6 +219,7 @@ function SampleFilter(){
         });
     }
 }
+
 //  end -- filter tab //
 
 
@@ -261,6 +284,7 @@ class TypedText {
         }
     }
 }
+
 const typedTextEls = document.querySelectorAll(".typed-text");
 
 //  end -- type effect //
@@ -293,7 +317,6 @@ class SoftwareSelector {
 
     updateSoftwareList(inputEl) {
         const valName = inputEl.getAttribute('value');
-        console.log(valName)
         if (inputEl.checked) {
             this.softwareList.push(valName);
         } else {
@@ -431,7 +454,7 @@ function initScrollReveal() {
     // همه المان‌های data-sr
     document.querySelectorAll('[data-sr]').forEach(el => {
         const config = {
-            mobile:false,
+            mobile: false,
             desktop: true
         };
 
@@ -447,14 +470,13 @@ function initScrollReveal() {
 }
 
 
-
 document.addEventListener("DOMContentLoaded", function (event) {
     updateOnlineStatusToOnline();
     Counter.initialize();
     makeTitleNav();
     SampleFilter();
     if (document.querySelector('.video-js')) {
-        import('./academy').then(({ default: VideoPlayerManager }) => {
+        import('./academy').then(({default: VideoPlayerManager}) => {
             new VideoPlayerManager();
         });
     }
