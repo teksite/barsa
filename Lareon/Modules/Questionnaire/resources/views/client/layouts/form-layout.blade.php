@@ -46,7 +46,7 @@
         @endif
     @endif
     </div>
-    <p class="text-red-600 font-bold bg-red-100 p-1 mt-6">
+    <p class="text-red-600 font-bold bg-red-100 p-1 mt-6 text-sm">
         به علت مشکلات زیر ساختی کشور، ممکن است در فرآیند ثبت فرم اختلال ایجاد شود. در صورت مشاهده خطا لطفا با شماره های موجود در صفحه "<a href="/contact-us"> تماس با ما</a>" با همکاران ما در ارتباط باشید.
     </p>
 </form>
