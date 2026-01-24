@@ -177,7 +177,7 @@ class NewFormRegisteredListener implements ShouldQueue
 
     private function toSakoo($info)
     {
-        $softwareArr = isset($info['title']) ? [$info['title']] : (isset($info['software']) && is_string($info['software']) ? [$info['software']] : ($info['software'] ?? []));
+        $softwareArr = isset($info['page title']) ? [$info['page title']] : (isset($info['software']) && is_string($info['software']) ? [$info['software']] : ($info['software'] ?? []));
         $software = implode(", ", $softwareArr);
         return [
             'event' => $info['fromWhere'] ?? "NOT MENTIONED",
