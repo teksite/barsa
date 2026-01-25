@@ -58,10 +58,12 @@
                                                 {!! $module['content'] !!}
                                             </p>
                                             <div>
-                                                @isset($module['video'])
-                                                    <video src="{{$module['video']}}" id="video-plugin-{{$loop->index}}"
-                                                           poster="{{$module['image']}}" preload="auto" loop="loop"
-                                                           width="600" height="600" class="w-full h-auto"></video>
+                                                @if(isset($module['video']) || isset($module['script']))
+                                                    {!! $module['script'] ?? "<video src='".$module['video']."' id='video-plugin-".$loop->index."'
+                                                               poster='".$module['image']."' preload='auto' loop='loop'
+                                                               width='600' height='600' class='w-full h-auto'></video>
+                                                   " !!}
+
                                                 @else
                                                     <img src="{{$module['image']}}" alt="{{$module['title']}}"
                                                          width="450" height="300" loading="lazy" decoding="async"

@@ -197,7 +197,7 @@ return [
     'platform' => [
         'plugins' => [
             [
-                'template' => 'dynamic.media-content',
+                'template' => 'dynamic.media-script-content',
                 'key' => 'plugins',
                 'label' => 'plugins',
             ]

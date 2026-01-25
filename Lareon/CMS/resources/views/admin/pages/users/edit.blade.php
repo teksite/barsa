@@ -17,28 +17,17 @@
     @section('form')
         <x-lareon::box class="grid xl:grid-cols-2 gap-6 mb-6">
             <div>
-                <x-lareon::sections.text :value="old('name') ?? $user->name" :title="__('name')" name="name"
-                                         :placeholder="__('write a :title for :item',['title'=>__('name') , 'item'=>__('user')])"
-                                         :required="true"/>
-                <x-lareon::sections.text :value="old('nick_name') ?? $user->nick_name ?? $user->name"
-                                         :title="__('nickname')" name="nick_name"
-                                         :placeholder="__('write a :title',['title'=>__('nickname')])"
-                                         :required="false"/>
-                <x-lareon::sections.text :value="old('phone') ?? $user->phone" :title="__('phone')" name="phone"
-                                         :placeholder="__('write a :title',['title'=>__('phone')])" :required="true"
-                                         type="phone" readonly disabled/>
-                <x-lareon::sections.text :value="old('email') ?? $user->email" :title="__('email')" name="email"
-                                         :placeholder="__('write a :title',['title'=>__('email')])" :required="true"
-                                         type="email" readonly disabled/>
+                <x-lareon::sections.text :value="old('name') ?? $user->name" :title="__('name')" name="name" :placeholder="__('write a :title for :item',['title'=>__('name') , 'item'=>__('user')])" :required="true"/>
+                <x-lareon::sections.text :value="old('nick_name') ?? $user->nick_name ?? $user->name" :title="__('nickname')" name="nick_name" :placeholder="__('write a :title',['title'=>__('nickname')])" :required="false"/>
+                <x-lareon::sections.text :value="old('phone') ?? $user->phone" :title="__('phone')" name="phone" :placeholder="__('write a :title',['title'=>__('phone')])" :required="true" type="phone"/>
+                <x-lareon::sections.text :value="old('email') ?? $user->email" :title="__('email')" name="email" :placeholder="__('write a :title',['title'=>__('email')])" :required="true" type="email"/>
                 @if($user->email_verified_at)
-                    <x-lareon::sections.text :value="dateAdapter($user->email_verified_at)" name="email_verification"
-                                             :title="__('email verified at')" readonly disabled/>
+                    <x-lareon::sections.text :value="dateAdapter($user->email_verified_at)" name="email_verification" :title="__('email verified at')" readonly disabled/>
                 @else
                     <x-lareon::sections.checkbox value="1" :title="__('verifying email')" name="email_verified"/>
                 @endif
                 @if($user->phone_verified_at)
-                    <x-lareon::sections.text :value="dateAdapter($user->phone_verified_at)" name="phone_verification"
-                                             :title="__('phone verified at')" readonly disabled/>
+                    <x-lareon::sections.text :value="dateAdapter($user->phone_verified_at)" name="phone_verification" :title="__('phone verified at')" readonly disabled/>
                 @else
                     <x-lareon::sections.checkbox value="1" :title="__('verifying phone')" name="phone_verified"/>
                 @endif

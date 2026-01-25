@@ -4,7 +4,8 @@
     @csrf
 </form>
 @if(session()->has('reply'))
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{{--    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>--}}
+    <script src="{{'/vendor/packages/sweetalert2.js'}}"></script>
     <script>
         Swal.fire({
             toast: true,
