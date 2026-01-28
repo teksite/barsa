@@ -157,6 +157,8 @@
     --height-screen-2\/3: 66vh;
     --height-screen-3\/4: 75vh;
 
+    /*list style*/
+    --list-circle : circle;
     /* Font Family */
     --font-vazir: "Vazirmatn";
 
@@ -253,6 +255,12 @@
     }
     .text-last-left {
         text-align-last: left;
+    }
+    .list-square {
+        list-style-type: square;
+    }
+    .list-circle {
+        list-style-type: circle;
     }
 }
 /*@layer base {

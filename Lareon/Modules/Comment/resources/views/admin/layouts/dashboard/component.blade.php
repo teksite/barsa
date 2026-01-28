@@ -81,7 +81,6 @@
 
             window.addEventListener('load', () => {
                 chart.render();
-                chart.resize();
             });
         });
     </script>

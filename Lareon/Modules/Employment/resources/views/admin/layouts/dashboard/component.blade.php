@@ -81,7 +81,6 @@
             const chart = new ApexCharts(document.querySelector("#employmentChart"), options);
             window.addEventListener('load', () => {
                 chart.render();
-                chart.resize();
             });
         });
     </script>

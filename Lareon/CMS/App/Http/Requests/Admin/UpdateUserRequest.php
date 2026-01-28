@@ -35,8 +35,8 @@ class UpdateUserRequest extends FormRequest
             'permissions.*' => 'exists:auth_permissions,id',
         ])->when(auth()->user()->hasPermission('admin.user.edit'), function (Collection $data) {
             return $data->merge([
-                'phone'=>['required','string','max:255',Rule::unique('users', 'phone')->ignore($this->user()->id)],
-                'email'=>['required','string','email' ,'max:200',Rule::unique('users', 'email')->ignore($this->user()->id)],
+                'phone'=>['required','string','max:255',Rule::unique('users', 'phone')->ignore($this->user->id)],
+                'email'=>['required','string','email' ,'max:200',Rule::unique('users', 'email')->ignore($this->user->id)],
             ]);
         })->when(auth()->user()->id != $this->user->id, function (Collection $data) {
             return $data->merge([
