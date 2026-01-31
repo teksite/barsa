@@ -111,8 +111,7 @@
                       <nav>
                           <ul class="space-y-6 list-circle list-inside flex items-center justify-start xl:block flex-wrap  gap-6">
                               <li class="">
-                                  <a href="{{request()->fullUrlWithoutQuery('categories')}}"
-                                     class="rounded-lg p-3">
+                                  <a href="{{request()->fullUrlWithoutQuery('categories')}}"  class="rounded-lg p-3">
                                       {{__('all')}}
                                   </a>
                               </li>

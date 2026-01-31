@@ -46,18 +46,20 @@
         </tbody>
     </table>
 
-    <div class="flex justify-between gap-6 mt-3">
-        <strong>{{ __('current year') }}</strong>
-        {{ $currentYearCount }}
-    </div>
-    <div class="flex justify-between gap-6 mt-3">
-        <strong>{{ __('last year') }}</strong>
-        {{ $lastYearCount }}
-    </div>
-    <div class="flex justify-between gap-6 mb-3">
-        <strong>{{ __('total') }}</strong>
-        {{ $totalCount }}
-    </div>
+   <div class="mt-6 px-3">
+       <div class="flex justify-between gap-6 my-1">
+           <strong>{{ __('current year') }}</strong>
+           {{ $currentYearCount }}
+       </div>
+       <div class="flex justify-between gap-6 my-1">
+           <strong>{{ __('last year') }}</strong>
+           {{ $lastYearCount }}
+       </div>
+       <div class="flex justify-between gap-6 my-1">
+           <strong>{{ __('total') }}</strong>
+           {{ $totalCount }}
+       </div>
+   </div>
 
     <p class="text-center">
         {{ __('above data are collected :date', ['date' => dateAdapter('2024-09-22', 'Y-m-d')]) }}

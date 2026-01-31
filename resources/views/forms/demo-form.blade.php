@@ -14,7 +14,6 @@
             <x-input.error :messages="$errors->get('company')" class="mt-2"/>
         </div>
     </div>
-
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 mb-6">
         <div>
             <x-input.label for="phone_{{$random}}" :title="__('phone')"/>
@@ -64,6 +63,10 @@
                                 <li class="flex items-center gap-3">
                                     <x-input.checkbox class="softwareInput" id="software-system" name="software[]" value="سیستم ساز"/>
                                     <x-input.label for="software-system" title="سیستم ساز" class="!mb-0 !text-sm "/>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <x-input.checkbox class="softwareInput" id="software-bpms" name="software[]" value="BPMS"/>
+                                    <x-input.label for="software-bpms" title="BPMS" class="!mb-0 !text-sm "/>
                                 </li>
                             </ul>
                         </div>
