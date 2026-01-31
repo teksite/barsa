@@ -48,20 +48,27 @@
     @endphp
 
     <x-lareon::box>
-        <h4>کاوه نگار</h4>
-        <ul>
-            <li>
-                <span>{{ __('credit') }}: </span>
-                <span class="font-bold {{$creditClass}}" dir="ltr">
+        <div class="flex items-center gap-1">
+            <div>
+                <img src="https://kavenegar.com/images/logo.svg" alt="kavenegar logo" fetchpriority="low" decoding="async" loading="lazy" width="50" height="50">
+            </div>
+            <div>
+                <h4>کاوه نگار</h4>
+                <ul>
+                    <li>
+                        <span>{{ __('credit') }}: </span>
+                        <span class="font-bold {{$creditClass}}" dir="ltr">
                 {{$credit ? number_format($credit) : '-' }}
             </span>
-            </li>
-            <li>
-                <span>{{ __('expired at') }}: </span>
-                <span class="font-bold {{ $expireClass }}" dir="ltr">
+                    </li>
+                    <li>
+                        <span>{{ __('expired at') }}: </span>
+                        <span class="font-bold {{ $expireClass }}" dir="ltr">
                 {{ $expired_at ? dateAdapter($expired_at->format('Y-m-d'),'Y-m-d') : __('unknown') }}
             </span>
-        </li>
-    </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
 </x-lareon::box>
 @endcan

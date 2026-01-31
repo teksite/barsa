@@ -73,11 +73,18 @@
     @endphp
     <div class="space-y-3">
         @foreach($items as $name =>$details)
-            <x-lareon::box x-data="{ open: false }">
-                <button class="block w-full px-3 py-2 border border-zinc-300 rounded-xl" role="button" x-on:click="open = ! open">
-                    <h4>{{$name}}</h4>
+            <div x-data="{ open: false }" class=" border border-zinc-300 rounded-xl overflow-hidden bg-slate-50" :class="{' shadow':open}">
+                <button class="block w-full  px-3 py-2 outline-none" role="button" x-on:click="open = ! open">
+                    <div class="w-full flex justify-between gap-3">
+                      <span>
+                            <h4>{{$name}}</h4>
+                      </span>
+                        <span :class="{'-rotate-90':open}">
+                          >
+                      </span>
+                    </div>
                 </button>
-                <div x-show="open" x-cloak>
+                <div x-show="open" x-cloak class="p-3">
                     @foreach($details as $detail)
                         @php
                             $expired_at = Carbon\Carbon::make($detail['expired at']);
@@ -110,7 +117,7 @@
                         <hr class="my-3">
                     @endforeach
                 </div>
-            </x-lareon::box>
+            </div>
 
         @endforeach
     </div>
