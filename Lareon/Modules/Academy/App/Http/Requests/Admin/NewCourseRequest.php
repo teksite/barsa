@@ -26,6 +26,6 @@ class NewCourseRequest extends FormRequest
      */
     public function rules(): array
     {
-        return array_merge(Course::rules(), Chapter::rulesForModel(), Tag::rulesForModels(), SeoSitemap::rulesForModels(), SeoModel::rulesForModels());
+        return array_merge(Course::rules(), Chapter::rulesForModel(), Tag::rulesForModels());
     }
 }

@@ -48,12 +48,10 @@
             />
         </div>
 
-
-
         <x-seo::sections.instance-editor :value="old('seo')"/>
     @endsection
     @section('aside')
-        <x-lareon::sections.image value="{{old('featured_image')}}" :title="__('featured image')" name="featured_image" />
+        <x-lareon::sections.image value="{{'/uploads/images/courses/process-maker/'?? old('featured_image')}}" :title="__('featured image')" name="featured_image" />
         <x-tag::sections.tag :value=" old('tags')"/>
         <x-lareon::sections.publish-status name="publish_status"/>
     @endsection

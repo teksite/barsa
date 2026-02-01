@@ -3,6 +3,7 @@
 namespace Lareon\Modules\Academy\App\Logic;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Lareon\CMS\App\Models\User;
 use Lareon\Modules\Academy\App\Models\Chapter;
 use Lareon\Modules\Academy\App\Models\Course;
@@ -38,6 +39,7 @@ class CourseLogic
 //            $course->saveSeo($inputs['seo'] ?? []);
 
             $this->syncChapters($course, $inputs['chapters'] ?? []);
+            Cache::forget('courses.groups');
 
             return $course;
         });
@@ -52,6 +54,7 @@ class CourseLogic
 
             $this->syncChapters($course, $inputs['chapters'] ?? []);
 
+            Cache::forget('courses.groups');
 
             return $course;
         });
@@ -62,6 +65,8 @@ class CourseLogic
         return app(ServiceWrapper::class)(function () use ($course) {
 //            $course->deactiveSeo();
             $course->delete();
+            Cache::forget('courses.groups');
+
         });
     }
 

@@ -5,31 +5,25 @@
         {{__('chapters')}}
     </legend>
     <div>
-
-        @if(count($value))
-        @foreach($value ?? [] as $id=>$title)
-            @php($rand=\Illuminate\Support\Str::random(6).rand(100,9999))
-            <div class="dynamicGroup_{{$randomItem}}" id="{{$rand}}-{{$loop->index}}"
-                 x-data="{ removeField() { this.$el.parentElement.remove(); }}">
-                <div class=" mb-3 flex justify-between items-center gap-6">
-                    <div class="w-full">
-                        <x-lareon::input.label :title="__('item') . ' #'. ($loop->iteration)" for="dynamic_item-{{$rand}}-{{$loop->index}}"/>
-                        <x-lareon::input.text  name="chapters[ids][{{$id}}]" id="dynamic_item-{{$rand}}-{{$loop->index}}" class="block w-full" :value="$title ?? ''"/>
+        @if(count($value) > 0)
+            @foreach($value as $id=>$title)
+                @php($rand=\Illuminate\Support\Str::random(6).rand(100,9999))
+                <div class="dynamicGroup_{{$randomItem}}" id="{{$rand}}-{{$loop->index}}"
+                     x-data="{ removeField() { this.$el.parentElement.remove(); }}">
+                    <div class=" mb-3 flex justify-between items-center gap-6">
+                        <div class="w-full">
+                            <x-lareon::input.label :title="__('item') . ' #'. ($loop->iteration)" for="dynamic_item-{{$rand}}-{{$loop->index}}"/>
+                            <x-lareon::input.text name="chapters[ids][{{$id}}]" id="dynamic_item-{{$rand}}-{{$loop->index}}" class="block w-full" :value="$title ?? ''"/>
+                        </div>
+                        <button type="button" class="text-red-600 deleteItemBtn" data-target="dynamic_item-{{$rand}}-{{$loop->index}}" @dblclick="removeField">
+                            &times;
+                        </button>
                     </div>
-                    <button type="button" class="text-red-600 deleteItemBtn" data-target="dynamic_item-{{$rand}}-{{$loop->index}}" @dblclick="removeField">
-                        &times;
-                    </button>
+                    <x-lareon::input.error :messages="get_error($errors , 'chapters')" class="my-2"/>
+                    <x-lareon::input.error :messages="get_error($errors , 'chapters'.'['.$loop->index.']')" class="my-2"/>
+                    <x-lareon::input.error :messages="get_error($errors , 'chapters'.'['.$loop->index.']'.'['.$id.']')" class="my-2"/>
                 </div>
-                <x-lareon::input.error :messages="get_error($errors , 'chapters')" class="my-2"/>
-                <x-lareon::input.error :messages="get_error($errors , 'chapters'.'['.$loop->index.']')" class="my-2"/>
-                <x-lareon::input.error :messages="get_error($errors , 'chapters'.'['.$loop->index.']'.'['.$id.']')" class="my-2"/>
-            </div>
-        @endforeach
-            @else
-            <div class="w-full">
-                <x-lareon::input.label :title="__('item') . ' #0'" for="dynamic_item-{{$rand}}--1"/>
-                <x-lareon::input.text  name="chapters['ids'][0]" id="dynamic_item-{{$rand}}--1" class="block w-full" :value="__('chapter 1')"/>
-            </div>
+            @endforeach
         @endif
         <div x-data="function handler(){return { fields: [], addNewField(){this.fields.push({ txt1: ''});},removeField(index){ this.fields.splice(index, 1);}}}">
             <div>
@@ -38,7 +32,7 @@
                         <div class="my-3 flex justify-between items-center gap-6">
                             <div class="w-full">
                                 <label x-text:="`{{__('item')}} #${index + lngth + 1}`" x-bind:for="`dynamic_new_item_sameas-${index + lngth + 1}`" class="block font-medium text-xs text-gray-600  mb-2">{{__('new :title',['title'=>__('link')])}}</label>
-                                <x-lareon::input.text  x-bind:id="`dynamic_new_item-${index + lngth + 1}`"
+                                <x-lareon::input.text x-bind:id="`dynamic_new_item-${index + lngth + 1}`"
                                                       class="block w-full" x-model="field.txt1"
                                                       x-bind:name="`chapters[new][${index + lngth + 1}]`"/>
                             </div>

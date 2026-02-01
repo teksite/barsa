@@ -5,7 +5,7 @@
         <section class="inner-container my-12">
             <div class="mb-12 flex items-center justify-end">
                 <div class="flex items-center gap-3">
-                    <x-input.label :title="__('category')" for="category" />
+                    <x-input.label :title="__('category')" for="category"/>
                     <x-input.select title="{{__('choose category')}}" name="group" id="group-selector" x-model="selectedGroup">
                         <option value="">{{__('show all')}}</option>
                         @foreach($groups as $group)

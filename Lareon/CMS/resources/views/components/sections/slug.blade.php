@@ -7,7 +7,7 @@
 <div class="">
     <div class="gap-1 flex items-center">
         <x-lareon::input.label for="{{$random}}" :title="__('slug') . $requiredMark" class="min-w-fit w-fit"/>
-        <x-lareon::input.text type="text" :name="$name" id="{{$random}}" placeholder="{{$placeholder}}" :value="$value" :required="$required" {{$attributes}}/>
+        <x-lareon::input.text type="text" :name="$name" id="{{$random}}" placeholder="{{$placeholder}}" :value="$value" :required="$required" {{$attributes}} dir="ltr"/>
     </div>
     @if($link)
        <div class="flex items-start justify-start gap-3 mt-6">

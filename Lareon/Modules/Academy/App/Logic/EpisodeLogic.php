@@ -3,6 +3,7 @@
 namespace Lareon\Modules\Academy\App\Logic;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Lareon\Modules\Academy\App\Models\Chapter;
 use Lareon\Modules\Academy\App\Models\Course;
 use Lareon\Modules\Academy\App\Models\Episode;
@@ -35,6 +36,7 @@ class EpisodeLogic
             $episode = Episode::query()->create(Arr::except($inputs, ['tag', 'meta', 'seo']));
             $episode->assignTags($inputs['tags'] ?? null);
             $episode->saveSeo($inputs['seo'] ?? []);
+            Cache::forget('courses.groups');
 
             return $episode;
         });
@@ -49,6 +51,7 @@ class EpisodeLogic
             $episode->relatedEpisodes()->sync($inputs['related_episodes'] ?? []);
             $episode->assignTags($inputs['tags'] ?? null);
             $episode->saveSeo($inputs['seo'] ?? []);
+            Cache::forget('courses.groups');
 
             return $episode;
         });
@@ -62,6 +65,7 @@ class EpisodeLogic
             $episode->relatedEpisodes()->sync($inputs['related_episodes'] ?? []);
             $episode->assignTags($inputs['tags'] ?? null);
             $episode->saveSeo($inputs['seo'] ?? []);
+            Cache::forget('courses.groups');
 
             return $episode;
         });
@@ -72,6 +76,8 @@ class EpisodeLogic
         return app(ServiceWrapper::class)(function () use ($episode) {
             $episode->deactiveSeo();
             $episode->delete();
+            Cache::forget('courses.groups');
+
         });
     }
 

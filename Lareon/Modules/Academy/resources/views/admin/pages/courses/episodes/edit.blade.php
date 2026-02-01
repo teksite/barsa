@@ -5,9 +5,9 @@
     @section('formRoute', route('admin.academy.courses.episodes.update', [$course ,$episode]))
     @section('header.start')
         <x-lareon::link.btn-outline :href="route('admin.academy.courses.episodes.index',$course)"
-                                    :title="__('all :title',['title'=>__('courses')])" color="index"/>
+                                    :title="__('all :title',['title'=>__('episodes')])" color="index"/>
         <x-lareon::link.btn-outline :href="route('admin.academy.courses.episodes.create' , $course)"
-                                    :title="__('new :title',['title'=>__('courses')])" color="create"
+                                    :title="__('new :title',['title'=>__('episode')])" color="create"
                                     can="admin.course.create"/>
     @endsection
     @section('header.end')

@@ -46,6 +46,7 @@ trait HasCourse
 
     public function hasCourse(Course|null $course): bool
     {
+        if (auth()->check() && auth()->user()->hasRole('administrator')) return true;
         return $course instanceof Course && in_array($course->id, $this->ownedCourses()->pluck('id')->toArray());
     }
 }

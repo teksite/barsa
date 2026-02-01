@@ -62,7 +62,7 @@ class Course extends Model
 
     public function path(): ?string
     {
-        return Route::has('courses.show') ? route('courses.show',$this) : $this->episodes()->orderBy('order')->first()->path();
+        return Route::has('courses.show') ? route('courses.show',$this) : $this->episodes()?->orderBy('order')->first()?->path();
     }
 
     public function firstEpisodePath(): ?string

@@ -3,7 +3,7 @@
         {{__('chapters')}}
     </h2>
     <hr class="my-3">
-    <ul class="overflow-y-auto h-[475px] space-y-3 px-3">
+    <ul class="overflow-y-auto h-[475px] space-y-3 px-3 pb-6">
         @foreach($course->chapters()->orderBy('order')->get() as $chapter)
             @php($isActive =$course->chapters()->count() === 1 || $chapter->episodes->contains(fn($e) => $e->path() === $episode->path()))
             <li>
