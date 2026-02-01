@@ -29,8 +29,8 @@
                      class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
                     @foreach($group->courses as $course)
                         @if($course->episodes->count())
-                            <section class="course-item">
-                                <x-box class="!p-0 overflow-hidden">
+                            <section class="course-item h-full">
+                                <x-box class="!p-0 overflow-hidden h-full">
                                     <div class="flex flex-col h-full justify-between relative">
                                         <img class="w-full block" src="{{$course->featured_image}}" alt="{{$course->title}}" fetchpriority="auto" decoding="async" loading="lazy" width="300" height="200">
                                         <span class="bg-zinc-300 p-1 rounded-full absolute top-0">
