@@ -25,23 +25,29 @@
                                     class="w-full h-full flex flex-col justify-center items-center bg-no-access-video bg-center bg-no-repeat bg-cover">
                                     <i class="tkicon fill-none stroke-red-600" data-icon="lock-access" size="48"></i>
                                     <p class="text-zinc-50 text-center font-bold px-6 text-sm lg:text-base">
-                                       {!! $status['message'] ?? '' !!}
+                                        {!! $status['message'] ?? '' !!}
                                     </p>
                                 </div>
-                            @endif
-                            <ul class="p-6 clip-description-list">
-                                @foreach($episode?->clips ?? [] as $clip)
-                                    <li class="clip-description hidden" data-time="{{$clip['seconds']}}">
-                                        <h4>
-                                            {{$clip['title'] ?? ''}}
 
-                                        </h4>
-                                        <p class="text-sm">
-                                            {!! $clip['description'] ?? '' !!}
-                                        </p>
-                                    </li>
-                                @endforeach
-                            </ul>
+                            @endif
+                            <p class="text-red-600 px-3 text-center mt-6">
+                                {{__('to load videos deactivate your vpn or proxy and use an IP from IRAN')}}
+                            </p>
+                            @if($episode?->clips && count($episode?->clips))
+                                <ul class="p-63 clip-description-list">
+                                    @foreach($episode?->clips ?? [] as $clip)
+                                        <li class="clip-description hidden" data-time="{{$clip['seconds']}}">
+                                            <h4>
+                                                {{$clip['title'] ?? ''}}
+
+                                            </h4>
+                                            <p class="text-sm">
+                                                {!! $clip['description'] ?? '' !!}
+                                            </p>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -49,22 +55,16 @@
 
         </div>
         <div class="my-3 bordering p-3 rounded-b-lg">
-            <p class="text-red-600 px-3 text-center">
-                {{__('to load videos deactivate your vpn or proxy and use an IP from IRAN')}}
-            </p>
-
-            <hr class="border-zinc-300">
-
             <div class="grid md:grid-cols-2 gap-3 my-3">
                 <div class="space-y-2">
-                    <div class="p text-sm flex gap-3">
+                    <div class="text mb-0 text-sm flex gap-3">
                         <span class="font-bold flex items-center gap-1">
                            <i class="tkicon fill-none stroke-current" size="20" data-icon="book-closed"></i>
                            {{__('course')}}:
                         </span>
                         {{$course->title}}
                     </div>
-                    <div class="p text-sm flex gap-3">
+                    <div class="text mb-0 text-sm flex gap-3">
                         <span class="font-bold flex items-center gap-1">
                            <i class="tkicon fill-none stroke-current" size="20" data-icon="user"></i>
                            {{__('mentor')}}:
@@ -73,40 +73,40 @@
                             {{$course->mentor ?? __(config('app.name'))}}
                       </span>
                     </div>
-                    <div class="p text-sm flex gap-3 items-center">
+                    <div class="text mb-0 text-sm flex gap-3 items-center">
                        <span class="font-bold flex items-center gap-1">
                             <i class="tkicon fill-none stroke-current" size="20" data-icon="hourglass"></i>
                            {{__('duration')}}:
                        </span>
-                       <span dir="ltr">
+                        <span dir="ltr">
                            {{$episode->duration ? convertSeconds((int)$episode->duration ) : '-'}}
                        </span>
 
                     </div>
                 </div>
                 <div class="space-y-2">
-                    <div class="p text-sm flex gap-3 items-center">
+                    <div class="text mb-0 text-sm flex gap-3 items-center">
                         <span class="font-bold flex items-center gap-1">
                              <i class="tkicon fill-none stroke-current" size="20" data-icon="tag"></i>
                              {{__('tags')}}:
                         </span>
                         {{$episode->tags->pluck('title')->implode(',')}}
                     </div>
-                    <div class="p text-sm flex gap-3">
+                    <div class="text mb-0 text-sm flex gap-3">
                         <div class="flex items-center justify-end gap-6">
                             @if($episode->file)
                                 @if(auth()->check() && auth()->user()->hasCourse($course))
                                     <x-link.solid :href="\Illuminate\Support\Facades\URL::temporarySignedRoute('downloads.get',now()->addDay(), ['file'=>$episode->file])"
-                                       size="md" color="secondary" download target="_blank">
+                                                  size="md" color="secondary" download target="_blank">
                                         {{__('download :title' ,['title'=>__('file')])}}
                                     </x-link.solid>
                                 @endif
                             @endif
                             @if($episode->mp4 && ($course->type==\Lareon\Modules\Academy\App\Enums\TypeEnum::PUBLIC || $episode->type==\Lareon\Modules\Academy\App\Enums\TypeEnum::PUBLIC || (auth()->check() && auth()->user()->hasCourse($course))))
                                 @can('client-episode-download')
-                                        <x-link.solid rel="nofollow"
-                                       :href="\Illuminate\Support\Facades\URL::temporarySignedRoute('downloads.get',now()->addDay(), ['url'=>$episode->mp4])"
-                                       size="md" color="primary">
+                                    <x-link.solid rel="nofollow"
+                                                  :href="\Illuminate\Support\Facades\URL::temporarySignedRoute('downloads.get',now()->addDay(), ['url'=>$episode->mp4])"
+                                                  size="md" color="primary">
                                         {{__('download :title' ,['title'=>__('video')])}}
                                     </x-link.solid>
                                 @endcan

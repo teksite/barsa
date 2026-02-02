@@ -1,4 +1,3 @@
-
 INSERT INTO `blog_category_post` (`category_id`, `post_id`) VALUES
                                                                 (1, 81),
                                                                 (1, 83),
@@ -30,6 +29,7 @@ INSERT INTO `blog_category_post` (`category_id`, `post_id`) VALUES
                                                                 (2, 65),
                                                                 (2, 91),
                                                                 (2, 124),
+                                                                (2, 130),
                                                                 (4, 31),
                                                                 (4, 32),
                                                                 (4, 33),
@@ -74,6 +74,10 @@ INSERT INTO `blog_category_post` (`category_id`, `post_id`) VALUES
                                                                 (5, 125),
                                                                 (5, 126),
                                                                 (5, 127),
+                                                                (5, 128),
+                                                                (5, 129),
+                                                                (5, 132),
+                                                                (5, 133),
                                                                 (6, 21),
                                                                 (6, 23),
                                                                 (6, 24),
@@ -103,6 +107,7 @@ INSERT INTO `blog_category_post` (`category_id`, `post_id`) VALUES
                                                                 (8, 115),
                                                                 (8, 118),
                                                                 (8, 122),
+                                                                (8, 131),
                                                                 (9, 57),
                                                                 (9, 61),
                                                                 (9, 74),

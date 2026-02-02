@@ -15,8 +15,7 @@
             data-type="{{ $type }}"
             {{ $checkUrl ? 'data-check-url='.$checkUrl : '' }}
             data-token="{{csrf_token()}}"
-            controls
-        >
+            controls >
             <source src="{{ $src }}" type="{{ $videoType }}">
             @foreach($srcSets as $src)
                 <source src="{{ $src['src'] }}" type="{{ $src['type'] ?? '' }}">
