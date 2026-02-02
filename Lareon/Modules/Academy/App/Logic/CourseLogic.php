@@ -91,8 +91,7 @@ class CourseLogic
             Chapter::query()->whereIn('id', $idsToDelete)->delete();
         }
 
-
-        if (count($chapters['ids'] ?? []) == 0 || count($chapters['new']?? []) == 0) {
+        if (count($chapters['ids'] ?? []) == 0 && count($chapters['new']?? []) == 0) {
             $chapters['new'][] = __('chapter 1');
         }
         foreach ($chapters['ids'] ?? [] as $id => $title) {
