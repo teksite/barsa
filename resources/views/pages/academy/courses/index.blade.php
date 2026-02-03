@@ -18,6 +18,10 @@
             </div>
 
             @foreach($groups as $group)
+               @if($group->id === 2)
+                   @continue
+
+               @endif
                 <div x-show="selectedGroup === '' || selectedGroup === '{{ $group->title }}'"
                      class="flex items-center gap-3 mb-12">
                     <i class="tkicon fill-zinc-300 stroke-zinc-300 hidden md:block" size="32" data-icon="circle-texture"></i>
