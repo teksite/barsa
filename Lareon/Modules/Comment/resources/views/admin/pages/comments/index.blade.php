@@ -38,7 +38,7 @@
                                         </div>
                                     </div>
                                     <div class="text-sm mt-1">
-                                        {{strip_tags($comment->message)}}
+                                        {{str_replace('script' ,'scrpty', strip_tags($comment->message))}}
                                     </div>
                                 </div>
 

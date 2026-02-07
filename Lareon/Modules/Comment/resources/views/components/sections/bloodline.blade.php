@@ -15,7 +15,7 @@
 
                 <span dir="ltr">{{$cmnt->confirmed ? '✔' : '❗'}}</span>
                 <div>
-                    {{strip_tags($cmnt->message}}
+                    {{str_replace('script' ,'scrpty', strip_tags($cmnt->message))}}
                 </div>
             </div>
         </li>

@@ -12,7 +12,7 @@
                         <td class="p-3">
                             <div class="flex gap-3">
                                 <x-lareon::link.show :href="$comment->path()"/>
-                                {{$comment->title}}
+                                {{str_replace('script' ,'scrpty', strip_tags($comment->title))}}
                             </div>
                         </td>
                         <td class="p-3">
