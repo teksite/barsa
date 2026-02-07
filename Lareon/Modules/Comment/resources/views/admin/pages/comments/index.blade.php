@@ -62,7 +62,6 @@
                 @endif
             </x-lareon::table>
             {{$comments->appends($_GET)->links()}}
-
             <div class="mt-6">
                 <div class="flex items-center gap-3">
                     <x-lareon::input.label :title="__('delete')" for="deleteManyForm"/>
