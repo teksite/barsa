@@ -59,7 +59,9 @@
                                              width="300" height="200" fetchpriority="low" decoding="async"
                                              loading="lazy">
                                     @endif
-                                    {{$item->title ?? $item->name}}
+                                    <span class="text-sm font-semibold">
+                                        {{$item->title ?? $item->name}}
+                                    </span>
                                 </a>
 
 
