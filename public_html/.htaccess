@@ -1,56 +1,53 @@
-############################################
-# htaccess فول کانفیگ Laravel
-# شامل: امنیت، performance، SEO
-# همه بخش‌ها کامنت گذاری شده‌اند
-############################################
-
 <IfModule mod_rewrite.c>
-    RewriteEngine On
-
-    ########################################
-    # 1. Disable MultiViews and Indexes
-    # اجباری برای امنیت (اجتناب از دسترسی به فایل‌ها و پوشه‌های مخفی)
-    ########################################
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
-    ########################################
-    # 2. Handle Authorization Header
-    # اجباری برای Laravel Passport / API Auth
-    ########################################
+    RewriteEngine On
+
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    ########################################
-    # 3. Redirect Trailing Slashes if Not a Folder
-    # اختیاری برای SEO (canonical URL بدون / در انتهای مسیر)
-    ########################################
+    # Redirect URLs containing index.php to non-index.php URL
+    RewriteCond %{THE_REQUEST} \s/index\.php [NC]
+    RewriteRule ^index\.php/?(.*)$ $1 [R=301,L,NC]
+
+    # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
-    ########################################
-    # 4. Front Controller for Laravel
-    # اجباری - همه درخواست‌ها به index.php منتقل شود
-    ########################################
+    # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
-
 </IfModule>
 
-########################################
-# 5. Serve XML and Other Types Correctly
-# اجباری برای Sitemap و manifest
-########################################
-AddType application/xml .xml
-AddType application/manifest+json .webmanifest
+<FilesMatch "\.xml$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+</FilesMatch>
 
-########################################
-# 6. Security Headers
-# اجباری / اختیاری: امنیت مرورگر و جلوگیری از XSS / Clickjacking
-########################################
+
+<FilesMatch "^(artisan|server\.php|composer\.(json|lock)|\.env|\.git)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
 <IfModule mod_headers.c>
     # جلوگیری از Clickjacking
     Header always append X-Frame-Options SAMEORIGIN
@@ -65,151 +62,6 @@ AddType application/manifest+json .webmanifest
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
 </IfModule>
 
-########################################
-# 7. Cache Control برای استاتیک
-# اختیاری ولی برای سرعت بسیار مهم
-########################################
-<IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresByType image/jpg "access plus 1 year"
-    ExpiresByType image/jpeg "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType image/gif "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType text/javascript "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType application/font-woff2 "access plus 1 year"
-</IfModule>
-
-########################################
-# 8. Compression Gzip / Brotli
-# اختیاری ولی برای Performance بسیار مهم
-########################################
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml
-</IfModule>
-
-<IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css application/javascript application/json application/xml
-</IfModule>
-
-########################################
-# 9. Prevent Hotlinking Images
-# اختیاری - جلوگیری از مصرف پهنای باند
-########################################
-#<IfModule mod_rewrite.c>
-#    RewriteCond %{HTTP_REFERER} !^$
-#    RewriteCond %{HTTP_REFERER} !^https://(www\.)?yourdomain\.com/ [NC]
-#    RewriteRule \.(jpg|jpeg|png|gif|svg)$ - [F,NC]
-#</IfModule>
-
-########################################
-# 10. Optional: Force HTTPS
-# اختیاری ولی توصیه می‌شود
-########################################
-#<IfModule mod_rewrite.c>
-#    RewriteCond %{HTTPS} off
-#    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-#</IfModule>
-
-########################################
-# 11. Optional: Prevent Access to Hidden Files / Configs
-# اختیاری اما امن
-########################################
-<FilesMatch "^(\.env|\.git|\.htaccess|composer\.(json|lock))$">
-    Require all denied
-</FilesMatch>
-
-########################################
-# 12. Sitemap Route Special Rule (اگر route-generated)
-# اختیاری: جلوگیری از تبدیل XML به HTML
-########################################
-RewriteRule ^sitemap\.xml$ /index.php [L]
-
-########################################
-# پایان فایل
-########################################
-
-#
-#<IfModule mod_rewrite.c>
-#    <IfModule mod_negotiation.c>
-#        Options -MultiViews -Indexes
-#    </IfModule>
-#
-#    RewriteEngine On
-#
-#    # --- Force HTTPS and remove www ---
-#    # اگر دامنه‌ات غیر از barsasoft.com است، اینجا تغییر بده.
-#    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC,OR]
-#    RewriteCond %{HTTPS} off
-#    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
-#
-#    # --- Block direct access to index.php ---
-#    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
-#    RewriteRule ^index\.php$ / [R=301,L]
-#
-#    # --- Handle Authorization Header ---
-#    RewriteCond %{HTTP:Authorization} .
-#    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-#
-#    # --- Redirect Trailing Slashes If Not A Folder ---
-#    RewriteCond %{REQUEST_FILENAME} !-d
-#    RewriteCond %{REQUEST_URI} (.+)/$
-#    RewriteRule ^ %1 [L,R=301]
-#
-#    # --- Laravel Front Controller ---
-#    RewriteCond %{REQUEST_FILENAME} !-d
-#    RewriteCond %{REQUEST_FILENAME} !-f
-#    RewriteRule ^ index.php [L]
-#</IfModule>
-#
-## --- Enable GZIP Compression ---
-#<IfModule mod_deflate.c>
-#    AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css
-#    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
-#    AddOutputFilterByType DEFLATE application/json application/xml
-#    AddOutputFilterByType DEFLATE image/svg+xml
-#</IfModule>
-#
-## --- Optional: Enable Brotli if available ---
-#<IfModule mod_brotli.c>
-#    BrotliCompressionQuality 6
-#    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
-#</IfModule>
-#
-## --- Security Headers ---
-#<IfModule mod_headers.c>
-#    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-#    Header set X-Frame-Options "SAMEORIGIN"
-#    Header set X-XSS-Protection "1; mode=block"
-#    Header set X-Content-Type-Options "nosniff"
-#    Header set Referrer-Policy "strict-origin-when-cross-origin"
-#    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
-#</IfModule>
-#
-## --- Cache static assets for performance ---
-#<IfModule mod_expires.c>
-#    ExpiresActive On
-#    ExpiresByType image/jpg "access plus 1 year"
-#    ExpiresByType image/jpeg "access plus 1 year"
-#    ExpiresByType image/gif "access plus 1 year"
-#    ExpiresByType image/png "access plus 1 year"
-#    ExpiresByType text/css "access plus 1 month"
-#    ExpiresByType application/javascript "access plus 1 month"
-#    ExpiresByType text/html "access plus 1 hour"
-#</IfModule>
-#
-## --- Deny access to hidden and sensitive files ---
-#<FilesMatch "^\.">
-#    Require all denied
-#</FilesMatch>
-#
-#<FilesMatch "^(composer|package)\.(json|lock)$">
-#    Require all denied
-#</FilesMatch>
-
-#
 #RewriteEngine On
 #RewriteCond %{HTTP_HOST} ^www.barsasoft.com [NC]
 #RewriteRule ^(.*)$ https://barsasoft.com/$1 [L,R=301]
