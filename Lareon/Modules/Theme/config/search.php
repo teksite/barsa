@@ -2,12 +2,12 @@
 
 return [
     'models' => [
-        [
-            'label' => 'tags',
-            'model' => \Lareon\Modules\Tag\App\Models\Tag::class,
-            'columns' => ['title'],
-            'selected'=>['title' ,'id']
-        ],
+//        [
+//            'label' => 'tags',
+//            'model' => \Lareon\Modules\Tag\App\Models\Tag::class,
+//            'columns' => ['title'],
+//            'selected'=>['title' ,'id']
+//        ],
 
         [
             'label' => 'posts',

@@ -20,6 +20,9 @@ class SearchController extends Controller
 
     public function search(Request $request)
     {
+        if (auth()->id() !==1){
+            abort(403 , 'under maintenance');
+        }
         $page = Page::where('label', 'search-page')->first() ?? null;
         $keyword = $request->has('q') ? $request->input('q') : null;
 
@@ -28,7 +31,6 @@ class SearchController extends Controller
 
         $label = $request->has('label') ? $request->input('label') : null;
         $result = $keyword ? (new SearchLogic())->search($keyword, $label)->result : [];
-
         return view('pages.search', compact('seo', 'page', 'result'));
     }
 

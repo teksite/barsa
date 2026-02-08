@@ -28,6 +28,12 @@
             <nav class="mt-6 flex items-center gap-6">
                 <span class="font-semibold text-sm">{{__('based on')}}:</span>
                 <ul class="flex items-center gap-2 flex-wrap ">
+                    <li>
+                        <a href="{{request()->fullUrlWithoutQuery(['label'])}}"
+                           class="px-2 py-1 bordering rounded-lg text-sm hover:bg-green-300 {{request()->input('label' ) === null ? 'bg-green-200':''}}" >
+                            {{__('all')}}
+                        </a>
+                    </li>
                     @foreach($result['count'] ?? [] as $model=>$count)
                         <li>
                             <a href="{{request()->fullUrlWithQuery(['s'=>request()->s,'label'=>$model])}}"
