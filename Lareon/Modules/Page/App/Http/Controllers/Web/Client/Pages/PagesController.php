@@ -13,6 +13,9 @@ class PagesController extends Controller
 
     public function show(Page $page)
     {
+        if ($page->label && in_array($page->labe,['homepage' ,'home-page']) ){
+            return redirect()->to('/');
+        }
         $seo = (new SeoGeneratorLogic())->generate($page)->result;
         $extra = $page->getMeta();
         return View::first(["pages.pages.templates.$page->template", 'pages.pages.show'], compact('page','extra'  ,'seo'));

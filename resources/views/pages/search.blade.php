@@ -1,5 +1,5 @@
 <x-client-layout :seo="$seo">
-    {{--    <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>--}}
+{{--        <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>--}}
     <header class="py-12">
         <div class="text-center mb-12">
             <div class="relative inline-block mx-auto w-fit">

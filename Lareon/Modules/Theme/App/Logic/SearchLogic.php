@@ -33,6 +33,7 @@ class SearchLogic
                 $label = $searchable['label'];
                 $selected = $searchable['selected'] ?? ['id', 'title', 'featured_image', 'slug' ,'created_at', 'updated_at'];
                 $selected[] = 'created_at';
+                $selected[] = 'updated_at';
 
                 $hasTagsRelation = method_exists($modelClass, 'tags') ||
                     array_key_exists('tags', (new $modelClass)->getRelations() ?? []);
@@ -60,7 +61,7 @@ class SearchLogic
                         ->paginate(20);
                 }
                 if (is_null($targetModel)) {
-                    $allItems = $allItems->merge($query->select($selected)->get());
+                    $allItems = $allItems->merge($query->select($selected)->orderBy('updated_at')->get());
                 }
             }
             if (is_null($targetModel)) {
