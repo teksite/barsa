@@ -7,9 +7,9 @@
         @foreach($course->chapters()->orderBy('order')->get() as $chapter)
             @php($isActive =$course->chapters()->count() === 1 || $chapter->episodes->contains(fn($e) => $e->path() === $episode->path()))
             <li>
-                <div x-data="{open:  @js($isActive) }" class="transition duration-150 ease-in-out xbox" role="region" aria-labelledby="replies-button">
+                <div x-data="{open:  @js($isActive) }" class=" border border-zinc-600 transition duration-150 ease-in-out xbox rounded-xl" role="region" aria-labelledby="replies-button">
                     <button @click="open=!open" x-bind:title="open ? '{{__('close')}}' : '{{__('open')}}'" x-bind:aria-expanded="open" aria-label="{{__('toggle open and close chapter')}}" type="button" role="button"
-                            class="text-zinc-300 border border-zinc-600 {{$isActive ? 'bg-zinc-600' : ''}} rounded-xl p-3 flex items-center justify-between gap-3 w-full text-xs cursor-pointer" id="replies-button-{{$loop->iteration}}"
+                            class="text-zinc-300 {{$isActive ? 'bg-zinc-600' : ''}} rounded-xl p-3 flex items-center justify-between gap-3 w-full text-xs cursor-pointer" id="replies-button-{{$loop->iteration}}"
                             :class="{'bg-zinc-600': open,'bg-transparent': !open }">
                                <span>
                                    {{$chapter->title}}
