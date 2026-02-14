@@ -9,8 +9,7 @@
             <li>
                 <div x-data="{open:  @js($isActive) }" class=" border border-zinc-600 transition duration-150 ease-in-out xbox rounded-xl" role="region" aria-labelledby="replies-button">
                     <button @click="open=!open" x-bind:title="open ? '{{__('close')}}' : '{{__('open')}}'" x-bind:aria-expanded="open" aria-label="{{__('toggle open and close chapter')}}" type="button" role="button"
-                            class="text-zinc-300 {{$isActive ? 'bg-zinc-600' : ''}} rounded-xl p-3 flex items-center justify-between gap-3 w-full text-xs cursor-pointer" id="replies-button-{{$loop->iteration}}"
-                            :class="{'bg-zinc-600': open,'bg-transparent': !open }">
+                            class="text-zinc-300 rounded-xl p-3 flex items-center justify-between gap-3 w-full text-xs cursor-pointer" id="replies-button-{{$loop->iteration}}" >
                                <span>
                                    {{$chapter->title}}
                                </span>
@@ -19,7 +18,7 @@
                             >
                         </span>
                     </button>
-                    <div class="px-1 mt-3" x-show="open" x-cloak
+                    <div class="px-1 mt-3 pb-6" x-show="open" x-cloak
                          x-transition:enter="transition-transform transition-opacity ease-out duration-300"
                          x-transition:enter-start="opacity-0 transform"
                          x-transition:enter-end="opacity-100 transform translate-y-0"
