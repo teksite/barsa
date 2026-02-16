@@ -162,7 +162,7 @@
                         <img src="{{$extra['structure']['image']}}"
                              alt="{{$extra['structure']['title'] ?? __('structure of :title' ,['title'=>__('systemsaz')])}}"
                              width="900" height="488" loading="lazy" decoding="async" fetchpriority="low"
-                             class="mx-auto">
+                             class="mx-auto mix-blend-multiply">
                     @endisset
                     <ul class="space-y-6 p mt-6">
                         @foreach($extra['structure']['items'] as $structure)
