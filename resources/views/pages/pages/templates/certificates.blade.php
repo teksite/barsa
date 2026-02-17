@@ -50,8 +50,7 @@
                                            x-on:click.prevent="$dispatch('open-modal', 'open-certification')"
                                            target="{{$certification->id}}">
                                         <div class="w-full aspect-3/2 overflow-hidden">
-                                            <img src="{{$certification->featured_image}}" alt="{{$certification->title}}"
-                                                 width="150" height="100" class="w-full" loading="lazy" fetchpriority="auto" decoding="async">
+                                            <img src="{{$certification->featured_image}}" alt="{{$certification->title}}" width="150" height="100" class="w-full" loading="lazy" fetchpriority="auto" decoding="async">
                                         </div>
                                         @if($certification->body)
                                             <div class="hidden">
@@ -64,13 +63,9 @@
                                             <i class="tkicon fill-none stroke-main_color" data-icon="eye" size="16"></i>
                                         </span>
 
-                                        <div class="px-1 px-2">
-                                           <button type="button" role="button"  class="w-full text-sm title text-gray-900 flex items-center justify-between py-1 px-3" aria-controls="certificate-popup">
-                                                <span class="text-start">
-                                                    {{$certification->title}}
-                                                </span>
-                                           </button>
-                                       </div>
+                                        <button type="button" role="button" class="block w-full text-sm title text-center text-gray-900 py-3 px-3" aria-controls="certificate-popup">
+                                            {{$certification->title}}
+                                        </button>
                                     </x-box>
                                 </li>
                             @endforeach
@@ -79,21 +74,19 @@
                 @endif
             @endif
         </div>
-        <x-modal name="open-certification" focusable x-data="" >
+        <x-modal name="open-certification" focusable x-data="">
             <section class=" max-h-[90svh] overflow-y-auto" id="modalInnerEl" aria-labelledby="modal-title">
                 <div class="px-3 py-0.5 flex justify-between items-center item" id="">
-                    <img src="/uploads/logo/logo.png" alt="{{__('logo')}} {{config('app.name')}}" width="50" height="50" id="modal-logo">
+                    <img src="{{asset('/uploads/logo/logo.png')}}" alt="{{__('logo')}} {{config('app.name')}}" width="50" height="50" id="modal-logo">
                     <h4 id="modal-title" class="!mb-0 mx-auto"></h4>
                     <div id="modal-description" class=""></div>
                 </div>
                 <div id="modal-images">
-                    <!-- Swiper -->
-                        <div id="modal-body" class=""></div>
+                    <div id="modal-body" class=""></div>
                 </div>
             </section>
 
         </x-modal>
-
 
 
     </main>
