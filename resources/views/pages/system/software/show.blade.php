@@ -143,8 +143,7 @@
                     <div class="xl:order-1 mb-24">
                         @if(isset($software->properties['image']))
                             <div class="sticky top-0">
-                                <img src="{{$software->properties['image']}}" alt="{{__('benefits of work by :title',['title'=>$software->title])}}"
-                                     width="450" height="450" fetchPriority="low" decoding="async" loading="lazy" class="w-full h-auto">
+                                <img src="{{$software->properties['image']}}" alt="{{__('benefits of work by :title',['title'=>$software->title])}}" width="450" height="450" fetchPriority="low" decoding="async" loading="lazy" class="w-full h-auto">
                             </div>
                         @endif
                     </div>
