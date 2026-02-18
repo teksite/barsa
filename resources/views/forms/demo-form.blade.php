@@ -46,7 +46,7 @@
         <x-input.error :messages="$errors->get('software.*')" class="mt-2"/>
         <div>
             <ul class="accordion-list space-y-3"  x-data="{ selected : null }">
-                <li class="">
+                <li class="software-acc rounded-lg border border-zinc-200">
                     <div :class="selected === 0 ? 'border-b border-zinc-200' : ''">
                         <button type="button" role="button" title="سیستم ساز"  class="w-full justify-between flex items-center gap-6"
                                 @click="selected = selected === 0 ? null :0"
@@ -74,7 +74,7 @@
                 </li>
                 @foreach(\Lareon\Modules\System\App\Models\Solution::query()->select('title' ,'id','order')->get()->sortBy('order') as $solution)
                  @php($randomSol=rand(10000,99999))
-                <li class="">
+                    <li class="software-acc rounded-lg border border-zinc-200">
                    <div :class="selected === {{ $loop->index + 1 }} ? 'border-b border-zinc-200' : ''">
                              <button type="button" role="button" title="{{__('software of :title',['title'=>$solution->title])}}"  class="w-full justify-between flex items-center gap-6"
                                      @click="selected = selected === {{ $loop->index + 1 }} ? null : {{ $loop->index + 1 }}"

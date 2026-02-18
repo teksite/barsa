@@ -35,7 +35,7 @@
                         @endif
                     </div>
                     <div>
-                        <img src="{{$extra['features']['image']}}" alt="{{$extra['features']['title']}}" class="mx-auto"
+                        <img src="{{$extra['features']['image']}}" alt="{{$extra['features']['title']}}" class="mix-blend-multiply mx-auto"
                              width="500" height="404" loading="lazy" fetchpriority="low" decoding="async">
                     </div>
                 </div>

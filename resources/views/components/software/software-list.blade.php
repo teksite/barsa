@@ -3,9 +3,9 @@
     @if($template ==='accordion')
         <div class="inner-container space-y-6 p-6 bordering">
             <h3 class="-mt-9 ">
-                        <span class="inline-block bg-zinc-50 bordering px-3 py-2 rounded-lg">
-                            {!! __('softwares') !!}
-                        </span>
+               <span class="inline-block bg-zinc-50 bordering px-3 py-2 rounded-lg">
+                   {!! __('softwares') !!}
+               </span>
             </h3>
             @foreach($groups as $group=>$softwareList)
                 <x-box class="px-6">
@@ -54,14 +54,14 @@
         </div>
     @else
         @foreach($groups as $group=>$softwareList)
-            <div class="inner-container p-6 softwareListBox rounded-lg bordering mb-12 shadow-lg x-box">
+            <div class="inner-container p-6 softwareListBox bordering mb-12 ">
                 <ul class="space-y-6">
                     <li>
                         <div class="">
                             <h3 class="-mt-9 ">
-                                        <span class="inline-block bg-white bordering px-3 py-2 rounded-lg">
-                                            {!! __($group) !!}
-                                        </span>
+                                <span class="inline-block  bordering px-3 py-2 rounded-lg bg-zinc-50">
+                                    {!! __($group) !!}
+                                </span>
                             </h3>
                             @isset($softwareList['description'])
                                 <p>
@@ -69,7 +69,7 @@
                                 </p>
                             @endisset
                         </div>
-                        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-center mt-3">
+                        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-center mt-3 x-box p-6">
                             @foreach($softwareList['software'] as $software)
                                 @php($parent=$loop->parent->index)
                                 <li class="">
