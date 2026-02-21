@@ -6,10 +6,10 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Lareon\Modules\Page\App\Models\Page;
-use Lareon\Modules\Tag\App\Models\Tag;
+use Illuminate\Support\Str;
 use Teksite\Handler\Actions\ServiceWrapper;
 use Teksite\Handler\Services\FetchDataService;
+use Teksite\Module\Facade\Module;
 
 class SearchLogic
 {
@@ -97,7 +97,12 @@ class SearchLogic
             ];
 
             foreach ($searchables as $searchable) {
+
                 $modelClass = $searchable['model'];
+
+                if (!$this->isModuleEnable($modelClass ?? '')) continue;
+
+
                 $columns = $searchable['columns'];
                 $label = $searchable['label'];
                 $selected = $searchable['selected'] ?? ['id', 'title', 'featured_image', 'slug'];
@@ -134,5 +139,11 @@ class SearchLogic
         });
     }
 
+    private function isModuleEnable(?string $model): bool
+    {
+        if (is_null($model) || !class_exists($model) || strlen(trim($model)) === 0) return false;
+        $module = Str::between($model, 'Modules\\', '\\App');
+        return Module::isEnabled($module);
+    }
 }
 
