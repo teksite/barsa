@@ -25,7 +25,7 @@
                                     <div class="">
                                         <a href="{{$item->path()}}">
                                             <figure class="flex flex-col lg:flex-row items-center gap-6">
-                                                <img src="{{$item->featured_image}}" alt="{{$item->title}}" width="150" height="75" loading="lazy" decoding="async" fetchpriority="high">
+                                                <img src="{{$item->featured_image}}" alt="{{$item->title}}" class="w-full md:w-32" width="600" height="300" loading="lazy" decoding="async" fetchpriority="high">
                                                 <figcaption class="text-center lg:text-start">
                                                     {{$item->title}}
                                                 </figcaption>

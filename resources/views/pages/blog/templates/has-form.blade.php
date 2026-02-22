@@ -28,42 +28,15 @@
                 </div>
             </div>
         </main>
+
         <div class=" md:col-span-3 lg:col-span-1 xl:grid-cols-1">
             <div class="sticky top-6">
-                <aside class="x-box mb-9">
-                    <h2 class="text-lg !mb-1">
-                        {{__('last posts')}}
-                    </h2>
-                    <hr class="my-3">
-                    <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1 divide-y divide-slate-200">
-                        @foreach($lastPosts as $lastPost)
-                            <li class="py-3">
-                                <figure class="flex flex-col items-center gap-1">
-                                    <img src="{{$lastPost->featured_image}}" alt="{{$lastPost->title}}"
-                                         width="200" height="100" fetchpriority="low" loading="lazy"
-                                         decoding="async">
-                                    <figcaption class="text-center">
-                                        <a href="{{$lastPost->path()}}" class="link-regular text-sm">
-                                            {{$lastPost->title}}
-                                        </a>
-                                    </figcaption>
-                                </figure>
-                            </li>
-                        @endforeach
-                    </ul>
+                <aside class="x-box mb-6">
+                    <x-blog.last-posts :posts="$lastPosts"/>
                 </aside>
-                <aside class="mb-9">
-                    <x-box class="relative p-6 ">
-                        <h5 class="text-sm bg-white px-3 py-1 absolute start-1.5 -top-5 z-10 border border-transparent rounded shadow">
-                            {{__('request demo')}}
-                        </h5>
-                        <x-link.outline href="/demo-request" class="flex items-center gap-2 w-full" size="md">
-                            <i class="tkicon fill-none stroke-current" size="32" data-icon="demo"></i>
-                            {{__('form link')}}
-                        </x-link.outline>
-                    </x-box>
+                <aside class="my-6 mb-9">
+                    <x-blog.demo-link />
                 </aside>
             </div>
-        </div>
-    </div>
+        </div>    </div>
 </x-post-layout>

@@ -14,13 +14,14 @@
                 </div>
             </div>
         </main>
+
         <div class=" md:col-span-3 lg:col-span-1 xl:grid-cols-1">
             <div class="sticky top-6">
                 <aside class="x-box mb-6">
                     <x-blog.last-posts :posts="$lastPosts"/>
                 </aside>
                 <aside class="my-6 mb-9">
-                    <x-blog.demo-link/>
+                    <x-blog.demo-link />
                 </aside>
             </div>
         </div>
