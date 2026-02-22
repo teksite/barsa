@@ -431,6 +431,10 @@ const handleSuccessFormRegistration = function (event) {
 
     if (form.hasAttribute('data-for')) {
         const boxData = document.getElementById(form.getAttribute('data-for'));
+        const softwareSelectionBox = document.getElementById('selected_software');
+        if (softwareSelectionBox){
+            softwareSelectionBox.innerContent = '';
+        }
         if (boxData) {
             const base64Encoded = boxData.getAttribute('data-target');
             if (base64Encoded) {

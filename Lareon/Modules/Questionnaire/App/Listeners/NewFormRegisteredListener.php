@@ -54,7 +54,7 @@ class NewFormRegisteredListener implements ShouldQueue
      */
     private function sendEmailsToAdmins(array $emails, Form $form, Inbox $inbox): void
     {
-        $subject =__(config('app.name')) . ' - '. __('a new :title form submitted', ['title' => $form->title]);
+        $subject = __(config('app.name')) . ' - ' . __('a new :title form submitted', ['title' => $form->title]);
         $heading = "#" . __('hi');
         $introduction = [
             __('a new form has been submitted: :title', ['title' => $form->title]),
@@ -76,9 +76,9 @@ class NewFormRegisteredListener implements ShouldQueue
 
         foreach ($emails as $to) {
             try {
-                Notification::route('mail',$to)->notify(new NewFormSubmitNotifiaction($content));
+                Notification::route('mail', $to)->notify(new NewFormSubmitNotifiaction($content));
 
-            }catch (Exception $exception ){
+            } catch (Exception $exception) {
                 Log::error("sending mail to (admin side) $to failed");
                 Log::error($exception);
             }
@@ -106,7 +106,7 @@ class NewFormRegisteredListener implements ShouldQueue
             try {
                 Mail::to($email)->queue($mail);
 
-            }catch (Exception $exception){
+            } catch (Exception $exception) {
                 Log::error("sending mail to (client side) $email failed");
                 Log::error($exception);
             }
@@ -166,7 +166,7 @@ class NewFormRegisteredListener implements ShouldQueue
                         'response' => $response->body(),
                     ]);
                 }
-            }catch (Exception|ConnectionException $exception){
+            } catch (Exception|ConnectionException $exception) {
                 Log::error("sending data to SAKOO ($url) or connecting to it failed");
                 Log::error($exception);
             }
@@ -177,8 +177,15 @@ class NewFormRegisteredListener implements ShouldQueue
 
     private function toSakoo($info)
     {
-        $softwareArr = isset($info['page title']) ? [$info['page title']] : (isset($info['software']) && is_string($info['software']) ? [$info['software']] : ($info['software'] ?? []));
-        $software = implode(", ", $softwareArr);
+
+        if (isset($info['software']) && is_array($info['software']) && count($info['software'])) {
+            $software = implode(", ", $info['software']);
+        }elseif(isset($info['software']) && is_string($info['software'])){
+            $software = $info['software'];
+        }else{
+            $software = $info['page title'] ?? 'not selected';
+        }
+
         return [
             'event' => $info['fromWhere'] ?? "NOT MENTIONED",
             'name' => $info['name'] ?? "NOT MENTIONED",
