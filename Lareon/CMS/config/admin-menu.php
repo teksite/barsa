@@ -41,6 +41,11 @@ return [
                 'can' => 'admin.setting.log.read',
                 'route' => 'admin.settings.logs.index',
             ],
+            [
+                'title' => 'maintenance',
+                'can' => 'admin.setting.edit',
+                'route' => 'admin.settings.maintenance.show',
+            ],
         ],
     ],
     [

@@ -11,6 +11,7 @@ use Lareon\CMS\App\Http\Controllers\Web\Admin\DashboardController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Settings\CachesController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Settings\InfoController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Settings\LogsController;
+use Lareon\CMS\App\Http\Controllers\Web\Admin\Settings\MaintenanceController;
 use Lareon\CMS\App\Http\Controllers\Web\Admin\Users\UsersController;
 
 Route::get('/', [DashboardController::class, 'show'])->name('dashboard');
@@ -44,6 +45,10 @@ Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [LogsController::class, 'index'])->name('index');
         Route::delete('/clear', [LogsController::class, 'clear'])->name('clear');
         Route::delete('/destroy', [LogsController::class, 'destroy'])->name('destroy');
+    });
+    Route::prefix('maintenance')->name('maintenance.')->group(function () {
+        Route::get('/', [MaintenanceController::class, 'show'])->name('show');
+        Route::patch('/', [MaintenanceController::class, 'update'])->name('update');
     });
 });
 

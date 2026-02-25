@@ -440,9 +440,9 @@ const handleSuccessFormRegistration = function (event) {
             if (base64Encoded) {
                 const fileURL = atob(base64Encoded);
                 boxData.innerHTML = `
-                    <a class="primary-solid text-center block w-full mt-6"
-                       download
-                       href="${fileURL}">دانلود فایل</a>
+                    <a class="primary-solid text-center block w-full mt-6" download href="${fileURL}">
+                      دانلود فایل
+                    </a>
                 `;
             }
         }
