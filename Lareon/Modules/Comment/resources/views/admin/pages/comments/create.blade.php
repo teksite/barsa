@@ -24,7 +24,7 @@
                         <hr class="my-3">
                     @endif
                     <div>
-                        {{strip_tags($parentComment->message}}
+                        {{strip_tags($parentComment->message)}}
                     </div>
                 </div>
                 <div class="p-3 rounded-lg border border-slate-300">

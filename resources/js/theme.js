@@ -433,7 +433,7 @@ const handleSuccessFormRegistration = function (event) {
         const boxData = document.getElementById(form.getAttribute('data-for'));
         const softwareSelectionBox = document.getElementById('selected_software');
         if (softwareSelectionBox){
-            softwareSelectionBox.innerContent = '';
+            softwareSelectionBox.innerHTML = '';
         }
         if (boxData) {
             const base64Encoded = boxData.getAttribute('data-target');
