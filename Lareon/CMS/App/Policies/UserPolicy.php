@@ -63,8 +63,12 @@ class UserPolicy
 
     protected function check(User $user, User $client ,string $message = 'you cannot edit this user'): Response
     {
+      if ($user->id === 1){
+          return Response::allow();
+
+      }
         if ($client->hasRole(['admin','owner','administrator'])){
-            if (!$user->hasRole(['administrator','owner'])){
+            if (!$user->hasRole(['administrator','owner' ,'admin'])){
                return  Response::deny($message);
             }
         }

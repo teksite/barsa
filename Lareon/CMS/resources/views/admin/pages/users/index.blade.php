@@ -9,13 +9,16 @@
             <x-lareon::table :headers="['id'=>'#',__('featured image') ,'name'=>__('name'),'phone'=>__('phone'),'email'=>__('email'),'created_at'=>__('created at') ,'parent_id'=> __('creator') ,]">
                 @if(count($users))
                 @foreach($users as $key=>$user)
+                    @if($user->id  === 1)
+                        @continue
+                    @endif
                     <tr>
                         <td class="p-3">{{$users->firstItem() + $key}}</td>
                         <td><img src="/storage/admin/avatar-default.jpg" alt="{{$user->name}}" width="45" height="45" fetchpriority="low" decoding="async" loading="lazy"></td>
                         <td>{{$user->name}}</td>
                         <td>{{$user->phone}}</td>
                         <td>{{$user->email}}</td>
-                        <td>{{dateAdapter($user->created_at) ?? '-'}}</td>
+          ً              <td>{{dateAdapter($user->created_at) ?? '-'}}</td>
                         <td>{{$user->parent()?->name ?? '-'}}</td>
                         <td>
                             <div class="action">

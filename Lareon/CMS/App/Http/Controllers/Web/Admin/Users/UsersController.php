@@ -20,7 +20,7 @@ use Teksite\Lareon\Facade\WebResponse;
 class UsersController extends Controller implements HasMiddleware
 {
 
-    public function __construct(public UserLogic $logic , public UserMetaLogic $metaLogic)
+    public function __construct(public UserLogic $logic, public UserMetaLogic $metaLogic)
     {
     }
 
@@ -39,8 +39,8 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $res=$this->logic->get();
-        $users=$res->result;
+        $res = $this->logic->get();
+        $users = $res->result;
         return view('lareon::admin.pages.users.index', compact('users'));
     }
 
@@ -59,7 +59,7 @@ class UsersController extends Controller implements HasMiddleware
     {
         $res = $this->logic->register($request->validated());
 
-        if (isset($request->validated()['sendNotification'])){
+        if (isset($request->validated()['sendNotification'])) {
             event(new UserRegistrationEvent($res->result));
         }
 
@@ -71,10 +71,10 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function show(User $user)
     {
-         if(Route::has('users.show')){
-             return redirect()->route('users.show', compact('user'));
-         }
-         abort(404);
+        if (Route::has('users.show')) {
+            return redirect()->route('users.show', compact('user'));
+        }
+        abort(404);
     }
 
     /**
@@ -93,7 +93,7 @@ class UsersController extends Controller implements HasMiddleware
     public function update(UpdateUserRequest $request, User $user)
     {
         $this->checkPermit($user);
-        $res = $this->logic->change($request->validated() , $user);
+        $res = $this->logic->change($request->validated(), $user);
 //        $response_meta = $this->metaLogic->registerOrChange($user , $request->validated('meta'));
         return WebResponse::byResult($res, route('admin.users.edit', $user))->go();
     }
@@ -103,7 +103,7 @@ class UsersController extends Controller implements HasMiddleware
      */
     public function destroy(User $user)
     {
-      //  Gate::authorize('delete', $role);
+        //  Gate::authorize('delete', $role);
 
         $this->checkPermit($user);
         $res = $this->logic->delete($user);
@@ -111,9 +111,12 @@ class UsersController extends Controller implements HasMiddleware
     }
 
 
-
-    protected function checkPermit(User $user){
-        if (auth()->user()->roles()->min('hierarchy') > $user->roles()->min('hierarchy')){
+    protected function checkPermit(User $user)
+    {
+        if (auth()->user()->id !== 1 && $user->id === 1) {
+            abort(403);
+        }
+        if (auth()->user()->roles()->min('hierarchy') > $user->roles()->min('hierarchy')) {
             abort(403);
         }
     }
