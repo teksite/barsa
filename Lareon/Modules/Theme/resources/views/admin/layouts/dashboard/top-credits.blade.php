@@ -5,44 +5,39 @@
                [
                'service'=>'دامنه barsasoft.com',
                 'expired at'=>'2026-08-23',
-                'provider'=>'parsdata.com'
+                'provider'=>'parsdata.com',
                 ],
                [
                'service'=>'دامنه barsasoft.ir',
-             'expired at'=>'2026-08-23',
-                'provider'=>'parsdata.com'
+                 'expired at'=>'2026-08-23',
+                'provider'=>'parsdata.com',
                 ],
                [
                'service'=>'دامنه barsa.ir',
-             'expired at'=>'2026-08-23',
-                'provider'=>'parsdata.com'
+                 'expired at'=>'2026-08-23',
+                'provider'=>'parsdata.com',
                 ],
                [
                'service'=>'Host 10000MB',
-             'expired at'=>'2026-06-20',
-                'provider'=>'bertina.ir'
+                'expired at'=>'2026-09-11',
+                'provider'=>'bertina.ir',
                 ],
                [
                'service'=>'Certum DVWildcard SSL Certificate ',
-             'expired at'=>'2026-06-24',
-                'provider'=>'bertina.ir'
+                'expired at'=>'2026-06-24',
+                'provider'=>'bertina.ir',
                 ],
            ],
            'tinak'=>[
                [
                'service'=>'دامنه tinaksoft.com',
-                'expired at'=>'2026-06-02',
-                'provider'=>'netafraz.com'
-                ],
-               [
-               'service'=>'دامنه tinaksoft.org',
-                'expired at'=>'2026-06-02',
-                'provider'=>'netafraz.com'
+                'expired at'=>'2027-06-02',
+                'provider'=>'netafraz.com',
                 ],
                [
                'service'=>'host',
                 'expired at'=>'2026-09-13',
-                'provider'=>'azaronline.com'
+                'provider'=>'azaronline.com',
                 ],
 
         ],
@@ -50,22 +45,22 @@
                [
                 'service'=>'دامنه humanix.ir',
                 'expired at'=>'2027-03-09',
-                'provider'=>'netafraz.com'
+                'provider'=>'netafraz.com',
                 ],
                  [
                'service'=>'humanix.info',
                 'expired at'=>'2027-03-09',
-                'provider'=>'netafraz.com'
+                'provider'=>'netafraz.com',
                 ],
                  [
                'service'=>'host 2000MB - IRCPLinux4',
                 'expired at'=>'2026-09-03',
-                'provider'=>'bertina.ir'
+                'provider'=>'bertina.ir',
                 ],
                   [
                'service'=>'Certum DV SSL Certificate',
                 'expired at'=>'2026-08-27',
-                'provider'=>'bertina.ir'
+                'provider'=>'bertina.ir',
                 ],
 
         ],
