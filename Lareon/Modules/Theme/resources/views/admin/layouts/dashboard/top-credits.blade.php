@@ -40,7 +40,7 @@
                 'provider'=>'azaronline.com',
                 ],
 
-        ],
+            ],
            'humanix'=>[
                [
                 'service'=>'دامنه humanix.ir',
