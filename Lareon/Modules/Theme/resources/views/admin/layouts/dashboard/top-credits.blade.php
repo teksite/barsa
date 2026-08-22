@@ -4,17 +4,17 @@
              'barsa'=>[
                [
                'service'=>'دامنه barsasoft.com',
-                'expired at'=>'2026-08-23',
+                'expired at'=>'2028-08-23',
                 'provider'=>'parsdata.com',
                 ],
                [
                'service'=>'دامنه barsasoft.ir',
-                 'expired at'=>'2026-08-23',
+                 'expired at'=>'2031-08-24',
                 'provider'=>'parsdata.com',
                 ],
                [
                'service'=>'دامنه barsa.ir',
-                 'expired at'=>'2026-08-23',
+                 'expired at'=>'2031-08-24',
                 'provider'=>'parsdata.com',
                 ],
                [
