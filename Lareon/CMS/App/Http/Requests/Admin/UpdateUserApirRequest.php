@@ -1,6 +1,7 @@
 <?php
 namespace Lareon\CMS\App\Http\Requests\Admin;
 
+use Illuminate\Validation\Rule;
 use Teksite\Extralaravel\Http\ApiFormRequest;
 
 class UpdateUserApirRequest extends ApiFormRequest
@@ -23,9 +24,8 @@ class UpdateUserApirRequest extends ApiFormRequest
     {
         return [
             'token' => 'required|string',
-            "name" => 'required|string',
-            "email" => 'required|email|unique:users,email',
-            "phone" => 'required|string|unique:users,phone',
+            "phone" => ['sometimes','nullable','string', Rule::unique('users','phone')->ignore($this->user->id)],
+            "password" => ['sometimes','nullable','string', "min:8"],
         ];
     }
 }
