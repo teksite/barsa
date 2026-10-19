@@ -1,4 +1,8 @@
 <x-client-layout :seo="$seo">
+    @push('headerScripts')
+        <meta name="yn-tag" id="83c8aaee-6996-417a-8af3-3fef85f0d566">
+    @endpush
+    
     <x-slot name="editAddressPage">{{route('admin.pages.edit',$page)}}</x-slot>
 
     <main id="page-content" class="demo-page">
