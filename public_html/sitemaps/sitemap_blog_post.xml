@@ -1,693 +1,807 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
     <url>
-    <loc>http://barsa.test/blog/%D8%AF%D9%88%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%87%D8%A7%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4-%D8%A8%D9%86%DB%8C</loc>
+    <loc>https://barsasoft.com/blog/%D8%AF%D9%88%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%87%D8%A7%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4-%D8%A8%D9%86%DB%8C</loc>
     <lastmod>2024-09-28T18:59:33+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%A8%D8%A7%D8%B2%D8%AF%DB%8C%D8%AF-%D9%85%D8%B9%D8%A7%D9%88%D9%86-%D9%85%D8%AD%D8%AA%D8%B1%D9%85-%D9%88%D8%B2%DB%8C%D8%B1-%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7%D8%A7%D8%AA-%D9%88-%D9%81%D9%86%D8%A7</loc>
+    <loc>https://barsasoft.com/blog/%D8%A8%D8%A7%D8%B2%D8%AF%DB%8C%D8%AF-%D9%85%D8%B9%D8%A7%D9%88%D9%86-%D9%85%D8%AD%D8%AA%D8%B1%D9%85-%D9%88%D8%B2%DB%8C%D8%B1-%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7%D8%A7%D8%AA-%D9%88-%D9%81%D9%86%D8%A7</loc>
     <lastmod>2024-09-16T16:03:28+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%A8%D8%A7%D8%B2%D8%AF%DB%8C%D8%AF-%D8%AD%D8%AC%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85-%D8%AC%D9%86%D8%A7%D8%A8-%D8%A2%D9%82%D8%A7%DB%8C-%D8%B1%D8%A6%DB%8C%D8%B3%DB%8C-%D8%A7%D8%B2-%D8%BA</loc>
+    <loc>https://barsasoft.com/blog/%D8%A8%D8%A7%D8%B2%D8%AF%DB%8C%D8%AF-%D8%AD%D8%AC%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85-%D8%AC%D9%86%D8%A7%D8%A8-%D8%A2%D9%82%D8%A7%DB%8C-%D8%B1%D8%A6%DB%8C%D8%B3%DB%8C-%D8%A7%D8%B2-%D8%BA</loc>
     <lastmod>2024-09-21T13:17:47+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%85%D8%AA%D9%85%D8%B1%DA%A9%D8%B2-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%DB%8C</loc>
+    <loc>https://barsasoft.com/blog/%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%85%D8%AA%D9%85%D8%B1%DA%A9%D8%B2-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%DB%8C</loc>
     <lastmod>2024-09-16T16:03:28+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%DA%86%D9%87%D8%A7%D8%B1%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%88-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D9%85</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%DA%86%D9%87%D8%A7%D8%B1%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%88-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D9%85</loc>
     <lastmod>2023-09-10T05:45:59+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C-%D8%B3%D8%A7</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C-%D8%B3%D8%A7</loc>
     <lastmod>2023-09-10T05:58:02+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B4%D8%B4%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D9%84%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7%D9%86-%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C-%D9%88-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7</loc>
+    <loc>https://barsasoft.com/blog/%D8%B4%D8%B4%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D9%84%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7%D9%86-%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C-%D9%88-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7</loc>
     <lastmod>2023-09-10T06:00:34+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D8%B3%D8%A7%D8%B2-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%D8%B4%D8%B4%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D9%84%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7</loc>
+    <loc>https://barsasoft.com/blog/%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D8%B3%D8%A7%D8%B2-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%D8%B4%D8%B4%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D9%84%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7</loc>
     <lastmod>2023-09-10T06:05:20+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D9%85%D8%AA%D8%AF-%D8%AF%D8%B1-%D8%B4%D8%B1%DA%A9%D8%AA-%D8%B1%D8%A7%D9%87-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D8%B4%D8%AF</loc>
+    <loc>https://barsasoft.com/blog/%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D9%85%D8%AA%D8%AF-%D8%AF%D8%B1-%D8%B4%D8%B1%DA%A9%D8%AA-%D8%B1%D8%A7%D9%87-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D8%B4%D8%AF</loc>
     <lastmod>2024-09-16T16:03:28+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7%D9%86-%D9%88-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3%D8%A7%D9%86</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7%D9%86-%D9%88-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3%D8%A7%D9%86</loc>
     <lastmod>2023-09-10T08:08:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%A8%D8%B1%D8%B3%D8%A7-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D9%85%D9%84%DB%8C</loc>
+    <loc>https://barsasoft.com/blog/%D8%A8%D8%B1%D8%B3%D8%A7-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D9%85%D9%84%DB%8C</loc>
     <lastmod>2023-09-10T07:55:49+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF</loc>
     <lastmod>2023-09-10T08:01:37+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1-%D8%B4%D8%B4%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-itweekend</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1-%D8%B4%D8%B4%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-itweekend</loc>
     <lastmod>2024-09-22T12:37:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1-%D8%A8%DB%8C%D8%B3%D8%AA-%D9%88-%D9%BE%D9%86%D8%AC%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D9%86%D9%88%DB%8C%D9%86-%D8%B1%D8%A7%DB%8C-%D8%AF%D8%B1-%D8%A8%DB%8C%D8%B3%D8%AA-%D9%88-%D9%BE%D9%86%D8%AC%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C</loc>
     <lastmod>2023-09-10T08:17:43+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D8%B3%D8%A7%D8%B2-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%D9%85%D8%AD%D9%84-%D8%AA%D8%A7%D9%84%D8%A7%D8%B1</loc>
+    <loc>https://barsasoft.com/blog/%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D8%B3%D8%A7%D8%B2-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%D9%85%D8%AD%D9%84-%D8%AA%D8%A7%D9%84%D8%A7%D8%B1</loc>
     <lastmod>2023-09-10T08:16:38+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF</loc>
+    <loc>https://barsasoft.com/blog/%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF</loc>
     <lastmod>2023-09-10T08:19:58+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B4%D8%B1%DA%A9%D8%AA-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AD%D8%A7%D9%85%DB%8C-%D8%A7%D9%86%D8%AD%D8%B5%D8%A7%D8%B1%DB%8C-%D8%B3%D9%88%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D9%84</loc>
+    <loc>https://barsasoft.com/blog/%D8%B4%D8%B1%DA%A9%D8%AA-%D8%A8%D8%B1%D8%B3%D8%A7-%D8%AD%D8%A7%D9%85%DB%8C-%D8%A7%D9%86%D8%AD%D8%B5%D8%A7%D8%B1%DB%8C-%D8%B3%D9%88%D9%85%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D9%85%D9%84</loc>
     <lastmod>2023-09-10T08:31:50+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%A7%D8%AE%D8%B0-%D8%B1%D8%AA%D8%A8%D9%87-%DB%8C%DA%A9-%D8%B4%D9%88%D8%B1%D8%A7%DB%8C-%D8%B9%D8%A7%D9%84%DB%8C-%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%DA%A9%D8%B4%D9%88%D8%B1</loc>
+    <loc>https://barsasoft.com/blog/%D8%A7%D8%AE%D8%B0-%D8%B1%D8%AA%D8%A8%D9%87-%DB%8C%DA%A9-%D8%B4%D9%88%D8%B1%D8%A7%DB%8C-%D8%B9%D8%A7%D9%84%DB%8C-%D8%A7%D9%86%D9%81%D9%88%D8%B1%D9%85%D8%A7%D8%AA%DB%8C%DA%A9-%DA%A9%D8%B4%D9%88%D8%B1</loc>
     <lastmod>2024-09-16T13:24:30+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%A7%D9%88%D9%84%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%DB%8C-%D8%AF%D8%B1</loc>
+    <loc>https://barsasoft.com/blog/%D8%A7%D9%88%D9%84%DB%8C%D9%86-%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%DB%8C-%D8%AF%D8%B1</loc>
     <lastmod>2023-09-11T02:05:32+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D8%AF%D9%88%D9%85-%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9</loc>
+    <loc>https://barsasoft.com/blog/%D9%87%D9%85%D8%A7%DB%8C%D8%B4-%D8%AF%D9%88%D9%85-%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9</loc>
     <lastmod>2023-09-11T02:03:04+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/table-creator</loc>
+    <loc>https://barsasoft.com/blog/table-creator</loc>
     <lastmod>2025-01-07T03:28:08+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bmpn2-help</loc>
+    <loc>https://barsasoft.com/blog/bmpn2-help</loc>
     <lastmod>2025-01-14T21:54:10+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B3%D9%86%D8%AF-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%B2%D9%86%D8%AF%D9%87-%D8%A8%D8%B3%D8%A7%D8%B2%DB%8C%D9%85</loc>
+    <loc>https://barsasoft.com/blog/%D8%B3%D9%86%D8%AF-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%B2%D9%86%D8%AF%D9%87-%D8%A8%D8%B3%D8%A7%D8%B2%DB%8C%D9%85</loc>
     <lastmod>2023-09-11T03:10:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AA%D9%81%D8%A7%D9%88%D8%AA-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%DA%AF%D8%B1-%D8%AD%D8%B1%D9%81%D9%87-%D8%A7%DB%8C-%D9%88-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%DA%AF%D8%B1-%D8%A2%D9%85%D8%A7%D8%AA%D9%88%D8%B1</loc>
+    <loc>https://barsasoft.com/blog/%D8%AA%D9%81%D8%A7%D9%88%D8%AA-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%DA%AF%D8%B1-%D8%AD%D8%B1%D9%81%D9%87-%D8%A7%DB%8C-%D9%88-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%DA%AF%D8%B1-%D8%A2%D9%85%D8%A7%D8%AA%D9%88%D8%B1</loc>
     <lastmod>2025-01-11T00:18:41+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D9%87%D8%A7%DB%8C-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%DB%8C-%D8%B1%D8%A7-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7%D9%86-%D8%B7%D8%B1%D8%A7%D8%AD</loc>
+    <loc>https://barsasoft.com/blog/%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D9%87%D8%A7%DB%8C-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%DB%8C-%D8%B1%D8%A7-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%D8%A7%D9%86-%D8%B7%D8%B1%D8%A7%D8%AD</loc>
     <lastmod>2024-09-16T16:03:28+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/8-%D8%AA%D9%88%D8%B5%DB%8C%D9%87-%D8%AF%D8%B1-%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87</loc>
+    <loc>https://barsasoft.com/blog/8-%D8%AA%D9%88%D8%B5%DB%8C%D9%87-%D8%AF%D8%B1-%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87</loc>
     <lastmod>2025-01-06T01:53:57+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%85%D8%AF%D9%84%D8%B3%D8%A7%D8%B2%DB%8C-%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%D9%87%D8%A7%DB%8C-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1-%D8%A8%D8%A7-bpmn</loc>
-    <lastmod>2025-01-06T01:54:03+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/%D9%85%D8%AF%D9%84%D8%B3%D8%A7%D8%B2%DB%8C-%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%D9%87%D8%A7%DB%8C-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1-%D8%A8%D8%A7-bpmn</loc>
+    <lastmod>2025-01-06T05:24:03+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%88%DB%8C%DA%98%DA%AF%DB%8C-%D9%87%D8%A7%DB%8C-%DB%8C%DA%A9-%D8%A7%D8%B1%D8%A7%D8%A6%D9%87-%D8%AE%D9%88%D8%A8</loc>
+    <loc>https://barsasoft.com/blog/%D9%88%DB%8C%DA%98%DA%AF%DB%8C-%D9%87%D8%A7%DB%8C-%DB%8C%DA%A9-%D8%A7%D8%B1%D8%A7%D8%A6%D9%87-%D8%AE%D9%88%D8%A8</loc>
     <lastmod>2025-01-06T01:53:54+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%85%D9%81%D9%87%D9%88%D9%85-%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D8%B3%D8%A7%D8%B2%DB%8C-%D8%AA%D9%88%D9%84%DB%8C%D8%AF-%D9%86%D8%B1%D9%85-%D8%A7%D9%81%D8%B2%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%B4%D8%B1%DA%A9</loc>
+    <loc>https://barsasoft.com/blog/%D9%85%D9%81%D9%87%D9%88%D9%85-%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D8%B3%D8%A7%D8%B2%DB%8C-%D8%AA%D9%88%D9%84%DB%8C%D8%AF-%D9%86%D8%B1%D9%85-%D8%A7%D9%81%D8%B2%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%B4%D8%B1%DA%A9</loc>
     <lastmod>2023-09-11T04:21:40+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/low-code-development</loc>
+    <loc>https://barsasoft.com/blog/low-code-development</loc>
     <lastmod>2023-09-11T04:29:53+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A7%DB%8C-%D8%A8%D8%B1%D8%B9%D8%B5%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%D9%88-%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84</loc>
+    <loc>https://barsasoft.com/blog/%D9%85%D9%82%D8%AF%D9%85%D9%87-%D8%A7%DB%8C-%D8%A8%D8%B1%D8%B9%D8%B5%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%D9%88-%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84</loc>
     <lastmod>2023-09-11T11:15:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%B9%D8%B5%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84</loc>
+    <loc>https://barsasoft.com/blog/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%B9%D8%B5%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84</loc>
     <lastmod>2023-09-11T11:24:41+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%DA%86%DB%8C%D8%B3%D8%AA</loc>
+    <loc>https://barsasoft.com/blog/%D8%AA%D8%AD%D9%88%D9%84-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%DA%86%DB%8C%D8%B3%D8%AA</loc>
     <lastmod>2025-01-06T01:53:38+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9</loc>
+    <loc>https://barsasoft.com/blog/%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9</loc>
     <lastmod>2025-01-06T01:53:22+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D9%88%DB%8C%DA%98%DA%AF%DB%8C-%D9%87%D8%A7%DB%8C-%D8%A7%D8%B5%D9%84%DB%8C-%D8%AF%D9%88%D9%84%D8%AA-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84</loc>
+    <loc>https://barsasoft.com/blog/%D9%88%DB%8C%DA%98%DA%AF%DB%8C-%D9%87%D8%A7%DB%8C-%D8%A7%D8%B5%D9%84%DB%8C-%D8%AF%D9%88%D9%84%D8%AA-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84</loc>
     <lastmod>2024-12-11T01:52:51+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/%D8%B1%D8%A7%D9%87%DA%A9%D8%A7%D8%B1-%DB%8C%DA%A9%D9%BE%D8%A7%D8%B1%DA%86%D9%87-%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9</loc>
+    <loc>https://barsasoft.com/blog/%D8%B1%D8%A7%D9%87%DA%A9%D8%A7%D8%B1-%DB%8C%DA%A9%D9%BE%D8%A7%D8%B1%DA%86%D9%87-%D8%AF%D9%88%D9%84%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9</loc>
     <lastmod>2024-12-11T01:59:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bp-group-meetings</loc>
-    <lastmod>2024-09-16T14:53:30+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/bp-group-meetings</loc>
+    <lastmod>2024-09-16T18:23:30+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/learning-egov</loc>
-    <lastmod>2025-01-05T22:50:43+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/learning-egov</loc>
+    <lastmod>2025-01-06T02:20:43+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/what-is-bpms</loc>
-    <lastmod>2025-01-05T22:51:17+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/what-is-bpms</loc>
+    <lastmod>2025-01-06T02:21:17+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/system-builder-vs-bpms</loc>
-    <lastmod>2025-02-17T04:15:54+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/system-builder-vs-bpms</loc>
+    <lastmod>2025-02-17T07:45:54+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/what-is-lowcode</loc>
+    <loc>https://barsasoft.com/blog/what-is-lowcode</loc>
     <lastmod>2025-01-05T22:51:15+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/get-afta</loc>
+    <loc>https://barsasoft.com/blog/get-afta</loc>
     <lastmod>2024-11-19T22:26:34+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/barsa-in-iranitex-2024</loc>
-    <lastmod>2024-10-15T23:00:40+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/barsa-in-iranitex-2024</loc>
+    <lastmod>2024-10-16T02:30:40+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/structure-organ</loc>
+    <loc>https://barsasoft.com/blog/structure-organ</loc>
     <lastmod>2024-11-19T23:51:35+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/tavanir-meeting</loc>
+    <loc>https://barsasoft.com/blog/tavanir-meeting</loc>
     <lastmod>2024-12-07T22:52:02+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/criticism-minister-communications</loc>
+    <loc>https://barsasoft.com/blog/criticism-minister-communications</loc>
     <lastmod>2024-12-11T06:29:39+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/barsa-kharazmi</loc>
-    <lastmod>2024-12-21T01:59:46+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/barsa-kharazmi</loc>
+    <lastmod>2024-12-21T05:29:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/what-is-office-automation</loc>
+    <loc>https://barsasoft.com/blog/what-is-office-automation</loc>
     <lastmod>2025-01-18T02:23:23+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/holdings-management</loc>
+    <loc>https://barsasoft.com/blog/holdings-management</loc>
     <lastmod>2025-01-25T00:08:13+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/what-is-systemsaz</loc>
+    <loc>https://barsasoft.com/blog/what-is-systemsaz</loc>
     <lastmod>2025-01-28T23:19:36+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/hris-hr</loc>
+    <loc>https://barsasoft.com/blog/hris-hr</loc>
     <lastmod>2025-01-31T22:03:06+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/helpdesk-what-is-it</loc>
+    <loc>https://barsasoft.com/blog/helpdesk-what-is-it</loc>
     <lastmod>2025-02-04T04:50:04+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/holdings-management-strategy</loc>
+    <loc>https://barsasoft.com/blog/holdings-management-strategy</loc>
     <lastmod>2025-02-08T02:23:59+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/what-is-office-correspondence</loc>
+    <loc>https://barsasoft.com/blog/what-is-office-correspondence</loc>
     <lastmod>2025-02-11T22:02:13+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/horizantal-enhancement</loc>
+    <loc>https://barsasoft.com/blog/horizantal-enhancement</loc>
     <lastmod>2025-02-14T22:46:43+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/sso-what-is-it</loc>
+    <loc>https://barsasoft.com/blog/sso-what-is-it</loc>
     <lastmod>2025-02-17T22:35:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/ikco-seminar</loc>
+    <loc>https://barsasoft.com/blog/ikco-seminar</loc>
     <lastmod>2025-02-21T22:21:43+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/no-code-what-is-it</loc>
+    <loc>https://barsasoft.com/blog/no-code-what-is-it</loc>
     <lastmod>2025-02-26T00:11:37+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bpms-types</loc>
-    <lastmod>2025-02-28T22:00:09+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/bpms-types</loc>
+    <lastmod>2025-03-01T01:30:09+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/what-is-scrum</loc>
+    <loc>https://barsasoft.com/blog/what-is-scrum</loc>
     <lastmod>2025-03-04T01:01:54+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/coaching</loc>
+    <loc>https://barsasoft.com/blog/coaching</loc>
     <lastmod>2025-03-08T00:34:16+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bpms-cost</loc>
-    <lastmod>2025-03-10T23:51:33+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/bpms-cost</loc>
+    <lastmod>2025-03-11T03:21:33+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/scrumb-agile</loc>
+    <loc>https://barsasoft.com/blog/scrumb-agile</loc>
     <lastmod>2025-03-17T21:30:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/archives-management</loc>
+    <loc>https://barsasoft.com/blog/archives-management</loc>
     <lastmod>2025-03-21T21:30:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/helpdesk-services</loc>
+    <loc>https://barsasoft.com/blog/helpdesk-services</loc>
     <lastmod>2025-03-24T21:30:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/holdings-admin</loc>
+    <loc>https://barsasoft.com/blog/holdings-admin</loc>
     <lastmod>2025-03-28T21:30:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/automation-best</loc>
+    <loc>https://barsasoft.com/blog/automation-best</loc>
     <lastmod>2025-03-31T21:30:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/hr-34000</loc>
+    <loc>https://barsasoft.com/blog/hr-34000</loc>
     <lastmod>2025-04-04T21:30:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/job-managment</loc>
+    <loc>https://barsasoft.com/blog/job-managment</loc>
     <lastmod>2025-04-07T22:19:56+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bizagi-substitute</loc>
-    <lastmod>2025-04-11T22:48:39+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/bizagi-substitute</loc>
+    <lastmod>2025-04-12T02:18:39+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/employee-salaries</loc>
+    <loc>https://barsasoft.com/blog/employee-salaries</loc>
     <lastmod>2025-04-14T23:28:23+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/best-suggestion-app</loc>
+    <loc>https://barsasoft.com/blog/best-suggestion-app</loc>
     <lastmod>2025-04-18T22:04:50+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/software-development</loc>
+    <loc>https://barsasoft.com/blog/software-development</loc>
     <lastmod>2025-04-21T23:33:40+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/grading-job-into</loc>
+    <loc>https://barsasoft.com/blog/grading-job-into</loc>
     <lastmod>2025-04-26T03:29:08+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/10-notic-meetingphp</loc>
+    <loc>https://barsasoft.com/blog/10-notic-meetingphp</loc>
     <lastmod>2025-04-30T02:28:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/low-code-erp</loc>
+    <loc>https://barsasoft.com/blog/low-code-erp</loc>
     <lastmod>2025-05-03T00:05:40+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/performance-bonus</loc>
-    <lastmod>2025-05-06T22:22:50+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/performance-bonus</loc>
+    <lastmod>2025-05-07T01:52:50+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/meeting-software</loc>
+    <loc>https://barsasoft.com/blog/meeting-software</loc>
     <lastmod>2025-05-09T22:02:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/employing-process</loc>
+    <loc>https://barsasoft.com/blog/employing-process</loc>
     <lastmod>2025-05-14T00:18:25+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/how-enhance-automation</loc>
+    <loc>https://barsasoft.com/blog/how-enhance-automation</loc>
     <lastmod>2025-05-16T22:01:59+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/coding-buy-software</loc>
+    <loc>https://barsasoft.com/blog/coding-buy-software</loc>
     <lastmod>2025-05-20T22:01:01+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/maintenanc-servicese</loc>
+    <loc>https://barsasoft.com/blog/maintenanc-servicese</loc>
     <lastmod>2025-05-24T01:30:53+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/amirkabir-uni-barsa</loc>
+    <loc>https://barsasoft.com/blog/amirkabir-uni-barsa</loc>
     <lastmod>2025-05-27T05:31:04+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/correspondence-software</loc>
+    <loc>https://barsasoft.com/blog/correspondence-software</loc>
     <lastmod>2025-05-30T22:07:06+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/digital-revolution-failure</loc>
+    <loc>https://barsasoft.com/blog/digital-revolution-failure</loc>
     <lastmod>2025-06-06T22:04:05+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/hr-34000-model</loc>
+    <loc>https://barsasoft.com/blog/hr-34000-model</loc>
     <lastmod>2025-06-09T22:35:17+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/digital-meeting-management</loc>
+    <loc>https://barsasoft.com/blog/digital-meeting-management</loc>
     <lastmod>2025-06-18T02:16:32+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/project-management</loc>
+    <loc>https://barsasoft.com/blog/project-management</loc>
     <lastmod>2025-06-21T01:19:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/evaluation-process-34000</loc>
-    <lastmod>2025-06-24T01:05:52+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/evaluation-process-34000</loc>
+    <lastmod>2025-06-24T04:35:52+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/team-management</loc>
+    <loc>https://barsasoft.com/blog/team-management</loc>
     <lastmod>2025-06-27T22:50:05+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/rpa-what-is-it</loc>
+    <loc>https://barsasoft.com/blog/rpa-what-is-it</loc>
     <lastmod>2025-07-01T22:24:32+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/report-process-hr</loc>
+    <loc>https://barsasoft.com/blog/report-process-hr</loc>
     <lastmod>2025-07-06T22:19:33+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/implementing-suggestion</loc>
+    <loc>https://barsasoft.com/blog/implementing-suggestion</loc>
     <lastmod>2025-07-12T03:41:10+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/report-maker-vs-excel</loc>
-    <lastmod>2025-07-18T21:53:29+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/report-maker-vs-excel</loc>
+    <lastmod>2025-07-19T01:23:29+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/improve-efficiency-employee</loc>
+    <loc>https://barsasoft.com/blog/improve-efficiency-employee</loc>
     <lastmod>2025-07-21T22:07:57+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/rpa-vs-lw</loc>
+    <loc>https://barsasoft.com/blog/rpa-vs-lw</loc>
     <lastmod>2025-07-25T21:24:24+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/exit-process</loc>
+    <loc>https://barsasoft.com/blog/exit-process</loc>
     <lastmod>2025-08-24T23:08:59+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/archiving-data</loc>
+    <loc>https://barsasoft.com/blog/archiving-data</loc>
     <lastmod>2025-08-30T00:07:47+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/mistake-low-code</loc>
-    <lastmod>2025-09-01T22:49:15+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/mistake-low-code</loc>
+    <lastmod>2025-09-02T02:19:15+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/exit-interview</loc>
+    <loc>https://barsasoft.com/blog/exit-interview</loc>
     <lastmod>2025-09-06T21:23:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/effects-automation</loc>
+    <loc>https://barsasoft.com/blog/effects-automation</loc>
     <lastmod>2025-09-08T22:15:32+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bpm-challenges</loc>
-    <lastmod>2025-09-12T22:19:53+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/bpm-challenges</loc>
+    <lastmod>2025-09-13T01:49:53+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/talent-acquisition</loc>
+    <loc>https://barsasoft.com/blog/talent-acquisition</loc>
     <lastmod>2025-09-15T22:23:22+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/correspondence-security</loc>
+    <loc>https://barsasoft.com/blog/correspondence-security</loc>
     <lastmod>2025-09-19T22:29:22+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bpms-devploy</loc>
-    <lastmod>2025-09-22T21:19:12+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/bpms-devploy</loc>
+    <lastmod>2025-09-23T00:49:12+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/hr-benefits</loc>
+    <loc>https://barsasoft.com/blog/hr-benefits</loc>
     <lastmod>2025-09-26T23:27:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/meeting-optimizing</loc>
+    <loc>https://barsasoft.com/blog/meeting-optimizing</loc>
     <lastmod>2025-09-29T22:39:59+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/life-cycle-process</loc>
+    <loc>https://barsasoft.com/blog/life-cycle-process</loc>
     <lastmod>2025-10-03T22:14:58+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/employment-ai</loc>
+    <loc>https://barsasoft.com/blog/employment-ai</loc>
     <lastmod>2025-10-06T22:35:10+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/ai-automation</loc>
+    <loc>https://barsasoft.com/blog/ai-automation</loc>
     <lastmod>2025-10-10T21:54:20+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/bottleneck-bpms</loc>
+    <loc>https://barsasoft.com/blog/bottleneck-bpms</loc>
     <lastmod>2025-10-13T21:58:34+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/customiziation-importance</loc>
+    <loc>https://barsasoft.com/blog/customiziation-importance</loc>
     <lastmod>2025-10-17T23:15:16+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/hr-unit</loc>
+    <loc>https://barsasoft.com/blog/hr-unit</loc>
     <lastmod>2025-10-20T22:46:45+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/crm-erm-automation</loc>
-    <lastmod>2025-10-24T21:53:03+03:30</lastmod>
+    <loc>https://barsasoft.com/blog/crm-erm-automation</loc>
+    <lastmod>2025-10-25T01:23:03+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog/cost-management</loc>
+    <loc>https://barsasoft.com/blog/cost-management</loc>
     <lastmod>2025-10-27T23:57:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/organizational-governance-conference-1404-08</loc>
+    <lastmod>2025-12-02T09:06:25+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/systemsaz-performance</loc>
+    <lastmod>2025-12-07T08:18:39+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/low-code-bpms-rev</loc>
+    <lastmod>2025-12-08T08:16:42+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/bpms-systemsaz</loc>
+    <lastmod>2025-12-10T08:16:29+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/systemsaz-reduce-cost</loc>
+    <lastmod>2025-12-14T11:39:44+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/systemsaz-monitoring</loc>
+    <lastmod>2025-12-17T08:03:47+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/yalda-1404-systemsaz</loc>
+    <lastmod>2025-12-21T16:30:40+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/automation-low-code</loc>
+    <lastmod>2025-12-22T09:06:29+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/systemsaz-alternative</loc>
+    <lastmod>2025-12-24T11:39:59+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/bpms-criterion</loc>
+    <lastmod>2026-01-31T08:03:08+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/atna-hse</loc>
+    <lastmod>2026-09-22T09:42:36+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/ai-implementation</loc>
+    <lastmod>2026-10-18T08:50:34+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/ai-office-automation</loc>
+    <lastmod>2026-10-19T09:40:36+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/ai-archive</loc>
+    <lastmod>2026-11-04T10:01:07+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/barsa-payroll</loc>
+    <lastmod>2026-11-15T08:47:52+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/barsa-hr-software</loc>
+    <lastmod>2026-11-22T12:22:06+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/ai-in-process</loc>
+    <lastmod>2026-11-30T08:37:16+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/ai-native</loc>
+    <lastmod>2026-12-04T17:44:00+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/blog/ai-gov-org</loc>
+    <lastmod>2026-12-09T14:15:00+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
             </url>
 </urlset>

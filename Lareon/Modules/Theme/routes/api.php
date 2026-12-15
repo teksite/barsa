@@ -9,6 +9,7 @@ use Teksite\Handler\Actions\ServiceWrapper;
 Route::post('/tinak-to-sakoo', [TinakFormController::class, 'send']);
 
 
+
 Route::post('/mvm', function (Request $request) {
     $data = $request->toArray();
 

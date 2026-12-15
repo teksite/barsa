@@ -1,93 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
     <url>
-    <loc>http://barsa.test/about-barsa</loc>
+    <loc>https://barsasoft.com/about-barsa</loc>
     <lastmod>2025-10-21T16:56:39+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/contact-us</loc>
+    <loc>https://barsasoft.com/contact-us</loc>
     <lastmod>2025-10-21T20:38:16+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/certificats</loc>
+    <loc>https://barsasoft.com/certificats</loc>
     <lastmod>2025-10-21T20:54:40+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/catalog</loc>
+    <loc>https://barsasoft.com/catalog</loc>
     <lastmod>2025-10-21T21:34:08+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/cooperation</loc>
+    <loc>https://barsasoft.com/cooperation</loc>
     <lastmod>2025-10-21T21:56:56+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
             </url>
     <url>
-    <loc>http://barsa.test/customers</loc>
-    <lastmod>2025-10-25T08:53:28+03:30</lastmod>
+    <loc>https://barsasoft.com/customers</loc>
+    <lastmod>2026-12-09T20:20:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
             </url>
     <url>
-    <loc>http://barsa.test/partnership</loc>
-    <lastmod>2025-10-22T07:19:27+03:30</lastmod>
+    <loc>https://barsasoft.com/partnership</loc>
+    <lastmod>2025-11-19T14:23:23+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
             </url>
     <url>
-    <loc>http://barsa.test/free-consultation</loc>
+    <loc>https://barsasoft.com/free-consultation</loc>
     <lastmod>2025-10-22T08:11:06+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
             </url>
     <url>
-    <loc>http://barsa.test/register-event</loc>
-    <lastmod>2025-10-27T14:56:07+03:30</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://barsasoft.com/register-event</loc>
+    <lastmod>2025-12-18T12:46:42+03:30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/university-interact</loc>
+    <loc>https://barsasoft.com/university-interact</loc>
     <lastmod>2025-10-22T23:43:56+03:30</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.5</priority>
             </url>
     <url>
-    <loc>http://barsa.test/demo-request</loc>
+    <loc>https://barsasoft.com/demo-request</loc>
     <lastmod>2025-10-23T04:34:36+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/barsa-system-builder</loc>
-    <lastmod>2025-10-24T07:36:21+03:30</lastmod>
+    <loc>https://barsasoft.com/barsa-system-builder</loc>
+    <lastmod>2026-01-19T09:20:25+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
             </url>
     <url>
-    <loc>http://barsa.test/courses</loc>
+    <loc>https://barsasoft.com/courses</loc>
     <lastmod>2025-10-25T08:51:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/blog</loc>
+    <loc>https://barsasoft.com/blog</loc>
     <lastmod>2025-10-25T08:56:44+03:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/home</loc>
-    <lastmod>2025-11-10T14:05:19+03:30</lastmod>
+    <loc>https://barsasoft.com</loc>
+    <lastmod>2025-12-28T11:36:19+03:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/customer-experiences</loc>
+    <lastmod>2025-12-27T09:16:08+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
             </url>
 </urlset>

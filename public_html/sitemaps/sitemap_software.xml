@@ -1,369 +1,375 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
     <url>
-    <loc>http://barsa.test/solutions/office-automation-system</loc>
-    <lastmod>2025-10-24T10:18:24+03:30</lastmod>
+    <loc>https://barsasoft.com/solutions/office-automation-system</loc>
+    <lastmod>2025-12-28T10:23:41+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system</loc>
     <lastmod>2025-10-25T02:56:32+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/e-government</loc>
+    <loc>https://barsasoft.com/solutions/e-government</loc>
     <lastmod>2025-10-25T03:37:50+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/corporate-governance</loc>
+    <loc>https://barsasoft.com/solutions/corporate-governance</loc>
     <lastmod>2025-10-25T03:49:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets</loc>
     <lastmod>2025-10-25T04:05:42+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/financial-solutions</loc>
+    <loc>https://barsasoft.com/solutions/financial-solutions</loc>
     <lastmod>2025-10-25T04:07:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/special-system</loc>
+    <loc>https://barsasoft.com/solutions/special-system</loc>
     <lastmod>2025-10-25T04:09:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/office-automation-system/official-automation</loc>
+    <loc>https://barsasoft.com/solutions/office-automation-system/official-automation</loc>
     <lastmod>2025-10-25T05:12:30+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/office-automation-system/settingmeeting</loc>
+    <loc>https://barsasoft.com/solutions/office-automation-system/settingmeeting</loc>
     <lastmod>2025-10-25T05:22:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/office-automation-system/archive-documents</loc>
+    <loc>https://barsasoft.com/solutions/office-automation-system/archive-documents</loc>
     <lastmod>2025-10-25T05:24:26+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/office-automation-system/task-management</loc>
+    <loc>https://barsasoft.com/solutions/office-automation-system/task-management</loc>
     <lastmod>2025-10-25T05:26:34+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/office-automation-system/suggestion</loc>
+    <loc>https://barsasoft.com/solutions/office-automation-system/suggestion</loc>
     <lastmod>2025-10-25T05:27:53+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/e-government/e-government-service-window</loc>
+    <loc>https://barsasoft.com/solutions/e-government/e-government-service-window</loc>
     <lastmod>2025-10-25T05:35:47+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/e-government/service-authorizations-processes</loc>
+    <loc>https://barsasoft.com/solutions/e-government/service-authorizations-processes</loc>
     <lastmod>2025-10-25T05:37:54+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/e-government/integrated-repository-services</loc>
+    <loc>https://barsasoft.com/solutions/e-government/integrated-repository-services</loc>
     <lastmod>2025-10-25T05:53:38+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/e-government/service-desk</loc>
+    <loc>https://barsasoft.com/solutions/e-government/service-desk</loc>
     <lastmod>2025-10-25T05:56:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/corporate-governance/funding-performance</loc>
+    <loc>https://barsasoft.com/solutions/corporate-governance/funding-performance</loc>
     <lastmod>2025-10-25T05:58:36+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/corporate-governance/holding-property-management</loc>
+    <loc>https://barsasoft.com/solutions/corporate-governance/holding-property-management</loc>
     <lastmod>2025-10-25T05:59:37+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/corporate-governance/holding-performance-evaluation</loc>
+    <loc>https://barsasoft.com/solutions/corporate-governance/holding-performance-evaluation</loc>
     <lastmod>2025-10-25T06:00:47+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/job-analysis-grading</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/job-analysis-grading</loc>
     <lastmod>2025-10-25T06:08:58+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/recruitment</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/recruitment</loc>
     <lastmod>2025-10-25T06:10:52+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/organizational-structure</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/organizational-structure</loc>
     <lastmod>2025-10-25T06:12:14+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/human-resource-planning</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/human-resource-planning</loc>
     <lastmod>2025-10-25T06:14:10+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/loan-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/loan-management</loc>
     <lastmod>2025-10-25T06:15:34+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/rulings-and-contracts</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/rulings-and-contracts</loc>
     <lastmod>2025-10-25T06:16:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/comprehensive-employee-health</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/comprehensive-employee-health</loc>
     <lastmod>2025-10-25T06:16:59+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/payroll</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/payroll</loc>
     <lastmod>2025-10-25T06:19:40+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/attendance-tracking</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/attendance-tracking</loc>
     <lastmod>2025-10-25T06:20:12+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/feeding-automation</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/feeding-automation</loc>
     <lastmod>2025-10-25T06:20:41+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/hotel-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/hotel-management</loc>
     <lastmod>2025-10-25T06:21:12+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/sport-events-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/sport-events-management</loc>
     <lastmod>2025-10-25T06:21:47+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/travel-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/travel-management</loc>
     <lastmod>2025-10-25T06:22:30+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/training-and-learning</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/training-and-learning</loc>
     <lastmod>2025-10-25T06:22:57+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/analysis-development-of-competencies</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/analysis-development-of-competencies</loc>
     <lastmod>2025-10-25T06:23:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/job-rotation-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/job-rotation-management</loc>
     <lastmod>2025-10-25T06:23:49+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/performance-appraisal</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/performance-appraisal</loc>
     <lastmod>2025-10-25T06:24:12+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/personal-grading-horizontal-career</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/personal-grading-horizontal-career</loc>
     <lastmod>2025-10-25T06:24:47+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/talent-succession-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/talent-succession-management</loc>
     <lastmod>2025-10-25T06:25:46+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/performance-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/performance-management</loc>
     <lastmod>2025-10-25T06:26:15+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/knowledge-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/knowledge-management</loc>
     <lastmod>2025-10-25T06:28:03+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/disciplinary-committee-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/disciplinary-committee-management</loc>
     <lastmod>2025-10-25T06:28:41+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/work-teams-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/work-teams-management</loc>
     <lastmod>2025-10-25T06:29:08+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/hr-excellence-model-assessment</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/hr-excellence-model-assessment</loc>
     <lastmod>2025-10-25T06:29:55+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/hr-reports-analysis</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/hr-reports-analysis</loc>
     <lastmod>2025-10-25T06:30:30+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/human-resource-system/exit-management</loc>
+    <loc>https://barsasoft.com/solutions/human-resource-system/exit-management</loc>
     <lastmod>2025-10-25T06:30:56+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/storing</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/storing</loc>
     <lastmod>2025-10-25T06:32:48+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/property-system</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/property-system</loc>
     <lastmod>2025-10-25T06:32:57+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/supply-chain-and-product-logistics</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/supply-chain-and-product-logistics</loc>
     <lastmod>2025-10-25T06:33:04+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/contract-matters</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/contract-matters</loc>
     <lastmod>2025-10-25T06:33:09+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/commerce</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/commerce</loc>
     <lastmod>2025-10-25T06:33:14+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/real-estate-system</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/real-estate-system</loc>
     <lastmod>2025-10-25T06:33:21+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/the-vehicle</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/the-vehicle</loc>
     <lastmod>2025-10-25T06:33:26+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/logistic-and-assets/crm</loc>
+    <loc>https://barsasoft.com/solutions/logistic-and-assets/crm</loc>
     <lastmod>2025-10-25T06:33:34+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/special-system/help-desk</loc>
+    <loc>https://barsasoft.com/solutions/special-system/help-desk</loc>
     <lastmod>2025-10-25T06:34:13+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/special-system/strategic-management</loc>
+    <loc>https://barsasoft.com/solutions/special-system/strategic-management</loc>
     <lastmod>2025-10-25T06:34:17+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/special-system/maintanence-system</loc>
+    <loc>https://barsasoft.com/solutions/special-system/maintanence-system</loc>
     <lastmod>2025-10-25T06:34:22+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/special-system/energy-management</loc>
+    <loc>https://barsasoft.com/solutions/special-system/energy-management</loc>
     <lastmod>2025-10-25T06:34:27+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/special-system/inspection-system</loc>
+    <loc>https://barsasoft.com/solutions/special-system/inspection-system</loc>
     <lastmod>2025-10-25T06:34:33+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/financial-solutions/financial</loc>
+    <loc>https://barsasoft.com/solutions/financial-solutions/financial</loc>
     <lastmod>2025-10-25T06:34:54+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/financial-solutions/treasury</loc>
+    <loc>https://barsasoft.com/solutions/financial-solutions/treasury</loc>
     <lastmod>2025-10-25T06:35:00+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
             </url>
     <url>
-    <loc>http://barsa.test/solutions/financial-solutions/budget</loc>
+    <loc>https://barsasoft.com/solutions/financial-solutions/budget</loc>
     <lastmod>2025-10-25T06:35:05+03:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+            </url>
+    <url>
+    <loc>https://barsasoft.com/solutions/special-system/hse</loc>
+    <lastmod>2026-09-27T18:04:44+03:30</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
             </url>
 </urlset>

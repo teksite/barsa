@@ -2,6 +2,15 @@
 <html lang="{{app()->getLocale()}}" dir="{{is_rtl() ? 'rtl': 'ltr' }}">
 <head>
     @if(app()->isProduction())
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-SXLJCS5CLJ"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-SXLJCS5CLJ');
+        </script>
+        <!-- Ykt-->
         <script>
             !function (t, e, n) {
                 t.yektanetAnalyticsObject = n, t[n] = t[n] || function () {
@@ -15,16 +24,7 @@
             }(window, document, "yektanet");
         </script>
 
-    <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQ4MBM8G1P"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'G-YQ4MBM8G1P');
-        </script>
+
     @endif
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">

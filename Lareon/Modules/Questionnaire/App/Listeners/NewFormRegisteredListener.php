@@ -35,7 +35,7 @@ class NewFormRegisteredListener implements ShouldQueue
 
         $emails = $this->parseCommaSeparated($announcements?->emails);
         $apiUrls = $this->parseCommaSeparated($announcements?->urls);
-        if (!empty($emails)) $this->sendEmailsToAdmins($emails, $form, $inbox);
+/*        if (!empty($emails)) $this->sendEmailsToAdmins($emails, $form, $inbox);*/
         if (!empty($apiUrls)) $this->sendByApi($apiUrls, $form, $inbox);
 
         if ($form->response_client && isset(($inbox->data->array())['email'])) $this->sendEmailToClient($emails, $form, $inbox);
@@ -158,7 +158,7 @@ class NewFormRegisteredListener implements ShouldQueue
                 $response = Http::withHeaders([
                     'accept' => 'application/json',
                 ])->post($url, $data);
-
+                Log::info($response);
                 if (!in_array($response->status(), [200, 201])) {
                     Log::error('HTTP Request Failed', [
                         'url' => $url,

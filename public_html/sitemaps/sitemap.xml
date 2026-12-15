@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <sitemap>
-        <loc>http://barsa.test/sitemaps/sitemap_pages.xml</loc>
-            <lastmod>2025-11-10T14:05:22+03:30</lastmod>
+        <loc>https://barsasoft.com/sitemaps/sitemap_pages.xml</loc>
+            <lastmod>2026-12-09T20:20:21+03:30</lastmod>
     </sitemap>
     <sitemap>
-        <loc>http://barsa.test/sitemaps/sitemap_platform.xml</loc>
-            <lastmod>2025-11-10T14:05:22+03:30</lastmod>
+        <loc>https://barsasoft.com/sitemaps/sitemap_platform.xml</loc>
+            <lastmod>2026-12-09T20:20:21+03:30</lastmod>
     </sitemap>
     <sitemap>
-        <loc>http://barsa.test/sitemaps/sitemap_software.xml</loc>
-            <lastmod>2025-11-10T14:05:22+03:30</lastmod>
+        <loc>https://barsasoft.com/sitemaps/sitemap_software.xml</loc>
+            <lastmod>2026-12-09T20:20:21+03:30</lastmod>
     </sitemap>
     <sitemap>
-        <loc>http://barsa.test/sitemaps/sitemap_courses.xml</loc>
-            <lastmod>2025-11-10T14:05:22+03:30</lastmod>
+        <loc>https://barsasoft.com/sitemaps/sitemap_courses.xml</loc>
+            <lastmod>2026-12-09T20:20:21+03:30</lastmod>
     </sitemap>
     <sitemap>
-        <loc>http://barsa.test/sitemaps/sitemap_blog_post.xml</loc>
-            <lastmod>2025-11-10T14:05:22+03:30</lastmod>
+        <loc>https://barsasoft.com/sitemaps/sitemap_blog_post.xml</loc>
+            <lastmod>2026-12-09T20:20:21+03:30</lastmod>
     </sitemap>
 </sitemapindex>

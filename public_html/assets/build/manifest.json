@@ -1,0 +1,826 @@
+{
+  "Lareon/CMS/resources/css/app.css": {
+    "file": "assets/app-BBvPtxxa.css",
+    "src": "Lareon/CMS/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "panel.css"
+    ]
+  },
+  "Lareon/CMS/resources/css/panel.css": {
+    "file": "assets/app-BBvPtxxa.css",
+    "src": "Lareon/CMS/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "panel.css"
+    ]
+  },
+  "Lareon/CMS/resources/js/app.js": {
+    "file": "assets/app-CCZ_1Knc.js",
+    "name": "app",
+    "src": "Lareon/CMS/resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_preload-helper-I4rgV-VL.js",
+      "_axios-ngrFHoWO.js",
+      "_module.esm-Dj_c7BOt.js",
+      "_sweetalert-DzlfzZPw.js",
+      "Lareon/Modules/Captcha/resources/js/app.js"
+    ],
+    "dynamicImports": [
+      "_module.esm-Dj_c7BOt.js"
+    ],
+    "css": [
+      "assets/app-DQKaNtan.css"
+    ]
+  },
+  "Lareon/CMS/resources/js/javascript.js": {
+    "file": "assets/javascript-BLRRR0AH.js",
+    "name": "javascript",
+    "src": "Lareon/CMS/resources/js/javascript.js",
+    "isEntry": true
+  },
+  "Lareon/CMS/resources/js/panel.js": {
+    "file": "assets/panel-xL30CiEC.js",
+    "name": "panel",
+    "src": "Lareon/CMS/resources/js/panel.js",
+    "isEntry": true,
+    "imports": [
+      "_axios-ngrFHoWO.js",
+      "_module.esm-Dj_c7BOt.js",
+      "_sweetalert-DzlfzZPw.js",
+      "Lareon/Modules/Captcha/resources/js/app.js"
+    ]
+  },
+  "Lareon/Modules/Academy/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Academy/resources/js/app.js": {
+    "file": "assets/app-My_wb10K.js",
+    "name": "app",
+    "src": "Lareon/Modules/Academy/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Blog/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Blog/resources/js/app.js": {
+    "file": "assets/app-Ck2It4Jr.js",
+    "name": "app",
+    "src": "Lareon/Modules/Blog/resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_sortable.esm-j3KvE6KT.js"
+    ]
+  },
+  "Lareon/Modules/Captcha/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Captcha/resources/js/app.js": {
+    "file": "assets/app-YIbQ0d5G.js",
+    "name": "app",
+    "src": "Lareon/Modules/Captcha/resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_axios-ngrFHoWO.js"
+    ]
+  },
+  "Lareon/Modules/Catalog/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Catalog/resources/js/app.js": {
+    "file": "assets/app-BQEWTaK-.js",
+    "name": "app",
+    "src": "Lareon/Modules/Catalog/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Certificate/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Certificate/resources/js/app.js": {
+    "file": "assets/app-BIjMHF-b.js",
+    "name": "app",
+    "src": "Lareon/Modules/Certificate/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Comment/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Customer/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Customer/resources/js/app.js": {
+    "file": "assets/app-DdXTRxfG.js",
+    "name": "app",
+    "src": "Lareon/Modules/Customer/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Employment/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Employment/resources/js/app.js": {
+    "file": "assets/app-DVN7Oi2P.js",
+    "name": "app",
+    "src": "Lareon/Modules/Employment/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Fence/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Fence/resources/js/app.js": {
+    "file": "assets/app-RnTpOC5-.js",
+    "name": "app",
+    "src": "Lareon/Modules/Fence/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Gadget/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Gadget/resources/js/app.js": {
+    "file": "assets/app-C6Kfwj0f.js",
+    "name": "app",
+    "src": "Lareon/Modules/Gadget/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Menu/resources/css/app.css": {
+    "file": "assets/app-Cwjjx7C4.css",
+    "src": "Lareon/Modules/Menu/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Menu/resources/js/app.js": {
+    "file": "assets/app-CGj93SCY.js",
+    "name": "app",
+    "src": "Lareon/Modules/Menu/resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_sortable.esm-j3KvE6KT.js"
+    ]
+  },
+  "Lareon/Modules/Oauth/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Page/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Questionnaire/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Questionnaire/resources/js/app.js": {
+    "file": "assets/app-C0XsE8VJ.js",
+    "name": "app",
+    "src": "Lareon/Modules/Questionnaire/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Rate/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Rate/resources/js/app.js": {
+    "file": "assets/app-K6Dvbx-E.js",
+    "name": "app",
+    "src": "Lareon/Modules/Rate/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Seo/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/System/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/System/resources/js/app.js": {
+    "file": "assets/app-DP2rzg_V.js",
+    "name": "app",
+    "src": "Lareon/Modules/System/resources/js/app.js",
+    "isEntry": true
+  },
+  "Lareon/Modules/Tag/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Theme/resources/css/app.css": {
+    "file": "assets/app-tn0RQdqM.css",
+    "src": "Lareon/Modules/Theme/resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css",
+      "app.css"
+    ]
+  },
+  "Lareon/Modules/Theme/resources/js/app.js": {
+    "file": "assets/app-l0sNRNKZ.js",
+    "name": "app",
+    "src": "Lareon/Modules/Theme/resources/js/app.js",
+    "isEntry": true
+  },
+  "_axios-ngrFHoWO.js": {
+    "file": "assets/axios-ngrFHoWO.js",
+    "name": "axios"
+  },
+  "_module.esm-Dj_c7BOt.js": {
+    "file": "assets/module.esm-Dj_c7BOt.js",
+    "name": "module.esm",
+    "isDynamicEntry": true
+  },
+  "_preload-helper-I4rgV-VL.js": {
+    "file": "assets/preload-helper-I4rgV-VL.js",
+    "name": "preload-helper"
+  },
+  "_sortable.esm-j3KvE6KT.js": {
+    "file": "assets/sortable.esm-j3KvE6KT.js",
+    "name": "sortable.esm"
+  },
+  "_sweetalert-DzlfzZPw.js": {
+    "file": "assets/sweetalert-DzlfzZPw.js",
+    "name": "sweetalert"
+  },
+  "_utils-DtYYATxc.js": {
+    "file": "assets/utils-DtYYATxc.js",
+    "name": "utils"
+  },
+  "_video-ZORLcAyL.js": {
+    "file": "assets/video-ZORLcAyL.js",
+    "name": "video"
+  },
+  "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/index.mjs": {
+    "file": "assets/index-tb6Q_jSn.js",
+    "name": "index",
+    "src": "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/index.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_utils-DtYYATxc.js"
+    ]
+  },
+  "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/navigation.css": {
+    "file": "assets/navigation-DQzmXbEx.css",
+    "src": "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/navigation.css"
+  },
+  "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/pagination.css": {
+    "file": "assets/pagination-DnJ5xLaK.css",
+    "src": "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/pagination.css"
+  },
+  "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/swiper.css": {
+    "file": "assets/swiper-DHBATib1.css",
+    "src": "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/swiper.css"
+  },
+  "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/swiper.mjs": {
+    "file": "assets/swiper-DLs-wm-3.js",
+    "name": "swiper",
+    "src": "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/swiper.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_utils-DtYYATxc.js"
+    ]
+  },
+  "public_html/storage/admin/theme-1.jpg": {
+    "file": "assets/theme-1-CYzDR5gt.jpg",
+    "src": "public_html/storage/admin/theme-1.jpg"
+  },
+  "public_html/storage/admin/theme-2.jpg": {
+    "file": "assets/theme-2-Cbrhl4hY.jpg",
+    "src": "public_html/storage/admin/theme-2.jpg"
+  },
+  "public_html/storage/admin/theme-3.jpg": {
+    "file": "assets/theme-3-CvbLN0oI.jpg",
+    "src": "public_html/storage/admin/theme-3.jpg"
+  },
+  "public_html/storage/admin/theme-4.jpeg": {
+    "file": "assets/theme-4-bEkPRs4a.jpeg",
+    "src": "public_html/storage/admin/theme-4.jpeg"
+  },
+  "public_html/uploads/images/pages/bg-process-flow.png": {
+    "file": "assets/bg-process-flow-D3ByZCMV.png",
+    "src": "public_html/uploads/images/pages/bg-process-flow.png"
+  },
+  "public_html/uploads/images/site/background-1.png": {
+    "file": "assets/background-1-Dfpvwrd-.png",
+    "src": "public_html/uploads/images/site/background-1.png"
+  },
+  "public_html/uploads/images/site/background-2.png": {
+    "file": "assets/background-2-bvBjkQe1.png",
+    "src": "public_html/uploads/images/site/background-2.png"
+  },
+  "public_html/uploads/images/site/background-3.png": {
+    "file": "assets/background-3-Btc_7nu7.png",
+    "src": "public_html/uploads/images/site/background-3.png"
+  },
+  "public_html/uploads/images/site/background-4.svg": {
+    "file": "assets/background-4-D7Ijq_zC.svg",
+    "src": "public_html/uploads/images/site/background-4.svg"
+  },
+  "public_html/uploads/images/site/background-6.jpg": {
+    "file": "assets/background-6-Dv3w997v.jpg",
+    "src": "public_html/uploads/images/site/background-6.jpg"
+  },
+  "public_html/uploads/images/site/background-7.jpg": {
+    "file": "assets/background-7-Bn5JGW1S.jpg",
+    "src": "public_html/uploads/images/site/background-7.jpg"
+  },
+  "public_html/uploads/images/site/grid-background.png": {
+    "file": "assets/grid-background-D_4TmO4C.png",
+    "src": "public_html/uploads/images/site/grid-background.png"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DNpMQQ9E.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/theme.css": {
+    "file": "assets/theme-DTdfHhfW.css",
+    "src": "resources/css/theme.css",
+    "isEntry": true,
+    "names": [
+      "theme.css"
+    ]
+  },
+  "resources/font/artin/Artin-Sharp-Bold.woff": {
+    "file": "assets/Artin-Sharp-Bold-CYDKhV98.woff",
+    "src": "resources/font/artin/Artin-Sharp-Bold.woff"
+  },
+  "resources/font/artin/Artin-Sharp-Regular.woff": {
+    "file": "assets/Artin-Sharp-Regular-TVGZqT4e.woff",
+    "src": "resources/font/artin/Artin-Sharp-Regular.woff"
+  },
+  "resources/font/vazir/Vazirmatn-Black.woff2": {
+    "file": "assets/Vazirmatn-Black-DA1YqYMq.woff2",
+    "src": "resources/font/vazir/Vazirmatn-Black.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-Bold.woff2": {
+    "file": "assets/Vazirmatn-Bold-_OhAJEdh.woff2",
+    "src": "resources/font/vazir/Vazirmatn-Bold.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-ExtraBold.woff2": {
+    "file": "assets/Vazirmatn-ExtraBold-DCjt2qDm.woff2",
+    "src": "resources/font/vazir/Vazirmatn-ExtraBold.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-ExtraLight.woff2": {
+    "file": "assets/Vazirmatn-ExtraLight-DNfybfsL.woff2",
+    "src": "resources/font/vazir/Vazirmatn-ExtraLight.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-Light.woff2": {
+    "file": "assets/Vazirmatn-Light-Byrs-DlH.woff2",
+    "src": "resources/font/vazir/Vazirmatn-Light.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-Medium.woff2": {
+    "file": "assets/Vazirmatn-Medium-D86t5Axy.woff2",
+    "src": "resources/font/vazir/Vazirmatn-Medium.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-Regular.woff2": {
+    "file": "assets/Vazirmatn-Regular-CtGL0YI-.woff2",
+    "src": "resources/font/vazir/Vazirmatn-Regular.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-SemiBold.woff2": {
+    "file": "assets/Vazirmatn-SemiBold-26ZP1ILp.woff2",
+    "src": "resources/font/vazir/Vazirmatn-SemiBold.woff2"
+  },
+  "resources/font/vazir/Vazirmatn-Thin.woff2": {
+    "file": "assets/Vazirmatn-Thin-DdUiS1cj.woff2",
+    "src": "resources/font/vazir/Vazirmatn-Thin.woff2"
+  },
+  "resources/js/academy.js": {
+    "file": "assets/academy-BMop0iXH.js",
+    "name": "academy",
+    "src": "resources/js/academy.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_video-ZORLcAyL.js",
+      "_sweetalert-DzlfzZPw.js",
+      "_axios-ngrFHoWO.js"
+    ],
+    "css": [
+      "assets/academy-1iuAxqQ1.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DgKzaZVL.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_axios-ngrFHoWO.js",
+      "_module.esm-Dj_c7BOt.js",
+      "Lareon/Modules/Captcha/resources/js/app.js",
+      "_sweetalert-DzlfzZPw.js"
+    ]
+  },
+  "resources/js/slider.js": {
+    "file": "assets/slider-CSc1Fl1u.js",
+    "name": "slider",
+    "src": "resources/js/slider.js",
+    "isEntry": true,
+    "imports": [
+      "_preload-helper-I4rgV-VL.js"
+    ],
+    "dynamicImports": [
+      "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/swiper.mjs",
+      "node_modules/.pnpm/swiper@11.2.10/node_modules/swiper/modules/index.mjs"
+    ]
+  },
+  "resources/js/theme.js": {
+    "file": "assets/theme-Bc2gn5Zf.js",
+    "name": "theme",
+    "src": "resources/js/theme.js",
+    "isEntry": true,
+    "imports": [
+      "_preload-helper-I4rgV-VL.js"
+    ],
+    "dynamicImports": [
+      "resources/js/academy.js"
+    ]
+  }
+}

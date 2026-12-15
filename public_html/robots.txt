@@ -3,5 +3,14 @@ Disallow: /ajax/
 Disallow: /ajax
 Disallow: /downloads
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: / 
+
 
 Sitemap: https://barsasoft.com/sitemaps/sitemap.xml

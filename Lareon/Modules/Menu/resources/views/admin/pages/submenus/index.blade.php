@@ -1,6 +1,6 @@
 <x-lareon::admin-entry-layout>
     @push('headerScripts')
-        @vite(['Lareon/Modules/Menu/resources/js/app.js','Lareon/Modules/Menu/resources/css/app.css'])
+        @vite(['Lareon/Modules/Meta/resources/js/app.js','Lareon/Modules/Meta/resources/css/app.css'])
     @endpush
     @section('title', __(':title list',['title'=>__('menus')]))
     @section('formRoute', route('admin.appearance.menus.sub.store', $menu))

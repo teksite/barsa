@@ -114,7 +114,7 @@ class UsersController extends Controller implements HasMiddleware
     protected function checkPermit(User $user)
     {
         if (auth()->user()->id !== 1 && $user->id === 1) {
-            abort(404);
+            abort(403);
         }
         if (auth()->user()->roles()->min('hierarchy') > $user->roles()->min('hierarchy')) {
             abort(403);
