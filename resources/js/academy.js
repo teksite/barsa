@@ -1,9 +1,5 @@
 import videojs from 'video.js';
 import 'video.js/dist/video-js.min.css';
-// import 'videojs-contrib-quality-levels';
-// import 'videojs-hls-quality-selector';
-import 'videojs-quality-selector-hls';
-import HlsQualitySelector from 'videojs-hls-quality-selector';
 
 import Swal from 'sweetalert2';
 import axios from 'axios';
@@ -29,17 +25,16 @@ export default class VideoPlayerManager {
 
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('seek-btn')) {
-                const videoId = e.target.getAttribute('data-resolver');
+                const resolverId = e.target.getAttribute('data-resolver');
                 const time = parseFloat(e.target.getAttribute('data-time'));
-                this.seekTo(videoId, time);
+                this.seekTo(resolverId, time);
             }
         });
     }
 
     setupPlayer(videoEl) {
-        videoEl.addEventListener('contextmenu', e => {
-            e.preventDefault();
-        });
+        videoEl.addEventListener('contextmenu', e => e.preventDefault());
+
         const type = videoEl.dataset.type || 'mp4';
         const checkNextUrl = videoEl.dataset.checkUrl || null;
         const videoId = videoEl.dataset.resolver ?? null;
@@ -50,23 +45,23 @@ export default class VideoPlayerManager {
             controls: true,
             fluid: true,
             html5: {
-                hls: {overrideNative: true}
-            }
+                vhs: {
+                    overrideNative: true,
+                    bandwidth: 50_000_000,
+                    limitRenditionByPlayerDimensions: false,
+                },
+                nativeAudioTracks: false,
+                nativeVideoTracks: false,
+            },
         });
 
         this.players[resolver] = player;
         this.log('Player ready for:', videoEl.currentSrc);
 
         this.syncClips(player, videoId);
+
         if (type === 'm3u8') {
-            player.on('loadedmetadata', e => {
-
-                player.qualitySelectorHls();
-                // player.hlsQualitySelector = HlsQualitySelector;
-                // player.hlsQualitySelector({displayCurrentQuality: true});
-            });
-
-
+            this.forceHighestQuality(player);
         }
 
         player.on('ended', async () => {
@@ -76,6 +71,34 @@ export default class VideoPlayerManager {
                 await this.handleVideoEnd(checkNextUrl, videoId, token);
             }
         });
+    }
+
+    forceHighestQuality(player) {
+        const levels = player.qualityLevels();
+
+        const pickHighest = () => {
+            let best = null;
+
+            for (let i = 0; i < levels.length; i++) {
+                const l = levels[i];
+                if (
+                    !best ||
+                    (l.height || 0) > (best.height || 0) ||
+                    ((l.height || 0) === (best.height || 0) && (l.bitrate || 0) > (best.bitrate || 0))
+                ) {
+                    best = l;
+                }
+            }
+            if (!best) return;
+
+            for (let i = 0; i < levels.length; i++) {
+                levels[i].enabled = levels[i] === best;
+            }
+            this.log('Forced quality:', best.height, best.bitrate);
+        };
+
+        levels.on('addqualitylevel', pickHighest);
+        player.on('loadedmetadata', pickHighest);
     }
 
     async handleVideoEnd(checkUrl, videoId, token) {
@@ -151,9 +174,8 @@ export default class VideoPlayerManager {
         });
     }
 
-    seekTo(reolverId, time) {
-        const players = this.players;
-        const player = players[reolverId]
+    seekTo(resolverId, time) {
+        const player = this.players[resolverId];
         if (!player) return;
 
         if (player.readyState() > 0) {
